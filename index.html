@@ -4589,7 +4589,7 @@ html[data-theme=malam] .uhopt.ok{background:rgba(88,204,2,.18);color:#8EE04F}htm
 <div class="syncpill" id="syncPill" hidden></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="av.js?v=477"></script>
+<script src="av.js?v=478"></script>
 <script>
 /* ---------- visual assets ---------- */
 const INK='#1B1E3D';
@@ -17457,7 +17457,7 @@ function folBind(root,list,after){root.querySelectorAll('[data-follow]').forEach
   try{await folDo(f,on);if(on){try{sfx.ok()}catch(_){}toast('team',`Kamu mengikuti ${f.name}.`)}b.outerHTML=folBtn(f,b.classList.contains('sm'));folBind(root,list,after);after&&after()}catch(err){b.disabled=false;toast('lock',fbErr(err))}})}
 const shareIcon='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3 V15 M7 8 L12 3 L17 8 M5 13 V19 C5 20 6 21 7 21 H17 C18 21 19 20 19 19 V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const qrIcon='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" stroke-linecap="round"/></svg>';
-let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=477';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
+let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=478';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
 function qrMatrix(text){const Q=window.QRCodeLib,q=new Q(-1,Q.ECL.M);q.addData(text);q.make();const n=q.getModuleCount(),m=[];for(let r=0;r<n;r++){m.push([]);for(let c=0;c<n;c++)m[r].push(q.isDark(r,c))}return m}
 function qrSvgOf(m){const n=m.length;let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m[r][c])d+=`M${c} ${r}h1.02v1.02h-1.02z`;
   return `<svg viewBox="-2 -2 ${n+4} ${n+4}" class="pcqr" shape-rendering="crispEdges" aria-label="Kode QR profil"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#1C1E3D"/></svg>`}
@@ -19051,8 +19051,8 @@ function uhSim(combo){let inv=null;for(const k of combo)for(const r of UHS[k].r)
 function uhOpen(){if(!P){toast('lock','Masuk dulu untuk bermain.');return}uhData();let ov=$('#uhOv');
   if(!ov){ov=document.createElement('div');ov.id='uhOv';ov.className='uhov';document.body.appendChild(ov)}
   ov.hidden=false;document.body.classList.add('uhon');uhMenu()}
-function uhClose(){uhStop();const ov=$('#uhOv');if(ov){ov.hidden=true;ov.innerHTML=''}document.body.classList.remove('uhon')}
-function uhStop(){if(UHG){UHG.dead=true;cancelAnimationFrame(UHG.raf)}UHG=null}
+function uhClose(){uhStop();setTimeout(()=>{try{musicStart()}catch(e){}},50);const ov=$('#uhOv');if(ov){ov.hidden=true;ov.innerHTML=''}document.body.classList.remove('uhon')}
+function uhStop(){if(UHG){UHG.dead=true;cancelAnimationFrame(UHG.raf)}UHG=null;uhMusic(false);uhAmb(false)}
 function uhTop(title,sub,extra){return `<div class="uhbar"><button class="uhx" id="uhX" aria-label="Tutup">✕</button><div class="uhtt"><b>${title}</b>${sub?`<small id="uhSub">${sub}</small>`:''}</div>${extra||'<span style="width:44px"></span>'}</div>`}
 function uhAllFails(){const d=uhData(),s=new Set();Object.values(d.fx).forEach(a=>a.forEach(x=>s.add(x)));return s}
 function uhMenu(){uhStop();const d=uhData(),ov=$('#uhOv'),n=UH_LEVELS.length,found=uhAllFails();
@@ -19068,48 +19068,86 @@ function uhAlbum(){const ov=$('#uhOv'),found=uhAllFails(),ids=Object.keys(UH_FAI
   const a=$('#uhAl');a.onclick=e=>{if(e.target===a)a.remove()};$('#uhAlX').onclick=()=>a.remove()}
 /* ---------- level ---------- */
 function uhLevel(li){uhStop();const L=UH_LEVELS[li],ov=$('#uhOv'),d=uhData();const tot=uhFailsOf(L).length;
-  ov.innerHTML=uhTop(`Level ${li+1}`,`${esc(L.t)} · 🎭 ${(d.fx[li]||[]).length}/${tot}`,`<button class="uhx" id="uhR" aria-label="Ulangi">↺</button>`)+`<div class="uhstage"><div class="uhcw"><canvas id="uhC"></canvas></div>
+  ov.innerHTML=uhTop(`Level ${li+1}`,`${esc(L.t)} · 🎭 ${(d.fx[li]||[]).length}/${tot}`,`<span style="display:flex;gap:6px"><button class="uhx" id="uhM" aria-label="Musik">${UHA.on?'🎵':'🔇'}</button><button class="uhx" id="uhR" aria-label="Ulangi">↺</button></span>`)+`<div class="uhstage"><div class="uhcw"><canvas id="uhC"></canvas></div>
    <p class="uhhint" id="uhH">${li===0?'Ketuk bagian atas atau bawah kotak (atau geser) untuk mengganti pemandangan. Pilih jalan yang aman, lalu tekan JALAN.':'Pilih pemandangan setiap kotak. Uli hanya bisa membawa satu barang.'}</p>
    <button class="primary press uhwalk" id="uhW">▶ JALAN</button></div>`;
   $('#uhX').onclick=uhMenu;const c=$('#uhC');
   const G={li,L,sel:L.c.map(()=>0),sl:L.c.map(()=>({from:-1,t:-1e9,dir:1})),st:'edit',x:.06,inv:null,drops:[],ok:{},fail:null,anim:0,c,ctx:c.getContext('2d'),raf:0,last:performance.now(),dead:false,fired:new Set(),msg:'',msgT:0,pfx:[],tot,sb:L.c.map(()=>null),drag:null,v:0,wp:0,dust:[],conf:[],hop:-1e9};UHG=G;
-  $('#uhR').onclick=()=>uhReset(G);
+  $('#uhR').onclick=()=>uhReset(G);$('#uhM').onclick=()=>{UHA.on=!UHA.on;store.set('uhmus',UHA.on);$('#uhM').textContent=UHA.on?'🎵':'🔇';uhMusic(UHA.on);uhAmb(UHA.on)};uhMusic(true);uhAmb(UHA.on);
   $('#uhW').onclick=()=>{if(G.st!=='edit')return;G.st='walk';$('#uhW').hidden=true;try{tone([520,780],.04)}catch(e){}};
   let pd=null;c.style.touchAction='none';
   c.addEventListener('pointerdown',e=>{if(G.st!=='edit')return;const r=c.getBoundingClientRect(),i=Math.floor((e.clientX-r.left)/r.width*3);if(i<0||i>2)return;try{c.setPointerCapture(e.pointerId)}catch(_){}const t=performance.now();pd={i,y0:e.clientY,yr:(e.clientY-r.top)/r.height,sc:G.H/r.height,ly:e.clientY,lt:t,v:0};G.sb[i]=null});
   c.addEventListener('pointermove',e=>{if(!pd||G.st!=='edit')return;const t=performance.now(),dy=(e.clientY-pd.y0)*pd.sc;pd.v=pd.v*.5+.5*(e.clientY-pd.ly)/Math.max(1,t-pd.lt);pd.ly=e.clientY;pd.lt=t;if(Math.abs(dy)>6||G.drag)G.drag={i:pd.i,dy:Math.max(-G.H,Math.min(G.H,dy))}});
   const pend=e=>{if(!pd)return;const p=pd,dr=G.drag;pd=null;G.drag=null;if(G.st!=='edit')return;const i=p.i;
-    if(dr&&dr.i===i&&Math.abs(dr.dy)>6){const fr=Math.abs(dr.dy)/G.H;if(fr>.18||Math.abs(p.v)>.45)uhShift(G,i,dr.dy<0?1:-1,fr);else G.sb[i]={dy:dr.dy,t:performance.now()}}
+    if(dr&&dr.i===i&&Math.abs(dr.dy)>6){const fr=Math.abs(dr.dy)/G.H;if(fr>.18||Math.abs(p.v)>.45)uhShift(G,i,dr.dy<0?1:-1,fr);else{G.sb[i]={dy:dr.dy,t:performance.now()};uhSnd('back')}}
     else uhShift(G,i,p.yr<.5?-1:1)};
   c.addEventListener('pointerup',pend);c.addEventListener('pointercancel',pend);
   uhSize();G.raf=requestAnimationFrame(uhLoop)}
-function uhShift(G,i,dir,k0){const n=G.L.c[i].length;const from=G.sel[i];G.sel[i]=(from+dir+n)%n;G.sl[i]={from,t:performance.now(),dir,k0:Math.min(.95,k0||0)};G.hop=performance.now();try{tone([dir>0?560:640,dir>0?720:520],.03);navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+function uhShift(G,i,dir,k0){const n=G.L.c[i].length;const from=G.sel[i];G.sel[i]=(from+dir+n)%n;G.sl[i]={from,t:performance.now(),dir,k0:Math.min(.95,k0||0)};G.hop=performance.now();try{uhSnd('whoosh');navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
 function uhReset(G){if(UHG!==G)return;G.st='edit';G.gate=false;G.fly=null;G.x=.06;G.inv=null;G.drops=[];G.ok={};G.fail=null;G.anim=0;G.fired=new Set();G.v=0;G.wp=0;G.dust=[];G.conf=[];const g=$('#uhGate');if(g)g.remove();const w=$('#uhW');if(w)w.hidden=false}
 function uhSize(){const G=UHG;if(!G||!G.c)return;const ov=$('#uhOv'),c=G.c;const W=Math.min(ov.clientWidth-24,960),H=Math.max(220,Math.min(W/3*2,ov.clientHeight-200,560));
   const dpr=Math.min(2,window.devicePixelRatio||1);c.style.width=W+'px';c.style.height=H+'px';c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);G.W=W;G.H=H;G.dpr=dpr}
 function uhSay(G,t){G.msg=t;G.msgT=performance.now()}
-function uhLoop(now){const G=UHG;if(!G||G.dead)return;const dt=Math.min(.05,(now-G.last)/1000);G.last=now;if(!document.getElementById('uhC')){uhStop();return}uhStep(G,dt);uhDraw(G,now);G.raf=requestAnimationFrame(uhLoop)}
+function uhLoop(now){const G=UHG;if(!G||G.dead)return;const dt=Math.min(.05,(now-G.last)/1000);G.last=now;if(!document.getElementById('uhC')){uhStop();return}uhStep(G,dt);uhAmbSet(G,now);uhDraw(G,now);G.raf=requestAnimationFrame(uhLoop)}
 function uhStep(G,dt){
   if(G.st==='fail'){G.anim+=dt;if(G.anim>2&&!G.failShown){G.failShown=true;uhFailCard(G)}return}
   if(G.st==='home'){G.anim+=dt;if(G.anim>1&&!G.gate){G.gate=true;uhGate()}return}
   if(G.st!=='walk')return;
-  G.v+=(UH_V-G.v)*Math.min(1,dt*3.2);G.x+=G.v*dt;const ps=Math.sin(G.wp);G.wp+=G.v/UH_V*dt*9;if((ps<0)!==(Math.sin(G.wp)<0))G.dust.push({x:G.x,t:performance.now()});
+  G.v+=(UH_V-G.v)*Math.min(1,dt*3.2);G.x+=G.v*dt;const ps=Math.sin(G.wp);G.wp+=G.v/UH_V*dt*9;if((ps<0)!==(Math.sin(G.wp)<0)){G.dust.push({x:G.x,t:performance.now()});uhSnd('step')}
   if(G.x>=2.86){G.st='home';G.anim=0;const t0=performance.now(),cs=['#FF5A5F','#FFC800','#1CB0F6','#58CC02','#CE82FF','#FF9600'];for(let k=0;k<34;k++){const an=-Math.PI/2+(Math.random()-.5)*2.2,sp=180+Math.random()*260;G.conf.push({x:G.x,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,c:cs[k%6],t0,r:Math.random()*6,w:(Math.random()-.5)*14})}try{sfx.win()}catch(e){}uhSay(G,'Sampai rumah!');return}
   const col=Math.floor(G.x),lx=G.x-col,key=G.L.c[col][G.sel[col]],S=UHS[key];
   S.r.forEach((r,ri)=>{const t=r[0],x=t==='trap'?r[2]:t==='give'||t==='deco'?r[2]:r[3];const id=col+':'+ri;if(G.fired.has(id)||lx<x-.06)return;G.fired.add(id);
-    if(t==='give'){if(G.inv)G.drops.push({col,x:lx,e:G.inv});G.inv=r[1];G.fly={e:r[1],x:col+r[2],t:performance.now()};G.pfx.push({x:col+lx,t:performance.now()});try{tone([700,1050],.05)}catch(e){}uhSay(G,`Uli membawa ${r[1]}`);}
-    else if(t==='need'){if(G.inv===r[1]){G.ok[col+':'+ri]=r[1];if(r[4])G.inv=null;try{tone([660,990],.05)}catch(e){}}else uhFail(G,r[2],col,x)}
+    if(t==='give'){if(G.inv)G.drops.push({col,x:lx,e:G.inv});G.inv=r[1];G.fly={e:r[1],x:col+r[2],t:performance.now()};G.pfx.push({x:col+lx,t:performance.now()});uhSnd('pick');uhSay(G,`Uli membawa ${r[1]}`);}
+    else if(t==='need'){if(G.inv===r[1]){G.ok[col+':'+ri]=r[1];if(r[4])G.inv=null;uhSnd('ok')}else uhFail(G,r[2],col,x)}
     else if(t==='avoid'){if(G.inv===r[1])uhFail(G,r[2],col,x)}
     else if(t==='trap')uhFail(G,r[1],col,x)})}
-function uhFail(G,id,col,x){if(G.st==='fail')return;G.st='fail';G.failT=performance.now();G.fail={id,col,x,x0:G.x};G.anim=0;G.failShown=false;const f=UH_FAIL[id];try{tone([420,300,200],.09)}catch(e){}uhSay(G,f[0])}
+function uhFail(G,id,col,x){if(G.st==='fail')return;G.st='fail';G.failT=performance.now();G.fail={id,col,x,x0:G.x};G.anim=0;G.failShown=false;const f=UH_FAIL[id];uhSnd(f[2]);setTimeout(()=>{if(UHG===G&&G.st==='fail')try{tone([392,349,262],.13)}catch(e){}},650);try{navigator.vibrate&&navigator.vibrate([30,40,60])}catch(e){}uhSay(G,f[0])}
 function uhFailCard(G){const st=$('.uhstage');if(!st||$('#uhGate'))return;const d=uhData(),id=G.fail.id,f=UH_FAIL[id];const arr=d.fx[G.li]=d.fx[G.li]||[];const isNew=!arr.includes(id);if(isNew){arr.push(id);save()}
   const sub=$('#uhSub');if(sub)sub.textContent=`${G.L.t} · 🎭 ${arr.length}/${G.tot}`;
   st.insertAdjacentHTML('beforeend',`<div class="uhgate" id="uhGate"><div class="uhgbox uhfail"><div class="uhfe">${f[1]}</div><b>${isNew?'🎭 Kejutan baru!':'Kejutan lagi!'}</b><p class="uhft">${esc(f[0])}</p><p class="uhsm">${arr.length} dari ${G.tot} kejutan di level ini sudah kamu temukan.</p><div class="uhacts"><button class="primary" id="uhAg">↺ COBA LAGI</button></div></div></div>`);
   $('#uhAg').onclick=()=>uhReset(G)}
+/* ---------- suara game: musik kotak musik, suara alam, efek ---------- */
+const UHA={on:store.get('uhmus',true),t:null,g:null,next:0,step:0,amb:null};
+function uhAC(){if(!soundOn)return null;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}catch(e){return null}}
+function uhNB(a,brown){const k=brown?'_bn':'_wn';if(UHA[k])return UHA[k];const b=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;if(brown){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w}return UHA[k]=b}
+function uhBlip(f,v,d,type,f2,delay){const a=uhAC();if(!a)return;try{const t=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+function uhHiss(v,d,fq,ft,f2,brown){const a=uhAC();if(!a)return;try{const t=a.currentTime,src=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();src.buffer=uhNB(a,brown);fl.type=ft||'bandpass';fl.frequency.setValueAtTime(fq,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(fl).connect(g).connect(a.destination);src.start(t,Math.random());src.stop(t+d+.05)}catch(e){}}
+function uhSnd(k){switch(k){
+  case 'step':uhBlip(160+Math.random()*40,.045,.07,'sine',90);break;
+  case 'whoosh':uhHiss(.16,.26,500,'bandpass',1900);uhBlip(520,.03,.1,'sine',700,.05);break;
+  case 'back':uhHiss(.06,.18,700,'bandpass',400);break;
+  case 'pick':uhBlip(880,.09,.12,'triangle',1320);uhBlip(1320,.07,.18,'triangle',1760,.08);break;
+  case 'ok':uhBlip(660,.08,.14,'triangle',990);break;
+  case 'bump':uhBlip(150,.4,.28,'sine',55);uhHiss(.12,.15,300,'lowpass');break;
+  case 'pop':uhBlip(500,.22,.12,'square',1500);uhHiss(.2,.2,2000,'highpass');break;
+  case 'splash':case 'sink':uhHiss(.4,.7,1400,'lowpass',300);uhBlip(400,.08,.3,'sine',150,.05);break;
+  case 'drop':uhBlip(900,.16,.75,'sine',110);break;
+  case 'fly':uhBlip(300,.16,.8,'sine',1400);uhHiss(.08,.8,800,'bandpass',2500);break;
+  case 'freeze':[1760,2349,2637].forEach((f,i)=>uhBlip(f,.07,.4,'triangle',0,i*.07));break;
+  case 'slip':uhBlip(1000,.15,.4,'sine',180);break;
+  case 'chase':uhBlip(130,.18,.22,'sawtooth',100);uhBlip(120,.18,.25,'sawtooth',90,.25);break;
+  case 'rain':uhHiss(.18,.8,3000,'highpass');break}}
+const UH_MEL=[76,0,79,0,84,0,79,0,81,0,79,76,0,0,74,0, 72,0,76,0,79,0,76,0,74,0,72,74,0,0,0,0, 76,0,79,0,84,0,86,0,84,0,81,79,0,0,76,0, 74,0,76,0,72,0,74,0,72,0,0,0,0,0,0,0];
+const UH_BAS=[48,0,0,0,55,0,0,0,53,0,0,0,55,0,0,0, 48,0,0,0,52,0,0,0,50,0,0,0,55,0,0,0, 48,0,0,0,55,0,0,0,53,0,0,0,57,0,0,0, 53,0,0,0,55,0,0,0,48,0,0,0,48,0,0,0];
+function uhMusic(on){clearInterval(UHA.t);UHA.t=null;try{UHA.g&&UHA.g.disconnect()}catch(e){}UHA.g=null;if(!on||!UHA.on)return;const a=uhAC();if(!a)return;try{musicStop()}catch(e){}
+  try{UHA.g=a.createGain();UHA.g.gain.value=.05;UHA.g.connect(a.destination);UHA.next=a.currentTime+.2;UHA.step=0;
+  UHA.t=setInterval(()=>{if(!UHA.g)return;while(UHA.next<a.currentTime+.4){const i=UHA.step%UH_MEL.length,d=.24;
+    [[UH_MEL[i],'sine',.5,d*2.6],[UH_MEL[i]&&UH_MEL[i]+12,'sine',.12,d*1.4],[UH_BAS[i],'triangle',.55,d*3.6]].forEach(([n,ty,v,len])=>{if(!n)return;const o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.value=mf(n);g.gain.setValueAtTime(.0001,UHA.next);g.gain.exponentialRampToValueAtTime(v,UHA.next+.015);g.gain.exponentialRampToValueAtTime(.0001,UHA.next+len);o.connect(g).connect(UHA.g);o.start(UHA.next);o.stop(UHA.next+len+.05)});
+    UHA.next+=d;UHA.step++}},100)}catch(e){}}
+function uhAmb(on){const A=UHA.amb;if(!on){if(A){try{A.forEach(n=>{n.src.stop();n.g.disconnect()})}catch(e){}UHA.amb=null}return}if(A)return;const a=uhAC();if(!a)return;
+  try{UHA.amb=[[false,'highpass',2500],[true,'lowpass',650]].map(([br,ft,fq])=>{const src=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();src.buffer=uhNB(a,br);src.loop=true;fl.type=ft;fl.frequency.value=fq;g.gain.value=.0001;src.connect(fl).connect(g).connect(a.destination);src.start();return {src,g}})}catch(e){}}
+function uhAmbSet(G,now){const A=UHA.amb;if(!A||!G||(G.ambN=(G.ambN||0)+1)%8)return;let rain=0,water=0,wind=0;G.L.c.forEach((o,i)=>{const S=UHS[o[G.sel[i]]];S.r.forEach(r=>{const f=r[0]==='trap'?r[1]:r[0]==='deco'?r[1]:r[2];if(f==='basah')rain=1;if(f==='sungai'||f==='bebek'||f==='🌉')water=1;if(f==='angin'||f==='angin2')wind=1});if(S.bg==='pantai')water=1});
+  const a=actx;try{A[0].g.gain.setTargetAtTime(rain?.035:.0001,a.currentTime,.3);A[1].g.gain.setTargetAtTime(Math.max(water?.09:.0001,wind?.05+.04*Math.sin(now/900):.0001),a.currentTime,.3)}catch(e){}}
 /* ---------- gambar ---------- */
 function uhRR(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
 function uhE(x,e,cx,cy,sz){x.fillStyle='#000';x.font=`${Math.round(sz)}px ${UH_EF}`;x.textAlign='center';x.textBaseline='middle';x.fillText(e,cx,cy)}
 function uhDraw(G,now){const x=G.ctx,W=G.W,H=G.H,pw=W/3,gy=H*.7;x.setTransform(G.dpr,0,0,G.dpr,0,0);x.clearRect(0,0,W,H);
+  /* kamera: mendekat saat kejutan / sampai rumah, lalu kembali halus */
+  {let tz=1,tx=W/2,ty=H/2;const rr=Math.max(10,pw*.075);if(G.st==='fail'&&G.fail){const q=Math.min(1,(now-G.failT)/500);tz=1+.32*(1-Math.pow(1-q,3));tx=G.fail.x0*pw;ty=gy-rr*2}else if(G.st==='home'){tz=1.18;tx=pw*2.86;ty=gy-pw*.16}
+   const C=G.cam=G.cam||{z:1,x:W/2,y:H/2},f=.12;C.z+=(tz-C.z)*f;C.x+=(tx-C.x)*f;C.y+=(ty-C.y)*f;
+   if(C.z>1.002){let ox=W/2-C.x*C.z,oy=H/2-C.y*C.z;
+    if(G.st==='fail'&&G.fail){const k=(now-G.failT)/380,kd=UH_FAIL[G.fail.id][2];if(k<1&&/bump|pop|drop|splash|sink|slip|chase/.test(kd)){const m=7*(1-k);ox+=Math.sin(now*.09)*m;oy+=Math.cos(now*.11)*m*.7}}
+    ox=Math.min(0,Math.max(W-W*C.z,ox));oy=Math.min(0,Math.max(H-H*C.z,oy));x.translate(ox,oy);x.scale(C.z,C.z)}}
   x.save();uhRR(x,0,0,W,H,18);x.clip();
   const eob=(k,c1)=>1+(c1+1)*Math.pow(k-1,3)+c1*Math.pow(k-1,2);
   for(let i=0;i<3;i++){const opts=G.L.c[i],s=G.sl[i],k0=s.k0||0,k=Math.min(1,(now-s.t)/(420*(1-k0*.6))),e=k0+(1-k0)*eob(k,1.25);
@@ -19159,6 +19197,7 @@ function uhDraw(G,now){const x=G.ctx,W=G.W,H=G.H,pw=W/3,gy=H*.7;x.setTransform(G
   if(G.conf.length){G.conf=G.conf.filter(c=>now-c.t0<1800);G.conf.forEach(c=>{const tt=(now-c.t0)/1000;x.save();x.globalAlpha=Math.max(0,1-tt/1.8);x.translate(c.x*pw+c.vx*tt,gy-r*2+c.vy*tt+420*tt*tt);x.rotate(c.r+c.w*tt);x.fillStyle=c.c;x.fillRect(-4,-2.5,8,5);x.restore()})}
   /* partikel */
   G.pfx=G.pfx.filter(p=>now-p.t<700);G.pfx.forEach(p=>{const k=(now-p.t)/700;x.globalAlpha=1-k;x.fillStyle='#FFC800';for(let j=0;j<8;j++){const an=j/8*Math.PI*2,R=pw*.18*k+4;x.beginPath();x.arc(p.x*pw+Math.cos(an)*R,gy-r*2+Math.sin(an)*R,3.5,0,7);x.fill()}x.globalAlpha=1});
+  x.setTransform(G.dpr,0,0,G.dpr,0,0);
   if(G.msg&&now-G.msgT<2200){x.font='bold 14px system-ui';const tw=x.measureText(G.msg).width+24;const mx=Math.min(W-tw/2-6,Math.max(tw/2+6,W/2));x.globalAlpha=Math.min(1,(2200-(now-G.msgT))/300);x.fillStyle='rgba(30,30,60,.85)';uhRR(x,mx-tw/2,H-40,tw,28,14);x.fill();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(G.msg,mx,H-26);x.globalAlpha=1}}
 /* ---------- gambar pemandangan bergaya buku cerita ---------- */
 const UH_PAL={pagi:{s:['#6EC8FF','#CDEFFF'],h1:'#9FE07A',h2:'#6CC24A',g:'#5DBB3A',d:'#B7804A',d2:'#9A6A3C'},senja:{s:['#FF8E6E','#FFD9A0'],h1:'#E7B77A',h2:'#C98F5C',g:'#7CBF3F',d:'#A8703F',d2:'#8C5A31'},
