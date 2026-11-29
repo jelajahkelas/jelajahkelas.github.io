@@ -4336,17 +4336,17 @@ html[data-theme=malam] .gqtheme,html[data-theme=malam] .tguide{background:var(--
 
 /* ===== Antar Uli Pulang ===== */
 .uhcard{background:linear-gradient(135deg,#7C5CFF,#1CB0F6)!important}
-.uhov{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;background:linear-gradient(180deg,#EAF6FF,#FFFFFF);overflow:hidden;padding-top:env(safe-area-inset-top)}
+.uhov{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);overflow:hidden;padding-top:env(safe-area-inset-top)}
 .uhov[hidden]{display:none}
 body.uhon{overflow:hidden}
 .uhbar{display:flex;align-items:center;gap:10px;padding:10px 12px;flex:none}
-.uhx{flex:none;width:44px;height:44px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:20px;font-weight:800;color:#4B4B4B;cursor:pointer;box-shadow:0 3px 0 var(--line)}
-.uhtt{flex:1;min-width:0;text-align:center}.uhtt b{display:block;font-family:var(--title);font-size:20px;color:#3C3C3C}.uhtt small{display:block;font-weight:800;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uhx{flex:none;width:44px;height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:20px;font-weight:800;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.uhtt{flex:1;min-width:0;text-align:center}.uhtt b{display:block;font-family:var(--title);font-size:20px;color:var(--ink)}.uhtt small{display:block;font-weight:800;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .uhmenu{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:4px 16px 16px;overflow:auto}
 .uhhero canvas{width:min(300px,80vw);height:auto;display:block}
-.uhhow{margin:0;max-width:520px;text-align:center;font-weight:700;color:#555;font-size:14.5px;line-height:1.45}
+.uhhow{margin:0;max-width:520px;text-align:center;font-weight:700;color:var(--muted);font-size:14.5px;line-height:1.45}
 .uhgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:520px}
-.uhlv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;aspect-ratio:1;border-radius:16px;border:2px solid #CFE6FF;background:#fff;box-shadow:0 3px 0 #CFE6FF;cursor:pointer;padding:4px}
+.uhlv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;aspect-ratio:1;border-radius:16px;border:2px solid var(--line);background:var(--card);box-shadow:0 3px 0 var(--line);cursor:pointer;padding:4px}
 .uhlv b{font-family:var(--title);font-size:22px;color:#1C8ED9;line-height:1}.uhlv small{font-size:10.5px;color:#FFB800;letter-spacing:-1px;white-space:nowrap}
 .uhlv.now{border-color:#58CC02;box-shadow:0 3px 0 #46A302}.uhlv.now b{color:#46A302}
 .uhlv.lock{opacity:.55;cursor:not-allowed}
@@ -4355,18 +4355,19 @@ body.uhon{overflow:hidden}
 .uhcw{position:relative}
 #uhC{display:block;touch-action:manipulation;cursor:pointer;border-radius:16px;box-shadow:0 6px 0 rgba(28,142,217,.18)}
 .uhstars{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.92);border-radius:12px;padding:3px 10px;font-weight:800;font-size:13px;pointer-events:none}
-.uhhint{margin:0;text-align:center;font-weight:700;color:#555;font-size:14px;max-width:560px}
+.uhhint{margin:0;text-align:center;font-weight:700;color:var(--muted);font-size:14px;max-width:560px}
 .uhwalk{width:100%;max-width:420px;min-height:52px;font-size:18px!important}
 .uhgate{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(20,24,60,.45);animation:popIn .25s}
-.uhgbox{width:100%;max-width:480px;max-height:100%;overflow:auto;background:#fff;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
-.uhgate-h{display:flex;align-items:center;gap:10px}.uhdoor{font-size:36px}.uhgate-h b{display:block;font-family:var(--title);font-size:19px}.uhgate-h small{color:var(--muted);font-weight:700}
-.uhq{font-weight:800;font-size:18px;line-height:1.4;color:#3C3C3C}
+.uhgbox{width:100%;max-width:480px;max-height:100%;overflow:auto;background:var(--card);color:var(--ink);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.uhgate-h{display:flex;align-items:center;gap:10px}.uhdoor{font-size:36px}.uhgate-h b{display:block;font-family:var(--title);font-size:19px;color:var(--ink)}.uhgate-h small{color:var(--muted);font-weight:700}
+.uhq{font-weight:800;font-size:18px;line-height:1.4;color:var(--ink)}
 .uhopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.uhopt{min-height:52px;border-radius:14px;border:2px solid var(--line);background:#fff;box-shadow:0 3px 0 var(--line);font-weight:800;font-size:16px;cursor:pointer;padding:8px}
+.uhopt{min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line);font-weight:800;font-size:16px;cursor:pointer;padding:8px;opacity:1}.uhopt:disabled{opacity:1;color:var(--ink)}
 .uhopt.ok{border-color:#58CC02;background:#E8F9DA;color:#2F7D00}.uhopt.no{border-color:#FF4B4B;background:#FFE3E3;color:#C62828}
-.uhfb:empty{display:none}.uhok{margin:0;font-weight:800;color:#2F7D00;font-size:17px}.uhno{margin:0;font-weight:800;color:#C62828}.uhsm{margin:4px 0 0;color:#555;font-weight:700;font-size:14px}
+.uhfb:empty{display:none}.uhok{margin:0;font-weight:800;color:#2F7D00;font-size:17px}.uhno{margin:0;font-weight:800;color:#C62828}.uhsm{margin:4px 0 0;color:var(--muted);font-weight:700;font-size:14px}
 .uhacts{display:flex;gap:8px;margin-top:10px}.uhacts button{flex:1}
 @media (max-width:420px){.uhopts{grid-template-columns:1fr}}
+html[data-theme=malam] .uhopt.ok{background:rgba(88,204,2,.18);color:#8EE04F}html[data-theme=malam] .uhopt.no{background:rgba(255,75,75,.18);color:#FF8A8A}html[data-theme=malam] .uhok{color:#8EE04F}html[data-theme=malam] .uhno{color:#FF8A8A}html[data-theme=malam] .uhlv b{color:#6CC3FF}
 </style>
 </head>
 <body>
@@ -4582,7 +4583,7 @@ body.uhon{overflow:hidden}
 <div class="syncpill" id="syncPill" hidden></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="av.js?v=470"></script>
+<script src="av.js?v=471"></script>
 <script>
 /* ---------- visual assets ---------- */
 const INK='#1B1E3D';
@@ -17450,7 +17451,7 @@ function folBind(root,list,after){root.querySelectorAll('[data-follow]').forEach
   try{await folDo(f,on);if(on){try{sfx.ok()}catch(_){}toast('team',`Kamu mengikuti ${f.name}.`)}b.outerHTML=folBtn(f,b.classList.contains('sm'));folBind(root,list,after);after&&after()}catch(err){b.disabled=false;toast('lock',fbErr(err))}})}
 const shareIcon='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3 V15 M7 8 L12 3 L17 8 M5 13 V19 C5 20 6 21 7 21 H17 C18 21 19 20 19 19 V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const qrIcon='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" stroke-linecap="round"/></svg>';
-let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=470';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
+let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=471';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
 function qrMatrix(text){const Q=window.QRCodeLib,q=new Q(-1,Q.ECL.M);q.addData(text);q.make();const n=q.getModuleCount(),m=[];for(let r=0;r<n;r++){m.push([]);for(let c=0;c<n;c++)m[r].push(q.isDark(r,c))}return m}
 function qrSvgOf(m){const n=m.length;let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m[r][c])d+=`M${c} ${r}h1.02v1.02h-1.02z`;
   return `<svg viewBox="-2 -2 ${n+4} ${n+4}" class="pcqr" shape-rendering="crispEdges" aria-label="Kode QR profil"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#1C1E3D"/></svg>`}
