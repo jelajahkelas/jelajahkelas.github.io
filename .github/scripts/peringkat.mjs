@@ -27,7 +27,7 @@ async function since(col, after, fields) {
   // semua dokumen col dengan upd > after (berhalaman, urut upd)
   const out = []; let cur = after;
   for (let page = 0; page < 200; page++) {
-    const body = { structuredQuery: { from: [{ collectionId: col }], where: { fieldFilter: { field: { fieldPath: 'upd' }, op: 'GREATER_THAN', value: { integerValue: String(cur) } } },
+    const body = { structuredQuery: { from: [{ collectionId: col }], where: { fieldFilter: { field: { fieldPath: 'upd' }, op: 'GREATER_THAN', value: Number.isInteger(+cur) ? { integerValue: String(cur) } : { doubleValue: +cur } } },
       orderBy: [{ field: { fieldPath: 'upd' }, direction: 'ASCENDING' }], limit: 300, ...(fields ? { select: { fields: fields.map((f) => ({ fieldPath: f })) } } : {}) } };
     const r = await fetch(base + ':runQuery', { method: 'POST', headers: { Authorization: 'Bearer ' + await C.accessToken(), 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const j = await r.json(); if (!r.ok) throw new Error(col + ' ' + r.status + ' ' + JSON.stringify(j).slice(0, 200));
