@@ -3432,6 +3432,7 @@ html body #vQuest>.pagehead{display:none!important}
 html body #vQuest .mqhead{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:5;box-shadow:0 8px 18px rgba(0,0,0,.12)}
 /* ===== TK: menebalkan, mewarnai, mencocokkan, agama ===== */
 .trc,.wrn{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:12px}
+.trcwrap canvas.trcg{position:absolute;left:0;top:0;pointer-events:none;background:transparent}
 .trcwrap{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 0 0 3px #E4DAFB,0 6px 0 #E4DAFB}
 .trcwrap canvas{display:block;touch-action:none;background:#fff;cursor:crosshair}
 .trcwrap canvas.trcok{animation:trcOk .5s}
@@ -4595,7 +4596,7 @@ html[data-theme=malam] .uhopt.ok{background:rgba(88,204,2,.18);color:#8EE04F}htm
 <div class="syncpill" id="syncPill" hidden></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="av.js?v=489"></script>
+<script src="av.js?v=490"></script>
 <script>
 /* ---------- visual assets ---------- */
 const INK='#1B1E3D';
@@ -11059,6 +11060,38 @@ function tkBacaUI(q,box,inline){const w=q.baca.w;let tries=0,rec=null,busy=false
   const help=$('#bcHelp');if(help)help.onclick=()=>{if(busy)stop();try{say(w.toLowerCase().split('').join(' ')+'. '+w.toLowerCase())}catch(e){}};
   if(skip)skip.onclick=()=>finish(false)}
 /* ===== TK: menebalkan huruf/angka dengan jari ===== */
+/* urutan & arah goresan (kotak 0–100 = batas garis tengah huruf); a(cx,cy,rx,ry,dari,ke) busur dalam derajat, layar: 0=kanan, 90=bawah */
+const TRC_ARC=(cx,cy,rx,ry,a0,a1)=>{const n=Math.max(8,Math.round(Math.abs(a1-a0)/12)),o=[];for(let i=0;i<=n;i++){const t=(a0+(a1-a0)*i/n)*Math.PI/180;o.push([cx+rx*Math.cos(t),cy+ry*Math.sin(t)])}return o};
+const TRC_P=str=>str.trim().split(/\s+/).map(v=>v.split(',').map(Number));
+const TRC_CAT=(...a)=>a.flat();
+const TRC_STROKES=(()=>{const P=TRC_P,A=TRC_ARC,C=TRC_CAT;return {
+ '0':[A(50,50,50,50,-90,-450)],'1':[P('12,22 55,0 55,100')],'2':[P('8,25 20,6 45,0 75,4 92,22 88,45 60,70 5,100 100,100')],
+ '3':[P('10,12 35,0 70,3 88,22 78,42 50,50 82,58 95,78 80,95 50,100 12,92')],'4':[P('38,0 5,70 100,70'),P('75,0 75,100')],
+ '5':[P('20,0 14,45 40,38 75,42 95,65 85,90 55,100 10,92'),P('20,0 92,0')],'6':[P('85,6 55,0 25,12 8,40 5,68 20,92 50,100 82,90 95,68 82,45 52,38 22,48 8,68')],
+ '7':[P('0,0 100,0 35,100')],'8':[P('85,15 60,0 35,0 15,15 20,35 50,50 82,62 95,80 80,96 50,100 20,96 5,80 18,62 50,50 80,35 85,15')],
+ '9':[C(A(48,30,48,30,-10,-370),P('96,35 92,70 75,92 50,100 18,95'))],
+ A:[P('50,0 0,100'),P('50,0 100,100'),P('22,65 78,65')],B:[P('0,0 0,100'),P('0,0 60,0 88,10 92,25 80,42 55,48 0,48'),P('55,48 85,55 100,75 88,92 60,100 0,100')],
+ C:[P('95,15 70,0 40,0 12,15 0,50 12,85 40,100 70,100 95,85')],D:[P('0,0 0,100'),P('0,0 50,0 85,15 100,50 85,85 50,100 0,100')],
+ E:[P('0,0 0,100'),P('0,0 100,0'),P('0,50 85,50'),P('0,100 100,100')],F:[P('0,0 0,100'),P('0,0 100,0'),P('0,50 85,50')],
+ G:[P('95,15 70,0 40,0 12,15 0,50 12,85 40,100 70,100 95,85 98,55 60,55')],H:[P('0,0 0,100'),P('100,0 100,100'),P('0,50 100,50')],
+ I:[P('50,0 50,100')],J:[P('85,0 85,70 72,92 45,100 20,92 5,75')],K:[P('0,0 0,100'),P('95,0 5,58'),P('35,40 100,100')],L:[P('0,0 0,100 100,100')],
+ M:[P('0,100 0,0 50,70 100,0 100,100')],N:[P('0,100 0,0 100,100 100,0')],O:[A(50,50,50,50,-90,-450)],
+ P:[P('0,0 0,100'),P('0,0 60,0 88,12 95,30 85,48 60,55 0,55')],Q:[A(50,46,50,46,-90,-450),P('62,78 100,100')],
+ R:[P('0,0 0,100'),P('0,0 60,0 88,12 95,28 85,45 60,52 0,52'),P('50,52 100,100')],
+ S:[P('92,15 70,0 40,0 15,10 8,28 25,45 50,50 78,57 95,75 85,93 58,100 30,100 5,85')],T:[P('0,0 100,0'),P('50,0 50,100')],
+ U:[P('0,0 0,65 15,92 50,100 85,92 100,65 100,0')],V:[P('0,0 50,100 100,0')],W:[P('0,0 25,100 50,10 75,100 100,0')],
+ X:[P('0,0 100,100'),P('100,0 0,100')],Y:[P('0,0 50,50'),P('100,0 50,50 50,100')],Z:[P('0,0 100,0 0,100 100,100')],
+ a:[A(42,50,42,50,-25,-385),P('100,0 100,100')],b:[P('0,0 0,100'),A(50,69,50,31,180,540)],c:[A(55,50,48,50,-40,-320)],
+ d:[A(48,69,48,31,-30,-390),P('100,0 100,100')],e:[P('5,50 95,50 90,25 70,4 45,0 20,8 5,35 5,62 18,88 45,100 75,98 95,85')],
+ f:[P('88,8 70,0 50,3 38,18 38,100'),P('5,38 80,38')],g:[A(45,32,45,32,-20,-380),P('100,0 100,85 88,98 60,100 30,97 8,85')],
+ h:[P('0,0 0,100'),P('0,62 15,45 45,38 75,42 95,58 100,75 100,100')],i:[P('50,30 50,100'),P('50,0 50,1')],
+ j:[P('70,30 70,85 58,98 35,100 8,92'),P('70,0 70,1')],k:[P('0,0 0,100'),P('95,38 5,75'),P('35,62 100,100')],l:[P('25,0 25,82 40,98 70,100')],
+ m:[P('0,0 0,100'),P('0,25 15,5 30,0 45,10 50,30 50,100'),P('50,25 65,5 80,0 95,10 100,30 100,100')],n:[P('0,0 0,100'),P('0,25 20,5 50,0 80,5 100,30 100,100')],
+ o:[A(50,50,50,50,-90,-450)],p:[P('0,0 0,100'),A(50,31,50,31,180,540)],q:[A(50,31,50,31,-30,-390),P('100,0 100,100')],
+ r:[P('0,0 0,100'),P('0,35 15,10 45,0 75,2 100,12')],s:[P('95,15 75,0 40,0 12,10 8,28 30,45 60,52 88,62 95,82 75,98 40,100 5,88')],
+ t:[P('40,0 40,85 52,98 85,100'),P('5,30 85,30')],u:[P('0,0 0,70 15,95 50,100 85,92 100,70'),P('100,0 100,100')],
+ v:[P('0,0 50,100 100,0')],w:[P('0,0 25,100 50,15 75,100 100,0')],x:[P('0,0 100,100'),P('100,0 0,100')],
+ y:[P('0,0 50,55'),P('100,0 30,100')],z:[P('0,0 100,0 0,100 100,100')]}})();
 function tkTraceUI(q,box){$('#checkBar').hidden=true;
   if(q.traceFont&&document.fonts&&!document.fonts.check(`700 40px ${q.traceFont}`,q.trace)&&!q._fw){q._fw=1;box.insertAdjacentHTML('beforeend','<p class="note trcwait">Menyiapkan huruf…</p>');const go=()=>{const w=box.querySelector('.trcwait');if(w)w.remove();tkTraceUI(q,box)};Promise.race([document.fonts.load(`700 40px ${q.traceFont}`,q.trace),new Promise(r=>setTimeout(r,2500))]).then(go,go);return}
   const W=Math.max(220,Math.min(320,(box.clientWidth||320)-4)),dpr=Math.min(3,window.devicePixelRatio||1);
@@ -11130,10 +11163,39 @@ function tkTraceUI(q,box){$('#checkBar').hidden=true;
       done=true;fill.style.width='100%';cv.classList.add('trcok');try{sfx.ok()}catch(e){}setTimeout(()=>{if(game&&game.qs[game.i]===q){game.sel=0;answer(0)}},500);return}
     if(r.cov>=.7&&r.ends<1&&!check.nagE){check.nagE=1;try{say('Tebalkan sampai ujung setiap garisnya, ya.')}catch(e){}}
     if(r.cov>=.6&&r.pmin<.8&&parts.length>1&&!check.nag){check.nag=1;try{say('Jangan lupa tebalkan semua bagiannya, termasuk titiknya, ya.')}catch(e){}}};
+  /* panduan arah: nomor, panah, dan titik berjalan; goresan berikutnya menyala setelah goresan sebelumnya ditebalkan */
+  const SD=!q.traceFont&&TRC_STROKES[q.trace];let gUpd=()=>{};
+  if(SD&&skel.flat().length){
+    const fl=skel.flat();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;fl.forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});
+    const bw=Math.max(1,x1-x0),bh=Math.max(1,y1-y0),maxD=Math.max(bw,bh)*.22;
+    const snap=([x,y])=>{let b=null,bd=maxD*maxD;for(const p of fl){const d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;b=p}}return b?[b[0],b[1]]:[x,y]};
+    const G=SD.map(st=>{const raw=st.map(([u,v])=>[x0+u/100*bw,y0+v/100*bh]),pts=[];
+      for(let i=0;i<raw.length;i++){if(i===0){pts.push(raw[0]);continue}const a=raw[i-1],b=raw[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/4));for(let k=1;k<=n;k++)pts.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}
+      let sp=pts.map(snap);for(let r=0;r<2;r++)sp=sp.map((p,i)=>i===0||i===sp.length-1?p:[(sp[i-1][0]+p[0]+sp[i+1][0])/3,(sp[i-1][1]+p[1]+sp[i+1][1])/3]);
+      const len=[0];for(let i=1;i<sp.length;i++)len.push(len[i-1]+Math.hypot(sp[i][0]-sp[i-1][0],sp[i][1]-sp[i-1][1]));return {p:sp,len,L:len[len.length-1],dot:len[len.length-1]<6,ok:false}});
+    cv.insertAdjacentHTML('afterend',`<canvas class="trcg" width="${W*dpr}" height="${W*dpr}" style="width:${W}px;height:${W}px" aria-hidden="true"></canvas>`);
+    const gc=cv.nextElementSibling,gx=gc.getContext('2d');gx.scale(dpr,dpr);cv._tr.guide=G;
+    const at=(g,d)=>{let i=1;while(i<g.len.length-1&&g.len[i]<d)i++;const a=g.p[i-1],b=g.p[i],seg=(g.len[i]-g.len[i-1])||1,t=Math.max(0,Math.min(1,(d-g.len[i-1])/seg));return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,Math.atan2(b[1]-a[1],b[0]-a[0])]};
+    gUpd=()=>{const ud=ug.getImageData(0,0,W,W).data,R0=LW*.45;const hit=(x,y)=>[[0,0],[R0,0],[-R0,0],[0,R0],[0,-R0]].some(([dx,dy])=>{const px=Math.round(x+dx),py=Math.round(y+dy);return px>=0&&py>=0&&px<W&&py<W&&ud[(py*W+px)*4+3]>40});
+      G.forEach(g=>{let h=0;g.p.forEach(([x,y])=>{if(hit(x,y))h++});const end=g.p[g.p.length-1];g.ok=h/g.p.length>=.85&&hit(end[0],end[1])})};
+    const arrow=(x,y,a,sz)=>{gx.save();gx.translate(x,y);gx.rotate(a);gx.beginPath();gx.moveTo(sz*.6,0);gx.lineTo(-sz*.5,-sz*.55);gx.lineTo(-sz*.5,sz*.55);gx.closePath();gx.fill();gx.restore()};
+    const t0=performance.now();
+    const draw=now=>{if(!document.body.contains(gc))return;gx.clearRect(0,0,W,W);
+      if(!done){const ci=G.findIndex(g=>!g.ok);
+        G.forEach((g,i)=>{if(g.ok||i===ci)return;const s0=g.p[0];gx.globalAlpha=.55;gx.fillStyle='#B9A8E8';gx.beginPath();gx.arc(s0[0],s0[1],9,0,7);gx.fill();gx.fillStyle='#fff';gx.font='800 11px system-ui';gx.textAlign='center';gx.textBaseline='middle';gx.fillText(i+1,s0[0],s0[1]+.5);gx.globalAlpha=1});
+        if(ci>=0){const g=G[ci],s0=g.p[0];
+          if(!g.dot){gx.strokeStyle='rgba(255,150,0,.9)';gx.lineWidth=3;gx.setLineDash([2,7]);gx.lineCap='round';gx.beginPath();g.p.forEach(([x,y],i)=>i?gx.lineTo(x,y):gx.moveTo(x,y));gx.stroke();gx.setLineDash([]);
+            gx.fillStyle='#FF9600';const step=Math.max(34,g.L/4);for(let d=step*.75;d<g.L-10;d+=step){const [x,y,a]=at(g,d);arrow(x,y,a,11)}const e=at(g,g.L);arrow(e[0],e[1],e[2],15);
+            const cyc=Math.max(1400,g.L*9),ph=((now-t0)%(cyc+700))/cyc;if(ph<=1){const [mx,my]=at(g,g.L*(1-Math.pow(1-ph,2)));gx.fillStyle='#fff';gx.strokeStyle='#FF9600';gx.lineWidth=4;gx.beginPath();gx.arc(mx,my,8,0,7);gx.fill();gx.stroke()}}
+          else{const r=10+Math.sin(now/220)*3;gx.strokeStyle='#FF9600';gx.lineWidth=3;gx.beginPath();gx.arc(s0[0],s0[1],r+6,0,7);gx.stroke()}
+          gx.fillStyle='#58CC02';gx.beginPath();gx.arc(s0[0],s0[1],12,0,7);gx.fill();gx.strokeStyle='#fff';gx.lineWidth=3;gx.stroke();gx.fillStyle='#fff';gx.font='900 13px system-ui';gx.textAlign='center';gx.textBaseline='middle';gx.fillText(ci+1,s0[0],s0[1]+.5)}}
+      requestAnimationFrame(draw)};
+    requestAnimationFrame(draw);
+    try{if(!tkTraceUI.told){tkTraceUI.told=1;setTimeout(()=>{try{say('Mulai dari titik hijau, lalu ikuti panah oranye.')}catch(e){}},1600)}}catch(e){}}
   cv.onpointerdown=e=>{if(done)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}last=pt(e);line(last,[last[0]+.1,last[1]])};
   cv.onpointermove=e=>{if(!last||done)return;const p=pt(e);line(last,p);last=p};
-  const up=()=>{if(!last)return;last=null;check()};cv.onpointerup=up;cv.onpointercancel=up;cv.onpointerleave=up;
-  $('#trcClr').onclick=()=>{if(done)return;ug.clearRect(0,0,W,W);base();fill.style.width='0%';try{tone([440],.04)}catch(e){}}}
+  const up=()=>{if(!last)return;last=null;gUpd();check()};cv.onpointerup=up;cv.onpointercancel=up;cv.onpointerleave=up;
+  $('#trcClr').onclick=()=>{if(done)return;ug.clearRect(0,0,W,W);base();gUpd();fill.style.width='0%';try{tone([440],.04)}catch(e){}}}
 /* ===== TK: mewarnai gambar sesuai perintah (harus dicoret dengan jari) ===== */
 function tkWarnaUI(q,box){$('#checkBar').hidden=true;const w=q.warna;let cur=null,miss=0,fin=false,nag=0,taps=0;const id='w'+Math.random().toString(36).slice(2,7);
   box.insertAdjacentHTML('beforeend',`<div class="wrn"><svg class="wrnsvg" viewBox="0 0 200 200" role="img" aria-label="Gambar untuk diwarnai"><defs><pattern id="${id}H" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fff"/><rect width="3.5" height="9" fill="#E6E0F2"/></pattern></defs><g class="wbase">${w.svg}</g><g class="wink"></g><g class="wtop">${w.svg}</g></svg>
@@ -17540,7 +17602,7 @@ function folBind(root,list,after){root.querySelectorAll('[data-follow]').forEach
   try{await folDo(f,on);if(on){try{sfx.ok()}catch(_){}toast('team',`Kamu mengikuti ${f.name}.`)}b.outerHTML=folBtn(f,b.classList.contains('sm'));folBind(root,list,after);after&&after()}catch(err){b.disabled=false;toast('lock',fbErr(err))}})}
 const shareIcon='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3 V15 M7 8 L12 3 L17 8 M5 13 V19 C5 20 6 21 7 21 H17 C18 21 19 20 19 19 V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const qrIcon='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" stroke-linecap="round"/></svg>';
-let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=489';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
+let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=490';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
 function qrMatrix(text){const Q=window.QRCodeLib,q=new Q(-1,Q.ECL.M);q.addData(text);q.make();const n=q.getModuleCount(),m=[];for(let r=0;r<n;r++){m.push([]);for(let c=0;c<n;c++)m[r].push(q.isDark(r,c))}return m}
 function qrSvgOf(m){const n=m.length;let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m[r][c])d+=`M${c} ${r}h1.02v1.02h-1.02z`;
   return `<svg viewBox="-2 -2 ${n+4} ${n+4}" class="pcqr" shape-rendering="crispEdges" aria-label="Kode QR profil"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#1C1E3D"/></svg>`}
