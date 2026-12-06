@@ -4597,7 +4597,7 @@ html[data-theme=malam] .uhopt.ok{background:rgba(88,204,2,.18);color:#8EE04F}htm
 <div class="syncpill" id="syncPill" hidden></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="av.js?v=494"></script>
+<script src="av.js?v=495"></script>
 <script>
 /* ---------- visual assets ---------- */
 const INK='#1B1E3D';
@@ -11082,18 +11082,92 @@ const TRC_STROKES=(()=>{const P=TRC_P,A=TRC_ARC,C=TRC_CAT;return {
  S:[P('92,14 72,0 40,0 14,8 6,26 20,42 50,50 80,58 94,76 86,93 60,100 30,100 6,86')],T:[P('0,0 100,0'),P('50,0 50,100')],
  U:[P('0,0 0,65 15,92 50,100 85,92 100,65 100,0')],V:[P('0,0 50,100 100,0')],W:[P('0,0 25,100 50,10 75,100 100,0')],
  X:[P('0,0 100,100'),P('100,0 0,100')],Y:[P('0,0 50,50'),P('100,0 50,50'),P('50,50 50,100')],Z:[P('0,0 100,0 0,100 100,100')],
- a:[A(42,50,42,50,-25,-385),P('100,0 100,100')],b:[P('0,0 0,100'),A(50,69,50,31,180,540)],c:[A(55,50,48,50,-40,-320)],
- d:[A(48,69,48,31,-30,-390),P('100,0 100,100')],e:[P('5,50 95,50 90,25 70,4 45,0 20,8 5,35 5,62 18,88 45,100 75,98 95,85')],
- f:[P('92,8 72,0 50,3 38,18 38,100'),P('0,38 88,38')],g:[A(45,32,45,32,-20,-380),P('100,0 100,85 88,98 60,100 30,97 8,85')],
- h:[P('0,0 0,100'),P('0,62 15,45 45,38 75,42 95,58 100,75 100,100')],i:[P('50,30 50,100'),P('50,0 50,1')],
- j:[P('70,30 70,85 58,98 35,100 8,92'),P('70,0 70,1')],k:[P('0,0 0,100'),P('95,38 5,75'),P('35,62 100,100')],l:[P('25,0 25,82 40,98 70,100')],
+ a:[A(42,50,42,50,-25,-385),P('100,0 100,100')],b:[P('0,0 0,100'),A(50,72,50,28,180,540)],c:[A(55,50,48,50,-40,-320)],
+ d:[A(48,72,48,28,-30,-390),P('100,0 100,100')],e:[P('5,50 95,50 90,25 70,4 45,0 20,8 5,35 5,62 18,88 45,100 75,98 95,85')],
+ f:[P('95,8 75,0 52,3 40,18 40,100'),P('0,44 90,44')],g:[A(45,32,45,32,-20,-380),P('100,0 100,85 88,98 60,100 30,97 8,85')],
+ h:[P('0,0 0,100'),P('0,64 16,49 45,44 76,48 95,61 100,76 100,100')],i:[P('50,30 50,100'),P('50,0 50,1')],
+ j:[P('70,30 70,85 58,98 35,100 8,92'),P('70,0 70,1')],k:[P('0,0 0,100'),P('95,44 5,76'),P('35,64 100,100')],l:[P('20,0 20,82 40,98 80,100')],
  m:[P('0,0 0,100'),P('0,25 15,5 30,0 45,10 50,30 50,100'),P('50,25 65,5 80,0 95,10 100,30 100,100')],n:[P('0,0 0,100'),P('0,25 20,5 50,0 80,5 100,30 100,100')],
  o:[A(50,50,50,50,-90,-450)],p:[P('0,0 0,100'),A(50,31,50,31,180,540)],q:[A(50,31,50,31,-30,-390),P('100,0 100,100')],
  r:[P('0,0 0,100'),P('0,35 15,10 45,0 75,2 100,12')],s:[P('94,14 74,0 42,0 14,8 8,26 24,42 52,50 82,58 94,76 84,93 58,100 28,100 4,86')],
- t:[P('40,0 40,85 52,98 90,100'),P('0,30 85,30')],u:[P('0,0 0,70 15,95 50,100 85,92 100,70'),P('100,0 100,100')],
+ t:[P('40,0 40,85 52,98 90,100'),P('0,36 85,36')],u:[P('0,0 0,70 15,95 50,100 85,92 100,70'),P('100,0 100,100')],
  v:[P('0,0 50,100 100,0')],w:[P('0,0 25,100 50,15 75,100 100,0')],x:[P('0,0 100,100'),P('100,0 0,100')],
- y:[P('0,0 50,55'),P('100,0 30,100')],z:[P('0,0 100,0 0,100 100,100')]}})();
-function tkTraceUI(q,box){$('#checkBar').hidden=true;
+ y:[P('0,0 57,62'),P('100,0 30,100')],z:[P('0,0 100,0 0,100 100,100')]}})();
+/* ===== TK menebalkan versi presisi: huruf DIGAMBAR dari jalur goresannya sendiri (gaya huruf cetak sekolah).
+   Bentuk huruf, panah, nomor, dan penilaian memakai satu data yang sama, jadi selalu pas. ===== */
+const TRC_WR={A:.8,B:.62,C:.74,D:.7,E:.56,F:.54,G:.78,H:.68,I:.1,J:.54,K:.64,L:.54,M:.84,N:.7,O:.86,P:.6,Q:.86,R:.64,S:.6,T:.7,U:.68,V:.78,W:1,X:.74,Y:.74,Z:.66,
+ '0':.6,'1':.38,'2':.6,'3':.56,'4':.64,'5':.56,'6':.58,'7':.6,'8':.58,'9':.58,
+ a:.52,b:.54,c:.5,d:.54,e:.54,f:.38,g:.52,h:.52,i:.1,j:.32,k:.5,l:.22,m:.84,n:.52,o:.56,p:.54,q:.54,r:.4,s:.48,t:.4,u:.52,v:.56,w:.82,x:.52,y:.56,z:.5};
+function tkTraceStrokeUI(q,box){$('#checkBar').hidden=true;
+  const ch=q.trace,SD=TRC_STROKES[ch],W=Math.max(220,Math.min(320,(box.clientWidth||320)-4)),dpr=Math.min(3,window.devicePixelRatio||1);
+  box.insertAdjacentHTML('beforeend',`<div class="trc"><div class="trcwrap"><canvas id="trcC" width="${W*dpr}" height="${W*dpr}" style="width:${W}px;height:${W}px" aria-label="Papan menebalkan ${esc(ch)}"></canvas><div class="trcbar" aria-hidden="true"><i id="trcFill"></i></div></div><button class="ghost press trcclr" id="trcClr">↺ Ulangi</button></div>`);
+  const cv=$('#trcC'),c=cv.getContext('2d');c.scale(dpr,dpr);
+  {const U=ch.toUpperCase();let cap='';if(/[0-9]/.test(ch)){const n=+ch;cap=n?`${ch} = ${'🍎'.repeat(n)}`:'0 = nol, tidak ada'}
+    else{const ex={Q:['📖','QURAN'],X:['🎶','XILOFON'],V:['🏺','VAS'],F:['📷','FOTO']};const w=ex[U]||(WORDS.find(([,x])=>x[0]===U));if(w){const wd=ch===U?w[1][0]+w[1].slice(1).toLowerCase():w[1].toLowerCase();cap=`<b>${esc(ch)}</b> untuk ${w[0]} ${esc(wd)}`}}
+    if(cap)box.querySelector('.trc').insertAdjacentHTML('afterbegin',`<div class="trccap">${cap}</div>`)}
+  /* garis bantu menulis 4 garis: atas, tengah (putus-putus), dasar, bawah */
+  const TOP=W*.13,BASE=W*.66,CH=BASE-TOP,XT=BASE-CH*.56,DESC=BASE+CH*.34;
+  let y0=TOP,y1=BASE;if(/[a-z]/.test(ch)){if('gpqy'.includes(ch)){y0=XT;y1=DESC}else if(ch==='j'){y1=DESC;y0=XT-.3/.7*(DESC-XT)}else if(ch==='i'){y0=XT-.3/.7*(BASE-XT)}else if(ch==='t'){y0=TOP+CH*.12}else if(!'bdfhkl'.includes(ch)){y0=XT}}
+  const bw=CH*(TRC_WR[ch]||.6),bx=W/2-bw/2,map=([u,v])=>[bx+u/100*bw,y0+v/100*(y1-y0)];
+  const SP=s0=>{if(s0.length<3)return s0;const ang=i=>{const a=s0[i-1],b=s0[i],d=s0[i+1];let t=Math.abs(Math.atan2(d[1]-b[1],d[0]-b[0])-Math.atan2(b[1]-a[1],b[0]-a[0]));if(t>Math.PI)t=2*Math.PI-t;return t};
+    const out=[s0[0]];for(let i=0;i<s0.length-1;i++){const p1=s0[i],p2=s0[i+1],p0=(i===0||ang(i)>1.13)?p1:s0[i-1],p3=(i+1===s0.length-1||ang(i+1)>1.13)?p2:s0[i+2],n=Math.max(2,Math.ceil(Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/1.5));
+      for(let k=1;k<=n;k++){const t=k/n,t2=t*t,t3=t2*t;out.push([0,1].map(j=>.5*((2*p1[j])+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)))}}return out};
+  const G=SD.map(st=>{const cpts=SP(st).map(map),p=[cpts[0]];for(let i=1;i<cpts.length;i++){const a=cpts[i-1],b=cpts[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/3));for(let k=1;k<=n;k++)p.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}
+    const len=[0];for(let i=1;i<p.length;i++)len.push(len[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return {p,len,L:len[len.length-1],dot:len[len.length-1]<6,ok:false}});
+  const SW=CH*.19,LW=W*.085;
+  const letter=(g,lw,col)=>{g.strokeStyle=col;g.fillStyle=col;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';G.forEach(s=>{if(s.dot){g.beginPath();g.arc(s.p[0][0],s.p[0][1],lw*.58,0,7);g.fill()}else{g.beginPath();s.p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()}})};
+  const mk=()=>{const o=document.createElement('canvas');o.width=W;o.height=W;return o};
+  const wide=mk(),wg=wide.getContext('2d');letter(wg,SW+W*.11,'#000');const wd=wg.getImageData(0,0,W,W).data;
+  const user=mk(),ug=user.getContext('2d');
+  const base=()=>{c.clearRect(0,0,W,W);c.fillStyle='#fff';c.fillRect(0,0,W,W);c.lineWidth=2;
+    [[TOP,'#E9E2FA',[]],[XT,'#D9CEF7',[6,6]],[BASE,'#C9B9F3',[]],[DESC,'#F1ECFC',[]]].forEach(([y,col,d])=>{c.strokeStyle=col;c.setLineDash(d);c.beginPath();c.moveTo(10,y);c.lineTo(W-10,y);c.stroke()});c.setLineDash([]);
+    letter(c,SW+6,'#5B3FD1');letter(c,SW,'#F6F2FF');c.drawImage(user,0,0,W,W)};
+  base();let last=null,done=false,warned=0;
+  const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*W/r.height]};
+  const line=(a,b2)=>{[ug,c].forEach(g=>{g.strokeStyle='#7C4DFF';g.lineWidth=LW;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b2[0],b2[1]);g.stroke()})};
+  /* penilaian per goresan: tertelusuri ≥85%, ujungnya dicapai, tidak ada bagian yang dilompati, coretan tidak banyak keluar garis */
+  const score=()=>{const ud=ug.getImageData(0,0,W,W).data,A=(x,y)=>{const px=Math.round(x),py=Math.round(y);return px>=0&&py>=0&&px<W&&py<W&&ud[(py*W+px)*4+3]>40};
+    const near=(x,y,r)=>[[0,0],[r,0],[-r,0],[0,r],[0,-r],[r*.7,r*.7],[-r*.7,r*.7],[r*.7,-r*.7],[-r*.7,-r*.7]].some(([dx,dy])=>A(x+dx,y+dy));
+    let u=0,out=0;for(let i=3;i<ud.length;i+=12){if(ud[i]>40){u++;if(wd[i]<40)out++}}
+    let tot=0,got=0,pmin=1,ends=1,gap=0;
+    G.forEach(g=>{if(g.dot){const ok=near(g.p[0][0],g.p[0][1],SW*.6);tot++;got+=ok;pmin=Math.min(pmin,ok?1:0);g.ok=ok;return}
+      let h=0,run=0;g.p.forEach(([x,y])=>{if(near(x,y,LW*.45))h++;if(near(x,y,LW*.2))run=0;else{run+=3;gap=Math.max(gap,run)}});
+      const e=g.p[g.p.length-1],s=g.p[0],eo=near(e[0],e[1],LW*.12),so=near(s[0],s[1],LW*.3);if(!eo||!so)ends=0;
+      tot+=g.p.length;got+=h;const f=h/g.p.length;pmin=Math.min(pmin,f);g.ok=f>=.85&&eo});
+    return {cov:tot?got/tot:0,pmin,out:u?out/u:0,u,ends,gap}};
+  cv._tr={guide:G,skel:G.map(g=>g.p),ends:G.map(g=>[g.p[0],g.p[g.p.length-1]]),score,GW:W,ST:1,parts:G};
+  const fill=$('#trcFill');let saidOut=0;
+  const check=()=>{if(done)return;const r=score();const prog=Math.min(1,r.cov/.9)*(r.ends?1:.95);
+    fill.style.width=Math.round(prog*(r.pmin>=.8?.94:.88)*100)+'%';
+    if(r.out>.6&&r.u>200&&r.cov<.5){if(warned++<2)try{say('Ikuti garis hurufnya, ya.')}catch(e){}ug.clearRect(0,0,W,W);base();fill.style.width='0%';G.forEach(g=>g.ok=false);return}
+    if(r.cov>=.9&&r.pmin>=.85&&r.ends&&r.gap>LW*.6){if(!check.nagG){check.nagG=1;try{say('Masih ada bagian yang terlewat. Sambungkan garisnya, ya.')}catch(e){}}fill.style.width='94%';return}
+    if(r.cov>=.9&&r.pmin>=.85&&r.ends){
+      if(r.out>.16){fill.style.width='94%';if(saidOut++%2===0)try{say('Ada coretan di luar garis. Tekan Ulangi, lalu tebalkan pelan-pelan mengikuti garisnya.')}catch(e){}const bt=$('#trcClr');if(bt){bt.classList.remove('nudge');void bt.offsetWidth;bt.classList.add('nudge')}return}
+      done=true;fill.style.width='100%';cv.classList.add('trcok');try{sfx.ok()}catch(e){}setTimeout(()=>{if(game&&game.qs[game.i]===q){game.sel=0;answer(0)}},500);return}
+    if(r.cov>=.7&&!r.ends&&!check.nagE){check.nagE=1;try{say('Tebalkan sampai ujung setiap garisnya, ya.')}catch(e){}}};
+  /* panduan: nomor, garis putus-putus berpanah, titik berjalan */
+  cv.insertAdjacentHTML('afterend',`<canvas class="trcg" width="${W*dpr}" height="${W*dpr}" style="width:${W}px;height:${W}px" aria-hidden="true"></canvas>`);
+  const gc=cv.nextElementSibling,gx=gc.getContext('2d');gx.scale(dpr,dpr);
+  const at=(g,d)=>{let i=1;while(i<g.len.length-1&&g.len[i]<d)i++;const a=g.p[i-1]||g.p[0],b=g.p[i]||g.p[0],seg=(g.len[i]-g.len[i-1])||1,t=Math.max(0,Math.min(1,(d-g.len[i-1])/seg));return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,Math.atan2(b[1]-a[1],b[0]-a[0])]};
+  const arrow=(x,y,a,sz)=>{gx.save();gx.translate(x,y);gx.rotate(a);gx.beginPath();gx.moveTo(sz*.6,0);gx.lineTo(-sz*.5,-sz*.55);gx.lineTo(-sz*.5,sz*.55);gx.closePath();gx.fill();gx.restore()};
+  const t0=performance.now();
+  const draw=now=>{if(!document.body.contains(gc))return;gx.clearRect(0,0,W,W);
+    if(!done){const ci=G.findIndex(g=>!g.ok),NV='#27306B';
+      G.forEach((g,i)=>{if(g.ok||g.dot)return;const cur=i===ci;gx.globalAlpha=cur?1:.5;gx.strokeStyle=cur?'#FF8A00':NV;gx.lineWidth=cur?3.2:2.4;gx.setLineDash([5,6]);gx.lineCap='round';gx.lineJoin='round';gx.beginPath();g.p.forEach(([x,y],k)=>k?gx.lineTo(x,y):gx.moveTo(x,y));gx.stroke();gx.setLineDash([]);
+        gx.fillStyle=cur?'#FF8A00':NV;const e=at(g,g.L);arrow(e[0],e[1],e[2],cur?15:12);if(cur&&g.L>90){const [mx,my,ma]=at(g,g.L*.5);arrow(mx,my,ma,11)}gx.globalAlpha=1});
+      if(ci>=0){const g=G[ci];if(!g.dot){const cyc=Math.max(1400,g.L*9),ph=((now-t0)%(cyc+700))/cyc;if(ph<=1){const [mx,my]=at(g,g.L*(1-Math.pow(1-ph,2)));gx.fillStyle='#fff';gx.strokeStyle='#FF8A00';gx.lineWidth=4;gx.beginPath();gx.arc(mx,my,8,0,7);gx.fill();gx.stroke()}}
+        else{const s0=g.p[0],r=SW*.6+Math.sin(now/220)*3;gx.strokeStyle='#FF8A00';gx.lineWidth=3;gx.beginPath();gx.arc(s0[0],s0[1],r+6,0,7);gx.stroke()}}
+      const used=[];G.forEach((g,i)=>{if(g.ok)return;const cur=i===ci,s0=g.p[0];let ox=0,oy=0;if(!g.dot){const [,,a]=at(g,Math.min(8,g.L));ox=-Math.cos(a)*11;oy=-Math.sin(a)*11}else{ox=SW*.9;oy=-SW*.4}
+        let cx=s0[0]+ox,cy=s0[1]+oy;if(!g.dot&&used.some(([ux,uy])=>Math.hypot(ux-cx,uy-cy)<22)){const [px,py,pa]=at(g,Math.min(g.L*.4,26));cx=px+Math.sin(pa)*12;cy=py-Math.cos(pa)*12}used.push([cx,cy]);
+        const rr=cur?12:10;gx.fillStyle=cur?'#58CC02':NV;gx.globalAlpha=cur?1:.8;gx.beginPath();gx.arc(cx,cy,rr,0,7);gx.fill();gx.strokeStyle='#fff';gx.lineWidth=2.5;gx.stroke();gx.fillStyle='#fff';gx.font=`900 ${cur?13:11}px system-ui`;gx.textAlign='center';gx.textBaseline='middle';gx.fillText(i+1,cx,cy+.5);gx.globalAlpha=1})}
+    requestAnimationFrame(draw)};
+  requestAnimationFrame(draw);
+  try{if(!tkTraceUI.told){tkTraceUI.told=1;setTimeout(()=>{try{say('Mulai dari titik hijau, lalu ikuti panah oranye.')}catch(e){}},1600)}}catch(e){}
+  cv.onpointerdown=e=>{if(done)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}last=pt(e);line(last,[last[0]+.1,last[1]])};
+  cv.onpointermove=e=>{if(!last||done)return;const p=pt(e);line(last,p);last=p};
+  const up=()=>{if(!last)return;last=null;score();check()};cv.onpointerup=up;cv.onpointercancel=up;cv.onpointerleave=up;
+  $('#trcClr').onclick=()=>{if(done)return;ug.clearRect(0,0,W,W);base();G.forEach(g=>g.ok=false);fill.style.width='0%';try{tone([440],.04)}catch(e){}}}
+function tkTraceUI(q,box){if(!q.traceFont&&TRC_STROKES[q.trace])return tkTraceStrokeUI(q,box);$('#checkBar').hidden=true;
   if(q.traceFont&&document.fonts&&!document.fonts.check(`700 40px ${q.traceFont}`,q.trace)&&!q._fw){q._fw=1;box.insertAdjacentHTML('beforeend','<p class="note trcwait">Menyiapkan huruf…</p>');const go=()=>{const w=box.querySelector('.trcwait');if(w)w.remove();tkTraceUI(q,box)};Promise.race([document.fonts.load(`700 40px ${q.traceFont}`,q.trace),new Promise(r=>setTimeout(r,2500))]).then(go,go);return}
   const W=Math.max(220,Math.min(320,(box.clientWidth||320)-4)),dpr=Math.min(3,window.devicePixelRatio||1);
   box.insertAdjacentHTML('beforeend',`<div class="trc"><div class="trcwrap"><canvas id="trcC" width="${W*dpr}" height="${W*dpr}" style="width:${W}px;height:${W}px" aria-label="Papan menebalkan ${esc(q.trace)}"></canvas><div class="trcbar" aria-hidden="true"><i id="trcFill"></i></div></div><button class="ghost press trcclr" id="trcClr">↺ Ulangi</button></div>`);
@@ -17626,7 +17700,7 @@ function folBind(root,list,after){root.querySelectorAll('[data-follow]').forEach
   try{await folDo(f,on);if(on){try{sfx.ok()}catch(_){}toast('team',`Kamu mengikuti ${f.name}.`)}b.outerHTML=folBtn(f,b.classList.contains('sm'));folBind(root,list,after);after&&after()}catch(err){b.disabled=false;toast('lock',fbErr(err))}})}
 const shareIcon='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3 V15 M7 8 L12 3 L17 8 M5 13 V19 C5 20 6 21 7 21 H17 C18 21 19 20 19 19 V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const qrIcon='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" stroke-linecap="round"/></svg>';
-let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=494';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
+let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=495';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
 function qrMatrix(text){const Q=window.QRCodeLib,q=new Q(-1,Q.ECL.M);q.addData(text);q.make();const n=q.getModuleCount(),m=[];for(let r=0;r<n;r++){m.push([]);for(let c=0;c<n;c++)m[r].push(q.isDark(r,c))}return m}
 function qrSvgOf(m){const n=m.length;let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m[r][c])d+=`M${c} ${r}h1.02v1.02h-1.02z`;
   return `<svg viewBox="-2 -2 ${n+4} ${n+4}" class="pcqr" shape-rendering="crispEdges" aria-label="Kode QR profil"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#1C1E3D"/></svg>`}
