@@ -4594,7 +4594,7 @@ html[data-theme=malam] .uhopt.ok{background:rgba(88,204,2,.18);color:#8EE04F}htm
 <div class="syncpill" id="syncPill" hidden></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="av.js?v=484"></script>
+<script src="av.js?v=485"></script>
 <script>
 /* ---------- visual assets ---------- */
 const INK='#1B1E3D';
@@ -11086,8 +11086,15 @@ function tkTraceUI(q,box){$('#checkBar').hidden=true;
       const B=P2+P3+P4+P5+P6+P7+P8+P9;if(B<2||B>6)continue;const seq=[P2,P3,P4,P5,P6,P7,P8,P9,P2];let A=0;for(let i=0;i<8;i++)if(!seq[i]&&seq[i+1])A++;if(A!==1)continue;
       if(pass===0?(P2*P4*P6===0&&P4*P6*P8===0):(P2*P4*P8===0&&P2*P6*P8===0))del.push(y*GW+x)}
     if(del.length){ch=true;del.forEach(k=>SK[k]=0)}}}}
+  /* buang ranting pendek di sudut, lalu catat ujung-ujung garis: setiap ujung harus dicapai anak */
+  const nb=k=>{const x=k%GW,y=(k-x)/GW,r=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=GW||ny>=GW)continue;const q=ny*GW+nx;if(SK[q])r.push(q)}return r};
+  const SPUR=Math.ceil(LW*.9/ST);
+  for(let rep=0;rep<2;rep++)for(let k=0;k<GW*GW;k++){if(!SK[k]||nb(k).length!==1)continue;const path=[k];let prev=-1,cur=k,jn=false;
+    while(path.length<=SPUR){const n=nb(cur).filter(q=>q!==prev&&!path.includes(q));if(nb(cur).length>=3&&cur!==k){jn=true;path.pop();break}if(!n.length)break;prev=cur;cur=n[0];path.push(cur)}
+    if(jn&&path.length<=SPUR)path.forEach(q=>SK[q]=0)}
+  const ends=parts.map(()=>[]);for(let k=0;k<GW*GW;k++)if(SK[k]&&nb(k).length<=1){const x=k%GW;ends[pid[lab[k]]].push([Math.min(W-1,x*ST),Math.min(W-1,(k-x)/GW*ST)])}
   const skel=parts.map(()=>[]);for(let k=0;k<GW*GW;k++)if(SK[k]){const x=k%GW,y=(k-x)/GW;skel[pid[lab[k]]].push([Math.min(W-1,x*ST),Math.min(W-1,y*ST)])}
-  skel.forEach((a,i)=>{if(!a.length){const c=parts[i][Math.floor(parts[i].length/2)],x=c%GW;a.push([x*ST,(c-x)/GW*ST])}});cv._tr.skel=skel;
+  skel.forEach((a,i)=>{if(!a.length){const c=parts[i][Math.floor(parts[i].length/2)],x=c%GW;a.push([x*ST,(c-x)/GW*ST])}});cv._tr.skel=skel;cv._tr.ends=ends;
 
   const base=()=>{c.clearRect(0,0,W,W);c.fillStyle='#fff';c.fillRect(0,0,W,W);
     c.strokeStyle='#EFEAF8';c.lineWidth=2;c.setLineDash([]);[.25,.75].forEach(f=>{c.beginPath();c.moveTo(10,W*f);c.lineTo(W-10,W*f);c.stroke()});
@@ -11097,20 +11104,22 @@ function tkTraceUI(q,box){$('#checkBar').hidden=true;
   const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*W/r.height]};
   const line=(a,b2)=>{[ug,c].forEach(g=>{g.strokeStyle='#7C4DFF';g.lineWidth=LW;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b2[0],b2[1]);g.stroke()})};
   const score=()=>{const ud=ug.getImageData(0,0,W,W).data;let u=0,out=0;for(let i=3;i<ud.length;i+=12){if(ud[i]>40){u++;if(wd[i]<40)out++}}
-    const R=LW*.55,O=[[0,0],[R,0],[-R,0],[0,R],[0,-R],[R*.7,R*.7],[-R*.7,R*.7],[R*.7,-R*.7],[-R*.7,-R*.7]];
+    const R=LW*.45,O=[[0,0],[R,0],[-R,0],[0,R],[0,-R],[R*.7,R*.7],[-R*.7,R*.7],[R*.7,-R*.7],[-R*.7,-R*.7]];
     const hit=(x,y)=>O.some(([dx,dy])=>{const px=Math.round(x+dx),py=Math.round(y+dy);return px>=0&&py>=0&&px<W&&py<W&&ud[(py*W+px)*4+3]>40});
     let tot=0,got=0,pmin=1;skel.forEach(a=>{let h=0;a.forEach(([x,y])=>{if(hit(x,y))h++});tot+=a.length;got+=h;pmin=Math.min(pmin,h/a.length)});
-    return {cov:tot?got/tot:0,pmin,out:u?out/u:0,u}};
+    let en=0,eh=0;ends.forEach(a=>a.forEach(([x,y])=>{en++;if(hit(x,y))eh++}));
+    return {cov:tot?got/tot:0,pmin,out:u?out/u:0,u,ends:en?eh/en:1}};
   const fill=$('#trcFill');
   /* selesai bila garis tengah tiap bagian sudah ditelusuri DAN coretan tidak banyak keluar garis */
   let saidOut=0;
-  const check=()=>{if(done)return;const r=score();const prog=Math.min(1,r.cov/.86);
-    fill.style.width=Math.round(prog*(r.pmin>=.7?.94:.88)*100)+'%';
+  const check=()=>{if(done)return;const r=score();const prog=Math.min(1,r.cov/.88)*(r.ends>=1?1:.95);
+    fill.style.width=Math.round(prog*(r.pmin>=.8?.94:.88)*100)+'%';
     if(r.out>.6&&r.u>200&&r.cov<.5){if(warned++<2)try{say('Ikuti garis titik-titiknya, ya.')}catch(e){}ug.clearRect(0,0,W,W);base();fill.style.width='0%';return}
-    if(r.cov>=.86&&r.pmin>=.7){
+    if(r.cov>=.88&&r.pmin>=.8&&r.ends>=1){
       if(r.out>.16){fill.style.width='94%';if(saidOut++%2===0)try{say('Ada coretan di luar garis. Tekan Ulangi, lalu tebalkan pelan-pelan mengikuti garisnya.')}catch(e){}const bt=$('#trcClr');if(bt){bt.classList.remove('nudge');void bt.offsetWidth;bt.classList.add('nudge')}return}
       done=true;fill.style.width='100%';cv.classList.add('trcok');try{sfx.ok()}catch(e){}setTimeout(()=>{if(game&&game.qs[game.i]===q){game.sel=0;answer(0)}},500);return}
-    if(r.cov>=.6&&r.pmin<.7&&parts.length>1&&!check.nag){check.nag=1;try{say('Jangan lupa tebalkan semua bagiannya, termasuk titiknya, ya.')}catch(e){}}};
+    if(r.cov>=.7&&r.ends<1&&!check.nagE){check.nagE=1;try{say('Tebalkan sampai ujung setiap garisnya, ya.')}catch(e){}}
+    if(r.cov>=.6&&r.pmin<.8&&parts.length>1&&!check.nag){check.nag=1;try{say('Jangan lupa tebalkan semua bagiannya, termasuk titiknya, ya.')}catch(e){}}};
   cv.onpointerdown=e=>{if(done)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}last=pt(e);line(last,[last[0]+.1,last[1]])};
   cv.onpointermove=e=>{if(!last||done)return;const p=pt(e);line(last,p);last=p};
   const up=()=>{if(!last)return;last=null;check()};cv.onpointerup=up;cv.onpointercancel=up;cv.onpointerleave=up;
@@ -17521,7 +17530,7 @@ function folBind(root,list,after){root.querySelectorAll('[data-follow]').forEach
   try{await folDo(f,on);if(on){try{sfx.ok()}catch(_){}toast('team',`Kamu mengikuti ${f.name}.`)}b.outerHTML=folBtn(f,b.classList.contains('sm'));folBind(root,list,after);after&&after()}catch(err){b.disabled=false;toast('lock',fbErr(err))}})}
 const shareIcon='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3 V15 M7 8 L12 3 L17 8 M5 13 V19 C5 20 6 21 7 21 H17 C18 21 19 20 19 19 V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const qrIcon='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" stroke-linecap="round"/></svg>';
-let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=484';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
+let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=485';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
 function qrMatrix(text){const Q=window.QRCodeLib,q=new Q(-1,Q.ECL.M);q.addData(text);q.make();const n=q.getModuleCount(),m=[];for(let r=0;r<n;r++){m.push([]);for(let c=0;c<n;c++)m[r].push(q.isDark(r,c))}return m}
 function qrSvgOf(m){const n=m.length;let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m[r][c])d+=`M${c} ${r}h1.02v1.02h-1.02z`;
   return `<svg viewBox="-2 -2 ${n+4} ${n+4}" class="pcqr" shape-rendering="crispEdges" aria-label="Kode QR profil"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#1C1E3D"/></svg>`}
