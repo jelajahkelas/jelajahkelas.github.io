@@ -4594,7 +4594,7 @@ html[data-theme=malam] .uhopt.ok{background:rgba(88,204,2,.18);color:#8EE04F}htm
 <div class="syncpill" id="syncPill" hidden></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="av.js?v=481"></script>
+<script src="av.js?v=482"></script>
 <script>
 /* ---------- visual assets ---------- */
 const INK='#1B1E3D';
@@ -5187,24 +5187,24 @@ const U=(t,d,src,extra={})=>Object.assign({t,d},Array.isArray(src)&&typeof src[0
 const COURSE=[
  {id:'tk',name:'TK',full:'Taman Kanak-kanak',lv:'tk',subjects:[
   {id:'hitung',name:'Berhitung',glyph:'123',color:'#FF8A3D',fit:'kid',units:[
-    U('Mengenal angka 1–10','Menghitung benda sampai sepuluh',[tkCount,tkCountPic],{tip:'Tunjuk bendanya satu per satu sambil menghitung keras-keras.'}),
+    U('Mengenal angka 1–10','Menghitung benda dan mengenal lambang angka',[tkCount,tkCountPic,tkNumPick],{tip:'Tunjuk bendanya satu per satu sambil menghitung keras-keras.'}),
     U('Banyak atau sedikit','Membandingkan dua kelompok benda',[tkMore],{fit:'picture',tip:'Hitung setiap kelompok dulu, lalu bandingkan angkanya.'}),
     U('Tambah pertama','Menggabungkan dua kelompok benda',[tkAdd],{fit:'kidSlow',tip:'Menambah artinya menggabungkan. Hitung semua bendanya bersama-sama.'}),
-    U('Menebalkan angka','Menulis angka 0 sampai 9 dengan jari',[tkTraceNum,tkTraceNum,tkNumPick],{fit:'picture',tip:'Mulai dari titik paling atas, ikuti garis pelan-pelan.'}),
+    U('Menebalkan angka','Menulis angka 0 sampai 9 dengan jari',[tkTraceNum],{fit:'picture',tip:'Mulai dari titik paling atas, ikuti garis pelan-pelan.'}),
     U('Pola','Melanjutkan pola gambar yang berulang',[tkPola],{fit:'picture',tip:'Sebutkan polanya keras-keras: apel, pisang, apel, pisang…'}),
     U('Ukuran dan posisi','Besar-kecil, panjang-pendek, atas-bawah',[tkUkur,tkPosisi],{fit:'picture',tip:'Bandingkan dua benda: mana yang lebih besar, lebih panjang, lebih tinggi.'}),
     U('Mengelompokkan','Buah, hewan, kendaraan, dan lainnya',[tkKelompok],{fit:'picture',tip:'Benda yang sejenis dikumpulkan dalam satu kelompok.'})]},
   {id:'huruf',name:'Huruf',glyph:'ABC',color:'#3D8BFF',fit:'kid',units:[
     U('Huruf awal','Menebak huruf pertama nama benda',[tkFirst,tkFirstPic],{tip:'Ucapkan nama bendanya pelan-pelan. Bunyi pertama adalah huruf awalnya.'}),
     U('Urutan huruf','Melengkapi urutan A sampai Z',[tkSeq],{tip:'Nyanyikan lagu A-B-C untuk mengingat urutan huruf.'}),
-    U('Menebalkan huruf','Menulis huruf A sampai Z dengan jari',[tkTraceUp,tkTraceUp,tkFirstPic],{fit:'picture',tip:'Tulis dari atas ke bawah dan dari kiri ke kanan.'}),
-    U('Huruf kecil','Mengenal dan menulis huruf a sampai z',[tkKecil,tkTraceLow,tkMatchHuruf],{fit:'picture',tip:'Setiap huruf besar punya pasangan huruf kecil: A–a, B–b.'}),
+    U('Menebalkan huruf','Menulis huruf besar dan kecil dengan jari',[tkTraceUp,tkTraceUp,tkTraceLow],{fit:'picture',tip:'Tulis dari atas ke bawah dan dari kiri ke kanan.'}),
+    U('Huruf kecil','Mengenal pasangan huruf besar dan kecil',[tkKecil,tkMatchHuruf],{fit:'picture',tip:'Setiap huruf besar punya pasangan huruf kecil: A–a, B–b.'}),
     U('Suku kata','Menggabungkan huruf: ba, bi, bu, be, bo',[tkSuku],{fit:'picture',tip:'B dan A dibaca BA. Ganti hurufnya: BA, BI, BU, BE, BO.'}),
     U('Membaca kata','Membaca kata pendek dengan suara dan memilih gambarnya',[tkBaca,tkBacaMic],{fit:'picture',tip:'Baca per suku kata: BO-LA, lalu gabungkan: BOLA. Tekan mic lalu bacakan dengan keras.'})]},
   {id:'warna',name:'Warna & Bentuk',glyph:'●▲',color:'#FF5C9E',fit:'kidSlow',units:[
     U('Mengenal warna','Memilih warna yang disebut',[tkColorPick],{tip:'Cari benda di sekitarmu yang warnanya sama.'}),
     U('Mengenal bentuk','Lingkaran, segitiga, persegi, dan lainnya',[tkShapePick],{tip:'Hitung sudutnya: segitiga punya 3, persegi punya 4, lingkaran tidak punya sudut.'}),
-    U('Mewarnai','Mewarnai gambar sesuai perintah',[tkWarnai,tkWarnai,tkWarnai,tkColorPick],{fit:'picture',tip:'Ketuk warna lalu ketuk gambarnya, atau seret warnanya langsung ke gambar.'})]},
+    U('Mewarnai','Mewarnai gambar sesuai perintah',[tkWarnai],{fit:'picture',tip:'Ketuk warna lalu ketuk gambarnya, atau seret warnanya langsung ke gambar.'})]},
   {id:'diri',name:'Aku & Sekitarku',glyph:'☺',color:'#7C4DFF',fit:'picture',units:[
     U('Perasaanku','Senang, sedih, marah, takut',[tkPB(TK_RASA)],{tip:'Semua perasaan boleh. Kalau sedih atau marah, ceritakan pada orang tua.'}),
     U('Tubuhku','Anggota tubuh dan gunanya',[tkPB(TK_TUBUH)],{tip:'Mata melihat, telinga mendengar, hidung mencium, lidah merasa.'}),
@@ -5630,10 +5630,12 @@ const PAI_SUBJ={
    U('Hijaiyah: Dhod sampai Fa','Mengenal huruf ض ط ظ ع غ ف',[hjName(2),hjPick(2),hjDots(2),hjNext(2)],{fit:'picture',tip:'Dhod, Tho, Zho, ‘Ain, Ghoin, Fa. Huruf kembar dibedakan dari titiknya.'}),
    U('Hijaiyah: Qof sampai Ya','Mengenal huruf ق ك ل م ن و ه ء ي',[hjName(3),hjPick(3),hjDots(3),hjNext(3)],{fit:'picture',tip:'Qof, Kaf, Lam, Mim, Nun, Wau, Ha, Hamzah, Ya.'}),
    U('Tanda baca hijaiyah','Fathah (a), kasrah (i), dhommah (u)',[hjHarakat,hjHarakat,hjMark],{fit:'picture',tip:'Fathah di atas dibaca a, kasrah di bawah dibaca i, dhommah dibaca u: ba, bi, bu.'}),
-   U('Menulis hijaiyah 1','Menebalkan huruf Alif sampai Shod',[tkTraceAr(0),tkTraceAr(1),tkTraceAr(0),hjPick(0)],{fit:'picture',tip:'Huruf hijaiyah ditulis dari kanan ke kiri. Ikuti garis putus-putusnya pelan-pelan.'}),
-   U('Menulis hijaiyah 2','Menebalkan huruf Dhod sampai Ya',[tkTraceAr(2),tkTraceAr(3),tkTraceAr(3),hjPick(3)],{fit:'picture',tip:'Tulis badan hurufnya dulu, baru titiknya.'}),
-   U('Angka Arab 1–5','Membaca dan menulis ١ ٢ ٣ ٤ ٥',[arTrace(0),arTrace(0),arRead(0),arPick(0),arWord(0)],{fit:'picture',tip:'١ satu (wahid), ٢ dua (itsnan), ٣ tiga (tsalatsah), ٤ empat (arba‘ah), ٥ lima (khamsah).'}),
-   U('Angka Arab 6–10','Membaca dan menulis ٦ ٧ ٨ ٩ ١٠',[arTrace(1),arTrace(1),arRead(1),arPick(1),arWord(1)],{fit:'picture',tip:'٦ enam (sittah), ٧ tujuh (sab‘ah), ٨ delapan (tsamaniyah), ٩ sembilan (tis‘ah), ١٠ sepuluh (‘asyarah).'}),
+   U('Menulis hijaiyah 1','Menebalkan huruf Alif sampai Shod',[tkTraceAr(0),tkTraceAr(1)],{fit:'picture',tip:'Huruf hijaiyah ditulis dari kanan ke kiri. Ikuti garis putus-putusnya pelan-pelan.'}),
+   U('Menulis hijaiyah 2','Menebalkan huruf Dhod sampai Ya',[tkTraceAr(2),tkTraceAr(3)],{fit:'picture',tip:'Tulis badan hurufnya dulu, baru titiknya.'}),
+   U('Angka Arab 1–5','Mengenal ١ ٢ ٣ ٤ ٥',[arRead(0),arPick(0),arWord(0)],{fit:'picture',tip:'١ satu (wahid), ٢ dua (itsnan), ٣ tiga (tsalatsah), ٤ empat (arba‘ah), ٥ lima (khamsah).'}),
+   U('Menulis angka Arab 1–5','Menebalkan ١ ٢ ٣ ٤ ٥ dengan jari',[arTrace(0)],{fit:'picture',tip:'Angka Arab ditulis dari atas ke bawah. Ikuti garis putus-putusnya pelan-pelan.'}),
+   U('Angka Arab 6–10','Mengenal ٦ ٧ ٨ ٩ ١٠',[arRead(1),arPick(1),arWord(1)],{fit:'picture',tip:'٦ enam (sittah), ٧ tujuh (sab‘ah), ٨ delapan (tsamaniyah), ٩ sembilan (tis‘ah), ١٠ sepuluh (‘asyarah).'}),
+   U('Menulis angka Arab 6–10','Menebalkan ٦ ٧ ٨ ٩ ١٠ dengan jari',[arTrace(1)],{fit:'picture',tip:'Ikuti garis putus-putusnya. Angka ١٠ ditulis ١ lalu ٠.'}),
    U('Adab membaca Al-Qur’an','Sebelum dan saat membaca Al-Qur’an',[QR_ADAB,[0,1,2,3,4,5,6,7,8,9,10,11]],{tip:'Berwudu, membaca ta‘awudz dan basmalah, lalu membaca dengan tenang.'}),
    U('Surah Al-Fatihah','Hafalan surah pembuka · suara Syaikh Mishary Rasyid Alafasy',[qrNext(0),qrNext(0),qrCount(0),qrMean(0)],{tip:'Al-Fatihah ada 7 ayat dan dibaca di setiap rakaat shalat.'}),
    U('Surah An-Nas dan Al-Falaq','Dua surah perlindungan',[qrNext(1),qrNext(2),qrWhich(1),qrWhich(2),qrCount(1),qrCount(2)],{tip:'An-Nas 6 ayat, Al-Falaq 5 ayat. Keduanya dimulai dengan "Qul a‘udzu".'}),
@@ -14113,7 +14115,8 @@ function tkCardList(){const c=CLS(),subs=subjVisible(c),used=new Set(),cards=[];
   return cards.filter(k=>k.items.length)}
 function tkStars(sb,ui){const n=((P.tkc||{})[CLS().id+'/'+sb.id+'/'+ui])||0;return Math.min(3,n)}
 function tkStarRow(n){return `<span class="tkst" aria-label="${n} bintang">${[0,1,2].map(i=>`<i class="${i<n?'on':''}">★</i>`).join('')}</span>`}
-function renderTk(){try{suaraInit()}catch(e){}const cards=tkCardList();document.body.classList.add('tkcards');let h='';const cat=TKV.cat&&cards.find(k=>k.id===TKV.cat);
+function tkMig(){try{if(!P||P.tkcV>=2)return;const o=P.tkc||{},n={};Object.keys(o).forEach(k=>{const m=k.match(/^tk\/pai\/(\d+)$/);if(!m){n[k]=o[k];return}const i=+m[1];n['tk/pai/'+(i<=9?i:i===10?11:i+2)]=o[k]});P.tkc=n;P.tkcV=2;save()}catch(e){}}
+function renderTk(){tkMig();try{suaraInit()}catch(e){}const cards=tkCardList();document.body.classList.add('tkcards');let h='';const cat=TKV.cat&&cards.find(k=>k.id===TKV.cat);
   if(!cat){h=`<div class="tkhead"><div class="mascot tkm" data-mascot data-mood="happy"></div><div><h2>Mau belajar apa hari ini?</h2><p>Pilih kartu yang kamu suka. Boleh yang mana saja!</p></div></div><div class="tkgrid">`+
     cards.map(k=>{const st=k.items.reduce((a,r)=>a+tkStars(r.sb,r.ui),0),max=k.items.length*3;return `<button class="tkcard press" data-c="${k.id}" style="--kc:${k.color}"><span class="tke">${k.emo||`<b class="${k.ar?'ar':''}">${esc(k.glyph||'')}</b>`}</span><span class="tkn">${esc(k.name)}</span><small>${esc(k.d)}</small><span class="tkp"><i style="width:${Math.round(st/max*100)}%"></i></span></button>`}).join('')+`</div>`}
   else{h=`<div class="tkhead2" style="--kc:${cat.color}"><button class="tkback press" id="tkBack" aria-label="Kembali ke semua kartu">←</button><span class="tke sm">${cat.emo||`<b class="${cat.ar?'ar':''}">${esc(cat.glyph||'')}</b>`}</span><h2>${esc(cat.name)}</h2></div><div class="tkgrid act">`+
@@ -17494,7 +17497,7 @@ function folBind(root,list,after){root.querySelectorAll('[data-follow]').forEach
   try{await folDo(f,on);if(on){try{sfx.ok()}catch(_){}toast('team',`Kamu mengikuti ${f.name}.`)}b.outerHTML=folBtn(f,b.classList.contains('sm'));folBind(root,list,after);after&&after()}catch(err){b.disabled=false;toast('lock',fbErr(err))}})}
 const shareIcon='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3 V15 M7 8 L12 3 L17 8 M5 13 V19 C5 20 6 21 7 21 H17 C18 21 19 20 19 19 V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const qrIcon='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" stroke-linecap="round"/></svg>';
-let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=481';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
+let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=482';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
 function qrMatrix(text){const Q=window.QRCodeLib,q=new Q(-1,Q.ECL.M);q.addData(text);q.make();const n=q.getModuleCount(),m=[];for(let r=0;r<n;r++){m.push([]);for(let c=0;c<n;c++)m[r].push(q.isDark(r,c))}return m}
 function qrSvgOf(m){const n=m.length;let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m[r][c])d+=`M${c} ${r}h1.02v1.02h-1.02z`;
   return `<svg viewBox="-2 -2 ${n+4} ${n+4}" class="pcqr" shape-rendering="crispEdges" aria-label="Kode QR profil"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#1C1E3D"/></svg>`}
