@@ -4597,7 +4597,7 @@ html[data-theme=malam] .uhopt.ok{background:rgba(88,204,2,.18);color:#8EE04F}htm
 <div class="syncpill" id="syncPill" hidden></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="av.js?v=493"></script>
+<script src="av.js?v=494"></script>
 <script>
 /* ---------- visual assets ---------- */
 const INK='#1B1E3D';
@@ -11066,10 +11066,10 @@ const TRC_ARC=(cx,cy,rx,ry,a0,a1)=>{const n=Math.max(8,Math.round(Math.abs(a1-a0
 const TRC_P=str=>str.trim().split(/\s+/).map(v=>v.split(',').map(Number));
 const TRC_CAT=(...a)=>a.flat();
 const TRC_STROKES=(()=>{const P=TRC_P,A=TRC_ARC,C=TRC_CAT;return {
- '0':[A(50,50,50,50,-90,-450)],'1':[P('12,22 55,0 55,100')],'2':[P('8,25 20,6 45,0 75,4 92,22 88,45 60,70 5,100 100,100')],
- '3':[P('10,12 35,0 70,3 88,20 82,38 50,48 82,56 96,76 82,94 50,100 12,92')],'4':[P('38,0 5,70 100,70'),P('75,0 75,100')],
+ '0':[A(50,50,50,50,-90,-450)],'1':[P('0,36 100,0 100,100')],'2':[P('8,25 20,6 45,0 75,4 92,22 88,45 60,70 5,100 100,100')],
+ '3':[P('10,12 35,0 70,3 88,20 82,38 50,48 82,56 96,76 82,94 50,100 12,92')],'4':[P('40,0 0,68 100,68'),P('80,0 80,100')],
  '5':[P('20,0 14,45 40,38 75,42 95,65 85,90 55,100 10,92'),P('20,0 92,0')],'6':[P('85,6 55,0 25,12 8,40 5,68 20,92 50,100 82,90 95,68 82,45 52,38 22,48 8,68')],
- '7':[P('0,0 100,0 35,100')],'8':[P('85,15 60,0 35,0 15,15 20,35 50,50 82,62 95,80 80,96 50,100 20,96 5,80 18,62 50,50 80,35 85,15')],
+ '7':[P('0,0 100,0 35,100')],'8':[P('82,12 62,0 38,0 18,10 16,28 32,42 50,48 70,55 86,68 88,86 72,98 50,100 28,98 12,86 14,68 30,55 50,48 68,42 84,28 82,12')],
  '9':[C(A(48,30,48,30,-10,-370),P('96,35 92,70 75,92 50,100 18,95'))],
  A:[P('50,0 0,100'),P('50,0 100,100'),P('22,65 78,65')],B:[P('0,0 0,100'),P('0,0 55,0 80,6 90,24 80,42 55,48 0,48'),P('0,48 60,48 88,56 100,75 90,94 60,100 0,100')],
  C:[P('95,15 70,0 40,0 12,15 0,50 12,85 40,100 70,100 95,85')],D:[P('0,0 0,100'),P('0,0 50,0 85,15 100,50 85,85 50,100 0,100')],
@@ -11084,13 +11084,13 @@ const TRC_STROKES=(()=>{const P=TRC_P,A=TRC_ARC,C=TRC_CAT;return {
  X:[P('0,0 100,100'),P('100,0 0,100')],Y:[P('0,0 50,50'),P('100,0 50,50'),P('50,50 50,100')],Z:[P('0,0 100,0 0,100 100,100')],
  a:[A(42,50,42,50,-25,-385),P('100,0 100,100')],b:[P('0,0 0,100'),A(50,69,50,31,180,540)],c:[A(55,50,48,50,-40,-320)],
  d:[A(48,69,48,31,-30,-390),P('100,0 100,100')],e:[P('5,50 95,50 90,25 70,4 45,0 20,8 5,35 5,62 18,88 45,100 75,98 95,85')],
- f:[P('88,8 70,0 50,3 38,18 38,100'),P('5,38 80,38')],g:[A(45,32,45,32,-20,-380),P('100,0 100,85 88,98 60,100 30,97 8,85')],
+ f:[P('92,8 72,0 50,3 38,18 38,100'),P('0,38 88,38')],g:[A(45,32,45,32,-20,-380),P('100,0 100,85 88,98 60,100 30,97 8,85')],
  h:[P('0,0 0,100'),P('0,62 15,45 45,38 75,42 95,58 100,75 100,100')],i:[P('50,30 50,100'),P('50,0 50,1')],
  j:[P('70,30 70,85 58,98 35,100 8,92'),P('70,0 70,1')],k:[P('0,0 0,100'),P('95,38 5,75'),P('35,62 100,100')],l:[P('25,0 25,82 40,98 70,100')],
  m:[P('0,0 0,100'),P('0,25 15,5 30,0 45,10 50,30 50,100'),P('50,25 65,5 80,0 95,10 100,30 100,100')],n:[P('0,0 0,100'),P('0,25 20,5 50,0 80,5 100,30 100,100')],
  o:[A(50,50,50,50,-90,-450)],p:[P('0,0 0,100'),A(50,31,50,31,180,540)],q:[A(50,31,50,31,-30,-390),P('100,0 100,100')],
  r:[P('0,0 0,100'),P('0,35 15,10 45,0 75,2 100,12')],s:[P('94,14 74,0 42,0 14,8 8,26 24,42 52,50 82,58 94,76 84,93 58,100 28,100 4,86')],
- t:[P('40,0 40,85 52,98 85,100'),P('5,30 85,30')],u:[P('0,0 0,70 15,95 50,100 85,92 100,70'),P('100,0 100,100')],
+ t:[P('40,0 40,85 52,98 90,100'),P('0,30 85,30')],u:[P('0,0 0,70 15,95 50,100 85,92 100,70'),P('100,0 100,100')],
  v:[P('0,0 50,100 100,0')],w:[P('0,0 25,100 50,15 75,100 100,0')],x:[P('0,0 100,100'),P('100,0 0,100')],
  y:[P('0,0 50,55'),P('100,0 30,100')],z:[P('0,0 100,0 0,100 100,100')]}})();
 function tkTraceUI(q,box){$('#checkBar').hidden=true;
@@ -11171,7 +11171,12 @@ function tkTraceUI(q,box){$('#checkBar').hidden=true;
   /* panduan arah: nomor, panah, dan titik berjalan; goresan berikutnya menyala setelah goresan sebelumnya ditebalkan */
   const SD=!q.traceFont&&TRC_STROKES[q.trace];let gUpd=()=>{};
   if(SD&&skel.flat().length){
-    const fl=skel.flat();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;fl.forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});
+    const fl=skel.flat();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,ink=0;
+    /* kotak acuan = batas tinta huruf, dikurangi setengah tebal garis (tebal ≈ luas tinta ÷ panjang garis tengah) */
+    for(let y=0;y<W;y++)for(let x=0;x<W;x++)if(md[(y*W+x)*4+3]>120){ink++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+    {const inside=(x,y)=>x>=0&&y>=0&&x<W&&y<W&&md[(Math.round(y)*W+Math.round(x))*4+3]>120,ds=[];
+      fl.forEach(([x,y],i)=>{if(i%3)return;let m=1e9;for(let k=0;k<16;k++){const a=k*Math.PI/8,cx=Math.cos(a),cy=Math.sin(a);let d=0;while(d<W*.2&&inside(x+cx*d,y+cy*d))d+=1;m=Math.min(m,d)}ds.push(m)});
+      ds.sort((a,b)=>a-b);const sw=Math.max(4,2*(ds[Math.floor(ds.length*.5)]||W*.04));x0+=sw/2;x1-=sw/2;y0+=sw/2;y1-=sw/2}
     const bw=Math.max(1,x1-x0),bh=Math.max(1,y1-y0),maxD=Math.max(bw,bh)*.22;
     const snap=([x,y])=>{let b=null,bd=maxD*maxD;for(const p of fl){const d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;b=p}}return b?[b[0],b[1]]:[x,y]};
     /* lengkung halus (Catmull-Rom) di antara titik pola; belokan > 65° dibiarkan tajam */
@@ -11181,7 +11186,7 @@ function tkTraceUI(q,box){$('#checkBar').hidden=true;
     /* pola dihaluskan di ruang 0–100, lalu SATU transformasi (skala+geser) dicocokkan ke garis tengah huruf → garis lurus tetap lurus */
     const US=SD.map(st=>{const c=spline(st),o=[];for(let i=0;i<c.length;i++){if(!i){o.push(c[0]);continue}const a=c[i-1],b=c[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/1.5));for(let k=1;k<=n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}return o});
     let T=[bw/100,x0,bh/100,y0];const allU=US.flat();
-    for(let it=0;it<8;it++){let su=0,sx=0,suu=0,sux=0,sv=0,sy=0,svv=0,svy=0,n=0;
+    for(let it=0;it<0;it++){let su=0,sx=0,suu=0,sux=0,sv=0,sy=0,svv=0,svy=0,n=0;
       allU.forEach(([u,v])=>{const p=[T[1]+u*T[0],T[3]+v*T[2]],q=snap(p);if(q===p||(q[0]===p[0]&&q[1]===p[1]))return;n++;su+=u;sx+=q[0];suu+=u*u;sux+=u*q[0];sv+=v;sy+=q[1];svv+=v*v;svy+=v*q[1]});
       if(n<10)break;const dU=n*suu-su*su,dV=n*svv-sv*sv;const a=dU>1e-6?(n*sux-su*sx)/dU:T[0],b=dV>1e-6?(n*svy-sv*sy)/dV:T[2];
       const a2=Math.max(T[0]*.85,Math.min(T[0]*1.15,a)),b2=Math.max(T[2]*.85,Math.min(T[2]*1.15,b));T=[a2,(sx-a2*su)/n,b2,(sy-b2*sv)/n]}
@@ -17621,7 +17626,7 @@ function folBind(root,list,after){root.querySelectorAll('[data-follow]').forEach
   try{await folDo(f,on);if(on){try{sfx.ok()}catch(_){}toast('team',`Kamu mengikuti ${f.name}.`)}b.outerHTML=folBtn(f,b.classList.contains('sm'));folBind(root,list,after);after&&after()}catch(err){b.disabled=false;toast('lock',fbErr(err))}})}
 const shareIcon='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3 V15 M7 8 L12 3 L17 8 M5 13 V19 C5 20 6 21 7 21 H17 C18 21 19 20 19 19 V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const qrIcon='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" stroke-linecap="round"/></svg>';
-let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=493';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
+let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=494';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
 function qrMatrix(text){const Q=window.QRCodeLib,q=new Q(-1,Q.ECL.M);q.addData(text);q.make();const n=q.getModuleCount(),m=[];for(let r=0;r<n;r++){m.push([]);for(let c=0;c<n;c++)m[r].push(q.isDark(r,c))}return m}
 function qrSvgOf(m){const n=m.length;let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m[r][c])d+=`M${c} ${r}h1.02v1.02h-1.02z`;
   return `<svg viewBox="-2 -2 ${n+4} ${n+4}" class="pcqr" shape-rendering="crispEdges" aria-label="Kode QR profil"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#1C1E3D"/></svg>`}
