@@ -4596,7 +4596,7 @@ html[data-theme=malam] .uhopt.ok{background:rgba(88,204,2,.18);color:#8EE04F}htm
 <div class="syncpill" id="syncPill" hidden></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="av.js?v=490"></script>
+<script src="av.js?v=491"></script>
 <script>
 /* ---------- visual assets ---------- */
 const INK='#1B1E3D';
@@ -11169,9 +11169,15 @@ function tkTraceUI(q,box){$('#checkBar').hidden=true;
     const fl=skel.flat();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;fl.forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});
     const bw=Math.max(1,x1-x0),bh=Math.max(1,y1-y0),maxD=Math.max(bw,bh)*.22;
     const snap=([x,y])=>{let b=null,bd=maxD*maxD;for(const p of fl){const d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;b=p}}return b?[b[0],b[1]]:[x,y]};
-    const G=SD.map(st=>{const raw=st.map(([u,v])=>[x0+u/100*bw,y0+v/100*bh]),pts=[];
+    /* lengkung halus (Catmull-Rom) di antara titik pola; belokan > 65° dibiarkan tajam */
+    const spline=c=>{if(c.length<3)return c;const ang=i=>{const a=c[i-1],b=c[i],d=c[i+1];const t1=Math.atan2(b[1]-a[1],b[0]-a[0]),t2=Math.atan2(d[1]-b[1],d[0]-b[0]);let t=Math.abs(t2-t1);if(t>Math.PI)t=2*Math.PI-t;return t};
+      const out=[c[0]];for(let i=0;i<c.length-1;i++){const p1=c[i],p2=c[i+1],sh1=i===0||ang(i)>1.13,sh2=i+1===c.length-1||ang(i+1)>1.13,p0=sh1?p1:c[i-1],p3=sh2?p2:c[i+2];
+        const n=Math.max(2,Math.ceil(Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/3));for(let k=1;k<=n;k++){const t=k/n,t2=t*t,t3=t2*t;out.push([0,1].map(j=>.5*((2*p1[j])+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)))}}return out};
+    const G=SD.map(st=>{const raw=spline(st.map(([u,v])=>[x0+u/100*bw,y0+v/100*bh])),pts=[];
       for(let i=0;i<raw.length;i++){if(i===0){pts.push(raw[0]);continue}const a=raw[i-1],b=raw[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/4));for(let k=1;k<=n;k++)pts.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}
-      let sp=pts.map(snap);for(let r=0;r<2;r++)sp=sp.map((p,i)=>i===0||i===sp.length-1?p:[(sp[i-1][0]+p[0]+sp[i+1][0])/3,(sp[i-1][1]+p[1]+sp[i+1][1])/3]);
+      /* bentuk tetap dari pola (garis lurus tetap lurus, sudut tetap tajam); hanya digeser halus ke tengah huruf */
+      const off=pts.map(p=>{const q=snap(p);return [q[0]-p[0],q[1]-p[1]]}),K=9,sm=off.map((_,i)=>{let sx=0,sy=0,sw=0;for(let j=Math.max(0,i-K);j<=Math.min(off.length-1,i+K);j++){const w=Math.exp(-Math.pow((j-i)/(K*.55),2));sx+=off[j][0]*w;sy+=off[j][1]*w;sw+=w}return [sx/sw,sy/sw]});
+      const sp=pts.map((p,i)=>[p[0]+sm[i][0],p[1]+sm[i][1]]);
       const len=[0];for(let i=1;i<sp.length;i++)len.push(len[i-1]+Math.hypot(sp[i][0]-sp[i-1][0],sp[i][1]-sp[i-1][1]));return {p:sp,len,L:len[len.length-1],dot:len[len.length-1]<6,ok:false}});
     cv.insertAdjacentHTML('afterend',`<canvas class="trcg" width="${W*dpr}" height="${W*dpr}" style="width:${W}px;height:${W}px" aria-hidden="true"></canvas>`);
     const gc=cv.nextElementSibling,gx=gc.getContext('2d');gx.scale(dpr,dpr);cv._tr.guide=G;
@@ -17602,7 +17608,7 @@ function folBind(root,list,after){root.querySelectorAll('[data-follow]').forEach
   try{await folDo(f,on);if(on){try{sfx.ok()}catch(_){}toast('team',`Kamu mengikuti ${f.name}.`)}b.outerHTML=folBtn(f,b.classList.contains('sm'));folBind(root,list,after);after&&after()}catch(err){b.disabled=false;toast('lock',fbErr(err))}})}
 const shareIcon='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3 V15 M7 8 L12 3 L17 8 M5 13 V19 C5 20 6 21 7 21 H17 C18 21 19 20 19 19 V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const qrIcon='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" stroke-linecap="round"/></svg>';
-let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=490';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
+let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=491';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
 function qrMatrix(text){const Q=window.QRCodeLib,q=new Q(-1,Q.ECL.M);q.addData(text);q.make();const n=q.getModuleCount(),m=[];for(let r=0;r<n;r++){m.push([]);for(let c=0;c<n;c++)m[r].push(q.isDark(r,c))}return m}
 function qrSvgOf(m){const n=m.length;let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m[r][c])d+=`M${c} ${r}h1.02v1.02h-1.02z`;
   return `<svg viewBox="-2 -2 ${n+4} ${n+4}" class="pcqr" shape-rendering="crispEdges" aria-label="Kode QR profil"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#1C1E3D"/></svg>`}
