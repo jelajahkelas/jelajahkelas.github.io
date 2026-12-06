@@ -4597,7 +4597,7 @@ html[data-theme=malam] .uhopt.ok{background:rgba(88,204,2,.18);color:#8EE04F}htm
 <div class="syncpill" id="syncPill" hidden></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="av.js?v=492"></script>
+<script src="av.js?v=493"></script>
 <script>
 /* ---------- visual assets ---------- */
 const INK='#1B1E3D';
@@ -11067,11 +11067,11 @@ const TRC_P=str=>str.trim().split(/\s+/).map(v=>v.split(',').map(Number));
 const TRC_CAT=(...a)=>a.flat();
 const TRC_STROKES=(()=>{const P=TRC_P,A=TRC_ARC,C=TRC_CAT;return {
  '0':[A(50,50,50,50,-90,-450)],'1':[P('12,22 55,0 55,100')],'2':[P('8,25 20,6 45,0 75,4 92,22 88,45 60,70 5,100 100,100')],
- '3':[P('10,12 35,0 70,3 88,22 78,42 50,50 82,58 95,78 80,95 50,100 12,92')],'4':[P('38,0 5,70 100,70'),P('75,0 75,100')],
+ '3':[P('10,12 35,0 70,3 88,20 82,38 50,48 82,56 96,76 82,94 50,100 12,92')],'4':[P('38,0 5,70 100,70'),P('75,0 75,100')],
  '5':[P('20,0 14,45 40,38 75,42 95,65 85,90 55,100 10,92'),P('20,0 92,0')],'6':[P('85,6 55,0 25,12 8,40 5,68 20,92 50,100 82,90 95,68 82,45 52,38 22,48 8,68')],
  '7':[P('0,0 100,0 35,100')],'8':[P('85,15 60,0 35,0 15,15 20,35 50,50 82,62 95,80 80,96 50,100 20,96 5,80 18,62 50,50 80,35 85,15')],
  '9':[C(A(48,30,48,30,-10,-370),P('96,35 92,70 75,92 50,100 18,95'))],
- A:[P('50,0 0,100'),P('50,0 100,100'),P('22,65 78,65')],B:[P('0,0 0,100'),P('0,0 60,0 88,10 92,25 80,42 55,48 0,48'),P('55,48 85,55 100,75 88,92 60,100 0,100')],
+ A:[P('50,0 0,100'),P('50,0 100,100'),P('22,65 78,65')],B:[P('0,0 0,100'),P('0,0 55,0 80,6 90,24 80,42 55,48 0,48'),P('0,48 60,48 88,56 100,75 90,94 60,100 0,100')],
  C:[P('95,15 70,0 40,0 12,15 0,50 12,85 40,100 70,100 95,85')],D:[P('0,0 0,100'),P('0,0 50,0 85,15 100,50 85,85 50,100 0,100')],
  E:[P('0,0 0,100'),P('0,0 100,0'),P('0,50 85,50'),P('0,100 100,100')],F:[P('0,0 0,100'),P('0,0 100,0'),P('0,50 85,50')],
  G:[P('95,15 70,0 40,0 12,15 0,50 12,85 40,100 70,100 95,85 98,55 60,55')],H:[P('0,0 0,100'),P('100,0 100,100'),P('0,50 100,50')],
@@ -11079,9 +11079,9 @@ const TRC_STROKES=(()=>{const P=TRC_P,A=TRC_ARC,C=TRC_CAT;return {
  M:[P('0,100 0,0 50,70 100,0 100,100')],N:[P('0,100 0,0 100,100 100,0')],O:[A(50,50,50,50,-90,-450)],
  P:[P('0,0 0,100'),P('0,0 60,0 88,12 95,30 85,48 60,55 0,55')],Q:[A(50,46,50,46,-90,-450),P('62,78 100,100')],
  R:[P('0,0 0,100'),P('0,0 60,0 88,12 95,28 85,45 60,52 0,52'),P('50,52 100,100')],
- S:[P('92,15 70,0 40,0 15,10 8,28 25,45 50,50 78,57 95,75 85,93 58,100 30,100 5,85')],T:[P('0,0 100,0'),P('50,0 50,100')],
+ S:[P('92,14 72,0 40,0 14,8 6,26 20,42 50,50 80,58 94,76 86,93 60,100 30,100 6,86')],T:[P('0,0 100,0'),P('50,0 50,100')],
  U:[P('0,0 0,65 15,92 50,100 85,92 100,65 100,0')],V:[P('0,0 50,100 100,0')],W:[P('0,0 25,100 50,10 75,100 100,0')],
- X:[P('0,0 100,100'),P('100,0 0,100')],Y:[P('0,0 50,50'),P('100,0 50,50 50,100')],Z:[P('0,0 100,0 0,100 100,100')],
+ X:[P('0,0 100,100'),P('100,0 0,100')],Y:[P('0,0 50,50'),P('100,0 50,50'),P('50,50 50,100')],Z:[P('0,0 100,0 0,100 100,100')],
  a:[A(42,50,42,50,-25,-385),P('100,0 100,100')],b:[P('0,0 0,100'),A(50,69,50,31,180,540)],c:[A(55,50,48,50,-40,-320)],
  d:[A(48,69,48,31,-30,-390),P('100,0 100,100')],e:[P('5,50 95,50 90,25 70,4 45,0 20,8 5,35 5,62 18,88 45,100 75,98 95,85')],
  f:[P('88,8 70,0 50,3 38,18 38,100'),P('5,38 80,38')],g:[A(45,32,45,32,-20,-380),P('100,0 100,85 88,98 60,100 30,97 8,85')],
@@ -11089,7 +11089,7 @@ const TRC_STROKES=(()=>{const P=TRC_P,A=TRC_ARC,C=TRC_CAT;return {
  j:[P('70,30 70,85 58,98 35,100 8,92'),P('70,0 70,1')],k:[P('0,0 0,100'),P('95,38 5,75'),P('35,62 100,100')],l:[P('25,0 25,82 40,98 70,100')],
  m:[P('0,0 0,100'),P('0,25 15,5 30,0 45,10 50,30 50,100'),P('50,25 65,5 80,0 95,10 100,30 100,100')],n:[P('0,0 0,100'),P('0,25 20,5 50,0 80,5 100,30 100,100')],
  o:[A(50,50,50,50,-90,-450)],p:[P('0,0 0,100'),A(50,31,50,31,180,540)],q:[A(50,31,50,31,-30,-390),P('100,0 100,100')],
- r:[P('0,0 0,100'),P('0,35 15,10 45,0 75,2 100,12')],s:[P('95,15 75,0 40,0 12,10 8,28 30,45 60,52 88,62 95,82 75,98 40,100 5,88')],
+ r:[P('0,0 0,100'),P('0,35 15,10 45,0 75,2 100,12')],s:[P('94,14 74,0 42,0 14,8 8,26 24,42 52,50 82,58 94,76 84,93 58,100 28,100 4,86')],
  t:[P('40,0 40,85 52,98 85,100'),P('5,30 85,30')],u:[P('0,0 0,70 15,95 50,100 85,92 100,70'),P('100,0 100,100')],
  v:[P('0,0 50,100 100,0')],w:[P('0,0 25,100 50,15 75,100 100,0')],x:[P('0,0 100,100'),P('100,0 0,100')],
  y:[P('0,0 50,55'),P('100,0 30,100')],z:[P('0,0 100,0 0,100 100,100')]}})();
@@ -11178,11 +11178,14 @@ function tkTraceUI(q,box){$('#checkBar').hidden=true;
     const spline=c=>{if(c.length<3)return c;const ang=i=>{const a=c[i-1],b=c[i],d=c[i+1];const t1=Math.atan2(b[1]-a[1],b[0]-a[0]),t2=Math.atan2(d[1]-b[1],d[0]-b[0]);let t=Math.abs(t2-t1);if(t>Math.PI)t=2*Math.PI-t;return t};
       const out=[c[0]];for(let i=0;i<c.length-1;i++){const p1=c[i],p2=c[i+1],sh1=i===0||ang(i)>1.13,sh2=i+1===c.length-1||ang(i+1)>1.13,p0=sh1?p1:c[i-1],p3=sh2?p2:c[i+2];
         const n=Math.max(2,Math.ceil(Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/3));for(let k=1;k<=n;k++){const t=k/n,t2=t*t,t3=t2*t;out.push([0,1].map(j=>.5*((2*p1[j])+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)))}}return out};
-    const G=SD.map(st=>{const raw=spline(st.map(([u,v])=>[x0+u/100*bw,y0+v/100*bh])),pts=[];
-      for(let i=0;i<raw.length;i++){if(i===0){pts.push(raw[0]);continue}const a=raw[i-1],b=raw[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/4));for(let k=1;k<=n;k++)pts.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}
-      /* bentuk tetap dari pola (garis lurus tetap lurus, sudut tetap tajam); hanya digeser halus ke tengah huruf */
-      const off=pts.map(p=>{const q=snap(p);return [q[0]-p[0],q[1]-p[1]]}),K=9,sm=off.map((_,i)=>{let sx=0,sy=0,sw=0;for(let j=Math.max(0,i-K);j<=Math.min(off.length-1,i+K);j++){const w=Math.exp(-Math.pow((j-i)/(K*.55),2));sx+=off[j][0]*w;sy+=off[j][1]*w;sw+=w}return [sx/sw,sy/sw]});
-      const sp=pts.map((p,i)=>[p[0]+sm[i][0],p[1]+sm[i][1]]);
+    /* pola dihaluskan di ruang 0–100, lalu SATU transformasi (skala+geser) dicocokkan ke garis tengah huruf → garis lurus tetap lurus */
+    const US=SD.map(st=>{const c=spline(st),o=[];for(let i=0;i<c.length;i++){if(!i){o.push(c[0]);continue}const a=c[i-1],b=c[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/1.5));for(let k=1;k<=n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}return o});
+    let T=[bw/100,x0,bh/100,y0];const allU=US.flat();
+    for(let it=0;it<8;it++){let su=0,sx=0,suu=0,sux=0,sv=0,sy=0,svv=0,svy=0,n=0;
+      allU.forEach(([u,v])=>{const p=[T[1]+u*T[0],T[3]+v*T[2]],q=snap(p);if(q===p||(q[0]===p[0]&&q[1]===p[1]))return;n++;su+=u;sx+=q[0];suu+=u*u;sux+=u*q[0];sv+=v;sy+=q[1];svv+=v*v;svy+=v*q[1]});
+      if(n<10)break;const dU=n*suu-su*su,dV=n*svv-sv*sv;const a=dU>1e-6?(n*sux-su*sx)/dU:T[0],b=dV>1e-6?(n*svy-sv*sy)/dV:T[2];
+      const a2=Math.max(T[0]*.85,Math.min(T[0]*1.15,a)),b2=Math.max(T[2]*.85,Math.min(T[2]*1.15,b));T=[a2,(sx-a2*su)/n,b2,(sy-b2*sv)/n]}
+    const G=US.map(us=>{const sp=us.map(([u,v])=>[T[1]+u*T[0],T[3]+v*T[2]]);
       const len=[0];for(let i=1;i<sp.length;i++)len.push(len[i-1]+Math.hypot(sp[i][0]-sp[i-1][0],sp[i][1]-sp[i-1][1]));return {p:sp,len,L:len[len.length-1],dot:len[len.length-1]<6,ok:false}});
     cv.insertAdjacentHTML('afterend',`<canvas class="trcg" width="${W*dpr}" height="${W*dpr}" style="width:${W}px;height:${W}px" aria-hidden="true"></canvas>`);
     const gc=cv.nextElementSibling,gx=gc.getContext('2d');gx.scale(dpr,dpr);cv._tr.guide=G;
@@ -17618,7 +17621,7 @@ function folBind(root,list,after){root.querySelectorAll('[data-follow]').forEach
   try{await folDo(f,on);if(on){try{sfx.ok()}catch(_){}toast('team',`Kamu mengikuti ${f.name}.`)}b.outerHTML=folBtn(f,b.classList.contains('sm'));folBind(root,list,after);after&&after()}catch(err){b.disabled=false;toast('lock',fbErr(err))}})}
 const shareIcon='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3 V15 M7 8 L12 3 L17 8 M5 13 V19 C5 20 6 21 7 21 H17 C18 21 19 20 19 19 V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const qrIcon='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" stroke-linecap="round"/></svg>';
-let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=492';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
+let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=493';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
 function qrMatrix(text){const Q=window.QRCodeLib,q=new Q(-1,Q.ECL.M);q.addData(text);q.make();const n=q.getModuleCount(),m=[];for(let r=0;r<n;r++){m.push([]);for(let c=0;c<n;c++)m[r].push(q.isDark(r,c))}return m}
 function qrSvgOf(m){const n=m.length;let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m[r][c])d+=`M${c} ${r}h1.02v1.02h-1.02z`;
   return `<svg viewBox="-2 -2 ${n+4} ${n+4}" class="pcqr" shape-rendering="crispEdges" aria-label="Kode QR profil"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#1C1E3D"/></svg>`}
