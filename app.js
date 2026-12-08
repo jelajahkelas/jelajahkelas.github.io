@@ -11343,7 +11343,7 @@ const busy=(on,msg)=>{const l=$('#loading');if(!l)return;const h=l.querySelector
   const bar=l.querySelector('.ldbar i'),stage=v=>v<30?'Menyambungkan akunmu':v<60?'Mengambil data belajarmu':v<88?'Menyiapkan pelajaranmu':'Hampir selesai';
   const draw=()=>{const v=Math.floor(BUSY.p);h.textContent='Memuat… '+v+'%';bar.style.width=v+'%';p.textContent=stage(v)};
   clearTimeout(BUSY.h);
-  if(on){if(l.hidden){BUSY.p=0}l.hidden=false;draw();clearInterval(BUSY.t);BUSY.t=setInterval(()=>{if(l.hidden){clearInterval(BUSY.t);return}BUSY.p+=Math.max(.15,(96-BUSY.p)*.05);if(BUSY.p>96)BUSY.p=96;draw()},80);return}
+  if(on){if(l.hidden){BUSY.p=Math.max(0,Math.min(90,window.__bootP||0))}l.hidden=false;draw();{const bt=document.getElementById('boot');if(bt){clearInterval(window.__bootT);bt.remove()}}clearInterval(BUSY.t);BUSY.t=setInterval(()=>{if(l.hidden){clearInterval(BUSY.t);return}BUSY.p+=Math.max(.15,(96-BUSY.p)*.05);if(BUSY.p>96)BUSY.p=96;draw()},80);return}
   clearInterval(BUSY.t);BUSY.t=null;if(l.hidden)return;BUSY.p=100;draw();BUSY.h=setTimeout(()=>{l.hidden=true;BUSY.p=0},260)};window.busy=busy;
 const timeout=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(r,ms))]);
 
@@ -15490,4 +15490,9 @@ window.__raporXlsx=raporXlsx;window.__parseNames=parseNames;
 window.renderTPer=renderTPer;window.renderTAdm=renderTAdm;window.__perangkat={printableQs,buildSoal,waMsg,skDesc,jpPlan};
 })();
 
-;try{var __b=document.getElementById('boot');if(__b){__b.classList.add('out');setTimeout(function(){__b.remove()},350)}}catch(e){}
+;try{(function(){var b=document.getElementById('boot');if(!b)return;var l=document.getElementById('loading');
+  /* bila aplikasi masih memuat data akun, layar memuat aplikasi (bentuknya sama) langsung menggantikan tanpa terlihat */
+  if(l&&!l.hidden){b.remove();return}
+  /* tunggu sebentar: bila layar memuat aplikasi mengambil alih, layar ini sudah dihapus olehnya */
+  setTimeout(function(){if(!document.body.contains(b))return;clearInterval(window.__bootT);var h=document.getElementById('bootH'),bar=document.getElementById('bootBar');if(h)h.textContent='Memuat\u2026 100%';if(bar)bar.style.width='100%';
+  setTimeout(function(){b.style.transition='opacity .25s';b.style.opacity='0';setTimeout(function(){b.remove()},260)},180)},700)})()}catch(e){}
