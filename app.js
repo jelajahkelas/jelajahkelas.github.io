@@ -9741,7 +9741,7 @@ function renderPath(){if(isTkCards())return renderTk();document.body.classList.r
   s.units.forEach((u,ui)=>{const base=ui*NODES.length,locked=done<base,sign=ui%2?-1:1;
     h+=`<div class="unit ${locked?'locked':''}" style="--uc:${unitColor(ui)}" id="unit${ui}"><div class="uhead"><div><div class="ue">Unit ${ui+1} · ${esc(s.name)}</div><h2>${esc(u.t)}</h2><p>${esc(u.d)}</p></div><button class="guide" data-guide="${ui}" aria-label="Panduan">${ico('book')}<span class="gl">Panduan</span></button></div><div class="nodes">`;
     const spP=spPending(ui),spD=spDone(ui);
-    {const vid=vidOf(ui);if(vid){const w=!!(P.vw&&P.vw[vid]),vs=locked?'lock':w?'done':'vnew';h+=`<div class="nrow vidrow" data-u="${ui}" data-vid="${vid}">${vs==='vnew'&&done===base?'<span class="starttip">TONTON</span>':''}<button class="node k-video ${vs}" aria-label="Video pembelajaran ${esc(u.t)}"><i data-icon="vidplay"></i></button></div>`}}
+    {const vid=vidOf(ui);if(vid){const w=!!(P.vw&&P.vw[vid]),vs=locked?'lock':w?'done':'';h+=`<div class="nrow vidrow" data-u="${ui}" data-vid="${vid}"><button class="node k-video ${vs}" aria-label="Video pembelajaran ${esc(u.t)}"><i data-icon="play"></i></button></div>`}}
     NODES.forEach((nd,ni)=>{const idx=base+ni;let st=idx<done?'done':idx===done?'cur':'lock';if(ni===2&&spP)st='lock';
       h+=`<div class="nrow" style="--x:${OFFS[ni]*sign}px" data-u="${ui}" data-n="${ni}">${st==='cur'?`<span class="starttip">${done===0?'MULAI':nd.k==='chest'?'BUKA':'LANJUT'}</span>`:''}<button class="node ${st} k-${nd.k}" aria-label="${esc(nodeTitle(s,ui,ni))}">${ico(nd.k==='chest'&&st==='done'?'chestOpen':NODE_ICON[nd.k])}</button></div>`;
       if(ni===1){const ss=spD?'done':spP?'cur':'lock';h+=`<div class="nrow sprow" style="--x:${-OFFS[ni]*sign*.3}px" data-u="${ui}" data-sport="1">${ss==='cur'?'<span class="starttip">OLAHRAGA</span>':''}<button class="node ${ss} k-sport" aria-label="Level olahraga"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="8" r="4.5" fill="currentColor" stroke="none"/><path d="M16 22l8-6 6 4 6 6M24 16l-4 12 8 6-2 10M20 28l-6 10H8"/></svg></button></div>`}});
@@ -13616,7 +13616,7 @@ function adErrDraw(){const host=$('#adErrList');if(!host||!ADX.err)return;const 
     bt.commit().then(()=>{const s=new Set(o.ids);ADX.err=ADX.err.filter(e=>!s.has(e.id));adErrDraw();toast('check','Error ditandai selesai.')}).catch(e=>{b.disabled=false;toast('lock',fbErr(e))})})}
 /* Panel admin bermenu: satu bagian tampil dalam satu waktu */
 let ADMSEC='ringkasan';
-const ADM_I={video:'vidplay',ringkasan:'dash',pengguna:'team',kelas:'teach',laporan:'quiz',error:'target',guru:'report',bayar:'gem',atur:'gear'};
+const ADM_I={video:'play',ringkasan:'dash',pengguna:'team',kelas:'teach',laporan:'quiz',error:'target',guru:'report',bayar:'gem',atur:'gear'};
 const ADM_IC={ringkasan:'<path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/>',pengguna:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.8 3.4-6 6.5-6s5.7 2.2 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.2c2.6.3 4.4 2.3 5 5.3"/>',guru:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',bayar:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/>',atur:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'};
 function adMenu(el){const box=el.querySelector('.onbin');if(!box)return;const cards=[...box.querySelectorAll(':scope > .tcard:not(#adSuaraCard)')];if(cards.length<8)return;const cSuara=box.querySelector(':scope > #adSuaraCard');
   const [cRing,cUser,cGuru,cAtur,cBayar,cKls,cRep,cErr]=cards;const head=box.querySelector(':scope > .thead'),foot=[...box.children].find(x=>x.querySelector&&x.querySelector('#adTeach'));
@@ -15515,7 +15515,7 @@ try{const q=new URLSearchParams(location.search),v=q.get('video');if(v&&/^[a-z0-
 /* ===== Admin: Video pembelajaran — peta video per bagian pelajaran + perekam narasi =====
    Rekaman disimpan di Firestore vrek/{video}/c/{kalimat} (hanya admin). Setelah "Kirim", GitHub Actions
    (video-suara.yml) merapikan suara, menghitung waktu kata, lalu menerbitkannya ke folder vid/{video}/. */
-Object.assign(ICONS,{vidplay:`<svg viewBox="0 0 48 48"><g stroke="#1B1E3D" stroke-width="3" stroke-linejoin="round"><rect x="4" y="10" width="40" height="29" rx="8" fill="#FF6B8A"/><path d="M20 18v13l11-6.5z" fill="#fff"/></g></svg>`});
+Object.assign(ICONS,{play:`<svg viewBox="0 0 48 48"><path d="M16 9.5c0-2.3 2.5-3.7 4.5-2.5l19 12.5c1.8 1.2 1.8 3.8 0 5l-19 12.5c-2 1.2-4.5-.2-4.5-2.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`});
 const ADV={c:null,s:null,st:{},pub:{},meta:null,ld:false};
 function advMeta(){return ADV.meta||[]}
 function advFor(c,s,u){return advMeta().find(m=>m.unit&&m.unit.c===c&&m.unit.s===s&&m.unit.t===u.t)||null}
@@ -15542,7 +15542,7 @@ function advDraw(){const box=$('#adVid');if(!box)return;const CV=COURSE_VIS(),cl
    <div class="vpth" style="--sc:${sb.color||'#1CB0F6'}"><div class="vpthd"><small>${esc(cls.full||cls.name)}</small><b>${esc(sb.name)}</b><span>${sb.units.length} bagian</span></div>`;
   const OF=[0,-46,-70,-46,0,46,70,46];
   sb.units.forEach((u,ui)=>{const m=advFor(cls.id,sb.id,u),st=advState(m);
-    h+=`<div class="vprow" style="--x:${OF[ui%OF.length]}px"><button class="vnode st-${st.k} press" data-avu="${ui}" aria-label="Video ${esc(u.t)}: ${st.l}"><i data-icon="vidplay"></i><span class="vbad">${st.ic}</span></button><div class="vlab"><small>Bagian ${ui+1}</small><b>${esc(u.t)}</b><span class="vchip st-${st.k}">${st.l}</span></div></div>`});
+    h+=`<div class="vprow" style="--x:${OF[ui%OF.length]}px"><button class="vnode st-${st.k} press" data-avu="${ui}" aria-label="Video ${esc(u.t)}: ${st.l}"><i data-icon="play"></i><span class="vbad">${st.ic}</span></button><div class="vlab"><small>Bagian ${ui+1}</small><b>${esc(u.t)}</b><span class="vchip st-${st.k}">${st.l}</span></div></div>`});
   h+='</div>';box.innerHTML=h;hydrate(box);
   box.querySelectorAll('[data-avc]').forEach(b=>b.onclick=()=>{ADV.c=b.dataset.avc;ADV.s=null;advDraw()});
   box.querySelectorAll('[data-avs]').forEach(b=>b.onclick=()=>{ADV.s=b.dataset.avs;advDraw()});
@@ -15551,7 +15551,7 @@ function advPop(cls,sb,ui){const u=sb.units[ui],m=advFor(cls.id,sb.id,u),st=advS
   const body=!m?`<p class="sub">Naskah dan animasi video untuk bagian ini belum dibuat. Minta Claude membuatkannya, lalu rekam narasinya di sini.</p>`
    :`<p class="sub">${m.n} kalimat narasi. ${st.k==='terbit'?'Video sudah memakai suaramu.':st.k==='proses'?'Suaramu sedang dirapikan dan akan terbit otomatis (biasanya kurang dari 30 menit).':n>=m.n?'Semua kalimat sudah direkam. Ketuk <b>Kirim</b> agar diterbitkan.':'Sebelum direkam, video memakai suara bawaan HP.'}</p>
     <div class="advbtns"><button class="primary press" data-ap="rec">🎙 ${n?'Lanjut rekam':st.k==='terbit'?'Rekam ulang':'Rekam narasi'}</button><button class="ghost press" data-ap="play">▶ Tonton video</button>${n>=m.n&&st.k!=='proses'&&!(st.k==='terbit'&&(r.done||0)>=(r.upd||0))?'<button class="primary press advsend" data-ap="send">Kirim untuk diterbitkan</button>':''}</div>`;
-  openModal(`<div class="advpop"><button class="xbtn press" id="avX" aria-label="Tutup">✕</button><div class="advph"><span class="vnode st-${st.k}"><i data-icon="vidplay"></i></span><div><small>${esc(cls.name)} · ${esc(sb.name)} · Bagian ${ui+1}</small><h3>${esc(u.t)}</h3><span class="vchip st-${st.k}">${st.l}</span></div></div>${body}</div>`);
+  openModal(`<div class="advpop"><button class="xbtn press" id="avX" aria-label="Tutup">✕</button><div class="advph"><span class="vnode st-${st.k}"><i data-icon="play"></i></span><div><small>${esc(cls.name)} · ${esc(sb.name)} · Bagian ${ui+1}</small><h3>${esc(u.t)}</h3><span class="vchip st-${st.k}">${st.l}</span></div></div>${body}</div>`);
   $('#avX').onclick=closeModal;
   document.querySelectorAll('#mbox [data-ap]').forEach(b=>b.onclick=async()=>{const k=b.dataset.ap;
     if(k==='play'){closeModal();openVideo(m.id)}
