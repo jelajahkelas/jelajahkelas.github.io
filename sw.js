@@ -1,5 +1,5 @@
 // Selalu ambil versi terbaru dari internet; pakai salinan tersimpan hanya saat offline.
-const CACHE = 'jelajah-kelas-v495';
+const CACHE = 'jelajah-kelas-v496';
 // AI pendeteksi push-up (MediaPipe, versi tetap): disimpan terpisah supaya tidak diunduh ulang setiap pembaruan.
 const MP_CACHE = 'jk-mediapipe-0.10.14';
 self.addEventListener('install', e => self.skipWaiting());
@@ -25,11 +25,19 @@ self.addEventListener('fetch', e => {
   // Hanya halaman aplikasi yang disimpan sebagai './'; halaman lain (materi, privasi) disimpan dengan alamatnya sendiri.
   const isApp = url.pathname === '/' || url.pathname.endsWith('/index.html') && !url.pathname.includes('/belajar/');
   const key = req.mode === 'navigate' ? (isApp ? './' : url.origin + url.pathname) : url.origin + url.pathname;
-  // Halaman aplikasi selalu dicek ulang ke server (lewati cache HTTP 10 menit milik GitHub Pages).
-  e.respondWith((req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req)).then(res => {
+  // Selalu coba ambil versi terbaru dari internet. Kalau sinyal lemah dan belum ada jawaban dalam 3,5 detik,
+  // pakai salinan tersimpan dulu supaya aplikasi tetap cepat terbuka; versi baru tetap disimpan di belakang layar.
+  const net = (req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req)).then(res => {
     if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)).catch(() => {}); }
     return res;
-  }).catch(() => caches.match(key).then(r => r || (isApp || req.mode !== 'navigate' ? caches.match('./') : undefined))));
+  });
+  const saved = () => caches.match(key).then(r => r || (req.mode === 'navigate' && isApp ? caches.match('./') : undefined));
+  e.respondWith(new Promise(resolve => {
+    let done = false; const fin = r => { if (!done && r) { done = true; resolve(r); } };
+    const t = setTimeout(() => saved().then(fin), 3500);
+    net.then(r => { clearTimeout(t); fin(r); }).catch(() => { clearTimeout(t); saved().then(r => { if (!done) { done = true; resolve(r || Response.error()); } }); });
+  }));
+  e.waitUntil(net.catch(() => {}));
 });
 
 // Pemberitahuan tantangan: tombol Terima / Tolak, atau ketuk untuk membuka aplikasi.
