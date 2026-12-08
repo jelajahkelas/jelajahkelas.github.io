@@ -433,6 +433,15 @@ export default {
       if (!SA) SA = JSON.parse(env.SERVICE_ACCOUNT);
       const uid = await verifyUser((request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''));
       const { type, id, cid, tid, plan, amount } = await request.json();
+      // Video pembelajaran: admin menekan "Kirim" → langsung jalankan penerbit suara di GitHub Actions.
+      // Hanya berjalan bila memang ada rekaman yang menunggu (koleksi vrek hanya bisa ditulis admin).
+      if (type === 'video') {
+        if (!env.GH_DISPATCH_TOKEN) return reply(200, { ok: false, info: 'GH_DISPATCH_TOKEN belum diatur' }, origin);
+        const wait = (await listDocs('vrek')).some((d) => d.kirim && (d.done || 0) < d.kirim);
+        if (!wait) return reply(200, { ok: false, info: 'tidak ada rekaman menunggu' }, origin);
+        const r = await fetch('https://api.github.com/repos/jelajahkelas/jelajahkelas.github.io/actions/workflows/video-suara.yml/dispatches', { method: 'POST', headers: { Authorization: 'Bearer ' + env.GH_DISPATCH_TOKEN, Accept: 'application/vnd.github+json', 'User-Agent': 'jelas-notif', 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: 'main' }) });
+        return reply(200, { ok: r.status === 204, status: r.status }, origin);
+      }
       if (type === 'donate') { const r = await createDonation(env, uid, amount, origin); return reply(r.status, r.body, origin); }
       if (type === 'pay') { const r = await createInvoice(env, uid, String(plan || ''), origin); return reply(r.status, r.body, origin); }
       if (type === 'task') {

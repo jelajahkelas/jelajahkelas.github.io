@@ -15517,6 +15517,7 @@ try{const q=new URLSearchParams(location.search),v=q.get('video');if(v&&/^[a-z0-
    (video-suara.yml) merapikan suara, menghitung waktu kata, lalu menerbitkannya ke folder vid/{video}/. */
 Object.assign(ICONS,{play:`<svg viewBox="0 0 48 48"><path d="M16 9.5c0-2.3 2.5-3.7 4.5-2.5l19 12.5c1.8 1.2 1.8 3.8 0 5l-19 12.5c-2 1.2-4.5-.2-4.5-2.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`});
 const ADV={c:null,s:null,st:{},pub:{},meta:null,ld:false};
+async function advPing(){try{if(!FB.cfg||!FB.cfg.pushUrl||!FBX.user)return;const t=await FBX.user.getIdToken();await fetch(FB.cfg.pushUrl,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({type:'video'})})}catch(e){}}
 function advMeta(){return ADV.meta||[]}
 function advFor(c,s,u){return advMeta().find(m=>m.unit&&m.unit.c===c&&m.unit.s===s&&m.unit.t===u.t)||null}
 function advState(m){if(!m)return{k:'kosong',l:'Belum ada naskah',ic:'＋'};const r=ADV.st[m.id]||{},n=Object.keys(r.n||{}).length;
@@ -15549,14 +15550,14 @@ function advDraw(){const box=$('#adVid');if(!box)return;const CV=COURSE_VIS(),cl
   box.querySelectorAll('[data-avu]').forEach(b=>b.onclick=()=>advPop(cls,sb,+b.dataset.avu));box.querySelectorAll('.advc.on').forEach(b=>{try{b.parentElement.scrollLeft=b.offsetLeft-b.parentElement.offsetLeft-12}catch(e){}})}
 function advPop(cls,sb,ui){const u=sb.units[ui],m=advFor(cls.id,sb.id,u),st=advState(m),r=(m&&ADV.st[m.id])||{},n=Object.keys(r.n||{}).length;
   const body=!m?`<p class="sub">Naskah dan animasi video untuk bagian ini belum dibuat. Minta Claude membuatkannya, lalu rekam narasinya di sini.</p>`
-   :`<p class="sub">${m.n} kalimat narasi. ${st.k==='terbit'?'Video sudah memakai suaramu.':st.k==='proses'?'Suaramu sedang dirapikan dan akan terbit otomatis (biasanya 10–30 menit).':n>=m.n?'Semua kalimat sudah direkam. Ketuk <b>Kirim</b> agar diterbitkan.':'Sebelum direkam, video memakai suara bawaan HP.'}</p>
+   :`<p class="sub">${m.n} kalimat narasi. ${st.k==='terbit'?'Video sudah memakai suaramu.':st.k==='proses'?'Suaramu sedang dirapikan dan akan terbit otomatis (biasanya 2–5 menit).':n>=m.n?'Semua kalimat sudah direkam. Ketuk <b>Kirim</b> agar diterbitkan.':'Sebelum direkam, video memakai suara bawaan HP.'}</p>
     <div class="advbtns"><button class="primary press" data-ap="rec">🎙 ${n?'Lanjut rekam':st.k==='terbit'?'Rekam ulang':'Rekam narasi'}</button><button class="ghost press" data-ap="play">▶ Tonton video</button>${n>=m.n&&st.k!=='proses'&&!(st.k==='terbit'&&(r.done||0)>=(r.upd||0))?'<button class="primary press advsend" data-ap="send">Kirim untuk diterbitkan</button>':''}</div>`;
   openModal(`<div class="advpop"><button class="xbtn press" id="avX" aria-label="Tutup">✕</button><div class="advph"><span class="vnode st-${st.k}"><i data-icon="play"></i></span><div><small>${esc(cls.name)} · ${esc(sb.name)} · Bagian ${ui+1}</small><h3>${esc(u.t)}</h3><span class="vchip st-${st.k}">${st.l}</span></div></div>${body}</div>`);
   $('#avX').onclick=closeModal;
   document.querySelectorAll('#mbox [data-ap]').forEach(b=>b.onclick=async()=>{const k=b.dataset.ap;
     if(k==='play'){closeModal();openVideo(m.id)}
     if(k==='rec'){closeModal();advStudio(m)}
-    if(k==='send'){b.disabled=true;try{await FB.db.doc('vrek/'+m.id).set({kirim:Date.now()},{merge:true});ADV.st[m.id]=Object.assign({},r,{kirim:Date.now()});toast('check','Terkirim. Video terbit otomatis dalam 10–30 menit.');closeModal();advDraw()}catch(e){b.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}}})}
+    if(k==='send'){b.disabled=true;try{await FB.db.doc('vrek/'+m.id).set({kirim:Date.now()},{merge:true});ADV.st[m.id]=Object.assign({},r,{kirim:Date.now()});advPing();toast('check','Terkirim. Video segera diproses, biasanya terbit dalam 2–5 menit.');closeModal();advDraw()}catch(e){b.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}}})}
 function advStudio(m){const sc=JVID.script(m.id);if(!sc)return;const items=[];sc.scenes.forEach((s,si)=>s.beats.forEach((t,bi)=>items.push({id:`${m.id}_${si+1}_${bi+1}`,si,t})));
   const r=ADV.st[m.id]||{},have=Object.assign({},r.n||{}),cache={};let cur=null,mr=null,chunks=[],stream=null,t0=0,tick=null,tmo=null;
   const mime=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
@@ -15588,5 +15589,5 @@ function advStudio(m){const sc=JVID.script(m.id);if(!sc)return;const items=[];sc
       catch(e){delete card.dataset.busy;draw();toast('lock','Gagal menyimpan. Periksa koneksi.')}};
     cur=id;t0=Date.now();mr.start();tick=setInterval(draw,200);tmo=setTimeout(stop,30000);draw()};
   ov.querySelectorAll('.vrcard').forEach(c=>{c.querySelector('.ssrec').onclick=()=>start(c.dataset.id);c.querySelector('.ssplay').onclick=()=>play(c.dataset.id)});
-  ov.querySelector('.advbar .advsend').onclick=async e=>{e.target.disabled=true;try{const now=Date.now();await FB.db.doc('vrek/'+m.id).set({kirim:now},{merge:true});ADV.st[m.id]=Object.assign({},ADV.st[m.id]||{},{kirim:now});toast('check','Terkirim. Video terbit otomatis dalam 10–30 menit.');close()}catch(err){e.target.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}};
+  ov.querySelector('.advbar .advsend').onclick=async e=>{e.target.disabled=true;try{const now=Date.now();await FB.db.doc('vrek/'+m.id).set({kirim:now},{merge:true});ADV.st[m.id]=Object.assign({},ADV.st[m.id]||{},{kirim:now});advPing();toast('check','Terkirim. Video segera diproses, biasanya terbit dalam 2–5 menit.');close()}catch(err){e.target.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}};
   draw();const nx=items.find(i=>!have[i.id]);if(nx&&nx!==items[0])setTimeout(()=>ov.querySelector(`[data-id="${nx.id}"]`).scrollIntoView({block:'center'}),50)}
