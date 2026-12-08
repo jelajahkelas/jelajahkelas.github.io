@@ -6105,7 +6105,14 @@ const clsGrp=id=>{const c=COURSE.find(x=>x.id===id);return c&&c.grp||id};
 
 const UNIT_COLORS=['#3D8BFF','#26BF66','#FF8A3D','#9B6BFF','#FF5C9E','#14B8A6'];
 function qKey(t){let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return (h>>>0).toString(36)}
-function unitQs(u,n){const qs=unitQs0(u,n);let sid='';try{sid=SUBJ().id}catch(e){}qs.forEach(q=>{if(q&&!q._u){q._u=u.t;q._s=sid}});return qs}
+/* satu pelajaran tidak boleh memuat soal kembar: buang yang sama, minta soal baru dari pembangkit;
+   bila bank soalnya memang lebih sedikit dari panjang pelajaran, pengulangan ditaruh di belakang dengan urutan pilihan diacak */
+function unitQsUniq(u,n){const key=q=>q?[q.q||'',q.trace||'',q.warna&&q.warna.want?q.warna.want.join(','):'',q.match?JSON.stringify(q.match).slice(0,200):'',String(q.ans)].join('|'):'';
+  const out=[],ks=new Set(),add=arr=>(arr||[]).forEach(q=>{const k=key(q);if(q&&!ks.has(k)&&out.length<n){ks.add(k);out.push(q)}});
+  add(unitQs0(u,n));for(let t=0;t<5&&out.length<n&&(u.mk||u.g);t++)add(unitQs0(u,n));
+  if(out.length&&out.length<n){const base=out.slice();for(let j=0;out.length<n;j++){const q=Object.assign({},base[j%base.length]);if(q.opts&&typeof q.ans!=='number'&&q.opts.includes(q.ans))q.opts=shuffle(q.opts.slice());out.push(q)}}
+  return out}
+function unitQs(u,n){const qs=unitQsUniq(u,n);let sid='';try{sid=SUBJ().id}catch(e){}qs.forEach(q=>{if(q&&!q._u){q._u=u.t;q._s=sid}});return qs}
 function unitQs0(u,n){
   if(u.mk)return u.mk(n);
   if(u.g)return fromGens(u.g,n);
@@ -10060,7 +10067,7 @@ function startNode(ui,ni){const s=SUBJ(),u=s.units[ui],nd=NODES[ni],idx=ui*NODES
   const prev=s.units.slice(0,ui);const review=k=>prev.length?Array.from({length:k},()=>{const pu=pick(prev),q=unitQs(pu,1)[0];if(q)q.rev=pu.t;return q}):unitQs(u,k);
   let qs,mode='kuis';
   /* semua soal di jalur belajar hanya dari unit yang sedang dipelajari */
-  if(nd.k==='lesson')qs=mixTypes(unitQs(u,5),u);
+  if(nd.k==='lesson')qs=mixTypes(uniqQs(unitQs(u,10),5),u);
   else if(nd.k==='test')qs=uniqQs(unitQs(u,16),8);
   else{mode=gameFor(s,ui);qs=uniqQs(unitQs(u,mode==='kuis'?12:18).filter(q=>mode==='kuis'||!q.html),6,mode!=='kuis')}
   beginRun({kind:nd.k,ui,ni,idx,replay,qs,mode,title:nd.k==='test'?`Ujian · ${u.t}`:u.t})}
