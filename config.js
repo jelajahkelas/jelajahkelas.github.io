@@ -17,5 +17,5 @@ window.FB_CONFIG = {
   /* alamat pengirim notifikasi di Cloudflare Workers */
   pushUrl: "https://jelas-notif.faridalpen.workers.dev",
   /* ubah ke true setelah JELAS terbit untuk umum di Google Play: tombol "Unduh di Google Play" muncul di halaman depan */
-  playLive: false
+  playLive: true
 };
