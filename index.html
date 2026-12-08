@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=511">
+<link rel="preload" as="script" href="app.js?v=512">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4244,18 +4244,19 @@ html[data-theme=malam] .ayat{background:#063F2E;color:#A7F3D0}
 #adVid{display:flex;flex-direction:column;gap:12px;background:none;border:0;box-shadow:none;padding:0}
 .advhd{display:flex!important;flex-direction:row!important;gap:12px;align-items:center;flex-wrap:wrap}.advhd .grow{flex:1 1 220px}.advhd h3{margin:0}.advhd .sub{margin:2px 0 0}
 .advsums{display:flex;gap:8px;flex:none}.advsum{display:flex;flex-direction:column;align-items:center;min-width:70px;padding:6px 10px;border-radius:14px;background:var(--cream)}.advsum b{font:700 24px var(--display);line-height:1.1}.advsum small{color:var(--muted);font-weight:700}
-.advleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:700;color:var(--muted)}.advleg span{display:flex;align-items:center;gap:6px}
+.advtop{display:flex;flex-direction:column;gap:12px}.advprog{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 var(--line)}.advpt{font-weight:700;color:var(--muted);font-size:14px;margin-bottom:8px}.advpt b{color:var(--ink);font-family:var(--display);font-size:17px}.advbarx{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.advbarx i{display:block;height:100%;background:#58CC02;border-radius:9px}
+.advleg{align-self:stretch;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 9px;font-size:11.5px;font-weight:800;color:var(--muted);margin-top:-12px}.advleg span{display:flex;align-items:center;gap:5px}.advleg .vdot{width:18px;height:18px;font-size:9px}
 .vdot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff}
 .advchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}.advchips.sm{margin-top:-4px}
 .advc{flex:none;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:800 14px var(--display);cursor:pointer;display:flex;gap:6px;align-items:center}
 .advc em{font-style:normal;background:#FF6B8A;color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
 .advc.on{background:#1CB0F6;border-color:#1CB0F6;color:#fff}.advchips.sm .advc.on{background:var(--sc);border-color:var(--sc)}
-.advpicks{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.advpicks .pick{padding:6px 12px 6px 6px;font-size:15px}.advpicks .clspick{padding:10px 14px}.advpicks .pick .sn{max-width:none;display:inline!important}
+.advpicks{display:flex;gap:10px;align-items:stretch}.advpicks .subjpick{flex:1;min-width:0}.advpicks .subjpick .sn{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis}.advpicks .pick{padding:6px 12px 6px 6px;font-size:15px}.advpicks .clspick{padding:10px 14px}.advpicks .pick .sn{max-width:none;display:inline!important}
 .gpb{position:relative}.advbadge{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;border-radius:999px;background:#FF6B8A;color:#fff;font:800 11px/20px var(--display);font-style:normal;padding:0 5px}
 .vpth{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;padding:0 0 30px;border-radius:22px}
 .vpthd{position:sticky;top:0;z-index:3;align-self:stretch;background:var(--sc);color:#fff;border-radius:18px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;box-shadow:0 4px 0 color-mix(in srgb,var(--sc) 70%,#000)}
 .vpthd small{width:100%;opacity:.9;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase}.vpthd b{font:700 22px var(--display)}.vpthd span{opacity:.9;font-weight:700;font-size:14px}
-.vprow{position:relative;display:grid;grid-template-columns:84px 190px;align-items:center;gap:12px;transform:translateX(var(--x,0px));z-index:1}
+.vprow{position:relative;display:grid;grid-template-columns:84px 180px;align-items:center;gap:12px;transform:translateX(calc(var(--x,0px)*var(--zf,1)));z-index:1}
 .vnode{position:relative;width:78px;height:72px;border-radius:50%;border:2px solid var(--line);box-shadow:0 4px 0 var(--line2);display:grid;place-items:center;background:#E3E6EF;color:#A9AFC6;cursor:pointer;padding:0}.vnode:not(.st-kosong){color:#fff}
 .vnode i{width:40px;height:40px}.vnode:active{transform:translateY(4px);box-shadow:0 0 0 var(--line2)}
 
@@ -4281,7 +4282,7 @@ html[data-theme=malam] .vnode.st-kosong{background:#1f2b47}
 .vrcard .tx{font-weight:700;font-size:17px;line-height:1.35;color:var(--ink)}.vrcard .st{color:var(--muted);font-weight:700;font-size:12px}
 .vrcard .bt{display:flex;flex-direction:column;gap:6px;flex:none}.vrcard .bt button{border:0;border-radius:12px;padding:9px 12px;font:800 14px var(--display);cursor:pointer;min-width:84px}
 .vrcard .ssrec{background:#E53935;color:#fff}.vrcard .ssplay{background:#E6F6FE;color:#0B8FD3}.vrcard .ssplay:disabled{opacity:.4}
-@media (max-width:420px){.vprow{grid-template-columns:72px 160px}.vnode{width:68px;height:62px}.vnode i{width:34px;height:34px}}
+@media (max-width:420px){.vpth{--zf:.5}.vprow{grid-template-columns:72px 170px}.vnode{width:68px;height:62px}.vnode i{width:34px;height:34px}}
 </style>
 <style>html,body{margin:0}
 /* ===== guru mudah ===== */
@@ -4652,8 +4653,8 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="av.js?v=511"></script>
-<script src="app.js?v=511"></script>
+<script src="av.js?v=512"></script>
+<script src="app.js?v=512"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>

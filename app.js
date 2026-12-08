@@ -15536,10 +15536,10 @@ function advDraw(){const box=$('#adVid');if(!box)return;const CV=COURSE_VIS(),cl
   let sb=cls.subjects.find(x=>x.id===ADV.s)||cls.subjects[0];ADV.s=sb.id;
   const cnt=c=>advMeta().filter(m=>m.unit&&m.unit.c===c).length,cntS=(c,s)=>advMeta().filter(m=>m.unit&&m.unit.c===c&&m.unit.s===s).length;
   const all=advMeta(),pub=all.filter(m=>ADV.pub[m.id]).length;
-  let h=`<div class="tcard advhd"><div class="grow"><h3>Video pembelajaran</h3><p class="sub">Setiap bagian pelajaran punya satu video pembuka. Ketuk ikon video untuk menonton atau merekam narasinya.</p></div><div class="advsums"><div class="advsum"><b>${pub}</b><small>terbit</small></div><div class="advsum"><b>${all.length}</b><small>video</small></div></div></div>
-   <div class="advleg">${[['terbit','✓','Sudah terbit'],['proses','⏳','Sedang diproses'],['rekam','🎙','Sedang direkam'],['naskah','🎙','Siap direkam'],['kosong','＋','Belum ada naskah']].map(([k,i,l])=>`<span><i class="vdot st-${k}">${i}</i>${l}</span>`).join('')}</div>
+  const pct=all.length?Math.round(pub/all.length*100):0;
+  let h=`<div class="advtop"><div class="advprog"><div class="advpt"><b>${pub}</b> dari <b>${all.length}</b> video sudah terbit</div><div class="advbarx"><i style="width:${pct}%"></i></div></div></div>
    <div class="advpicks"><button class="pick subjpick" id="avS" aria-haspopup="true"><span class="sg" style="background:${sb.color||'#1CB0F6'}">${sb.glyph||''}</span><span class="sn">${esc(sb.name)}</span><span class="caret">▾</span></button><button class="pick clspick" id="avC" aria-haspopup="true"><span>${esc(cls.name)}</span><span class="caret">▾</span></button></div>
-   <div class="vpth" style="--sc:${sb.color||'#1CB0F6'}"><div class="vpthd"><small>${esc(cls.full||cls.name)}</small><b>${esc(sb.name)}</b><span>${sb.units.length} bagian</span></div>`;
+   <div class="vpth" style="--sc:${sb.color||'#1CB0F6'}"><div class="vpthd"><small>${esc(cls.full||cls.name)}</small><b>${esc(sb.name)}</b><span>${sb.units.length} bagian</span></div><div class="advleg">${[['terbit','✓','Terbit'],['proses','⏳','Diproses'],['rekam','🎙','Direkam'],['naskah','🎙','Siap'],['kosong','＋','Kosong']].map(([k,i,l])=>`<span><i class="vdot st-${k}">${i}</i>${l}</span>`).join('')}</div>`;
   const OF=[0,-46,-70,-46,0,46,70,46];
   sb.units.forEach((u,ui)=>{const m=advFor(cls.id,sb.id,u),st=advState(m);
     h+=`<div class="vprow" style="--x:${OF[ui%OF.length]}px"><button class="vnode st-${st.k} press" data-avu="${ui}" aria-label="Video ${esc(u.t)}: ${st.l}"><i data-icon="play"></i><span class="vbad">${st.ic}</span></button><div class="vlab"><small>Bagian ${ui+1}</small><b>${esc(u.t)}</b><span class="vchip st-${st.k}">${st.l}</span></div></div>`});
