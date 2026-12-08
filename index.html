@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=510">
+<link rel="preload" as="script" href="app.js?v=511">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4250,10 +4250,8 @@ html[data-theme=malam] .ayat{background:#063F2E;color:#A7F3D0}
 .advc{flex:none;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:800 14px var(--display);cursor:pointer;display:flex;gap:6px;align-items:center}
 .advc em{font-style:normal;background:#FF6B8A;color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
 .advc.on{background:#1CB0F6;border-color:#1CB0F6;color:#fff}.advchips.sm .advc.on{background:var(--sc);border-color:var(--sc)}
-.advsels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.advsel{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0}.advsel::after{content:'';position:absolute;right:16px;bottom:20px;width:9px;height:9px;border-right:3px solid var(--muted);border-bottom:3px solid var(--muted);transform:rotate(45deg);pointer-events:none}.advsel span{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.03em;text-transform:uppercase;padding-left:4px}
-.advsel select{appearance:none;-webkit-appearance:none;width:100%;min-width:0;border:2px solid var(--line);border-radius:14px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%23999' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;padding:11px 38px 11px 14px;font:800 15px var(--display);color:var(--ink);box-shadow:0 3px 0 var(--line);cursor:pointer;text-overflow:ellipsis}
-.advsel select:focus{outline:none;border-color:#1CB0F6}
+.advpicks{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.advpicks .pick{padding:6px 12px 6px 6px;font-size:15px}.advpicks .clspick{padding:10px 14px}.advpicks .pick .sn{max-width:none;display:inline!important}
+.gpb{position:relative}.advbadge{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;border-radius:999px;background:#FF6B8A;color:#fff;font:800 11px/20px var(--display);font-style:normal;padding:0 5px}
 .vpth{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;padding:0 0 30px;border-radius:22px}
 .vpthd{position:sticky;top:0;z-index:3;align-self:stretch;background:var(--sc);color:#fff;border-radius:18px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;box-shadow:0 4px 0 color-mix(in srgb,var(--sc) 70%,#000)}
 .vpthd small{width:100%;opacity:.9;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase}.vpthd b{font:700 22px var(--display)}.vpthd span{opacity:.9;font-weight:700;font-size:14px}
@@ -4654,8 +4652,8 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="av.js?v=510"></script>
-<script src="app.js?v=510"></script>
+<script src="av.js?v=511"></script>
+<script src="app.js?v=511"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>

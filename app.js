@@ -8877,7 +8877,7 @@ addEventListener('resize',()=>{railTop();clearTimeout(subjGlyphFit._t);subjGlyph
 function renderTop(){if(!P)return;try{window.ncBadge&&ncBadge()}catch(e){}{const bp=$('#boostPill');if(bp){const m=boostLeft();bp.hidden=!m;const bn=$('#boostN');if(bn)bn.textContent=m?` ${m}m`:''}}const s=SUBJ();applyTheme(P.cls,s.id);const sb=$('#subjBtn');sb.style.setProperty('--uc',s.color);$('#subjName').textContent=s.name;subjGlyphFit();railTop();
   $('#clsName').textContent=CLS().name;const st=shownStreak();$('#streakN').textContent=st;$('#streakBtn').classList.toggle('off',P.lastDay!==dayKey());
   $('#gemN').textContent=P.gems;$('#heartN').textContent=HUNL()?'∞':P.hearts;renderRail()}
-function closePop(){$('#pop').hidden=true;document.querySelectorAll('.nrow.popopen').forEach(r=>{r.classList.remove('popopen');const p=r.querySelector('.npop');if(p)p.remove()})}
+function closePop(){$('#pop').hidden=true;$('#pop').style.zIndex='';document.querySelectorAll('.nrow.popopen').forEach(r=>{r.classList.remove('popopen');const p=r.querySelector('.npop');if(p)p.remove()})}
 function openPop(btn,html){closePop();const pop=$('#pop');pop.innerHTML=html;pop.hidden=false;hydrate(pop);const r=btn.getBoundingClientRect();const w=pop.offsetWidth;
   pop.style.left=Math.max(12,Math.min(window.innerWidth-w-12,r.left+r.width/2-w/2))+'px';pop.style.top=(r.bottom+10)+'px'}
 const relOf=s=>s.rel||(s.id==='pai'?'islam':'');
@@ -15538,14 +15538,19 @@ function advDraw(){const box=$('#adVid');if(!box)return;const CV=COURSE_VIS(),cl
   const all=advMeta(),pub=all.filter(m=>ADV.pub[m.id]).length;
   let h=`<div class="tcard advhd"><div class="grow"><h3>Video pembelajaran</h3><p class="sub">Setiap bagian pelajaran punya satu video pembuka. Ketuk ikon video untuk menonton atau merekam narasinya.</p></div><div class="advsums"><div class="advsum"><b>${pub}</b><small>terbit</small></div><div class="advsum"><b>${all.length}</b><small>video</small></div></div></div>
    <div class="advleg">${[['terbit','✓','Sudah terbit'],['proses','⏳','Sedang diproses'],['rekam','🎙','Sedang direkam'],['naskah','🎙','Siap direkam'],['kosong','＋','Belum ada naskah']].map(([k,i,l])=>`<span><i class="vdot st-${k}">${i}</i>${l}</span>`).join('')}</div>
-   <div class="advsels"><label class="advsel"><span>Kelas</span><select id="avC" aria-label="Pilih kelas">${CV.map(c=>`<option value="${c.id}"${c.id===cls.id?' selected':''}>${esc(c.name)}${cnt(c.id)?` (${cnt(c.id)})`:''}</option>`).join('')}</select></label>
-   <label class="advsel"><span>Mata pelajaran</span><select id="avS" aria-label="Pilih mata pelajaran">${cls.subjects.map(x=>`<option value="${x.id}"${x.id===sb.id?' selected':''}>${esc(x.name)}${cntS(cls.id,x.id)?` (${cntS(cls.id,x.id)})`:''}</option>`).join('')}</select></label></div>
+   <div class="advpicks"><button class="pick subjpick" id="avS" aria-haspopup="true"><span class="sg" style="background:${sb.color||'#1CB0F6'}">${sb.glyph||''}</span><span class="sn">${esc(sb.name)}</span><span class="caret">▾</span></button><button class="pick clspick" id="avC" aria-haspopup="true"><span>${esc(cls.name)}</span><span class="caret">▾</span></button></div>
    <div class="vpth" style="--sc:${sb.color||'#1CB0F6'}"><div class="vpthd"><small>${esc(cls.full||cls.name)}</small><b>${esc(sb.name)}</b><span>${sb.units.length} bagian</span></div>`;
   const OF=[0,-46,-70,-46,0,46,70,46];
   sb.units.forEach((u,ui)=>{const m=advFor(cls.id,sb.id,u),st=advState(m);
     h+=`<div class="vprow" style="--x:${OF[ui%OF.length]}px"><button class="vnode st-${st.k} press" data-avu="${ui}" aria-label="Video ${esc(u.t)}: ${st.l}"><i data-icon="play"></i><span class="vbad">${st.ic}</span></button><div class="vlab"><small>Bagian ${ui+1}</small><b>${esc(u.t)}</b><span class="vchip st-${st.k}">${st.l}</span></div></div>`});
   h+='</div>';box.innerHTML=h;hydrate(box);
-  $('#avC').onchange=e=>{ADV.c=e.target.value;ADV.s=null;advDraw()};$('#avS').onchange=e=>{ADV.s=e.target.value;advDraw()};
+  {const pp=$('#pop');if(pp&&pp.parentElement!==document.body)document.body.appendChild(pp)}
+  $('#avC').onclick=e=>{e.stopPropagation();if(!$('#pop').hidden&&$('#pop').dataset.k==='ac'){closePop();return}
+    openPop($('#avC'),`<h4>Pilih kelas</h4>`+gradeGridHTML(cls.id));$('#pop').dataset.k='ac';$('#pop').style.zIndex='100000';
+    $('#pop').querySelectorAll('.gpb').forEach(b=>{const n=cnt(b.dataset.c);if(n)b.insertAdjacentHTML('beforeend',`<em class="advbadge">${n}</em>`);b.onclick=()=>{ADV.c=b.dataset.c;ADV.s=null;closePop();advDraw()}})};
+  $('#avS').onclick=e=>{e.stopPropagation();if(!$('#pop').hidden&&$('#pop').dataset.k==='as'){closePop();return}
+    openPop($('#avS'),`<h4>Mata pelajaran · ${esc(cls.name)}</h4>`+cls.subjects.map(x=>{const n=cntS(cls.id,x.id);return `<button class="row" data-s="${x.id}" aria-current="${x.id===sb.id}"><span class="sg" style="background:${x.color}">${x.glyph}</span><span class="grow">${esc(x.name)}<small>${x.units.length} unit · ${n?n+' video':'belum ada video'}</small></span></button>`}).join(''));$('#pop').dataset.k='as';$('#pop').style.zIndex='100000';
+    $('#pop').querySelectorAll('.row[data-s]').forEach(b=>b.onclick=()=>{ADV.s=b.dataset.s;closePop();advDraw()})};
   box.querySelectorAll('[data-avu]').forEach(b=>b.onclick=()=>advPop(cls,sb,+b.dataset.avu))}
 function advPop(cls,sb,ui){const u=sb.units[ui],m=advFor(cls.id,sb.id,u),st=advState(m),r=(m&&ADV.st[m.id])||{},n=Object.keys(r.n||{}).length;
   const body=!m?`<p class="sub">Naskah dan animasi video untuk bagian ini belum dibuat. Minta Claude membuatkannya, lalu rekam narasinya di sini.</p>`
