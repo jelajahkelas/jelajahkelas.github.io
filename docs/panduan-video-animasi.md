@@ -1,6 +1,6 @@
 # Panduan video animasi pembelajaran JELAS
 
-Disusun dari dua video contoh yang dikirim pemilik JELAS (8 Des 2026). Yang dipelajari hanya gaya dan cara menjelaskan. Gambar, cerita, dan maskot JELAS dibuat sendiri, tidak menyalin.
+Disusun dari lima video contoh yang dikirim pemilik JELAS (8 Des 2026). Yang dipelajari hanya gaya dan cara menjelaskan. Gambar, cerita, dan maskot JELAS dibuat sendiri, tidak menyalin.
 
 Video ini dipakai di **awal jalur pelajaran**, sebelum anak mengerjakan soal.
 
@@ -33,6 +33,47 @@ Video ini dipakai di **awal jalur pelajaran**, sebelum anak mengerjakan soal.
 - Teks narasi pendek dua baris dengan kata kunci berwarna. Rumus memakai huruf matematika yang rapi.
 - Penutup berupa tantangan: "Sekarang giliranmu: segi delapan?" dengan kolom "Jawabanmu".
 
+## Contoh 3: @baim_physics "Sains: Yakin Sudah Benar?" — Gerhana matahari dan bulan (1 menit 28 detik)
+
+- Dibuka dengan rentetan pertanyaan penasaran ("Kenapa Matahari tiba-tiba gelap?", "Kenapa Bulan berubah merah?"), lalu pembawa acara memperkenalkan diri dan nama serinya.
+- Judul topik besar di atas setiap adegan (CAHAYA DAN BAYANGAN, GERHANA BULAN), dengan subjudul kecil yang menjelaskan.
+- Diagram ilmiah yang rapi: cahaya, kerucut umbra dan penumbra, label benda (MATAHARI, BUMI, BULAN), keterangan "ilustrasi tidak sesuai skala".
+- Perbandingan berdampingan: dua panel gerhana matahari vs gerhana bulan dengan urutan posisi.
+- Pertanyaan lanjutan untuk memperdalam ("Kenapa tidak terjadi setiap bulan?"), dijawab dengan tampak atas dan tampak samping (orbit miring ≈5°).
+- Peringatan keselamatan di tempat yang tepat (jangan melihat Matahari tanpa filter).
+- Penutup slogan yang konsisten: "Terus belajar. Terus berpikir. Terus bertumbuh."
+
+## Contoh 4: @nalar.academy "Kenapa Sich?" — Kenapa harus belajar matematika (2 menit 21 detik)
+
+- Gaya minimalis gelap dengan garis kisi samar. Warna terang hanya untuk hal penting (biru, kuning, hijau, oranye).
+- Dibuka dari keluhan nyata anak ("Buat apa sih belajar rumus ribet begini?"), lalu dijawab dengan contoh dari HP dan kehidupan sehari-hari, diberi nomor:
+  1. kapasitas HP 32/64/128/256 GB = 2⁵…2⁸;
+  2. Google Maps = jarak dari satelit;
+  3. algoritma FYP = grafik minat terhadap waktu tonton.
+- Label nomor berwarna di atas ("1 · HP kamu", "2 · Google Maps", "3 · Algoritma FYP").
+- Rumus muncul kecil dan rapi di bawah gambar, tidak mendominasi.
+- Perumpamaan penutup: "Matematika = gym buat otak", "otot untuk berpikir". Ditutup dengan kalimat kunci besar.
+
+## Contoh 5: @jejakastronomi — Dari Big Bang sampai manusia (3 menit 3 detik)
+
+- Visual 3D sinematik (planet, bintang, ledakan, partikel) dengan kamera yang terus bergerak pelan.
+- Label bab kecil berspasi lebar di atas (AWAL ALAM SEMESTA, BIG BANG, ZAMAN KEGELAPAN, SUPERNOVA, LAHIRNYA BULAN, ERA MANUSIA) sebagai penunjuk alur waktu.
+- Teks narasi kecil dan tipis di bawah: sangat tenang, gambar yang bercerita.
+- Perumpamaan akrab: bintang pertama "kayak lampu besar di kamar gelap"; besi di darahmu berasal dari ledakan bintang.
+- Penutup yang mengaitkan ke diri penonton ("cuma biar kamu bisa santai nonton video ini hari ini").
+
+## Pola bersama dari kelima contoh
+
+- Pembuka berupa **pertanyaan atau keluhan yang dekat dengan anak**, bukan langsung definisi.
+- **Label penunjuk bagian** yang selalu terlihat (judul topik, nomor contoh, nama bab) supaya anak tahu sedang di mana.
+- **Diagram atau gambar yang menjelaskan sendiri.** Teks hanya menemani.
+- **Contoh dari kehidupan anak Indonesia**: HP, Google Maps, TikTok, pasar, tukang sayur, kamar gelap.
+- **Penutup**: ringkasan atau kalimat kunci, slogan seri yang konsisten, dan tantangan.
+- Ada tiga gaya visual yang sama-sama berhasil. Pilih **satu per seri**:
+  1. vektor ceria dan cerah (contoh 1);
+  2. papan tulis atau minimalis gelap (contoh 2, 4);
+  3. ilmiah sinematik (contoh 3, 5).
+
 ## Aturan untuk video JELAS
 
 1. Format tegak 9:16, 60–120 detik, satu konsep per video, cocok dengan unit di jalur pelajaran.
@@ -43,5 +84,6 @@ Video ini dipakai di **awal jalur pelajaran**, sebelum anak mengerjakan soal.
 6. Jelaskan dengan perumpamaan sehari-hari anak Indonesia, lalu ajak menemukan sendiri: pertanyaan → coba → salah → perbaiki → temukan → cek.
 7. Catatan atau rumus yang ditemukan disimpan di pojok dan dipakai ulang.
 8. Narasi bersuara dan musik pelan sepanjang video.
-9. Akhiri dengan ringkasan singkat dan tantangan yang langsung dikerjakan di soal berikutnya di jalur pelajaran.
-10. Pemilik JELAS menilai animasi sebelumnya "jelek banget". Buat satu video percobaan dulu, minta penilaian, baru lanjut ke video berikutnya.
+9. Buka dengan pertanyaan atau keluhan yang dekat dengan anak. Tampilkan label penunjuk bagian (judul topik, nomor contoh) sepanjang video.
+10. Akhiri dengan ringkasan singkat dan tantangan yang langsung dikerjakan di soal berikutnya di jalur pelajaran.
+11. Pemilik JELAS menilai animasi sebelumnya "jelek banget". Buat satu video percobaan dulu, minta penilaian, baru lanjut ke video berikutnya.
