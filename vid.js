@@ -36,7 +36,7 @@ function stars(cx,cy,R,p,t){if(p<=0)return;for(let i=0;i<6;i++){const a=i*TAU/6+
 
 /* ---------- naskah ---------- */
 const VIDS={};
-VIDS.pecahan4={title:'Pecahan',sub:'Matematika · Kelas 4',uli:'hitung',audio:'vid/pecahan4/',scenes:[
+VIDS.pecahan4={title:'Pecahan',sub:'Matematika · Kelas 4',uli:'hitung',audio:'vid/pecahan4/',unit:{c:'k4',s:'mtk',t:'Pecahan'},scenes:[
  {label:'Tebak dulu',beats:[
   {say:'Halo! Coba tebak, ya. Kamu boleh ambil satu potong [martabak].',uli:'lambai',min:2.2},
   {say:'Mau [setengah] martabak, atau [seperdelapan] martabak?',uli:'ide',min:2.4},
@@ -130,7 +130,7 @@ function open(id,opt={}){const V=VIDS[id];if(!V)return false;close();
   const lay=document.createElement('canvas'),bg=document.createElement('canvas'),gr=document.createElement('canvas');
   S={V,id,el,cv,ctx:cv.getContext('2d'),lay,lg:lay.getContext('2d'),bg,gr,si:0,bi:0,lt:-.7,play:false,ended:false,muted:false,spk:null,bnd:-1,cps:14.5,rec:!!opt.rec,onDone:opt.onDone,clock:0,uliPose:V.scenes[0].beats[0].uli,uliT:9,wipe:null};
   mkGrain(gr);
-  if(V.audio&&!V.wt){fetch(V.audio+'waktu.json').then(r=>r.ok?r.json():null).then(j=>{V.wt=j}).catch(()=>{})}
+  if(V.audio&&!V.wt){fetch(V.audio+'waktu.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{V.wt=j}).catch(()=>{})}
   el.querySelector('.vx').onclick=close;
   el.querySelector('.vbar').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;e.stopPropagation();
     if(a==='play')toggle();if(a==='prev')jump(S.si-(S.bi===0&&S.lt<1.2?1:0));if(a==='next')jump(S.si+1);if(a==='mute'){S.muted=!S.muted;e.target.textContent=S.muted?'🔇':'🔊';if(S.aud)S.aud.muted=S.muted;else if(S.muted)stopSpeech();else if(S.play)speakBeat()}};
@@ -153,7 +153,7 @@ function drawBoard(){const x=S.bg.getContext('2d'),k=S.k;x.setTransform(k,0,0,k,
 function stopSpeech(){S.spk=null;try{speechSynthesis.cancel()}catch(e){}if(S.aud){try{S.aud.pause()}catch(e){}S.aud=null}}
 function curBeat(){return S.V.scenes[S.si].beats[S.bi]}
 function beatId(si,bi){return S.id+'_'+(si+1)+'_'+(bi+1)}
-function audFor(si,bi){const V=S.V,id=beatId(si,bi);if(!V.audio||!V.wt||!V.wt[id])return null;S.ac=S.ac||{};if(!S.ac[id]){const a=new Audio(V.audio+id+'.mp3');a.preload='auto';S.ac[id]=a}return S.ac[id]}
+function audFor(si,bi){const V=S.V,id=beatId(si,bi);if(!V.audio||!V.wt||!V.wt[id])return null;S.ac=S.ac||{};if(!S.ac[id]){const a=new Audio(V.audio+id+'.mp3'+(V.wt._v?'?v='+V.wt._v:''));a.preload='auto';S.ac[id]=a}return S.ac[id]}
 function speakBeat(){stopSpeech();const b=curBeat(),t=clean(b.say);S.bnd=-1;S.spoken=false;S.est=t.length/S.cps+.3;S.aud=null;S.wt=null;
   const wt=S.V.wt&&S.V.wt[beatId(S.si,S.bi)];
   if(wt){S.wt=wt;S.est=wt.d}
@@ -221,5 +221,5 @@ function caption(x){if(S.lt<0&&S.bi===0)return;const b=curBeat(),ws=words(b.say)
 function close(){if(!S)return;stopSpeech();if(S.ac)Object.values(S.ac).forEach(a=>{try{a.pause();a.src=''}catch(e){}});removeEventListener('resize',fit);S.el.remove();S=null}
 /* rekam/pratinjau deterministik */
 function seek(sec){if(!S)return;S.play=true;const dt=1/30;for(let t=0;t<sec&&!S.ended;t+=dt)tick(dt);frame()}
-window.JVID={open,close,list:()=>Object.keys(VIDS),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
+window.JVID={open,close,list:()=>Object.keys(VIDS),meta:()=>Object.entries(VIDS).map(([id,V])=>({id,title:V.title,sub:V.sub,unit:V.unit,audio:V.audio,n:beatCount(V)})),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
 })();

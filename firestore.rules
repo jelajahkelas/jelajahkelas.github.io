@@ -384,6 +384,15 @@ service cloud.firestore {
       }
     }
 
+    // Rekaman narasi video pembelajaran (admin). Diproses GitHub Actions lalu diterbitkan ke folder vid/.
+    match /vrek/{vid} {
+      allow read, write: if isAdmin();
+      match /c/{clip} {
+        allow read, delete: if isAdmin();
+        allow create, update: if isAdmin() && request.resource.data.d is string && request.resource.data.d.size() < 1000000;
+      }
+    }
+
     match /classCodes/{code} {
       allow get: if signedIn();
       allow list: if false;

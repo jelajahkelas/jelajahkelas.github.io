@@ -1,0 +1,60 @@
+// Penerbit narasi video pembelajaran JELAS (dijalankan GitHub Actions, lihat workflows/video-suara.yml).
+//   node video-suara.mjs tarik   → unduh rekaman yang sudah "Dikirim" admin dari Firestore vrek/{video}/c/* ke /tmp/vr/{video}/
+//   node video-suara.mjs tandai  → tandai video yang berhasil diterbitkan (vrek/{video}.done)
+// Log hanya berisi id video dan angka; isi rekaman tidak pernah dicetak.
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const MODE = process.argv[2] || 'tarik';
+const OUT = '/tmp/vr';
+const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
+if (!raw) { console.log('FIREBASE_SERVICE_ACCOUNT belum ada.'); process.exit(0); }
+const src = fs.readFileSync('notif/worker.js', 'utf8').replace('export default {', 'const __default = {')
+  + '\nexport { getDoc, patchDoc, accessToken, listDocs };\nexport function setSA(x) { SA = x; }\n';
+fs.writeFileSync('/tmp/jelas-vr-core.mjs', src);
+const C = await import('/tmp/jelas-vr-core.mjs');
+C.setSA(JSON.parse(raw));
+
+function naskah(id) {
+  const sb = { window: {}, Image: class { set src(_) {} }, document: {}, performance: { now: () => 0 }, console };
+  vm.createContext(sb); vm.runInContext(fs.readFileSync('vid.js', 'utf8'), sb);
+  const sc = sb.window.JVID && sb.window.JVID.script(id);
+  if (!sc) return null;
+  const L = []; sc.scenes.forEach((s, si) => s.beats.forEach((t, bi) => L.push([`${id}_${si + 1}_${bi + 1}`, t])));
+  return L;
+}
+const extOf = (mime) => /mp4|m4a|aac/.test(mime) ? 'm4a' : /ogg/.test(mime) ? 'ogg' : /mpeg|mp3/.test(mime) ? 'mp3' : /wav/.test(mime) ? 'wav' : 'webm';
+
+if (MODE === 'tarik') {
+  fs.mkdirSync(OUT, { recursive: true });
+  const docs = await C.listDocs('vrek');
+  const todo = docs.filter((d) => d.kirim && (d.done || 0) < d.kirim && /^[a-z0-9_-]+$/i.test(d.id));
+  console.log('Video menunggu:', todo.length);
+  const jobs = [];
+  for (const d of todo) {
+    const L = naskah(d.id);
+    if (!L) { console.log(d.id, ': naskah tidak ada di vid.js, dilewati'); await C.patchDoc('vrek/' + d.id, { err: 'Naskah belum ada', done: d.kirim }); continue; }
+    const clips = await C.listDocs(`vrek/${d.id}/c`);
+    const have = new Map(clips.map((c) => [c.id, c.d]));
+    const miss = L.filter(([cid]) => !have.get(cid));
+    if (miss.length) { console.log(d.id, ': kurang', miss.length, 'kalimat, dilewati'); await C.patchDoc('vrek/' + d.id, { err: `Kurang ${miss.length} kalimat`, done: d.kirim }); continue; }
+    const dir = `${OUT}/${d.id}`; fs.mkdirSync(dir, { recursive: true });
+    for (const [cid] of L) {
+      const m = /^data:([^;,]+)[^,]*;base64,(.*)$/s.exec(have.get(cid) || '');
+      if (!m) continue;
+      fs.writeFileSync(`${dir}/${cid}.${extOf(m[1])}`, Buffer.from(m[2], 'base64'));
+    }
+    fs.writeFileSync(`${dir}/naskah.txt`, L.map(([a, b]) => a + '\t' + b).join('\n'));
+    jobs.push({ id: d.id, kirim: d.kirim });
+    console.log(d.id, ':', L.length, 'kalimat siap diproses');
+  }
+  fs.writeFileSync(`${OUT}/jobs.json`, JSON.stringify(jobs));
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `ada=${jobs.length ? 1 : 0}\n`);
+} else if (MODE === 'tandai') {
+  const jobs = JSON.parse(fs.readFileSync(`${OUT}/jobs.json`, 'utf8'));
+  for (const j of jobs) {
+    if (!fs.existsSync(`vid/${j.id}/waktu.json`)) { console.log(j.id, ': gagal diproses'); continue; }
+    await C.patchDoc('vrek/' + j.id, { done: j.kirim, err: '', terbit: Date.now() });
+    console.log(j.id, ': diterbitkan');
+  }
+}

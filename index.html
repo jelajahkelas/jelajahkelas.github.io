@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=502">
+<link rel="preload" as="script" href="app.js?v=503">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4239,6 +4239,47 @@ html[data-theme=malam] .ayat{background:#063F2E;color:#A7F3D0}
 .donm .acts{width:100%}
 /* navigasi samping selalu bisa digulir bila layar pendek atau diperbesar */
 @media (min-width:1000px){#sideNav.side{overflow:hidden!important}#sideNav.side>.sbrand{position:static!important;flex:none}#sideNav .snavs{display:flex;flex-direction:column;gap:inherit;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -12px;padding:2px 12px 12px;scrollbar-width:thin}#sideNav>.sfoot{flex:none;margin-top:8px}#sideNav .snavs::-webkit-scrollbar{width:6px}#sideNav .snavs::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}}
+
+/* admin: video pembelajaran */
+#adVid{display:flex;flex-direction:column;gap:12px;background:none;border:0;box-shadow:none;padding:0}
+.advhd{display:flex!important;flex-direction:row!important;gap:12px;align-items:center;flex-wrap:wrap}.advhd .grow{flex:1 1 220px}.advhd h3{margin:0}.advhd .sub{margin:2px 0 0}
+.advsums{display:flex;gap:8px;flex:none}.advsum{display:flex;flex-direction:column;align-items:center;min-width:70px;padding:6px 10px;border-radius:14px;background:var(--cream)}.advsum b{font:700 24px var(--display);line-height:1.1}.advsum small{color:var(--muted);font-weight:700}
+.advleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:700;color:var(--muted)}.advleg span{display:flex;align-items:center;gap:6px}
+.vdot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff}
+.advchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}.advchips.sm{margin-top:-4px}
+.advc{flex:none;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:800 14px var(--display);cursor:pointer;display:flex;gap:6px;align-items:center}
+.advc em{font-style:normal;background:#FF6B8A;color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
+.advc.on{background:#1CB0F6;border-color:#1CB0F6;color:#fff}.advchips.sm .advc.on{background:var(--sc);border-color:var(--sc)}
+.vpth{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;padding:0 0 30px;border-radius:22px}
+.vpthd{position:sticky;top:0;z-index:3;align-self:stretch;background:var(--sc);color:#fff;border-radius:18px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;box-shadow:0 4px 0 color-mix(in srgb,var(--sc) 70%,#000)}
+.vpthd small{width:100%;opacity:.9;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase}.vpthd b{font:700 22px var(--display)}.vpthd span{opacity:.9;font-weight:700;font-size:14px}
+.vprow{position:relative;display:grid;grid-template-columns:84px 190px;align-items:center;gap:12px;transform:translateX(var(--x,0px));z-index:1}
+.vnode{position:relative;width:78px;height:72px;border-radius:50%;border:2px solid var(--line);box-shadow:0 4px 0 var(--line2);display:grid;place-items:center;background:#E3E6EF;cursor:pointer;padding:0}
+.vnode i{width:40px;height:40px}.vnode:active{transform:translateY(4px);box-shadow:0 0 0 var(--line2)}
+.vnode.st-kosong i{filter:grayscale(1) opacity(.5)}
+.vnode.st-naskah{background:#CE82FF}.vnode.st-rekam{background:#1CB0F6}.vnode.st-proses{background:#FF9600}.vnode.st-terbit{background:#58CC02}
+.vbad{position:absolute;right:-6px;top:-6px;width:26px;height:26px;border-radius:50%;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--ink)}
+.vnode.st-terbit .vbad{background:#FFC800;color:#3C3C3C}.vnode.st-kosong .vbad{color:var(--muted)}
+.vlab{display:flex;flex-direction:column;gap:2px;line-height:1.2}.vlab small{color:var(--muted);font-weight:800;font-size:12px}.vlab b{font:700 16px var(--display);color:var(--ink)}
+.vchip{align-self:flex-start;margin-top:3px;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;background:#EEF0F5;color:#7A8199}
+.vchip.st-naskah,.vdot.st-naskah{background:#F4E4FF;color:#9B4FD6}.vchip.st-rekam{background:#DDF4FF;color:#1286C4}.vchip.st-proses{background:#FFF0D9;color:#C26E00}.vchip.st-terbit{background:#E3F8D2;color:#3F8F02}
+.vdot.st-terbit{background:#58CC02;color:#fff}.vdot.st-proses{background:#FF9600}.vdot.st-rekam{background:#1CB0F6}.vdot.st-naskah{background:#CE82FF;color:#fff}.vdot.st-kosong{background:#E3E6EF;color:#7A8199}
+html[data-theme=malam] .vchip{background:#1f2b47;color:#b8c3d9}html[data-theme=malam] .vchip.st-terbit{background:#16351f;color:#7ee08a}html[data-theme=malam] .vchip.st-rekam{background:#12324a;color:#7cc8f5}html[data-theme=malam] .vchip.st-proses{background:#3a2a10;color:#ffbe5c}html[data-theme=malam] .vchip.st-naskah{background:#2c1f45;color:#d3a6ff}
+html[data-theme=malam] .vnode.st-kosong{background:#1f2b47}
+.advpop{position:relative;display:flex;flex-direction:column;gap:10px;padding-top:4px}.advpop .xbtn{position:absolute;right:-4px;top:-4px}
+.advph{display:flex;gap:14px;align-items:center;padding-right:40px}.advph .vnode{cursor:default;flex:none;width:64px;height:60px}.advph .vnode i{width:34px;height:34px}.advph small{color:var(--muted);font-weight:800;font-size:12px}.advph h3{margin:2px 0}
+.advbtns{display:flex;flex-direction:column;gap:8px}.advbtns button{width:100%}
+.advst .ssbody h3{margin:18px 4px 8px}
+.advbar{position:sticky;top:-12px;z-index:3;display:flex;gap:10px;align-items:center;background:var(--bg,#fff);padding:10px 0}
+.advbar .prog{flex:1;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.advbar .prog i{display:block;height:100%;width:0;background:#58CC02;transition:width .2s}
+.advbar .advsend{width:auto;flex:none;padding:10px 14px}
+.vrcard{display:flex;gap:12px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.vrcard.ok{border-color:#58CC02}.vrcard.rec{border-color:#E53935;background:color-mix(in srgb,#E53935 7%,var(--surface))}
+.vrcard .no{flex:none;width:30px;height:30px;border-radius:50%;background:#E3E6EF;color:#4B4B4B;display:grid;place-items:center;font-weight:900;font-size:13px}.vrcard.ok .no{background:#58CC02;color:#fff}
+.vrcard .tx{font-weight:700;font-size:17px;line-height:1.35;color:var(--ink)}.vrcard .st{color:var(--muted);font-weight:700;font-size:12px}
+.vrcard .bt{display:flex;flex-direction:column;gap:6px;flex:none}.vrcard .bt button{border:0;border-radius:12px;padding:9px 12px;font:800 14px var(--display);cursor:pointer;min-width:84px}
+.vrcard .ssrec{background:#E53935;color:#fff}.vrcard .ssplay{background:#E6F6FE;color:#0B8FD3}.vrcard .ssplay:disabled{opacity:.4}
+@media (max-width:420px){.vprow{grid-template-columns:72px 160px}.vnode{width:68px;height:62px}.vnode i{width:34px;height:34px}}
 </style>
 <style>html,body{margin:0}
 /* ===== guru mudah ===== */
@@ -4609,8 +4650,8 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="av.js?v=502"></script>
-<script src="app.js?v=502"></script>
+<script src="av.js?v=503"></script>
+<script src="app.js?v=503"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>

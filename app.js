@@ -13615,13 +13615,14 @@ function adErrDraw(){const host=$('#adErrList');if(!host||!ADX.err)return;const 
     bt.commit().then(()=>{const s=new Set(o.ids);ADX.err=ADX.err.filter(e=>!s.has(e.id));adErrDraw();toast('check','Error ditandai selesai.')}).catch(e=>{b.disabled=false;toast('lock',fbErr(e))})})}
 /* Panel admin bermenu: satu bagian tampil dalam satu waktu */
 let ADMSEC='ringkasan';
-const ADM_I={ringkasan:'dash',pengguna:'team',kelas:'teach',laporan:'quiz',error:'target',guru:'report',bayar:'gem',atur:'gear'};
+const ADM_I={video:'vidplay',ringkasan:'dash',pengguna:'team',kelas:'teach',laporan:'quiz',error:'target',guru:'report',bayar:'gem',atur:'gear'};
 const ADM_IC={ringkasan:'<path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/>',pengguna:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.8 3.4-6 6.5-6s5.7 2.2 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.2c2.6.3 4.4 2.3 5 5.3"/>',guru:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',bayar:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/>',atur:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'};
 function adMenu(el){const box=el.querySelector('.onbin');if(!box)return;const cards=[...box.querySelectorAll(':scope > .tcard:not(#adSuaraCard)')];if(cards.length<8)return;const cSuara=box.querySelector(':scope > #adSuaraCard');
   const [cRing,cUser,cGuru,cAtur,cBayar,cKls,cRep,cErr]=cards;const head=box.querySelector(':scope > .thead'),foot=[...box.children].find(x=>x.querySelector&&x.querySelector('#adTeach'));
   const st=$('#aduStats');{const h0=cRing.querySelector(':scope > h3');if(h0)h0.insertAdjacentHTML('afterend','<h3 class="adsub">Guru</h3>')}if(st){cRing.insertAdjacentHTML('beforeend','<h3 class="adsub" style="margin-top:8px">Semua pengguna</h3>');cRing.appendChild(st)}
   cRing.insertAdjacentHTML('beforeend','<div id="adGrowth"></div><div id="adLearn"></div>');if(ADU.rows)try{adCharts(ADU.rows)}catch(e){}
-  const secs=[['ringkasan','Ringkasan',cRing],['pengguna','Pengguna',cUser],['kelas','Kelas',cKls],['laporan','Laporan soal',cRep],['error','Error aplikasi',cErr],['guru','Guru & Pro',cGuru],['bayar','Pembayaran',cBayar],['atur','Pengaturan',cAtur]];if(cSuara){cSuara.style.cssText='margin-top:16px;box-shadow:none;border:2px solid var(--line)';cAtur.appendChild(cSuara)}
+  const cVid=document.createElement('div');cVid.className='tcard adflat';cVid.id='adVid';box.appendChild(cVid);
+  const secs=[['ringkasan','Ringkasan',cRing],['pengguna','Pengguna',cUser],['kelas','Kelas',cKls],['video','Video',cVid],['laporan','Laporan soal',cRep],['error','Error aplikasi',cErr],['guru','Guru & Pro',cGuru],['bayar','Pembayaran',cBayar],['atur','Pengaturan',cAtur]];if(cSuara){cSuara.style.cssText='margin-top:16px;box-shadow:none;border:2px solid var(--line)';cAtur.appendChild(cSuara)}
   secs.forEach(([k,,c])=>{c.dataset.sec=k;const h=c.querySelector(':scope > h3');if(h)h.classList.add('adh')});
   const lay=document.createElement('div');lay.className='adlay';
   const hr=new Date().getHours(),sap=hr<11?'pagi':hr<15?'siang':hr<18?'sore':'malam',tgl=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),em=(FBX.user&&FBX.user.email)||'';
@@ -13630,7 +13631,7 @@ function adMenu(el){const box=el.querySelector('.onbin');if(!box)return;const ca
   {const af=lay.querySelector('.adfoot'),as=lay.querySelector('.adside');if(af&&as)as.appendChild(af)}/* tombol bawah ikut di menu samping yang diam */
   if(head)head.remove();box.classList.add('adbox');box.appendChild(lay);
   const show=k=>{ADMSEC=k;secs.forEach(([kk,l,c])=>{c.hidden=kk!==k;if(kk===k)lay.querySelector('.adtitle').textContent=l});lay.querySelectorAll('.adnb').forEach(b=>{const on=b.dataset.adsec===k;b.setAttribute('aria-selected',on);if(on&&innerWidth<900)try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});el.scrollTop=0;
-    if(k==='pengguna'){const b=$('#aduLoad');if(b&&!b.hidden)b.click()}if(k==='kelas')adClsLoad();if(k==='laporan'&&ADX.rep)adRepDraw();if(k==='error'&&ADX.err)adErrDraw()};
+    if(k==='pengguna'){const b=$('#aduLoad');if(b&&!b.hidden)b.click()}if(k==='kelas')adClsLoad();if(k==='video')advInit();if(k==='laporan'&&ADX.rep)adRepDraw();if(k==='error'&&ADX.err)adErrDraw()};
   lay.querySelectorAll('.adnb[data-adsec]').forEach(b=>b.onclick=()=>show(b.dataset.adsec));lay.querySelectorAll('[data-adguru]').forEach(b=>b.onclick=()=>{const t=$('#adTeach');if(t)t.click()});hydrate(lay);try{applyUITheme()}catch(e){}lay.querySelectorAll('.adpbtn').forEach(b=>b.onclick=adProfile);
   /* bagian berisi kartu sendiri tampil tanpa kartu luar */
   [cRing,cUser,cGuru,cKls,cRep,cErr].forEach(c=>c.classList.add('adflat'));
@@ -15498,5 +15499,85 @@ window.renderTPer=renderTPer;window.renderTAdm=renderTAdm;window.__perangkat={pr
   setTimeout(function(){b.style.transition='opacity .25s';b.style.opacity='0';setTimeout(function(){b.remove()},260)},180)},700)})()}catch(e){}
 
 /* video animasi pembelajaran (uji coba): buka dengan ?video=<id> */
-function openVideo(id,onDone){const go=()=>window.JVID&&JVID.open(id,{onDone});if(window.JVID)return go();const s=document.createElement('script');s.src='vid.js?v=3';s.onload=go;document.head.appendChild(s)}
+let VIDP=null;function vidLoad(){if(window.JVID)return Promise.resolve();return VIDP||(VIDP=new Promise(r=>{const s=document.createElement('script');s.src='vid.js?v=4';s.onload=()=>r();s.onerror=()=>{VIDP=null;r()};document.head.appendChild(s)}))}
+function openVideo(id,onDone){vidLoad().then(()=>window.JVID&&JVID.open(id,{onDone}))}
 try{const q=new URLSearchParams(location.search),v=q.get('video');if(v&&/^[a-z0-9_-]+$/i.test(v))setTimeout(()=>openVideo(v),900)}catch(e){}
+
+/* ===== Admin: Video pembelajaran — peta video per bagian pelajaran + perekam narasi =====
+   Rekaman disimpan di Firestore vrek/{video}/c/{kalimat} (hanya admin). Setelah "Kirim", GitHub Actions
+   (video-suara.yml) merapikan suara, menghitung waktu kata, lalu menerbitkannya ke folder vid/{video}/. */
+Object.assign(ICONS,{vidplay:`<svg viewBox="0 0 48 48"><g stroke="#1B1E3D" stroke-width="3" stroke-linejoin="round"><rect x="4" y="10" width="40" height="29" rx="8" fill="#FF6B8A"/><path d="M20 18v13l11-6.5z" fill="#fff"/></g></svg>`});
+const ADV={c:null,s:null,st:{},pub:{},meta:null,ld:false};
+function advMeta(){return ADV.meta||[]}
+function advFor(c,s,u){return advMeta().find(m=>m.unit&&m.unit.c===c&&m.unit.s===s&&m.unit.t===u.t)||null}
+function advState(m){if(!m)return{k:'kosong',l:'Belum ada naskah',ic:'＋'};const r=ADV.st[m.id]||{},n=Object.keys(r.n||{}).length;
+  if(r.kirim&&(r.done||0)<r.kirim)return{k:'proses',l:'Sedang diproses',ic:'⏳'};
+  if(r.err&&(r.terbit||0)<(r.kirim||0))return{k:'rekam',l:'Gagal: '+r.err,ic:'!'};
+  if(ADV.pub[m.id])return{k:'terbit',l:'Sudah terbit',ic:'✓'};
+  if(n)return{k:'rekam',l:`Direkam ${n}/${m.n}`,ic:'🎙'};
+  return{k:'naskah',l:'Siap direkam',ic:'🎙'}}
+async function advInit(){const box=$('#adVid');if(!box)return;if(!ADV.ld){box.innerHTML='<p class="note">Memuat…</p>';await vidLoad();ADV.meta=window.JVID&&JVID.meta?JVID.meta():[];ADV.ld=true}
+  if(!ADV.c){const f=advMeta()[0];ADV.c=f?f.unit.c:'sd1';ADV.s=f?f.unit.s:null}
+  advDraw();advRefresh()}
+async function advRefresh(){const ms=advMeta();await Promise.all(ms.map(async m=>{
+    try{const r=await fetch(m.audio+'waktu.json',{cache:'no-cache'});ADV.pub[m.id]=r.ok?1:0}catch(e){}
+    try{const d=await FB.db.doc('vrek/'+m.id).get();ADV.st[m.id]=d.exists?d.data()||{}:{}}catch(e){}}));advDraw()}
+function advDraw(){const box=$('#adVid');if(!box)return;const CV=COURSE_VIS(),cls=CV.find(c=>c.id===ADV.c)||CV[0];ADV.c=cls.id;
+  let sb=cls.subjects.find(x=>x.id===ADV.s)||cls.subjects[0];ADV.s=sb.id;
+  const cnt=c=>advMeta().filter(m=>m.unit&&m.unit.c===c).length,cntS=(c,s)=>advMeta().filter(m=>m.unit&&m.unit.c===c&&m.unit.s===s).length;
+  const all=advMeta(),pub=all.filter(m=>ADV.pub[m.id]).length;
+  let h=`<div class="tcard advhd"><div class="grow"><h3>Video pembelajaran</h3><p class="sub">Setiap bagian pelajaran punya satu video pembuka. Ketuk ikon video untuk menonton atau merekam narasinya.</p></div><div class="advsums"><div class="advsum"><b>${pub}</b><small>terbit</small></div><div class="advsum"><b>${all.length}</b><small>video</small></div></div></div>
+   <div class="advleg">${[['terbit','✓','Sudah terbit'],['proses','⏳','Sedang diproses'],['rekam','🎙','Sedang direkam'],['naskah','🎙','Siap direkam'],['kosong','＋','Belum ada naskah']].map(([k,i,l])=>`<span><i class="vdot st-${k}">${i}</i>${l}</span>`).join('')}</div>
+   <div class="advchips" role="tablist">${CV.map(c=>`<button class="advc${c.id===cls.id?' on':''}" data-avc="${c.id}">${esc(c.name)}${cnt(c.id)?`<em>${cnt(c.id)}</em>`:''}</button>`).join('')}</div>
+   <div class="advchips sm">${cls.subjects.map(x=>`<button class="advc${x.id===sb.id?' on':''}" data-avs="${x.id}" style="--sc:${x.color||'#1CB0F6'}">${esc(x.name)}${cntS(cls.id,x.id)?`<em>${cntS(cls.id,x.id)}</em>`:''}</button>`).join('')}</div>
+   <div class="vpth" style="--sc:${sb.color||'#1CB0F6'}"><div class="vpthd"><small>${esc(cls.full||cls.name)}</small><b>${esc(sb.name)}</b><span>${sb.units.length} bagian</span></div>`;
+  const OF=[0,-46,-70,-46,0,46,70,46];
+  sb.units.forEach((u,ui)=>{const m=advFor(cls.id,sb.id,u),st=advState(m);
+    h+=`<div class="vprow" style="--x:${OF[ui%OF.length]}px"><button class="vnode st-${st.k} press" data-avu="${ui}" aria-label="Video ${esc(u.t)}: ${st.l}"><i data-icon="vidplay"></i><span class="vbad">${st.ic}</span></button><div class="vlab"><small>Bagian ${ui+1}</small><b>${esc(u.t)}</b><span class="vchip st-${st.k}">${st.l}</span></div></div>`});
+  h+='</div>';box.innerHTML=h;hydrate(box);
+  box.querySelectorAll('[data-avc]').forEach(b=>b.onclick=()=>{ADV.c=b.dataset.avc;ADV.s=null;advDraw()});
+  box.querySelectorAll('[data-avs]').forEach(b=>b.onclick=()=>{ADV.s=b.dataset.avs;advDraw()});
+  box.querySelectorAll('[data-avu]').forEach(b=>b.onclick=()=>advPop(cls,sb,+b.dataset.avu));box.querySelectorAll('.advc.on').forEach(b=>{try{b.parentElement.scrollLeft=b.offsetLeft-b.parentElement.offsetLeft-12}catch(e){}})}
+function advPop(cls,sb,ui){const u=sb.units[ui],m=advFor(cls.id,sb.id,u),st=advState(m),r=(m&&ADV.st[m.id])||{},n=Object.keys(r.n||{}).length;
+  const body=!m?`<p class="sub">Naskah dan animasi video untuk bagian ini belum dibuat. Minta Claude membuatkannya, lalu rekam narasinya di sini.</p>`
+   :`<p class="sub">${m.n} kalimat narasi. ${st.k==='terbit'?'Video sudah memakai suaramu.':st.k==='proses'?'Suaramu sedang dirapikan dan akan terbit otomatis (biasanya kurang dari 30 menit).':n>=m.n?'Semua kalimat sudah direkam. Ketuk <b>Kirim</b> agar diterbitkan.':'Sebelum direkam, video memakai suara bawaan HP.'}</p>
+    <div class="advbtns"><button class="primary press" data-ap="rec">🎙 ${n?'Lanjut rekam':st.k==='terbit'?'Rekam ulang':'Rekam narasi'}</button><button class="ghost press" data-ap="play">▶ Tonton video</button>${n>=m.n&&st.k!=='proses'&&!(st.k==='terbit'&&(r.done||0)>=(r.upd||0))?'<button class="primary press advsend" data-ap="send">Kirim untuk diterbitkan</button>':''}</div>`;
+  openModal(`<div class="advpop"><button class="xbtn press" id="avX" aria-label="Tutup">✕</button><div class="advph"><span class="vnode st-${st.k}"><i data-icon="vidplay"></i></span><div><small>${esc(cls.name)} · ${esc(sb.name)} · Bagian ${ui+1}</small><h3>${esc(u.t)}</h3><span class="vchip st-${st.k}">${st.l}</span></div></div>${body}</div>`);
+  $('#avX').onclick=closeModal;
+  document.querySelectorAll('#mbox [data-ap]').forEach(b=>b.onclick=async()=>{const k=b.dataset.ap;
+    if(k==='play'){closeModal();openVideo(m.id)}
+    if(k==='rec'){closeModal();advStudio(m)}
+    if(k==='send'){b.disabled=true;try{await FB.db.doc('vrek/'+m.id).set({kirim:Date.now()},{merge:true});ADV.st[m.id]=Object.assign({},r,{kirim:Date.now()});toast('check','Terkirim. Video terbit otomatis dalam ±30 menit.');closeModal();advDraw()}catch(e){b.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}}})}
+function advStudio(m){const sc=JVID.script(m.id);if(!sc)return;const items=[];sc.scenes.forEach((s,si)=>s.beats.forEach((t,bi)=>items.push({id:`${m.id}_${si+1}_${bi+1}`,si,t})));
+  const r=ADV.st[m.id]||{},have=Object.assign({},r.n||{}),cache={};let cur=null,mr=null,chunks=[],stream=null,t0=0,tick=null,tmo=null;
+  const mime=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+  const ov=document.createElement('div');ov.className='sstudio advst';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Rekam narasi video');
+  let last=-1,no=0;ov.innerHTML=`<div class="sshead"><div class="grow"><h2>Narasi video · ${esc(m.title)}</h2><p>${esc(m.sub)}. Bacakan tiap kalimat dengan nada bercerita. Rekaman langsung tersimpan.</p></div><button class="xbtn press" aria-label="Tutup">✕</button></div>
+   <div class="ssbody"><div class="advbar"><div class="prog"><i></i></div><b class="advn"></b><button class="primary press advsend" disabled>Kirim</button></div>${items.map(it=>{let x='';if(it.si!==last){last=it.si;x=`<h3>${it.si+1}. ${esc(sc.scenes[it.si].label)}</h3>`}
+    return x+`<div class="vrcard" data-id="${it.id}"><span class="no">${++no}</span><div class="grow"><div class="tx">${esc(it.t)}</div><small class="st"></small></div><div class="bt"><button class="ssrec press">● Rekam</button><button class="ssplay press">▶</button></div></div>`}).join('')}</div>`;
+  document.body.appendChild(ov);
+  const close=()=>{try{if(mr&&mr.state==='recording')mr.stop()}catch(e){}try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}clearInterval(tick);ov.remove();advDraw()};
+  ov.querySelector('.xbtn').onclick=close;
+  const draw=()=>{ov.querySelectorAll('.vrcard').forEach(c=>{const id=c.dataset.id,on=cur===id,h=!!have[id];c.classList.toggle('ok',h&&!on);c.classList.toggle('rec',on);
+     c.querySelector('.ssrec').textContent=on?'■ Stop':h?'↺ Ulang':'● Rekam';c.querySelector('.ssplay').disabled=!h||on;
+     const st=c.querySelector('.st');if(on)st.textContent='Merekam… '+((Date.now()-t0)/1000).toFixed(1)+' dtk';else if(st.dataset.busy)st.textContent=st.dataset.busy;else st.textContent=h?'Tersimpan':''});
+    const k=items.filter(i=>have[i.id]).length;ov.querySelector('.advbar .prog i').style.width=Math.round(k/items.length*100)+'%';ov.querySelector('.advn').textContent=k+'/'+items.length;
+    const sb=ov.querySelector('.advbar .advsend');sb.disabled=k<items.length||!!cur;sb.textContent=k<items.length?`Kirim (${items.length-k} lagi)`:'Kirim untuk diterbitkan'};
+  const play=async id=>{try{let d=cache[id];if(!d){const x=await FB.db.doc(`vrek/${m.id}/c/${id}`).get();d=x.exists?x.data().d:null;cache[id]=d}if(d){AUD.pause();AUD.src=d;AUD.play()}}catch(e){toast('lock','Gagal memutar.')}};
+  const stop=()=>{clearTimeout(tmo);if(mr&&mr.state==='recording')mr.stop()};
+  const start=async id=>{if(cur){stop();return}
+    try{stream=stream||await navigator.mediaDevices.getUserMedia({audio:{noiseSuppression:true,echoCancellation:false,autoGainControl:true}})}catch(e){toast('lock','Izinkan mikrofon untuk merekam.');return}
+    chunks=[];try{mr=new MediaRecorder(stream,Object.assign({audioBitsPerSecond:48000},mime?{mimeType:mime}:{}))}catch(e){mr=new MediaRecorder(stream)}
+    mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+    mr.onstop=async()=>{clearInterval(tick);const rid=cur;cur=null;const blob=new Blob(chunks,{type:mr.mimeType||mime||'audio/webm'});const card=ov.querySelector(`[data-id="${rid}"] .st`);
+      if(blob.size<1500||Date.now()-t0<700){draw();toast('lock','Rekaman terlalu pendek. Coba lagi.');return}
+      const d=await blobToData(blob);if(d.length>900000){draw();toast('lock','Rekaman terlalu panjang.');return}
+      card.dataset.busy='Menyimpan…';draw();
+      try{const now=Date.now();await FB.db.doc(`vrek/${m.id}/c/${rid}`).set({d,upd:now});await FB.db.doc('vrek/'+m.id).set({n:{[rid]:now},upd:now,tot:items.length},{merge:true});
+        have[rid]=now;cache[rid]=d;ADV.st[m.id]=Object.assign({},ADV.st[m.id]||{},{n:Object.assign({},have),upd:now});delete card.dataset.busy;draw();
+        const nx=items.find(i=>!have[i.id]);if(nx)ov.querySelector(`[data-id="${nx.id}"]`).scrollIntoView({behavior:'smooth',block:'center'})}
+      catch(e){delete card.dataset.busy;draw();toast('lock','Gagal menyimpan. Periksa koneksi.')}};
+    cur=id;t0=Date.now();mr.start();tick=setInterval(draw,200);tmo=setTimeout(stop,30000);draw()};
+  ov.querySelectorAll('.vrcard').forEach(c=>{c.querySelector('.ssrec').onclick=()=>start(c.dataset.id);c.querySelector('.ssplay').onclick=()=>play(c.dataset.id)});
+  ov.querySelector('.advbar .advsend').onclick=async e=>{e.target.disabled=true;try{const now=Date.now();await FB.db.doc('vrek/'+m.id).set({kirim:now},{merge:true});ADV.st[m.id]=Object.assign({},ADV.st[m.id]||{},{kirim:now});toast('check','Terkirim. Video terbit otomatis dalam ±30 menit.');close()}catch(err){e.target.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}};
+  draw();const nx=items.find(i=>!have[i.id]);if(nx&&nx!==items[0])setTimeout(()=>ov.querySelector(`[data-id="${nx.id}"]`).scrollIntoView({block:'center'}),50)}
