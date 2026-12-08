@@ -15496,3 +15496,7 @@ window.renderTPer=renderTPer;window.renderTAdm=renderTAdm;window.__perangkat={pr
   /* tunggu sebentar: bila layar memuat aplikasi mengambil alih, layar ini sudah dihapus olehnya */
   setTimeout(function(){if(!document.body.contains(b))return;clearInterval(window.__bootT);var h=document.getElementById('bootH'),bar=document.getElementById('bootBar');if(h)h.textContent='Memuat\u2026 100%';if(bar)bar.style.width='100%';
   setTimeout(function(){b.style.transition='opacity .25s';b.style.opacity='0';setTimeout(function(){b.remove()},260)},180)},700)})()}catch(e){}
+
+/* video animasi pembelajaran (uji coba): buka dengan ?video=<id> */
+function openVideo(id,onDone){const go=()=>window.JVID&&JVID.open(id,{onDone});if(window.JVID)return go();const s=document.createElement('script');s.src='vid.js?v=1';s.onload=go;document.head.appendChild(s)}
+try{const q=new URLSearchParams(location.search),v=q.get('video');if(v&&/^[a-z0-9_-]+$/i.test(v))setTimeout(()=>openVideo(v),900)}catch(e){}
