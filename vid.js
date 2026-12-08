@@ -210,5 +210,5 @@ function caption(x){if(S.lt<0&&S.bi===0)return;const b=curBeat(),ws=words(b.say)
 function close(){if(!S)return;stopSpeech();removeEventListener('resize',fit);S.el.remove();S=null}
 /* rekam/pratinjau deterministik */
 function seek(sec){if(!S)return;S.play=true;const dt=1/30;for(let t=0;t<sec&&!S.ended;t+=dt)tick(dt);frame()}
-window.JVID={open,close,list:()=>Object.keys(VIDS),_tick:dt=>{tick(dt);frame()},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
+window.JVID={open,close,list:()=>Object.keys(VIDS),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
 })();
