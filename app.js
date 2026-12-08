@@ -8879,7 +8879,8 @@ function renderTop(){if(!P)return;try{window.ncBadge&&ncBadge()}catch(e){}{const
   $('#gemN').textContent=P.gems;$('#heartN').textContent=HUNL()?'∞':P.hearts;renderRail()}
 function closePop(){$('#pop').hidden=true;$('#pop').style.zIndex='';document.querySelectorAll('.nrow.popopen').forEach(r=>{r.classList.remove('popopen');const p=r.querySelector('.npop');if(p)p.remove()})}
 function openPop(btn,html){closePop();const pop=$('#pop');pop.innerHTML=html;pop.hidden=false;hydrate(pop);const r=btn.getBoundingClientRect();const w=pop.offsetWidth;
-  pop.style.left=Math.max(12,Math.min(window.innerWidth-w-12,r.left+r.width/2-w/2))+'px';pop.style.top=(r.bottom+10)+'px'}
+  pop.style.left=Math.max(12,Math.min(window.innerWidth-w-12,r.left+r.width/2-w/2))+'px';pop.style.top=(r.bottom+10)+'px';
+  {let nb=0;document.querySelectorAll('.tabbar,.adnav,#tabs,nav').forEach(n=>{const q=n.getBoundingClientRect();if(q.height&&q.top>window.innerHeight*.6&&getComputedStyle(n).position==='fixed')nb=Math.max(nb,window.innerHeight-q.top)});pop.style.maxHeight=Math.max(200,window.innerHeight-r.bottom-10-12-nb)+'px';pop.scrollTop=0}}
 const relOf=s=>s.rel||(s.id==='pai'?'islam':'');
 const AGAMA=[['islam','Islam','☪'],['kristen','Kristen','✝'],['katolik','Katolik','✝'],['hindu','Hindu','ॐ'],['buddha','Buddha','☸'],['khonghucu','Khonghucu','☯']];
 function subjVisible(c){const rels=c.subjects.filter(relOf),mine=(P&&P.agama)||'';if(!mine||!rels.some(s=>relOf(s)===mine))return c.subjects;return c.subjects.filter(s=>!relOf(s)||relOf(s)===mine)}
