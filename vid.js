@@ -36,16 +36,16 @@ function stars(cx,cy,R,p,t){if(p<=0)return;for(let i=0;i<6;i++){const a=i*TAU/6+
 
 /* ---------- naskah ---------- */
 const VIDS={};
-VIDS.pecahan4={title:'Pecahan',sub:'Matematika · Kelas 4',uli:'hitung',scenes:[
+VIDS.pecahan4={title:'Pecahan',sub:'Matematika · Kelas 4',uli:'hitung',audio:'vid/pecahan4/',scenes:[
  {label:'Tebak dulu',beats:[
   {say:'Halo! Coba tebak, ya. Kamu boleh ambil satu potong [martabak].',uli:'lambai',min:2.2},
   {say:'Mau [setengah] martabak, atau [seperdelapan] martabak?',uli:'ide',min:2.4},
   {say:'Banyak yang pilih seperdelapan, karena [delapan] lebih besar dari [dua]. Benarkah begitu?',uli:'baca',min:3}],
   draw(k,t){const sh=ease(k(1,0,.7));
    if(sh<1){g.globalAlpha=1-sh;martabak(540,760,240,k(0,.1,1.2),2);txt('?',540,820,170,C.y,k(0,1.3,.3));g.globalAlpha=1}
-   frac(1,2,290,720,190,C.y,k(1,.4,1));txt('atau',540,760,70,C.w,k(1,1,.4));frac(1,8,790,720,190,C.y,k(1,1.3,1));
-   ell(790,815,95,110,k(2,.2,.8),C.p,8);ell(290,815,95,110,k(2,1.6,.8),C.b,8);
-   txt('8 lebih besar dari 2...',540,1160,62,C.w,k(2,.8,1.2));const q=k(2,2.4,.4);if(q>0){g.save();g.translate(540,1330);g.scale(pop(q)*(1+.06*Math.sin(t*6)),pop(q)*(1+.06*Math.sin(t*6)));txt('jadi 1/8 lebih besar?',0,0,58,C.p);g.restore()}}},
+   frac(1,2,290,720,190,C.y,k(1,'@1',.9));txt('atau',540,760,70,C.w,k(1,'@3',.4));frac(1,8,790,720,190,C.y,k(1,'@4',.9));
+   ell(790,815,95,110,k(2,'@5',.7),C.p,8);ell(290,815,95,110,k(2,'@9',.7),C.b,8);
+   txt('8 lebih besar dari 2...',540,1160,62,C.w,k(2,'@6',1.2));const q=k(2,'@10',.4);if(q>0){g.save();g.translate(540,1330);g.scale(pop(q)*(1+.06*Math.sin(t*6)),pop(q)*(1+.06*Math.sin(t*6)));txt('jadi 1/8 lebih besar?',0,0,58,C.p);g.restore()}}},
  {label:'Ayo buktikan',beats:[
   {say:'Kita buktikan! Ini dua martabak yang [sama besar].',uli:'tulis',min:2.6},
   {say:'Martabak kiri dibagi [dua] sama besar. Kita ambil [satu] potong.',uli:'hitung',min:3},
@@ -54,10 +54,10 @@ VIDS.pecahan4={title:'Pecahan',sub:'Matematika · Kelas 4',uli:'hitung',scenes:[
   {say:'Wah! [Setengah] jauh lebih besar. Makin banyak dibagi, potongannya makin [kecil].',uli:'sorak',min:2.6}],
   draw(k,t){const L=[290,700],R=[790,700],r=190,mv=easeIO(k(3,.2,1.3)),dy=470*mv;
    martabak(L[0],L[1],r,k(0,0,1),2);martabak(R[0],R[1],r,k(0,.6,1),5);
-   cuts(L[0],L[1],r,2,k(1,0,.8));frac(1,2,L[0],330,100,C.y,k(1,.8,.9));
-   cuts(R[0],R[1],r,8,k(2,0,1.4));frac(1,8,R[0],330,100,C.y,k(2,1.4,.9));
+   cuts(L[0],L[1],r,2,k(1,'@2',.7));frac(1,2,L[0],330,100,C.y,k(1,'@7',.8));
+   cuts(R[0],R[1],r,8,k(2,'@2',1.2));frac(1,8,R[0],330,100,C.y,k(2,'@8',.8));
    if(mv>0){g.globalAlpha=.5;stroke(C.w,5);g.setLineDash([14,14]);sector(L[0],L[1],r,Math.PI/2,Math.PI*1.5);g.stroke();sector(R[0],R[1],r,-Math.PI/2,-Math.PI/4);g.stroke();g.setLineDash([]);g.globalAlpha=1}
-   piece(L[0],L[1]+dy,r,Math.PI/2,Math.PI*1.5,k(1,1.4,1));piece(R[0],R[1]+dy,r,-Math.PI/2,-Math.PI/4,k(2,2.2,.7));
+   piece(L[0],L[1]+dy,r,Math.PI/2,Math.PI*1.5,k(1,'@7',1));piece(R[0],R[1]+dy,r,-Math.PI/2,-Math.PI/4,k(2,'@8',.7));
    const gt=k(3,1.5,.5);if(gt>0){g.save();g.translate(560,1180);g.scale(pop(gt),pop(gt));txt('>',0,50,170,C.y);g.restore()}
    stars(L[0]-95,L[1]+dy,150,k(4,.3,.6),t)}},
  {label:'Nama-nama angkanya',beats:[
@@ -65,10 +65,10 @@ VIDS.pecahan4={title:'Pecahan',sub:'Matematika · Kelas 4',uli:'hitung',scenes:[
   {say:'Angka atas namanya [pembilang]. Artinya, berapa bagian yang kita ambil.',uli:'baca',min:3},
   {say:'Catat, ya! Kalau pembilangnya sama, [penyebut makin besar], potongannya [makin kecil].',uli:'tulis',min:3.2}],
   draw(k,t,S){const fx=420;frac(1,8,fx,800,250,C.w,k(0,0,.8));
-   ell(fx,930,95,120,k(0,.6,.6),C.b,8);arrow(640,1110,fx+115,960,k(0,1,.6),C.b,7,-.2);txt('penyebut',800,1140,64,C.b,k(0,1.4,.6));
-   txt('dibagi 8 bagian',800,1215,44,C.w,k(0,2,.8));
-   ell(fx,680,95,120,k(1,0,.6),C.g,8);arrow(640,540,fx+115,650,k(1,.4,.6),C.g,7,.2);txt('pembilang',800,530,64,C.g,k(1,.8,.6));
-   txt('diambil 1 bagian',800,600,44,C.w,k(1,1.4,.8))}},
+   ell(fx,930,95,120,k(0,'@3',.6),C.b,8);arrow(640,1110,fx+115,960,k(0,'@3+.3',.6),C.b,7,-.2);txt('penyebut',800,1140,64,C.b,k(0,'@3+.6',.6));
+   txt('dibagi 8 bagian',800,1215,44,C.w,k(0,'@5',.8));
+   ell(fx,680,95,120,k(1,'@3',.6),C.g,8);arrow(640,540,fx+115,650,k(1,'@3+.3',.6),C.g,7,.2);txt('pembilang',800,530,64,C.g,k(1,'@3+.6',.6));
+   txt('diambil 1 bagian',800,600,44,C.w,k(1,'@5',.8))}},
  {label:'Pecahan senilai',beats:[
   {say:'Sekarang, lihat tiga cokelat batang yang [sama panjang].',uli:'ide',min:2.4},
   {say:'Yang pertama dibagi dua, diambil satu. Ini [satu per dua].',uli:'hitung',min:2.6},
@@ -77,9 +77,9 @@ VIDS.pecahan4={title:'Pecahan',sub:'Matematika · Kelas 4',uli:'hitung',scenes:[
   {say:'Lihat! Bagian yang diwarnai [sama panjang]. Jadi ketiganya [senilai].',uli:'sorak',min:3},
   {say:'Rahasianya: kalikan angka atas dan bawah dengan angka yang [sama].',uli:'ide',min:3.4}],
   draw(k,t){const x=230,w=560,h=90,Y=[690,860,1030];
-   [[2,1],[4,2],[8,4]].forEach(([n,m],i)=>{bar(x,Y[i],w,h,n,m,k(0,i*.3,.9),k(i+1,.5,.9));frac(m,n,125,Y[i]+42,70,C.y,k(i+1,1.2,.7))});
-   line(x+w/2,650,x+w/2,1150,k(4,0,.7),C.w,6,[18,16]);
-   const ry=1330;[[1,2,170],[2,4,400],[4,8,630]].forEach(([a,b,cx],i)=>{frac(a,b,cx,ry,88,C.w,k(4,.6+i*.35,.5));if(i)txt('=',cx-115,ry+35,80,C.w,k(4,.8+i*.35,.3))});
+   [[2,1],[4,2],[8,4]].forEach(([n,m],i)=>{bar(x,Y[i],w,h,n,m,k(0,'@3+'+(i*.3),.9),k(i+1,'@4',.9));frac(m,n,125,Y[i]+42,70,C.y,k(i+1,'@6',.7))});
+   line(x+w/2,650,x+w/2,1150,k(4,'@1',.7),C.w,6,[18,16]);
+   const ry=1330;[[1,2,170],[2,4,400],[4,8,630]].forEach(([a,b,cx],i)=>{frac(a,b,cx,ry,88,C.w,k(4,'@6+'+(i*.35),.5));if(i)txt('=',cx-115,ry+35,80,C.w,k(4,'@6+'+(.2+i*.35),.3))});
    [[170,400],[400,630]].forEach(([a,b],i)=>{arrow(a+15,ry-110,b-15,ry-110,k(5,.2+i*1.2,.6),C.p,6,.35);txt('×2',(a+b)/2,ry-160,46,C.p,k(5,.6+i*1.2,.3));
     arrow(a+15,ry+130,b-15,ry+130,k(5,.5+i*1.2,.6),C.p,6,-.35);txt('×2',(a+b)/2,ry+210,46,C.p,k(5,.9+i*1.2,.3))})}},
  {label:'Ringkasan',beats:[
@@ -96,7 +96,7 @@ VIDS.pecahan4={title:'Pecahan',sub:'Matematika · Kelas 4',uli:'hitung',scenes:[
   {say:'Tantangan! Mana yang lebih besar: [sepertiga], atau [seperlima]?',uli:'ide',min:3},
   {say:'Pikirkan dulu. Lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.6}],
   draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,400);g.rotate(-.05);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
-   frac(1,3,290,760,200,C.y,k(0,.4,.8));frac(1,5,790,760,200,C.y,k(0,1,.8));const q=k(0,1.6,.4);
+   frac(1,3,290,760,200,C.y,k(0,'@5',.8));frac(1,5,790,760,200,C.y,k(0,'@7',.8));const q=k(0,'@7+.5',.4);
    if(q>0){const sc=pop(q)*(1+.08*Math.sin(t*5));g.save();g.translate(540,840);g.scale(sc,sc);circ(0,-55,95,1,C.p,8);txt('?',0,0,130,C.p);g.restore()}
    txt('Jawab di soal berikutnya!',540,1180,62,C.w,k(1,.6,1));stars(540,340,250,k(1,.2,.5),t)}}]};
 
@@ -130,9 +130,10 @@ function open(id,opt={}){const V=VIDS[id];if(!V)return false;close();
   const lay=document.createElement('canvas'),bg=document.createElement('canvas'),gr=document.createElement('canvas');
   S={V,id,el,cv,ctx:cv.getContext('2d'),lay,lg:lay.getContext('2d'),bg,gr,si:0,bi:0,lt:-.7,play:false,ended:false,muted:false,spk:null,bnd:-1,cps:14.5,rec:!!opt.rec,onDone:opt.onDone,clock:0,uliPose:V.scenes[0].beats[0].uli,uliT:9,wipe:null};
   mkGrain(gr);
+  if(V.audio&&!V.wt){fetch(V.audio+'waktu.json').then(r=>r.ok?r.json():null).then(j=>{V.wt=j}).catch(()=>{})}
   el.querySelector('.vx').onclick=close;
   el.querySelector('.vbar').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;e.stopPropagation();
-    if(a==='play')toggle();if(a==='prev')jump(S.si-(S.bi===0&&S.lt<1.2?1:0));if(a==='next')jump(S.si+1);if(a==='mute'){S.muted=!S.muted;e.target.textContent=S.muted?'🔇':'🔊';if(S.muted)stopSpeech();else if(S.play)speakBeat()}};
+    if(a==='play')toggle();if(a==='prev')jump(S.si-(S.bi===0&&S.lt<1.2?1:0));if(a==='next')jump(S.si+1);if(a==='mute'){S.muted=!S.muted;e.target.textContent=S.muted?'🔇':'🔊';if(S.aud)S.aud.muted=S.muted;else if(S.muted)stopSpeech();else if(S.play)speakBeat()}};
   cv.onclick=()=>toggle();
   addEventListener('resize',fit);fit();
   if(S.rec){S.play=true;return true}
@@ -149,10 +150,19 @@ function drawBoard(){const x=S.bg.getContext('2d'),k=S.k;x.setTransform(k,0,0,k,
   for(let i=0;i<9;i++){const cx=hash(i+1)*W,cy=hash(i+20)*H,r=200+hash(i+40)*320,rg=x.createRadialGradient(cx,cy,0,cx,cy,r);rg.addColorStop(0,'rgba(255,255,255,.055)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,W,H)}
   x.strokeStyle='rgba(255,255,255,.035)';x.lineWidth=40;x.lineCap='round';for(let i=0;i<5;i++){x.beginPath();const y=300+i*330;x.moveTo(80,y+hash(i)*60);x.bezierCurveTo(400,y-90,700,y+120,1000,y-hash(i+3)*60);x.stroke()}
   x.lineWidth=26;x.strokeStyle='#8a5a32';x.strokeRect(13,13,W-26,H-26);x.lineWidth=4;x.strokeStyle='#b07a48';x.strokeRect(24,24,W-48,H-48)}
-function stopSpeech(){S.spk=null;try{speechSynthesis.cancel()}catch(e){}}
+function stopSpeech(){S.spk=null;try{speechSynthesis.cancel()}catch(e){}if(S.aud){try{S.aud.pause()}catch(e){}S.aud=null}}
 function curBeat(){return S.V.scenes[S.si].beats[S.bi]}
-function speakBeat(){stopSpeech();const b=curBeat(),t=clean(b.say);S.bnd=-1;S.spoken=false;S.est=t.length/S.cps+.3;
-  if(S.rec||S.muted||!window.speechSynthesis){S.fake=true;return}S.fake=false;
+function beatId(si,bi){return S.id+'_'+(si+1)+'_'+(bi+1)}
+function audFor(si,bi){const V=S.V,id=beatId(si,bi);if(!V.audio||!V.wt||!V.wt[id])return null;S.ac=S.ac||{};if(!S.ac[id]){const a=new Audio(V.audio+id+'.mp3');a.preload='auto';S.ac[id]=a}return S.ac[id]}
+function speakBeat(){stopSpeech();const b=curBeat(),t=clean(b.say);S.bnd=-1;S.spoken=false;S.est=t.length/S.cps+.3;S.aud=null;S.wt=null;
+  const wt=S.V.wt&&S.V.wt[beatId(S.si,S.bi)];
+  if(wt){S.wt=wt;S.est=wt.d}
+  if(S.rec){S.fake=true;return}
+  const a=audFor(S.si,S.bi);
+  if(a){S.fake=false;S.aud=a;a.muted=S.muted;try{a.currentTime=0}catch(e){}const me=a;a.onended=()=>{if(S&&S.aud===me)S.spoken=true};a.onerror=()=>{if(S&&S.aud===me){S.aud=null;S.wt=null;S.fake=true}};
+   const pr=a.play();pr&&pr.catch&&pr.catch(()=>{if(S&&S.aud===me){S.fake=true}});
+   const nx=S.bi+1<S.V.scenes[S.si].beats.length?[S.si,S.bi+1]:[S.si+1,0];if(nx[0]<S.V.scenes.length)audFor(nx[0],nx[1]);return}
+  if(S.muted||!window.speechSynthesis){S.fake=true;return}S.fake=false;
   try{const u=new SpeechSynthesisUtterance(t),v=voiceID();u.lang='id-ID';if(v)u.voice=v;u.rate=.95;const t0=performance.now(),me=u;S.spk=u;
    u.onboundary=e=>{if(S&&S.spk===me&&e.charIndex!=null)S.bnd=e.charIndex};
    u.onend=()=>{if(!S||S.spk!==me)return;S.spoken=true;const sec=(performance.now()-t0)/1000;if(sec>.8)S.cps=lerp(S.cps,t.length/sec,.5)};
@@ -160,18 +170,19 @@ function speakBeat(){stopSpeech();const b=curBeat(),t=clean(b.say);S.bnd=-1;S.sp
 function jump(si){if(!S)return;si=clamp(si,0,S.V.scenes.length-1);S.si=si;S.bi=0;S.lt=-.7;S.ended=false;S.uliPose=curBeat().uli;S.uliT=0;S.wipe=null;stopSpeech();
   S.el.querySelectorAll('.vcov').forEach(c=>c.remove());if(!S.play){S.play=true;S.last=performance.now();setPlayIcon();loop()}frame()}
 function setPlayIcon(){const b=S.el.querySelector('[data-a=play]');if(b)b.textContent=S.play?'⏸':'▶'}
-function toggle(){if(!S||S.ended)return;S.play=!S.play;setPlayIcon();if(S.play){S.lt=Math.min(S.lt,0);S.last=performance.now();loop()}else{stopSpeech();frame()}}
+function toggle(){if(!S||S.ended)return;S.play=!S.play;setPlayIcon();if(S.play){S.last=performance.now();if(S.aud&&!S.spoken){S.aud.play().catch(()=>{})}else if(!S.aud&&!S.spoken){S.lt=Math.min(S.lt,0)}loop()}else{if(S.aud)S.aud.pause();else stopSpeech();frame()}}
 function tick(dt){if(!S||!S.play||S.ended)return;S.clock+=dt;S.uliT+=dt;const prev=S.lt;S.lt+=dt;if(S.wipe){S.wipe.t+=dt;if(S.wipe.t>.75)S.wipe=null}
   if(prev<0&&S.lt>=0)speakBeat();if(S.lt<0)return;
   const b=curBeat();if(S.fake&&S.lt>=S.est)S.spoken=true;
-  const done=S.spoken&&S.lt>=(b.min||1.2)+.25||(!S.fake&&S.lt>S.est*1.9+3);
+  const done=S.spoken&&S.lt>=(b.min||1.2)+.25||(!S.fake&&S.lt>S.est*1.9+3);if(S.aud&&!S.spoken&&S.lt>S.est+4)S.spoken=true;
   if(done){const sc=S.V.scenes[S.si];if(S.bi<sc.beats.length-1){S.bi++;S.lt=0;speakBeat()}else if(S.si<S.V.scenes.length-1){S.wipe={si:S.si,t:0};S.si++;S.bi=0;S.lt=-.75}else{finish();return}
    const nb=curBeat();if(nb.uli!==S.uliPose){S.uliPose=nb.uli;S.uliT=0}}}
 function finish(){S.ended=true;S.play=false;stopSpeech();frame();if(S.rec)return;
   cover(`<img src="pets/uli-piala.webp" alt=""><h2>Hebat, videonya selesai!</h2><p>Sekarang coba jawab soalnya.</p><button data-go>Mulai belajar</button><button class="sec" data-re>↺ Putar lagi</button>`,c=>{
    c.querySelector('[data-go]').onclick=()=>{const f=S.onDone;close();f&&f()};c.querySelector('[data-re]').onclick=()=>{c.remove();S.ended=false;jump(0)}})}
 function loop(){if(!S||!S.play||S.rec)return;const n=performance.now(),dt=Math.min(.1,(n-S.last)/1000);S.last=n;tick(dt);frame();if(S&&S.play)requestAnimationFrame(loop)}
-function kFor(si,bi,lt){return (b,d=0,dur=.8)=>b<bi?1:b>bi?0:clamp((lt-d)/dur)}
+function wordT(n){const b=curBeat(),ws=words(b.say);n=Math.min(n,ws.length-1);if(S.wt&&S.wt.w.length===ws.length)return S.wt.w[n];return ws[n].at/S.cps}
+function kFor(si,bi,lt){return (b,d=0,dur=.8)=>{if(b<bi)return 1;if(b>bi)return 0;if(typeof d==='string'){const m=d.match(/^@(\d+)([+-][\d.]+)?$/);d=wordT(+m[1])+(m[2]?+m[2]:0)}return clamp((lt-d)/dur)}}
 function drawScene(si,k){const L=S.lg,kk=S.k;L.setTransform(1,0,0,1,0,0);L.clearRect(0,0,S.lay.width,S.lay.height);L.setTransform(kk,0,0,kk,0,0);g=L;
   try{S.V.scenes[si].draw(k,S.clock,S)}catch(e){console.warn(e)}
   L.setTransform(1,0,0,1,0,0);L.globalCompositeOperation='destination-out';L.globalAlpha=.7;L.fillStyle=L.createPattern(S.gr,'repeat');L.fillRect(0,0,S.lay.width,S.lay.height);L.globalAlpha=1;L.globalCompositeOperation='source-over'}
@@ -199,7 +210,7 @@ function drawNote(x,ns){const a=ease(ns.a),gw=ns.lines>1?ease(ns.grow):0,h=280+g
   if(gw>.3){x.globalAlpha=clamp((gw-.3)*2);x.strokeStyle='#d9c96a';x.lineWidth=3;x.beginPath();x.moveTo(28,286);x.lineTo(372,286);x.stroke();x.fillText('1/2 = 2/4 = 4/8',28,340);x.font=`600 32px ${FONT}`;x.fillText('(× angka yang sama)',28,392)}
   x.restore()}
 function caption(x){if(S.lt<0&&S.bi===0)return;const b=curBeat(),ws=words(b.say),txt=clean(b.say);
-  let ci=S.bnd>=0&&!S.fake?S.bnd:txt.length*clamp(S.lt/Math.max(.5,S.est-.2));if(S.spoken)ci=txt.length;
+  let ci=S.bnd>=0&&!S.fake?S.bnd:txt.length*clamp(S.lt/Math.max(.5,S.est-.2));if(S.wt&&S.wt.w.length===ws.length){const at=S.aud?S.aud.currentTime:S.lt;let k=-1;S.wt.w.forEach((v,i)=>{if(v<=at+.04)k=i});ci=k<0?0:ws[k].at+.5}if(S.spoken)ci=txt.length;
   x.font=`800 50px ${CAPF}`;x.textBaseline='alphabetic';x.textAlign='left';const maxW=860,lines=[[]];let lw=0;const sp=x.measureText(' ').width;
   ws.forEach(o=>{const w=x.measureText(o.w).width;if(lw+w>maxW&&lines[lines.length-1].length){lines.push([]);lw=0}o.wd=w;lines[lines.length-1].push(o);lw+=w+sp});
   const lh=66,bh=lines.length*lh+44,by=1772-bh;x.fillStyle='rgba(8,20,16,.72)';rr(x,60,by,W-120,bh,28);x.fill();
@@ -207,7 +218,7 @@ function caption(x){if(S.lt<0&&S.bi===0)return;const b=curBeat(),ws=words(b.say)
    ln.forEach(o=>{const said=ci>o.at,now=said&&ci<o.at+o.w.length+1;x.fillStyle=o.kw?(said?'#ffd84d':'rgba(255,216,77,.45)'):(said?'#fff':'rgba(255,255,255,.42)');
     if(now){x.fillStyle=o.kw?'#ffd84d':'#fff';x.save();x.fillStyle='rgba(255,216,77,.22)';rr(x,cx-6,y-48,o.wd+12,62,10);x.fill();x.restore();x.fillStyle=o.kw?'#ffd84d':'#fff'}
     x.fillText(o.w,cx,y);cx+=o.wd+sp})})}
-function close(){if(!S)return;stopSpeech();removeEventListener('resize',fit);S.el.remove();S=null}
+function close(){if(!S)return;stopSpeech();if(S.ac)Object.values(S.ac).forEach(a=>{try{a.pause();a.src=''}catch(e){}});removeEventListener('resize',fit);S.el.remove();S=null}
 /* rekam/pratinjau deterministik */
 function seek(sec){if(!S)return;S.play=true;const dt=1/30;for(let t=0;t<sec&&!S.ended;t+=dt)tick(dt);frame()}
 window.JVID={open,close,list:()=>Object.keys(VIDS),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};

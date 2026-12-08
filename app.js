@@ -15498,5 +15498,5 @@ window.renderTPer=renderTPer;window.renderTAdm=renderTAdm;window.__perangkat={pr
   setTimeout(function(){b.style.transition='opacity .25s';b.style.opacity='0';setTimeout(function(){b.remove()},260)},180)},700)})()}catch(e){}
 
 /* video animasi pembelajaran (uji coba): buka dengan ?video=<id> */
-function openVideo(id,onDone){const go=()=>window.JVID&&JVID.open(id,{onDone});if(window.JVID)return go();const s=document.createElement('script');s.src='vid.js?v=2';s.onload=go;document.head.appendChild(s)}
+function openVideo(id,onDone){const go=()=>window.JVID&&JVID.open(id,{onDone});if(window.JVID)return go();const s=document.createElement('script');s.src='vid.js?v=3';s.onload=go;document.head.appendChild(s)}
 try{const q=new URLSearchParams(location.search),v=q.get('video');if(v&&/^[a-z0-9_-]+$/i.test(v))setTimeout(()=>openVideo(v),900)}catch(e){}
