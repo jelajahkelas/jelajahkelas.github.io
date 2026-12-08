@@ -58,8 +58,8 @@ function poly(pts,p,col=C.w,w=9,dash){if(p<=0)return;let L=0;const seg=[];for(le
 function line(x1,y1,x2,y2,p,col,w,dash){poly([[x1,y1],[x2,y2]],p,col,w,dash)}
 function circ(cx,cy,r,p,col=C.w,w=9,a0=-Math.PI/2){if(p<=0)return;stroke(col,w);g.beginPath();g.arc(cx,cy,r,a0,a0+TAU*clamp(p));g.stroke()}
 function sector(cx,cy,r,a0,a1){g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,r,a0,a1);g.closePath()}
-function hatch(path,bx,by,bw,bh,p,col,gap=17,w=7){if(p<=0)return;g.save();path();g.clip();stroke(col,w);const n=Math.ceil((bw+bh)/gap),m=Math.ceil(n*clamp(p));g.beginPath();
-  for(let i=0;i<m;i++){const o=i*gap+hash(i)*5;g.moveTo(bx+o+hash(i+9)*4,by-4);g.lineTo(bx+o-bh-4,by+bh+4)}g.stroke();g.restore()}
+function hatch(path,bx,by,bw,bh,p,col,gap=17,w=7,dir=1){if(p<=0)return;g.save();path();g.clip();stroke(col,w);const n=Math.ceil((bw+bh)/gap),m=Math.ceil(n*clamp(p));g.beginPath();
+  for(let i=0;i<m;i++){const o=i*gap+hash(i)*5;if(dir>0){g.moveTo(bx+o+hash(i+9)*4,by-4);g.lineTo(bx+o-bh-4,by+bh+4)}else{g.moveTo(bx+bw-o-hash(i+9)*4,by-4);g.lineTo(bx+bw-o+bh+4,by+bh+4)}}g.stroke();g.restore()}
 function txt(s,x,y,size,col=C.w,p=1,align='center',wt=600){if(p<=0)return;const n=Math.ceil(s.length*clamp(p));g.font=`${wt} ${size}px ${FONT}`;g.fillStyle=col;g.textAlign=align;g.textBaseline='alphabetic';
   if(n>=s.length){g.fillText(s,x,y);return}const full=g.measureText(s).width,sx=align==='center'?x-full/2:align==='right'?x-full:x;g.textAlign='left';g.fillText(s.slice(0,n),sx,y)}
 function frac(a,b,x,y,size,col=C.w,p=1){if(p<=0)return;g.font=`600 ${size}px ${FONT}`;const w=Math.max(g.measureText(String(a)).width,g.measureText(String(b)).width)+size*.32;
@@ -333,6 +333,84 @@ VIDS.zat4={title:'Wujud Zat',sub:'IPAS · Kelas 4',uli:'eksperimen',music:'sains
     for(let i=0;i<5;i++)fcirc(-160+i*80,0,lerp(30,4,m),'#f8f9fa','#adb5bd',3)});
    qmark(870,560,130,k(0,'@8+.2',.4),t,C.p);
    txt('Jawab di soal berikutnya!',540,1180,62,C.w,k(1,.6,1));stars(540,340,250,k(1,.2,.5),t)}}]};
+
+
+/* ===== Perkalian pecahan · Kelas 6 (papan tulis) ===== */
+function rectH(x,y,w,h,p,col,dir,gap=18){hatch(()=>{g.beginPath();g.rect(x,y,w,h)},x,y,w,h,p,col,gap,6,dir)}
+function glow(x,y,w,h,p,t,col=C.y){if(p<=0)return;g.save();g.globalAlpha=clamp(p*2)*(.75+.25*Math.sin(t*6));stroke(col,10);rr(g,x-6,y-6,w+12,h+12,14);g.stroke();g.restore()}
+function expr(items,y,size,k0){/* items: [jenis,isi,x,p,warna] */items.forEach(([kd,v,x,p,col])=>{if(kd==='f')frac(v[0],v[1],x,y,size,col||C.w,p);else txt(v,x,y+size*.36,size,col||C.w,p)})}
+VIDS.kalipecahan6={title:'Perkalian Pecahan',sub:'Matematika · Kelas 6',uli:'hitung',music:'ceria',audio:'vid/kalipecahan6/',unit:{c:'k6',s:'mtk',t:'Perkalian pecahan'},scenes:[
+ {label:'Tebak dulu',beats:[
+  {say:'Ibu punya [setengah] loyang kue bolu.',uli:'lambai',min:2.6,fx:[['chalk',0,1.2],['chalk','@2',.9],['pop','@4']]},
+  {say:'Kamu boleh makan [sepertiganya]. Berapa bagian dari satu loyang yang kamu makan?',uli:'ide',min:4,fx:[['chalk','@3',.6],['chalk','@3+.6',.8],['hmm','@4+.2']]},
+  {say:'Ini sama dengan setengah [dikali] sepertiga. Ayo kita buktikan!',uli:'tulis',min:3.4,fx:[['chalk','@3',.5],['pop','@4'],['chalk','@5',.5],['pop','@6']]}],
+  draw(k,t){const X=270,Y=380,Z=540;rbox(X,Y,Z,Z,26,k(0,0,1));line(X+Z/2,Y-24,X+Z/2,Y+Z+24,k(0,.7,.4),C.w,6,[16,14]);
+   rectH(X,Y,Z/2,Z,k(0,'@2',.9),C.o,1);frac(1,2,X+Z/4,300,70,C.y,k(0,'@2+.4',.5));txt('sudah habis',X+Z*.75,Y+Z/2+12,34,C.dim,k(0,'@4',.5));
+   line(X,Y+Z/3,X+Z/2,Y+Z/3,k(1,'@3',.4),C.w,6);line(X,Y+2*Z/3,X+Z/2,Y+2*Z/3,k(1,'@3+.2',.4),C.w,6);rectH(X,Y,Z/2,Z/3,k(1,'@3+.6',.8),C.p,-1,14);
+   qmark(940,640,150,k(1,'@4+.2',.4),t);
+   expr([['f',[1,2],300,k(2,'@3',.5),C.o],['t','×',420,k(2,'@4',.3)],['f',[1,3],540,k(2,'@5',.5),C.p],['t','=',660,k(2,'@6',.3)]],1100,90);qmark(780,1110,120,k(2,'@6',.4),t)}},
+ {label:'Model luas',beats:[
+  {say:'Kita panjangkan garisnya ke seluruh loyang.',uli:'tulis',min:2.6,fx:[['chalk','@1',1.2]]},
+  {say:'Sekarang loyangnya terbagi menjadi [enam] kotak sama besar.',uli:'hitung',min:3.6,fx:[0,1,2,3,4,5].map(i=>['click','@4+'+(i*.3)])},
+  {say:'Yang kamu makan hanya [satu] kotak. Jadi hasilnya [seperenam]!',uli:'sorak',min:3.4,fx:[['pop','@4'],['ding','@7'],['sparkle','@7+.2']]}],
+  draw(k,t){const X=270,Y=380,Z=540;rbox(X,Y,Z,Z,26,1);line(X+Z/2,Y-24,X+Z/2,Y+Z+24,1,C.w,6,[16,14]);rectH(X,Y,Z/2,Z,1,C.o,1);rectH(X,Y,Z/2,Z/3,1,C.p,-1,14);
+   line(X,Y+Z/3,X+Z/2,Y+Z/3,1,C.w,6);line(X,Y+2*Z/3,X+Z/2,Y+2*Z/3,1,C.w,6);
+   line(X+Z/2,Y+Z/3,X+Z,Y+Z/3,k(0,'@1',.8),C.w,6,[16,14]);line(X+Z/2,Y+2*Z/3,X+Z,Y+2*Z/3,k(0,'@1+.3',.8),C.w,6,[16,14]);
+   for(let i=0;i<6;i++){const c=i%2,r=Math.floor(i/2);popAt(k(1,'@4+'+(i*.3),.3),X+Z/4+c*Z/2,Y+Z/6+r*Z/3,()=>{g.fillStyle='rgba(20,45,38,.75)';g.beginPath();g.arc(0,0,40,0,TAU);g.fill();txt(String(i+1),0,22,62,C.w)})}
+   glow(X,Y,Z/2,Z/3,k(2,'@4',.4),t);
+   expr([['f',[1,2],300,1,C.o],['t','×',420,1],['f',[1,3],540,1,C.p],['t','=',660,1],['f',[1,6],800,k(2,'@7',.6),C.y]],1100,90);stars(800,1180,150,k(2,'@7+.2',.5),t)}},
+ {label:'Rahasianya',beats:[
+  {say:'Coba perhatikan angka-angkanya.',uli:'ide',min:2.2,fx:[['chalk',.1,1]]},
+  {say:'Pembilang dikali pembilang. Satu kali satu sama dengan [satu].',uli:'hitung',min:3.6,fx:[['hop','@0+.2'],['hop','@0+.7'],['chalk','@3',.8],['ding','@8']]},
+  {say:'Penyebut dikali penyebut. Dua kali tiga sama dengan [enam].',uli:'hitung',min:3.6,fx:[['hop','@0+.2'],['hop','@0+.7'],['chalk','@3',.8],['ding','@8']]},
+  {say:'Catat, ya! Atas kali atas, bawah kali bawah.',uli:'tulis',min:2.8,fx:[['whoosh',.3],['pop',1.2]]}],
+  draw(k,t){const y=760,S2=170;expr([['f',[1,2],230,k(0,.1,.6)],['t','×',380,k(0,.3,.3)],['f',[1,3],530,k(0,.4,.6)],['t','=',680,k(0,.6,.3)],['f',[1,6],840,k(0,.7,.6)]],y,S2);
+   arrow(250,560,510,560,k(1,'@0+.2',.4),C.y,7,-.35);arrow(560,560,820,560,k(1,'@0+.7',.4),C.y,7,-.35);
+   ell(230,650,62,90,k(1,'@3',.4),C.y,6);ell(530,650,62,90,k(1,'@5',.4),C.y,6);ell(840,650,62,90,k(1,'@8',.4),C.y,7);txt('1 × 1 = 1',120,430,64,C.y,k(1,'@3',1),'left');
+   arrow(250,1010,510,1010,k(2,'@0+.2',.4),C.p,7,.35);arrow(560,1010,820,1010,k(2,'@0+.7',.4),C.p,7,.35);
+   ell(230,860,62,90,k(2,'@3',.4),C.p,6);ell(530,860,62,90,k(2,'@5',.4),C.p,6);ell(840,860,62,90,k(2,'@8',.4),C.p,7);txt('2 × 3 = 6',120,1200,64,C.p,k(2,'@3',1),'left')}},
+ {label:'Coba lagi',beats:[
+  {say:'Sekarang, dua per tiga dikali tiga per empat.',uli:'ide',min:3,fx:[['chalk','@1',.6],['chalk','@5',.6],['chalk','@6',1]]},
+  {say:'Tiga per empat: bagi [empat] ke samping, arsir tiga.',uli:'tulis',min:3.4,fx:[['cut','@4'],['cut','@4+.2'],['cut','@4+.4'],['chalk','@7',1]]},
+  {say:'Dua per tiga: bagi [tiga] ke bawah, arsir dua.',uli:'tulis',min:3.4,fx:[['cut','@4'],['cut','@4+.2'],['chalk','@7',1]]},
+  {say:'Yang [bertumpuk] ada enam kotak, dari dua belas kotak.',uli:'hitung',min:3.6,fx:[['pop','@1'],['chalk','@4',.6],['chalk','@8',.6]]},
+  {say:'Cocok dengan rahasia tadi! Dua kali tiga enam. Tiga kali empat dua belas.',uli:'sorak',min:4,fx:[['ding','@0+.4'],['chalk','@5',.8],['chalk','@9',.8]]},
+  {say:'Enam per dua belas bisa disederhanakan menjadi [setengah].',uli:'sorak',min:3,fx:[['chalk','@3',.8],['pop','@7'],['sparkle','@7+.2']]}],
+  draw(k,t){const X=200,Y=470,Wd=480,Hd=480;
+   expr([['f',[2,3],140,k(0,'@1',.5),C.p],['t','×',245,k(0,'@3',.3)],['f',[3,4],350,k(0,'@5',.5),C.b],['t','=',455,k(0,'@6',.3)]],290,72);
+   const r4=k(4,'@0+.4',.5);if(r4>0)frac(6,12,560,290,72,C.y,r4);else qmark(560,300,90,k(0,'@6',.4),t);
+   rbox(X,Y,Wd,Hd,18,k(0,'@6',.8));
+   for(let i=1;i<4;i++)line(X+Wd*i/4,Y,X+Wd*i/4,Y+Hd,k(1,'@4+'+((i-1)*.2),.3),C.w,5);rectH(X,Y,Wd*3/4,Hd,k(1,'@7',.9),C.b,1,20);
+   for(let i=1;i<3;i++)line(X,Y+Hd*i/3,X+Wd,Y+Hd*i/3,k(2,'@4+'+((i-1)*.2),.3),C.w,5);rectH(X,Y,Wd,Hd*2/3,k(2,'@7',.9),C.p,-1,20);
+   glow(X,Y,Wd*3/4,Hd*2/3,k(3,'@1',.4),t);
+   txt('6 kotak',820,620,52,C.y,k(3,'@4',.6));txt('dari 12',820,700,52,C.w,k(3,'@8',.6));
+   txt('2×3 = 6',800,820,48,C.y,k(4,'@5',.6));txt('3×4 = 12',800,890,48,C.y,k(4,'@9',.6));
+   expr([['f',[6,12],300,k(5,'@3',.6)],['t','=',450,k(5,'@5',.3)],['f',[1,2],590,k(5,'@7',.6),C.y]],1110,90);
+   txt(':6',375,1080,40,C.o,k(5,'@5',.4));txt(':6',375,1240,40,C.o,k(5,'@5',.4));stars(590,1150,130,k(5,'@7+.2',.5),t)}},
+ {label:'Bilangan kebalikan',beats:[
+  {say:'Ada juga bilangan [kebalikan]. Caranya, pembilang dan penyebut [ditukar].',uli:'ide',min:4,fx:[['chalk','@0',.6],['slide','@8',.8],['pop','@8+.8']]},
+  {say:'Kalau dikali dengan kebalikannya, hasilnya selalu [satu].',uli:'hitung',min:3.4,fx:[['chalk',.2,1.2],['ding','@6'],['sparkle','@6+.2']]},
+  {say:'Kebalikan dari lima adalah [seperlima]. Karena lima sama dengan lima per satu.',uli:'baca',min:4,fx:[['chalk','@0',.8],['pop','@4'],['chalk','@7',.8]]}],
+  draw(k,t){const y=560,sz=150,m=easeIO(k(0,'@8',.9));
+   frac(2,7,300,y,sz,C.w,k(0,'@0',.6));
+   if(m>0){const ax=300,bx=760,ty=y-sz*.14,by=y+sz*.86;const p2=[lerp(ax,bx,m)-Math.sin(m*Math.PI)*0,lerp(ty,by,m)-Math.sin(m*Math.PI)*120],p7=[lerp(ax,bx,m),lerp(by,ty,m)+Math.sin(m*Math.PI)*120];
+    txt('7',p7[0],p7[1],sz,C.y);txt('2',p2[0],p2[1],sz,C.y);if(m>.6)line(bx-55,y,bx+55,y,clamp((m-.6)*2.5),C.y,10);arrow(390,y-30,670,y-30,m,C.dim,5,-.3)}
+   txt('kebalikan',530,y+200,48,C.y,k(0,'@8+.8',.5));
+   expr([['f',[2,7],180,k(1,.2,.4)],['t','×',290,k(1,.4,.3)],['f',[7,2],400,k(1,.6,.4),C.y],['t','=',510,k(1,.9,.3)],['f',[14,14],630,k(1,1.1,.4)],['t','=',750,k(1,'@6',.3)],['t','1',850,k(1,'@6',.5),C.y]],940,80);
+   expr([['t','5',180,k(2,'@0',.4)],['t','→',320,k(2,'@4',.3)],['f',[1,5],460,k(2,'@4',.5),C.y]],1230,80);txt('(5 = 5/1)',570,1260,44,C.dim,k(2,'@7',.6),'left')}},
+ {label:'Ringkasan',beats:[
+  {say:'Perkalian pecahan: atas kali atas, bawah kali bawah, lalu [sederhanakan].',uli:'baca',min:4,fx:[['pop',0],['chalk',.5,2]]},
+  {say:'Bilangan kebalikan: tukar pembilang dan penyebut. Hasil kalinya selalu [satu].',uli:'baca',min:4,fx:[['pop',0],['chalk',.5,2]]}],
+  draw(k,t){txt('Ingat!',540,300,96,C.y,k(0,0,.5));
+   chip(170,480,'×',C.o,k(0,0,.4),84);txt('atas × atas',290,460,54,C.w,k(0,.3,.6),'left');txt('bawah × bawah',290,540,54,C.w,k(0,.8,.6),'left');txt('lalu sederhanakan',290,620,54,C.y,k(0,'@9',.6),'left');
+   chip(170,860,'↕',C.b,k(1,0,.4),84);txt('tukar atas & bawah',290,840,54,C.w,k(1,.3,.8),'left');txt('2/7 × 7/2 = 1',290,920,54,C.y,k(1,'@9',.8),'left')}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Berapa sepertiga dikali tiga per empat?',uli:'ide',min:3.4,fx:[['pop',0],['chalk','@2',.5],['chalk','@4',.6],['hmm','@6+.2']]},
+  {say:'Atas kali atas, bawah kali bawah, lalu sederhanakan. Ayo, mulai!',uli:'sorak',min:3,fx:[['tick',.1,2.4],['sparkle',2.6]]}],
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,400);g.rotate(-.05);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
+   expr([['f',[1,3],250,k(0,'@2',.5),C.y],['t','×',390,k(0,'@3',.3)],['f',[3,4],530,k(0,'@4',.5),C.y],['t','=',670,k(0,'@4+.4',.3)]],760,130);qmark(830,780,150,k(0,'@6+.2',.4),t);
+   txt('Jawab di soal berikutnya!',540,1180,62,C.w,k(1,.6,1));stars(540,340,250,k(1,.2,.5),t)}}]};
+VIDS.kalipecahan6.note=(si,k)=>{const L=['atas × atas','bawah × bawah'];if(si===2){const a=k(3,.3,1);return a>0?{a,lines:L}:null}if(si===3)return{a:1,lines:L};return null};
 
 /* ---------- sticky note (catatan pojok) ---------- */
 VIDS.pecahan4.note=(si,k)=>{const L=['Pembilang sama:','penyebut besar','→ potongan kecil'],X=['1/2 = 2/4 = 4/8','(× angka yang sama)'];if(si===2){const a=k(2,.4,1.1);return a>0?{a,lines:L}:null}if(si===3){const gr=k(5,2.6,.5);return{a:1,lines:L,extra:X,grow:gr}}return null};
