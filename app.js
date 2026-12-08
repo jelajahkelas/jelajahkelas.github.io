@@ -15538,16 +15538,15 @@ function advDraw(){const box=$('#adVid');if(!box)return;const CV=COURSE_VIS(),cl
   const all=advMeta(),pub=all.filter(m=>ADV.pub[m.id]).length;
   let h=`<div class="tcard advhd"><div class="grow"><h3>Video pembelajaran</h3><p class="sub">Setiap bagian pelajaran punya satu video pembuka. Ketuk ikon video untuk menonton atau merekam narasinya.</p></div><div class="advsums"><div class="advsum"><b>${pub}</b><small>terbit</small></div><div class="advsum"><b>${all.length}</b><small>video</small></div></div></div>
    <div class="advleg">${[['terbit','✓','Sudah terbit'],['proses','⏳','Sedang diproses'],['rekam','🎙','Sedang direkam'],['naskah','🎙','Siap direkam'],['kosong','＋','Belum ada naskah']].map(([k,i,l])=>`<span><i class="vdot st-${k}">${i}</i>${l}</span>`).join('')}</div>
-   <div class="advchips" role="tablist">${CV.map(c=>`<button class="advc${c.id===cls.id?' on':''}" data-avc="${c.id}">${esc(c.name)}${cnt(c.id)?`<em>${cnt(c.id)}</em>`:''}</button>`).join('')}</div>
-   <div class="advchips sm">${cls.subjects.map(x=>`<button class="advc${x.id===sb.id?' on':''}" data-avs="${x.id}" style="--sc:${x.color||'#1CB0F6'}">${esc(x.name)}${cntS(cls.id,x.id)?`<em>${cntS(cls.id,x.id)}</em>`:''}</button>`).join('')}</div>
+   <div class="advsels"><label class="advsel"><span>Kelas</span><select id="avC" aria-label="Pilih kelas">${CV.map(c=>`<option value="${c.id}"${c.id===cls.id?' selected':''}>${esc(c.name)}${cnt(c.id)?` (${cnt(c.id)})`:''}</option>`).join('')}</select></label>
+   <label class="advsel"><span>Mata pelajaran</span><select id="avS" aria-label="Pilih mata pelajaran">${cls.subjects.map(x=>`<option value="${x.id}"${x.id===sb.id?' selected':''}>${esc(x.name)}${cntS(cls.id,x.id)?` (${cntS(cls.id,x.id)})`:''}</option>`).join('')}</select></label></div>
    <div class="vpth" style="--sc:${sb.color||'#1CB0F6'}"><div class="vpthd"><small>${esc(cls.full||cls.name)}</small><b>${esc(sb.name)}</b><span>${sb.units.length} bagian</span></div>`;
   const OF=[0,-46,-70,-46,0,46,70,46];
   sb.units.forEach((u,ui)=>{const m=advFor(cls.id,sb.id,u),st=advState(m);
     h+=`<div class="vprow" style="--x:${OF[ui%OF.length]}px"><button class="vnode st-${st.k} press" data-avu="${ui}" aria-label="Video ${esc(u.t)}: ${st.l}"><i data-icon="play"></i><span class="vbad">${st.ic}</span></button><div class="vlab"><small>Bagian ${ui+1}</small><b>${esc(u.t)}</b><span class="vchip st-${st.k}">${st.l}</span></div></div>`});
   h+='</div>';box.innerHTML=h;hydrate(box);
-  box.querySelectorAll('[data-avc]').forEach(b=>b.onclick=()=>{ADV.c=b.dataset.avc;ADV.s=null;advDraw()});
-  box.querySelectorAll('[data-avs]').forEach(b=>b.onclick=()=>{ADV.s=b.dataset.avs;advDraw()});
-  box.querySelectorAll('[data-avu]').forEach(b=>b.onclick=()=>advPop(cls,sb,+b.dataset.avu));box.querySelectorAll('.advc.on').forEach(b=>{try{b.parentElement.scrollLeft=b.offsetLeft-b.parentElement.offsetLeft-12}catch(e){}})}
+  $('#avC').onchange=e=>{ADV.c=e.target.value;ADV.s=null;advDraw()};$('#avS').onchange=e=>{ADV.s=e.target.value;advDraw()};
+  box.querySelectorAll('[data-avu]').forEach(b=>b.onclick=()=>advPop(cls,sb,+b.dataset.avu))}
 function advPop(cls,sb,ui){const u=sb.units[ui],m=advFor(cls.id,sb.id,u),st=advState(m),r=(m&&ADV.st[m.id])||{},n=Object.keys(r.n||{}).length;
   const body=!m?`<p class="sub">Naskah dan animasi video untuk bagian ini belum dibuat. Minta Claude membuatkannya, lalu rekam narasinya di sini.</p>`
    :`<p class="sub">${m.n} kalimat narasi. ${st.k==='terbit'?'Video sudah memakai suaramu.':st.k==='proses'?'Suaramu sedang dirapikan dan akan terbit otomatis (biasanya 2–5 menit).':n>=m.n?'Semua kalimat sudah direkam. Ketuk <b>Kirim</b> agar diterbitkan.':'Sebelum direkam, video memakai suara bawaan HP.'}</p>
