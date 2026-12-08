@@ -1,11 +1,11 @@
 # Penerbit narasi video pembelajaran JELAS.
-# Admin merekam narasi di Mode Admin → Video, lalu menekan "Kirim". Setiap ±30 menit alur ini memeriksa
+# Admin merekam narasi di Mode Admin → Video, lalu menekan "Kirim". Setiap ±10 menit alur ini memeriksa
 # rekaman yang dikirim, merapikan suaranya, menghitung waktu tiap kata (teks karaoke), lalu menerbitkan
 # hasilnya ke folder vid/{video}/ di repositori ini. Kunci Firebase dibaca dari GitHub Secrets.
 name: Video suara
 on:
   schedule:
-    - cron: '21,51 * * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
