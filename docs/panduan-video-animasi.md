@@ -74,6 +74,19 @@ Video ini dipakai di **awal jalur pelajaran**, sebelum anak mengerjakan soal.
   2. papan tulis atau minimalis gelap (contoh 2, 4);
   3. ilmiah sinematik (contoh 3, 5).
 
+## Gaya per mata pelajaran (keputusan pemilik, 8 Des 2026)
+
+Gaya disesuaikan dengan mata pelajaran, tapi tetap satu "keluarga" JELAS: maskot Uli dan teman-teman, kotak teks bawah yang sama, label penunjuk bagian, dan slogan penutup yang sama.
+
+| Mata pelajaran | Gaya | Acuan |
+|---|---|---|
+| Matematika | Papan tulis gelap, gambar terbentuk langsung, anak diajak menemukan sendiri | contoh 2, 4 |
+| IPA (biologi, fisika, kimia) | Vektor ceria dengan perumpamaan, atau diagram ilmiah rapi | contoh 1, 3 |
+| IPAS / IPS / sejarah / geografi / astronomi | Sinematik ilmiah dengan label bab dan alur waktu | contoh 3, 5 |
+| Bahasa Indonesia / Inggris | Vektor ceria; kata dan kalimat dianimasikan, kata kunci berwarna | contoh 1 |
+| PAI / PKn / Seni / PJOK | Vektor ceria yang hangat, cerita tokoh, contoh sehari-hari | contoh 1 |
+| TK | Vektor sangat ceria, tempo lebih pelan, kalimat sangat pendek, banyak gerakan maskot | contoh 1 (lebih pelan) |
+
 ## Aturan untuk video JELAS
 
 1. Format tegak 9:16, 60–120 detik, satu konsep per video, cocok dengan unit di jalur pelajaran.
