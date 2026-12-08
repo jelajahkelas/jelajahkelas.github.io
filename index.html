@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=503">
+<link rel="preload" as="script" href="app.js?v=504">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4240,6 +4240,11 @@ html[data-theme=malam] .ayat{background:#063F2E;color:#A7F3D0}
 /* navigasi samping selalu bisa digulir bila layar pendek atau diperbesar */
 @media (min-width:1000px){#sideNav.side{overflow:hidden!important}#sideNav.side>.sbrand{position:static!important;flex:none}#sideNav .snavs{display:flex;flex-direction:column;gap:inherit;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -12px;padding:2px 12px 12px;scrollbar-width:thin}#sideNav>.sfoot{flex:none;margin-top:8px}#sideNav .snavs::-webkit-scrollbar{width:6px}#sideNav .snavs::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}}
 
+/* node video di jalur pelajaran */
+html body .nrow.vidrow{margin-bottom:26px!important}
+html body:not(#_x) .node.k-video i,html body:not(#_x) .node.k-video svg{width:46px!important;height:46px!important}
+.node.k-video.vnew i{animation:vidbob 1.6s ease-in-out infinite}@keyframes vidbob{50%{transform:scale(1.12)}}
+.node.k-video.lock i{filter:grayscale(1) opacity(.55)}
 /* admin: video pembelajaran */
 #adVid{display:flex;flex-direction:column;gap:12px;background:none;border:0;box-shadow:none;padding:0}
 .advhd{display:flex!important;flex-direction:row!important;gap:12px;align-items:center;flex-wrap:wrap}.advhd .grow{flex:1 1 220px}.advhd h3{margin:0}.advhd .sub{margin:2px 0 0}
@@ -4650,8 +4655,8 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="av.js?v=503"></script>
-<script src="app.js?v=503"></script>
+<script src="av.js?v=504"></script>
+<script src="app.js?v=504"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>

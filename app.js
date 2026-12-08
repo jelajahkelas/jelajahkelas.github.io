@@ -9741,13 +9741,14 @@ function renderPath(){if(isTkCards())return renderTk();document.body.classList.r
   s.units.forEach((u,ui)=>{const base=ui*NODES.length,locked=done<base,sign=ui%2?-1:1;
     h+=`<div class="unit ${locked?'locked':''}" style="--uc:${unitColor(ui)}" id="unit${ui}"><div class="uhead"><div><div class="ue">Unit ${ui+1} · ${esc(s.name)}</div><h2>${esc(u.t)}</h2><p>${esc(u.d)}</p></div><button class="guide" data-guide="${ui}" aria-label="Panduan">${ico('book')}<span class="gl">Panduan</span></button></div><div class="nodes">`;
     const spP=spPending(ui),spD=spDone(ui);
+    {const vid=vidOf(ui);if(vid){const w=!!(P.vw&&P.vw[vid]),vs=locked?'lock':w?'done':'vnew';h+=`<div class="nrow vidrow" data-u="${ui}" data-vid="${vid}">${vs==='vnew'&&done===base?'<span class="starttip">TONTON</span>':''}<button class="node k-video ${vs}" aria-label="Video pembelajaran ${esc(u.t)}"><i data-icon="vidplay"></i></button></div>`}}
     NODES.forEach((nd,ni)=>{const idx=base+ni;let st=idx<done?'done':idx===done?'cur':'lock';if(ni===2&&spP)st='lock';
       h+=`<div class="nrow" style="--x:${OFFS[ni]*sign}px" data-u="${ui}" data-n="${ni}">${st==='cur'?`<span class="starttip">${done===0?'MULAI':nd.k==='chest'?'BUKA':'LANJUT'}</span>`:''}<button class="node ${st} k-${nd.k}" aria-label="${esc(nodeTitle(s,ui,ni))}">${ico(nd.k==='chest'&&st==='done'?'chestOpen':NODE_ICON[nd.k])}</button></div>`;
       if(ni===1){const ss=spD?'done':spP?'cur':'lock';h+=`<div class="nrow sprow" style="--x:${-OFFS[ni]*sign*.3}px" data-u="${ui}" data-sport="1">${ss==='cur'?'<span class="starttip">OLAHRAGA</span>':''}<button class="node ${ss} k-sport" aria-label="Level olahraga"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="8" r="4.5" fill="currentColor" stroke="none"/><path d="M16 22l8-6 6 4 6 6M24 16l-4 12 8 6-2 10M20 28l-6 10H8"/></svg></button></div>`}});
     h+=`<div class="deco ${sign>0?'r':'l'}" style="--dy:${24+ui%3*10}%">${decoPose(ui)}</div></div></div>`});
   if(done>=totalNodes(s))h+=`<div class="pathend">Semua unit ${esc(s.name)} selesai! Pilih mata pelajaran lain di kiri atas.</div>`;
   $('#path').innerHTML=h;hydrate($('#path'));pathLinks();
-  $('#path').querySelectorAll('.node').forEach(b=>b.onclick=e=>{e.stopPropagation();const row=b.parentElement;const open=row.classList.contains('popopen');closePop();if(open)return;if(row.dataset.sport)sportPop(+row.dataset.u,row);else nodePop(+row.dataset.u,+row.dataset.n,row)});
+  $('#path').querySelectorAll('.node').forEach(b=>b.onclick=e=>{e.stopPropagation();const row=b.parentElement;const open=row.classList.contains('popopen');closePop();if(open)return;if(row.dataset.vid)vidPop(+row.dataset.u,row);else if(row.dataset.sport)sportPop(+row.dataset.u,row);else nodePop(+row.dataset.u,+row.dataset.n,row)});
   $('#path').querySelectorAll('.guide').forEach(b=>b.onclick=()=>openGuide(+b.dataset.guide));
   if(!MATERI_P&&!window.MATERI)setTimeout(()=>{try{loadMateri().catch(()=>{})}catch(e){}},4000);
 }
@@ -15499,7 +15500,15 @@ window.renderTPer=renderTPer;window.renderTAdm=renderTAdm;window.__perangkat={pr
   setTimeout(function(){b.style.transition='opacity .25s';b.style.opacity='0';setTimeout(function(){b.remove()},260)},180)},700)})()}catch(e){}
 
 /* video animasi pembelajaran (uji coba): buka dengan ?video=<id> */
-let VIDP=null;function vidLoad(){if(window.JVID)return Promise.resolve();return VIDP||(VIDP=new Promise(r=>{const s=document.createElement('script');s.src='vid.js?v=4';s.onload=()=>r();s.onerror=()=>{VIDP=null;r()};document.head.appendChild(s)}))}
+/* video pembuka per bagian pelajaran: kelas → mapel → judul bagian → id video (lihat vid.js) */
+const VID_UNIT={k4:{mtk:{'Pecahan':'pecahan4'}}};
+function vidOf(ui){try{const c=CLS(),s=SUBJ(),u=s.units[ui];return ((VID_UNIT[c.id]||{})[s.id]||{})[u.t]||null}catch(e){return null}}
+function vidPop(ui,row){const u=SUBJ().units[ui],vid=row.dataset.vid,base=ui*NODES.length,locked=progOf().done<base,w=!!(P.vw&&P.vw[vid]);
+  row.insertAdjacentHTML('beforeend',`<div class="npop ${locked?'lock':''} ${w?'done':''}"><b>Video pembelajaran</b><p>${locked?'Selesaikan unit sebelumnya untuk membuka video ini.':esc(u.t)+' · sekitar 2 menit. Tonton dulu supaya mudah memahami soalnya.'}</p>${locked?'<button class="primary nplock" disabled>Terkunci</button>':`<button class="primary press" id="nodeGo">▶ ${w?'Tonton lagi':'Tonton video'}</button>`}</div>`);row.classList.add('popopen');
+  row.querySelector('.npop').onclick=e=>e.stopPropagation();
+  const g=$('#nodeGo');if(g)g.onclick=e=>{e.stopPropagation();closePop();vidLoad().then(()=>window.JVID&&JVID.open(vid,{onEnd:()=>{P.vw=Object.assign({},P.vw||{},{[vid]:Date.now()});try{save()}catch(e){}},onDone:()=>{try{renderPath();const d=progOf().done;if(d>=base&&d<base+NODES.length)startNode(ui,d-base)}catch(e){}}}))};
+  {const np=row.querySelector('.npop');const rr=row.getBoundingClientRect(),wd=np.offsetWidth,cx=rr.left+rr.width/2,W=document.documentElement.clientWidth,m=12;let dx=0;if(cx-wd/2<m)dx=m-(cx-wd/2);else if(cx+wd/2>W-m)dx=W-m-(cx+wd/2);if(dx)np.style.setProperty('--dx',Math.round(dx)+'px')}}
+let VIDP=null;function vidLoad(){if(window.JVID)return Promise.resolve();return VIDP||(VIDP=new Promise(r=>{const s=document.createElement('script');s.src='vid.js?v=5';s.onload=()=>r();s.onerror=()=>{VIDP=null;r()};document.head.appendChild(s)}))}
 function openVideo(id,onDone){vidLoad().then(()=>window.JVID&&JVID.open(id,{onDone}))}
 try{const q=new URLSearchParams(location.search),v=q.get('video');if(v&&/^[a-z0-9_-]+$/i.test(v))setTimeout(()=>openVideo(v),900)}catch(e){}
 
