@@ -962,6 +962,27 @@ function cHalf(){return pxc('half',262,132,(P)=>{const cx=131,cy=130,R=125;for(l
  if(d>.985)col=h2(Math.floor(Math.atan2(y-cy,x-cx)*14),1)>.55?'#3fa34d':'#2a6fd1';else if(d>.955)col=h2(x,y)<.2?'#6e5139':'#8d6e4f';
  else if(d>.55)col=ramp(['#e8622a','#cf4a27','#b3342a','#962a25'],(d-.55)/.4+ (h2(x>>2,y>>2)-.5)*.25,x,y);else if(d>.19)col=ramp(['#ffd166','#ffb43b','#f08c2b'],(d-.19)/.36,x,y);else col=ramp(['#ffffff','#fff3b0','#ffe066'],d/.19,x,y);P(x,y,col)}})}
 function pxStars(t){for(let i=0;i<46;i++){const x=hash(i*3.1)*1080,y=190+hash(i*7.7)*480;if(Math.sin(t*2+i)>-.3)pr(x,y,Q,Q,i%5?'#c9d6ff':'#fff')}}
+function vnz(x,y){const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),a=h2(xi,yi),b=h2(xi+1,yi),c=h2(xi,yi+1),d=h2(xi+1,yi+1);return lerp(lerp(a,b,u),lerp(c,d,u),v)}
+function fbm(x,y){return vnz(x,y)*.55+vnz(x*2.1,y*2.1)*.3+vnz(x*4.3,y*4.3)*.15}
+function cGlobe2(){return pxc('globe2',190,190,(P)=>{const c=95,R=95;for(let y=0;y<190;y++)for(let x=0;x<190;x++){const dx=x-c,dy=y-c,d=Math.hypot(dx,dy)/R;if(d>1)continue;
+ const z=Math.sqrt(1-Math.min(1,d*d)),ux=dx/R/(.6+.4*z),uy=dy/R/(.6+.4*z),n=fbm(ux*2.6+3,uy*2.6+7),cl=fbm(ux*4+11,uy*6+2);
+ let col=n>.56?(n>.66?'#2f8f3f':'#4fb85a'):(n>.52?'#3d86e0':'#2a6fd1');if(Math.abs(uy)>.82&&n>.45)col='#e9f2fb';if(cl>.71)col=cl>.76?'#ffffff':'#dfe9f5';
+ const sh=(dx+dy)/R;if(sh>.5&&bay(x,y)<(sh-.5)*1.6)col=n>.56?'#226b2f':'#1b4c99';if(sh<-.8&&bay(x,y)<.35)col='#8fc1f2';if(d>.97)col='#16346a';P(x,y,col)}})}
+function cDisk(){return pxc('disk',190,190,(P)=>{const c=95,R=95;for(let y=0;y<190;y++)for(let x=0;x<190;x++){const d=Math.hypot(x-c,y-c)/R;if(d>1)continue;let col;
+ if(d>.975)col=h2(Math.floor(Math.atan2(y-c,x-c)*14),1)>.55?'#3fa34d':'#2a6fd1';else if(d>.94)col=h2(x,y)<.2?'#6e5139':'#8d6e4f';
+ else if(d>.55)col=ramp(['#e8622a','#cf4a27','#b3342a','#962a25'],(d-.55)/.39+(h2(x>>2,y>>2)-.5)*.25,x,y);else if(d>.19)col=ramp(['#ffd166','#ffb43b','#f08c2b'],(d-.19)/.36,x,y);else col=ramp(['#ffffff','#fff3b0','#ffe066'],d/.19,x,y);P(x,y,col)}})}
+const ECX=540,ECY=820,ER=380;
+function diskEarth(t,a=1,sx=1){g.save();g.globalAlpha=a;g.imageSmoothingEnabled=false;g.translate(ECX,ECY);g.scale(sx,1);g.drawImage(cDisk(),-ER,-ER,ER*2,ER*2);g.restore();if(sx<.98)return;g.save();g.globalAlpha=a*.9;
+ for(let i=0;i<40;i++){const ph=t*.35+i*1.7,a0=hash(i)*TAU,r=ER*(.75+.14*Math.sin(ph)),an=a0+.1*Math.cos(ph);pr(ECX+Math.cos(an)*r,ECY+Math.sin(an)*r,Q,Q,i%3?'#ff9f43':'#ffd166')}
+ for(let i=0;i<16;i++){const an=hash(i+3)*TAU+t*.2,r=ER*(.24+hash(i+9)*.28)+Math.sin(t*3+i)*8;pr(ECX+Math.cos(an)*r,ECY+Math.sin(an)*r,Q,Q,'#fff3b0')}g.restore()}
+function splitEarth(k,t,b,w){/* bumi bulat → garis belah → separuh kanan terlempar, separuh kiri berputar memperlihatkan isinya */
+ const G=cGlobe2(),D=cDisk(),cut=k(b,w,.5),o=easeIO(k(b,w+'+.5',2.4)),th=o*Math.PI/2,R2=ER*2,sc=pop(k(b,0,.6));g.imageSmoothingEnabled=false;
+ if(o<=0){g.save();g.translate(ECX,ECY);g.scale(sc,sc);g.drawImage(G,-ER,-ER,R2,R2);g.restore()}
+ else{g.save();g.beginPath();g.rect(ECX,0,W,H);g.clip();g.globalAlpha=1-o;g.translate(ECX+o*620,ECY+o*120);g.rotate(o*.5);g.drawImage(G,-ER,-ER,R2,R2);g.restore();
+  g.save();g.beginPath();g.rect(0,0,ECX,H);g.clip();g.translate(ECX,ECY);g.scale(Math.cos(th),1);g.drawImage(G,-ER,-ER,R2,R2);g.restore();
+  diskEarth(t,1,Math.max(.001,Math.sin(th)))}
+ if(cut>0&&o<.35){const y0=ECY-ER-40,len=(R2+80)*cut;g.save();g.globalAlpha=1-o*2.8;pr(ECX-10,y0,20,len,'rgba(255,224,102,.55)');pr(ECX-4,y0,8,len,'#ffffff');g.restore()}
+ if(o>0&&o<.6)for(let i=0;i<16;i++){const f=o/.6,a=hash(i)*TAU;pr(ECX+Math.cos(a)*f*ER*1.1,ECY+Math.sin(a)*f*ER*.9,Q*2,Q*2,i%2?'#ffe066':'#ffffff')}}
 const HX0=20,HY0=660;/* letak bumi dibelah: pusat (540,1180), R=500 */
 function halfEarth(t,a=1){g.save();g.globalAlpha=a;blit(cHalf(),HX0,HY0);g.globalAlpha=a*.9;for(let i=0;i<34;i++){const ph=t*.35+i*1.7,a0=.15+hash(i)*2.85,r=380+70*Math.sin(ph),an=a0+.1*Math.cos(ph);pr(540+Math.cos(an)*r,1180-Math.sin(an)*r,Q,Q,i%3?'#ff9f43':'#ffd166')}
  for(let i=0;i<14;i++){const an=hash(i+3)*Math.PI,r=110+hash(i+9)*150+Math.sin(t*3+i)*12;pr(540+Math.cos(an+t*.2)*r,1180-Math.sin(an+t*.2)*r,Q,Q,'#fff3b0')}g.restore()}
@@ -1003,16 +1024,15 @@ VIDS.bumi5={title:'Berkenalan dengan Bumi',sub:'IPAS · Kelas 5',uli:'teropong',
    brackets(360,920,360,240,k(0,'@6',.4)*(1-z),t);hud(()=>{if(k(0,'@8',.3)>0&&z<.2&&Math.sin(t*5)>-.5)pxText('?',760,950,12,'#ffd43b')});
    callout(540,1040,600,1210,'APA DI BAWAH SANA?',k(0,'@8',.6)*(1-k(1,0,.3)))}},
  {label:'Lapisan bumi',beats:[
-  {say:'Bumi kita berlapis-lapis, seperti telur yang dibelah.',uli:'teropong',min:3.8,fx:[['blip','@0'],['boom','@6']]},
+  {say:'Bumi kita berlapis-lapis, seperti telur yang dibelah.',uli:'teropong',min:6.2,fx:[['blip','@0'],['whoosh','@5',.5],['boom','@5+.5']]},
   {say:'Lapisan paling luar adalah [kerak bumi], tempat kita tinggal.',uli:'baca',min:3.8,fx:[['blip','@3']]},
   {say:'Di bawahnya ada [mantel], batuan sangat panas yang bergerak pelan.',uli:'baca',min:4,fx:[['blip','@3']]},
   {say:'Paling dalam ada [inti bumi]. Inti luar cair, inti dalam padat.',uli:'eksperimen',min:4.6,fx:[['blip','@3'],['blip','@6'],['blip','@9']]},
   {say:'Suhu intinya sangat panas, lebih dari [lima ribu] derajat Celsius!',uli:'eksperimen',min:4,fx:[['heat','@6',1.2]]}],
-  draw(k,t){pxStars(t);const sp=k(0,'@6',.6),st=Math.floor(sp*4)/4;if(st<1){g.save();g.globalAlpha=1-st;const sc=pop(k(0,0,.6));g.translate(540,900);g.scale(sc,sc);blit(cGlobe(),-292,-292);g.restore()}
-   if(st>0)halfEarth(t,st);
-   callout(192,832,70,560,'KERAK BUMI',k(1,'@3',.6),'#7bed9f');callout(797,874,770,560,'MANTEL',k(2,'@3',.6),'#ff9f43');
-   callout(686,1058,700,1230,'INTI LUAR',k(3,'@6',.6),'#ffd43b');callout(500,1150,80,1230,'INTI DALAM',k(3,'@9',.6),'#fff3b0');
-   const h=k(4,'@6',.6);if(h>0){hud(()=>pxText('LEBIH DARI 5000°C',540,380,6,Math.sin(t*8)>0?'#ff6b9d':'#ffd43b','center',h));callout(540,1120,540-150,380,'',h,'#ff6b9d')}}},
+  draw(k,t){pxStars(t);splitEarth(k,t,0,'@5');
+   callout(276,556,60,300,'KERAK BUMI',k(1,'@3',.6),'#7bed9f');callout(752,608,760,300,'MANTEL',k(2,'@3',.6),'#ff9f43');const fi=1-k(4,'@5',.3);
+   callout(661,890,700,1230,'INTI LUAR',k(3,'@6',.6)*fi,'#ffd43b');callout(520,850,80,1230,'INTI DALAM',k(3,'@9',.6)*fi,'#fff3b0');
+   const h=k(4,'@6',.6);if(h>0){hud(()=>pxText('LEBIH DARI 5000°C',540,1230,6,Math.sin(t*8)>0?'#ff6b9d':'#ffd43b','center',h));callout(540,840,240,1230,'',h,'#ff6b9d')}}},
  {label:'Tenaga endogen',beats:[
   {say:'Tenaga dari [dalam bumi] disebut tenaga [endogen].',uli:'eksperimen',min:3.6,fx:[['blip','@6']]},
   {say:'Saat lempeng bergeser tiba-tiba, tanah berguncang. Itulah [gempa bumi]!',uli:'ide',vcr:'> LAMBAT',min:4.6,fx:[['rumble','@3',1.8],['blip','@7']]},
@@ -1058,14 +1078,14 @@ VIDS.bumi5={title:'Berkenalan dengan Bumi',sub:'IPAS · Kelas 5',uli:'teropong',
  {label:'Ringkasan',beats:[
   {say:'Bumi berlapis: [kerak], [mantel], dan [inti].',uli:'baca',min:3.6,fx:[['blip','@2'],['blip','@3'],['blip','@5']]},
   {say:'Tenaga [endogen] dari dalam bumi, tenaga [eksogen] dari luar.',uli:'sorak',min:4,fx:[['blip','@1'],['blip','@6'],['tada','@8']]}],
-  draw(k,t){pxStars(t);g.save();g.translate(540,640);g.scale(.55,.55);g.translate(-540,-1180);halfEarth(t,k(0,0,.5));g.restore();
+  draw(k,t){pxStars(t);g.save();g.translate(540,450);g.scale(.62,.62);g.translate(-540,-820);diskEarth(t,k(0,0,.5));g.restore();
    hud(()=>{const r=(s,y,c,p)=>pxText(s,80,y,6,c,'left',p);r('KERAK - MANTEL - INTI',720,'#f1f2f6',k(0,'@2',1.6));r('ENDOGEN = DARI DALAM',850,'#ffd43b',k(1,'@1',.8));r('GEMPA, GUNUNG MELETUS',920,'#c9d6ff',k(1,'@1+.6',.8));
     r('EKSOGEN = DARI LUAR',1050,'#7bed9f',k(1,'@6',.8));r('EROSI, PELAPUKAN',1120,'#c9d6ff',k(1,'@6+.6',.8))})}},
  {label:'Tantangan',beats:[
   {say:'Tantangan! Lapisan bumi paling luar disebut [apa]?',uli:'ide',min:3.6,fx:[['blip',0],['blip','@3'],['hmm','@6']]},
   {say:'Ingat-ingat, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
-  draw(k,t){pxStars(t);halfEarth(t,1);hud(()=>{const s=k(0,0,.4);if(s>0&&(Math.sin(t*5)>-.6))pxText('TANTANGAN!',540,250,11,'#ffa94d','center',s);pxText('JAWAB DI SOAL BERIKUTNYA!',540,1230,6,'#f1f2f6','center',k(1,.6,1))});
-   callout(192,832,70,560,Math.sin(t*5)>0?'? ? ?':'? ? ?',k(0,'@3',.6),'#ffd43b')}}]};
+  draw(k,t){pxStars(t);diskEarth(t,1);hud(()=>{const s=k(0,0,.4);if(s>0&&(Math.sin(t*5)>-.6))pxText('TANTANGAN!',540,250,11,'#ffa94d','center',s);pxText('JAWAB DI SOAL BERIKUTNYA!',540,1230,6,'#f1f2f6','center',k(1,.6,1))});
+   callout(276,556,60,390,'? ? ?',k(0,'@3',.6),'#ffd43b')}}]};
 VIDS.promo1={title:'Iklan JELAS 25 detik',sub:'Narasi video promosi',uli:'lambai',music:'ceria',theme:'vector',audio:'vid/promo1/',unit:null,promo:true,preview:'vid/promo1/preview.mp4',times:[0,3,6,12,18,25],scenes:[
  {label:'Iklan JELAS',beats:[
   {say:'PR pecahan bikin pusing?',uli:'ide',min:1.5},
