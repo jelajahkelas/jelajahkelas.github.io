@@ -139,3 +139,14 @@ Aturan praktis yang wajib:
 2. **Tanpa sudut ekstrem berkepanjangan** (dutch angle, worm's eye). Gerak kamera (`cam`) pelan, tanpa rotasi.
 3. **Arah gerak konsisten:** waktu/proses/urutan bergerak **kiri → kanan**; siklus searah jarum jam; arah yang sama dipertahankan antar-adegan. Pengecualian yang disengaja: sudut matematika diukur berlawanan jarum jam dari garis kanan (konvensi).
 4. **Zona aman:** kanan atas untuk catatan/rumus, bawah untuk teks narasi, kanan bawah untuk ikon pendamping. Subjek utama tetap di x 60–1020, y 180–1300 dan tidak tertutup label.
+
+## Elemen visual, gerak, tipografi, dan audio (masukan pemilik, 9 Des 2026)
+
+- **Ukuran shot:** mulai lebar (konteks utuh), lalu dekat (`cam()` maju) saat menjelaskan detail penting.
+- **Gerak kamera:** pelan dan bertujuan (menelusuri diagram/alur). Tanpa zoom atau pan cepat tanpa alasan.
+- **Transisi dan tempo:** perpindahan bagian lurus dan runtut (hapus papan/memudar singkat). Mesin memberi **jeda berpikir** otomatis: 0,55 detik setelah tiap kalimat dan 1,1 detik di akhir tiap bagian.
+- **Hierarki dan warna:** latar tenang; warna kontras hanya untuk elemen kunci yang sedang dibahas.
+- **Kepadatan teks:** di papan hanya kata kunci, angka, atau rumus pendek, bukan kalimat panjang. Satu kalimat narasi (beat) **paling banyak ±16 kata** supaya teks bawah maksimal 2–3 baris.
+- **Ukuran huruf:** minimal **40 px** pada kanvas 1080 lebar (≈13 px di HP 360 px), kecuali catatan kaki. Kontras tinggi terhadap latar. Label di adegan yang di-zoom (`cam`) digambar di koordinat layar agar ukurannya tetap.
+- **Sinkron suara–gambar:** label, panah, dan sorotan muncul tepat saat kata itu diucapkan (`k(b,'@n')`).
+- **Audio:** narasi jernih (loudnorm −16 LUFS); musik latar turun ke ±30% saat narasi berbicara; sisakan jeda singkat di akhir bagian.

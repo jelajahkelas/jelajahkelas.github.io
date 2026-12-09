@@ -15509,7 +15509,7 @@ function vidPop(ui,row){const u=SUBJ().units[ui],vid=row.dataset.vid,base=ui*NOD
   row.querySelector('.npop').onclick=e=>e.stopPropagation();
   const g=$('#nodeGo');if(g)g.onclick=e=>{e.stopPropagation();closePop();vidLoad().then(()=>window.JVID&&JVID.open(vid,{onEnd:()=>{P.vw=Object.assign({},P.vw||{},{[vid]:Date.now()});try{save()}catch(e){}},onDone:()=>{try{renderPath();const d=progOf().done;if(d>=base&&d<base+NODES.length)startNode(ui,d-base)}catch(e){}}}))};
   {const np=row.querySelector('.npop');const rr=row.getBoundingClientRect(),wd=np.offsetWidth,cx=rr.left+rr.width/2,W=document.documentElement.clientWidth,m=12;let dx=0;if(cx-wd/2<m)dx=m-(cx-wd/2);else if(cx+wd/2>W-m)dx=W-m-(cx+wd/2);if(dx)np.style.setProperty('--dx',Math.round(dx)+'px')}}
-let VIDP=null;function vidLoad(){if(window.JVID)return Promise.resolve();return VIDP||(VIDP=new Promise(r=>{const s=document.createElement('script');s.src='vid.js?v=13';s.onload=()=>r();s.onerror=()=>{VIDP=null;r()};document.head.appendChild(s)}))}
+let VIDP=null;function vidLoad(){if(window.JVID)return Promise.resolve();return VIDP||(VIDP=new Promise(r=>{const s=document.createElement('script');s.src='vid.js?v=14';s.onload=()=>r();s.onerror=()=>{VIDP=null;r()};document.head.appendChild(s)}))}
 function openVideo(id,onDone){vidLoad().then(()=>window.JVID&&JVID.open(id,{onDone}))}
 try{const q=new URLSearchParams(location.search),v=q.get('video');if(v&&/^[a-z0-9_-]+$/i.test(v))setTimeout(()=>openVideo(v),900)}catch(e){}
 
