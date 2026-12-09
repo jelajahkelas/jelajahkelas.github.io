@@ -1,55 +1,47 @@
 # Penerbit narasi video pembelajaran JELAS.
-# Admin merekam narasi di Mode Admin → Video, lalu menekan "Kirim". Setiap ±10 menit alur ini memeriksa
-# rekaman yang dikirim, merapikan suaranya, menghitung waktu tiap kata (teks karaoke), lalu menerbitkan
-# hasilnya ke folder vid/{video}/ di repositori ini. Kunci Firebase dibaca dari GitHub Secrets.
+# Admin merekam narasi di Mode Admin → Video lalu menekan "Kirim". Alur ini berjaga terus-menerus:
+# tiap ±50 detik memeriksa satu penanda (vrek/_antre) di Firestore. Bila ada kiriman baru, rekaman
+# dirapikan, waktu tiap kata dihitung (teks karaoke), lalu hasilnya diterbitkan ke folder vid/{video}/.
+# Satu putaran berjaga ±5 jam 40 menit, lalu menyalakan dirinya lagi. Jadwal di bawah hanya cadangan
+# bila rantai itu sempat terputus. Kunci Firebase dibaca dari GitHub Secrets.
 name: Video suara
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '17 */3 * * *'
   workflow_dispatch:
 permissions:
   contents: write
   pages: write
+  actions: write
 concurrency:
   group: video-suara
   cancel-in-progress: false
 jobs:
-  terbitkan:
+  jaga:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Ambil rekaman yang dikirim
-        id: tarik
-        run: node .github/scripts/video-suara.mjs tarik
+      - name: Berjaga dan terbitkan
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-      - name: Siapkan alat suara
-        if: steps.tarik.outputs.ada == '1'
-        run: |
-          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          python3 -m pip install --quiet numpy scipy || python3 -m pip install --quiet --break-system-packages numpy scipy
-      - name: Rapikan suara dan hitung waktu kata
-        if: steps.tarik.outputs.ada == '1'
-        run: |
-          for d in /tmp/vr/*/; do id=$(basename "$d"); python3 .github/scripts/video_suara.py "$d" "vid/$id" "$id"; done
-      - name: Terbitkan
-        if: steps.tarik.outputs.ada == '1'
-        env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "jelas-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add vid
-          if git diff --cached --quiet; then echo "Tidak ada perubahan."; exit 0; fi
-          git commit -qm "Terbitkan narasi video: $(ls /tmp/vr | grep -v jobs.json | tr '\n' ' ')"
-          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
-          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "Permintaan build Pages tidak diterima (akan ikut build berikutnya)."
-      - name: Tandai sudah terbit
-        if: steps.tarik.outputs.ada == '1'
-        run: node .github/scripts/video-suara.mjs tandai
+          end=$((SECONDS + 20400)); first=1
+          while [ $SECONDS -lt $end ]; do
+            if [ $first = 1 ]; then node .github/scripts/video-suara.mjs cek || true; fi
+            if [ $first = 1 ] || node .github/scripts/video-suara.mjs cek; then
+              first=0
+              node .github/scripts/video-suara.mjs tarik || true
+              if [ -s /tmp/vr/jobs.json ] && [ "$(cat /tmp/vr/jobs.json)" != "[]" ]; then bash .github/scripts/video-proses.sh || echo "Proses gagal, dicoba lagi pada kiriman berikutnya."; fi
+            fi
+            sleep 50
+          done
+      - name: Nyalakan putaran berikutnya
+        if: always()
         env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/video-suara.yml/dispatches" -f ref=main

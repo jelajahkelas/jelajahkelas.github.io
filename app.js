@@ -15562,7 +15562,7 @@ function advPop(cls,sb,ui){const u=sb.units[ui],m=advFor(cls.id,sb.id,u),st=advS
   document.querySelectorAll('#mbox [data-ap]').forEach(b=>b.onclick=async()=>{const k=b.dataset.ap;
     if(k==='play'){closeModal();openVideo(m.id)}
     if(k==='rec'){closeModal();advStudio(m)}
-    if(k==='send'){b.disabled=true;try{await FB.db.doc('vrek/'+m.id).set({kirim:Date.now()},{merge:true});ADV.st[m.id]=Object.assign({},r,{kirim:Date.now()});advPing();toast('check','Terkirim. Video segera diproses, biasanya terbit dalam 2–5 menit.');closeModal();advDraw()}catch(e){b.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}}})}
+    if(k==='send'){b.disabled=true;try{await FB.db.doc('vrek/'+m.id).set({kirim:Date.now()},{merge:true});ADV.st[m.id]=Object.assign({},r,{kirim:Date.now()});FB.db.doc('vrek/_antre').set({at:Date.now()}).catch(()=>{});advPing();toast('check','Terkirim. Video segera diproses, biasanya terbit dalam 2–4 menit.');closeModal();advDraw()}catch(e){b.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}}})}
 function advStudio(m){const sc=JVID.script(m.id);if(!sc)return;const items=[];sc.scenes.forEach((s,si)=>s.beats.forEach((t,bi)=>items.push({id:`${m.id}_${si+1}_${bi+1}`,si,t})));
   const r=ADV.st[m.id]||{},have=Object.assign({},r.n||{}),cache={};let cur=null,mr=null,chunks=[],stream=null,t0=0,tick=null,tmo=null;
   const mime=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
@@ -15594,5 +15594,5 @@ function advStudio(m){const sc=JVID.script(m.id);if(!sc)return;const items=[];sc
       catch(e){delete card.dataset.busy;draw();toast('lock','Gagal menyimpan. Periksa koneksi.')}};
     cur=id;t0=Date.now();mr.start();tick=setInterval(draw,200);tmo=setTimeout(stop,30000);draw()};
   ov.querySelectorAll('.vrcard').forEach(c=>{c.querySelector('.ssrec').onclick=()=>start(c.dataset.id);c.querySelector('.ssplay').onclick=()=>play(c.dataset.id)});
-  ov.querySelector('.advbar .advsend').onclick=async e=>{e.target.disabled=true;try{const now=Date.now();await FB.db.doc('vrek/'+m.id).set({kirim:now},{merge:true});ADV.st[m.id]=Object.assign({},ADV.st[m.id]||{},{kirim:now});advPing();toast('check','Terkirim. Video segera diproses, biasanya terbit dalam 2–5 menit.');close()}catch(err){e.target.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}};
+  ov.querySelector('.advbar .advsend').onclick=async e=>{e.target.disabled=true;try{const now=Date.now();await FB.db.doc('vrek/'+m.id).set({kirim:now},{merge:true});ADV.st[m.id]=Object.assign({},ADV.st[m.id]||{},{kirim:now});FB.db.doc('vrek/_antre').set({at:Date.now()}).catch(()=>{});advPing();toast('check','Terkirim. Video segera diproses, biasanya terbit dalam 2–4 menit.');close()}catch(err){e.target.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}};
   draw();const nx=items.find(i=>!have[i.id]);if(nx&&nx!==items[0])setTimeout(()=>ov.querySelector(`[data-id="${nx.id}"]`).scrollIntoView({block:'center'}),50)}

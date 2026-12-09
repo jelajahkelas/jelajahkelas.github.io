@@ -1,6 +1,7 @@
 // Penerbit narasi video pembelajaran JELAS (dijalankan GitHub Actions, lihat workflows/video-suara.yml).
 //   node video-suara.mjs tarik   → unduh rekaman yang sudah "Dikirim" admin dari Firestore vrek/{video}/c/* ke /tmp/vr/{video}/
 //   node video-suara.mjs tandai  → tandai video yang berhasil diterbitkan (vrek/{video}.done)
+//   node video-suara.mjs cek     → keluar 0 bila admin baru menekan Kirim (vrek/_antre.at berubah), 1 bila tidak
 // Log hanya berisi id video dan angka; isi rekaman tidak pernah dicetak.
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -25,10 +26,17 @@ function naskah(id) {
 }
 const extOf = (mime) => /mp4|m4a|aac/.test(mime) ? 'm4a' : /ogg/.test(mime) ? 'ogg' : /mpeg|mp3/.test(mime) ? 'mp3' : /wav/.test(mime) ? 'wav' : 'webm';
 
-if (MODE === 'tarik') {
+if (MODE === 'cek') {
+  const st = '/tmp/vr_antre';
+  const d = await C.getDoc('vrek/_antre').catch(() => null);
+  const at = String((d && d.at) || 0), old = fs.existsSync(st) ? fs.readFileSync(st, 'utf8') : '';
+  if (at !== old) { fs.writeFileSync(st, at); process.exit(old === '' ? 1 : 0); }
+  process.exit(1);
+} else if (MODE === 'tarik') {
+  fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   const docs = await C.listDocs('vrek');
-  const todo = docs.filter((d) => d.kirim && (d.done || 0) < d.kirim && /^[a-z0-9_-]+$/i.test(d.id));
+  const todo = docs.filter((d) => !String(d.id).startsWith('_') && d.kirim && (d.done || 0) < d.kirim && /^[a-z0-9_-]+$/i.test(d.id));
   console.log('Video menunggu:', todo.length);
   const jobs = [];
   for (const d of todo) {
