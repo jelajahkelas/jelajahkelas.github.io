@@ -714,7 +714,7 @@ VIDS.bumi6={title:'Bumi dan Antariksa',sub:'IPAS · Kelas 6',uli:'teropong',musi
 
 
 /* ===== Narasi iklan (bukan video pelajaran; dipakai untuk video promosi MP4) ===== */
-VIDS.promo1={title:'Iklan JELAS 25 detik',sub:'Narasi video promosi',uli:'lambai',music:'ceria',theme:'vector',audio:'vid/promo1/',unit:null,promo:true,scenes:[
+VIDS.promo1={title:'Iklan JELAS 25 detik',sub:'Narasi video promosi',uli:'lambai',music:'ceria',theme:'vector',audio:'vid/promo1/',unit:null,promo:true,preview:'vid/promo1/preview.mp4',times:[0,3,6,12,18,25],scenes:[
  {label:'Iklan JELAS',beats:[
   {say:'PR pecahan bikin pusing?',uli:'ide',min:1.5},
   {say:'Tenang, ada JELAS!',uli:'sorak',min:1.5},
@@ -752,7 +752,7 @@ function open(id,opt={}){const V=VIDS[id];if(!V)return false;close();const th=V.
 <div class="vbar"><button data-a="prev" aria-label="Bagian sebelumnya">⏮</button><button class="big" data-a="play" aria-label="Jeda">⏸</button><button data-a="next" aria-label="Bagian berikutnya">⏭</button><button data-a="mute" aria-label="Suara">🔊</button></div>`;
   document.body.appendChild(el);const cv=el.querySelector('canvas');
   const lay=document.createElement('canvas'),bg=document.createElement('canvas'),gr=document.createElement('canvas');
-  S={V,id,el,cv,ctx:cv.getContext('2d'),lay,lg:lay.getContext('2d'),bg,gr,si:0,bi:0,lt:-.7,play:false,ended:false,muted:false,spk:null,bnd:-1,cps:14.5,rec:!!opt.rec,onDone:opt.onDone,onEnd:opt.onEnd,th,fxd:new Set(),fxk:'',clock:0,uliPose:V.scenes[0].beats[0].uli,uliT:9,wipe:null};
+  S={V,id,el,cv,ctx:cv.getContext('2d'),lay,lg:lay.getContext('2d'),bg,gr,si:0,bi:0,lt:-.7,play:false,ended:false,muted:false,spk:null,bnd:-1,cps:14.5,rec:!!opt.rec,onDone:opt.onDone,onEnd:opt.onEnd,startSi:opt.si||0,th,fxd:new Set(),fxk:'',clock:0,uliPose:V.scenes[0].beats[0].uli,uliT:9,wipe:null};
   mkGrain(gr);
   if(V.audio&&!V.wt){fetch(V.audio+'waktu.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{V.wt=j}).catch(()=>{})}
   el.querySelector('.vx').onclick=close;
@@ -765,7 +765,7 @@ function open(id,opt={}){const V=VIDS[id];if(!V)return false;close();const th=V.
   try{document.fonts.load(`600 40px Fredoka`);document.fonts.load(`800 40px Nunito`).then(()=>S&&!S.play&&frame())}catch(e){}
   frame();return true}
 function cover(html,bind){const c=document.createElement('div');c.className='vcov';c.innerHTML=html;S.el.appendChild(c);bind(c);c.onclick=e=>e.stopPropagation()}
-function start(){S.play=true;S.last=performance.now();try{speechSynthesis.getVoices()}catch(e){}auInit();auVol();musOn(true);loop()}
+function start(){if(S.startSi){const si=S.startSi;S.startSi=0;S.play=false;auInit();auVol();jump(si);return}S.play=true;S.last=performance.now();try{speechSynthesis.getVoices()}catch(e){}auInit();auVol();musOn(true);loop()}
 function fit(){if(!S)return;const vw=innerWidth,vh=innerHeight,sc=Math.min(vw/W,vh/H),cw=Math.round(W*sc),ch=Math.round(H*sc),dpr=Math.min(devicePixelRatio||1,2);
   S.cv.style.width=cw+'px';S.cv.style.height=ch+'px';const pw=Math.round(cw*dpr),ph=Math.round(ch*dpr);
   [S.cv,S.lay,S.bg].forEach(c=>{c.width=pw;c.height=ph});S.k=pw/W;drawBoard();if(!S.play||S.rec)frame()}
@@ -856,5 +856,5 @@ function caption(x){if(S.lt<0&&S.bi===0)return;const b=curBeat(),ws=words(b.say)
 function close(){if(!S)return;stopSpeech();try{clearInterval(AU.iv);if(AU.ac){AU.ac.close();AU.ac=null}}catch(e){}if(S.ac)Object.values(S.ac).forEach(a=>{try{a.pause();a.src=''}catch(e){}});removeEventListener('resize',fit);S.el.remove();S=null}
 /* rekam/pratinjau deterministik */
 function seek(sec){if(!S)return;S.play=true;const dt=1/30;for(let t=0;t<sec&&!S.ended;t+=dt)tick(dt);frame()}
-window.JVID={open,close,list:()=>Object.keys(VIDS),meta:()=>Object.entries(VIDS).map(([id,V])=>({id,title:V.title,sub:V.sub,unit:V.unit,audio:V.audio,promo:!!V.promo,n:beatCount(V)})),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
+window.JVID={open,close,list:()=>Object.keys(VIDS),meta:()=>Object.entries(VIDS).map(([id,V])=>({id,title:V.title,sub:V.sub,unit:V.unit,audio:V.audio,promo:!!V.promo,n:beatCount(V)})),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,preview:V.preview||null,times:V.times||null,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
 })();

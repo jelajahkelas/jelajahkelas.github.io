@@ -842,7 +842,7 @@ function suaraStudio(owner){const isAdm=owner==='admin';let mine={},cur=null,mr=
    <div class="ssbody"><p class="note" id="ssMsg">Memuat rekaman…</p>${[['huruf','Nama huruf (29)'],['angka','Bilangan Arab 1–10'],['harakat','Bunyi berharakat (opsional)']].map(([g,l])=>`<h3>${l}</h3><div class="ssgrid">${SUARA_ITEMS.filter(x=>x.g===g).map(x=>`<div class="sscard" data-id="${x.id}"><div class="ar">${x.ar}</div><b>${esc(x.nm)}</b><small class="sssrc"></small><div class="ssrow"><button class="ssrec press">● Rekam</button><button class="ssup press" aria-label="Unggah file suara" title="Unggah file suara">⬆</button><button class="ssplay press" aria-label="Dengarkan">▶</button><button class="ssdel press" aria-label="Hapus rekaman">🗑</button></div></div>`).join('')}</div>`).join('')}</div>`;
   document.body.appendChild(ov);
   const close=()=>{try{if(mr&&mr.state==='recording')mr.stop()}catch(e){}try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}ov.remove();SUARA.at=0;suaraInit(true)};
-  ov.querySelector('.xbtn').onclick=close;
+  ov.querySelector('.xbtn').onclick=close;ov.querySelector('.advwatch').onclick=()=>openVideo(m.id);
   const draw=()=>ov.querySelectorAll('.sscard').forEach(c=>{const id=c.dataset.id,has=!!mine[id];c.classList.toggle('ok',has);c.classList.toggle('rec',cur===id);
     c.querySelector('.ssrec').textContent=cur===id?'■ Stop':has?'↺ Ulang':'● Rekam';c.querySelector('.ssdel').hidden=!has;
     const def=!has&&(isAdm?SUARA_BUNDLED.has(id):(SUARA.a[id]||SUARA_BUNDLED.has(id)));c.querySelector('.ssplay').disabled=!(has||def);
@@ -15509,7 +15509,7 @@ function vidPop(ui,row){const u=SUBJ().units[ui],vid=row.dataset.vid,base=ui*NOD
   row.querySelector('.npop').onclick=e=>e.stopPropagation();
   const g=$('#nodeGo');if(g)g.onclick=e=>{e.stopPropagation();closePop();vidLoad().then(()=>window.JVID&&JVID.open(vid,{onEnd:()=>{P.vw=Object.assign({},P.vw||{},{[vid]:Date.now()});try{save()}catch(e){}},onDone:()=>{try{renderPath();const d=progOf().done;if(d>=base&&d<base+NODES.length)startNode(ui,d-base)}catch(e){}}}))};
   {const np=row.querySelector('.npop');const rr=row.getBoundingClientRect(),wd=np.offsetWidth,cx=rr.left+rr.width/2,W=document.documentElement.clientWidth,m=12;let dx=0;if(cx-wd/2<m)dx=m-(cx-wd/2);else if(cx+wd/2>W-m)dx=W-m-(cx+wd/2);if(dx)np.style.setProperty('--dx',Math.round(dx)+'px')}}
-let VIDP=null;function vidLoad(){if(window.JVID)return Promise.resolve();return VIDP||(VIDP=new Promise(r=>{const s=document.createElement('script');s.src='vid.js?v=15';s.onload=()=>r();s.onerror=()=>{VIDP=null;r()};document.head.appendChild(s)}))}
+let VIDP=null;function vidLoad(){if(window.JVID)return Promise.resolve();return VIDP||(VIDP=new Promise(r=>{const s=document.createElement('script');s.src='vid.js?v=16';s.onload=()=>r();s.onerror=()=>{VIDP=null;r()};document.head.appendChild(s)}))}
 function openVideo(id,onDone){vidLoad().then(()=>window.JVID&&JVID.open(id,{onDone}))}
 try{const q=new URLSearchParams(location.search),v=q.get('video');if(v&&/^[a-z0-9_-]+$/i.test(v))setTimeout(()=>openVideo(v),900)}catch(e){}
 
@@ -15580,7 +15580,7 @@ function advStudio(m){const sc=JVID.script(m.id);if(!sc)return;const items=[];sc
   const r=ADV.st[m.id]||{},have=Object.assign({},r.n||{}),cache={};let cur=null,mr=null,chunks=[],stream=null,t0=0,tick=null,tmo=null;
   const mime=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
   const ov=document.createElement('div');ov.className='sstudio advst';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Rekam narasi video');
-  let last=-1,no=0;ov.innerHTML=`<div class="sshead"><div class="grow"><h2>Narasi video · ${esc(m.title)}</h2><p>${esc(m.sub)}. Bacakan tiap kalimat dengan nada bercerita. Rekaman langsung tersimpan.</p></div><button class="xbtn press" aria-label="Tutup">✕</button></div>
+  let last=-1,no=0;ov.innerHTML=`<div class="sshead"><div class="grow"><h2>Narasi video · ${esc(m.title)}</h2><p>${esc(m.sub)}. Tonton dulu videonya, lalu bacakan tiap kalimat dengan nada bercerita. Rekaman langsung tersimpan.</p></div><button class="ghost press advwatch" style="width:auto;flex:none;padding:8px 12px">▶ Tonton</button><button class="xbtn press" aria-label="Tutup">✕</button></div>
    <div class="ssbody"><div class="advbar"><div class="prog"><i></i></div><b class="advn"></b><button class="primary press advsend" disabled>Kirim</button></div>${items.map(it=>{let x='';if(it.si!==last){last=it.si;x=`<h3>${it.si+1}. ${esc(sc.scenes[it.si].label)}</h3>`}
     return x+`<div class="vrcard" data-id="${it.id}"><span class="no">${++no}</span><div class="grow"><div class="tx">${esc(it.t)}</div><small class="st"></small></div><div class="bt"><button class="ssrec press">● Rekam</button><button class="ssplay press">▶</button></div></div>`}).join('')}</div>`;
   document.body.appendChild(ov);

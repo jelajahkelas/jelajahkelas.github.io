@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Rekam Suara Video Pembelajaran · JELAS</title>
 <style>
-@font-face{font-family:"Fredoka";src:url(fonts/fredoka.woff) format("woff");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Nunito";src:url(fonts/nunito.woff) format("woff");font-weight:200 1000;font-display:swap}@font-face{font-family:"Fredoka";src:url(fonts/fredoka.woff) format("woff");font-weight:300 700;font-display:swap}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#EEF4F1;color:#1d2b26}
 header{background:#24443a;color:#fff;padding:16px 18px}header h1{margin:0;font:600 22px "Fredoka",system-ui}header p{margin:4px 0 0;opacity:.9;font-size:14px}
 main{max-width:720px;margin:0 auto;padding:14px 14px 60px}
@@ -20,6 +20,8 @@ h2{font:600 18px "Fredoka",system-ui;margin:20px 4px 8px;color:#24443a}
 button{font:800 14px system-ui,sans-serif;border:0;border-radius:12px;padding:10px 12px;cursor:pointer;min-width:84px}
 .r{background:#E53935;color:#fff}.p{background:#e3efe9;color:#24443a}.p:disabled{opacity:.4}
 .dl{background:#2e8b57;color:#fff;padding:12px 14px}.dl:disabled{opacity:.45}
+#pv{margin-bottom:12px}#pv video{display:block;width:100%;max-height:62vh;background:#000;border-radius:16px}.pvb{display:flex;gap:10px;align-items:center;background:#24443a;color:#fff;border-radius:16px;padding:12px 14px}.pvb button{background:#ffd84d;color:#1d3b31;min-width:0}.pvb span{flex:1;font-size:14px}
+.sc{float:right;font:800 13px system-ui;background:#e3efe9;color:#24443a;border:0;border-radius:999px;padding:6px 10px;cursor:pointer}.vs{background:#24443a;color:#ffe27a;margin-top:6px;min-width:84px}
 #msg{display:none;background:#fff3cd;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px}
 </style></head><body>
 <header><h1 id="ttl">Rekam Suara Video</h1><p>Untuk guru. Suara Bapak/Ibu menjadi narasi video animasi di JELAS.</p></header>
@@ -30,11 +32,12 @@ button{font:800 14px system-ui,sans-serif;border:0;border-radius:12px;padding:10
 <li>Ketuk <b>▶ Dengar</b>. Kalau kurang pas, rekam ulang saja.</li>
 <li id="tipL">Kalau semua sudah hijau, ketuk <b>Unduh</b>, lalu kirim file ZIP-nya ke pengelola JELAS.</li></ol>
 <span id="tipN">Rekaman tersimpan di HP ini (tidak hilang walau halaman ditutup) dan tidak dikirim ke internet.</span></div>
+<div id="pv"></div>
 <div id="msg"></div>
 <div class="bar"><div class="prog"><i id="pg"></i></div><span id="cnt">0/0</span><button class="dl" id="dl" disabled>Unduh</button></div>
 <div id="list"></div>
 </main>
-<script src="vid.js?v=15"></script>
+<script src="vid.js?v=16"></script>
 <script>
 const QS=new URLSearchParams(location.search),TOK=(QS.get('t')||'').replace(/[^a-zA-Z0-9]/g,'');let VID=(QS.get('v')||'pecahan4').replace(/[^a-z0-9_-]/gi,'');
 /* Mode tim (link dari admin): rekaman langsung dikirim ke server JELAS, lalu diterbitkan otomatis. */
@@ -53,9 +56,14 @@ const get=k=>db?new Promise(r=>{const q=db.transaction('r').objectStore('r').get
 const REC={},DUR={};let mr=null,cur=null,chunks=[],stream=null,t0=0,tick=null;
 const mime=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
 const extOf=b=>/mp4|m4a|aac/.test(b.type)?'m4a':/ogg/.test(b.type)?'ogg':'webm';
-let lastSc=-1,n=0;ITEMS.forEach(it=>{if(it.si!==lastSc){lastSc=it.si;$('list').insertAdjacentHTML('beforeend',`<h2>${it.si+1}. ${SC.scenes[it.si].label}</h2>`)}
-  $('list').insertAdjacentHTML('beforeend',`<div class="card" id="c_${it.id}"><div class="no">${++n}</div><div class="tx">${it.t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}<div class="st"></div></div><div class="bt"><button class="r">● Rekam</button><button class="p" disabled>▶ Dengar</button></div></div>`);
-  const c=$('c_'+it.id);c.querySelector('.r').onclick=()=>toggle(it.id);c.querySelector('.p').onclick=()=>{const a=new Audio(URL.createObjectURL(REC[it.id]));a.play()}});
+let PVV=null;
+if(SC.preview){$('pv').innerHTML=`<video id="pvv" src="${SC.preview}" controls playsinline preload="metadata"></video><p style="font-size:13px;color:#5d6f68;margin:6px 4px 0">Tonton dulu videonya. Ketuk <b>🎬 Adegan</b> di tiap kalimat untuk melihat bagian yang sedang direkam, supaya intonasinya pas.</p>`;PVV=$('pvv')}
+else{$('pv').innerHTML=`<div class="pvb"><span>Tonton dulu videonya supaya intonasimu pas dengan gambarnya.</span><button id="pvo">▶ Tonton</button></div>`;$('pvo').onclick=()=>JVID.open(VID)}
+let pvStop=null;function scene(i){if(!PVV||!SC.times)return;const a=SC.times[i],b=SC.times[i+1]||PVV.duration;clearInterval(pvStop);const go=()=>{PVV.currentTime=a;PVV.play().catch(()=>{})};if(PVV.readyState<1){PVV.addEventListener('loadedmetadata',go,{once:true});PVV.load()}else go();PVV.scrollIntoView({behavior:'smooth',block:'start'});pvStop=setInterval(()=>{if(PVV.currentTime>=b-.05){PVV.pause();clearInterval(pvStop)}},100)}
+let lastSc=-1,n=0;ITEMS.forEach((it,ix)=>{if(it.si!==lastSc){lastSc=it.si;$('list').insertAdjacentHTML('beforeend',`<h2>${it.si+1}. ${SC.scenes[it.si].label}${SC.preview?'':`<button class="sc" data-si="${it.si}">▶ Tonton bagian ini</button>`}</h2>`)}
+  $('list').insertAdjacentHTML('beforeend',`<div class="card" id="c_${it.id}"><div class="no">${++n}</div><div class="tx">${it.t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}<div class="st"></div></div><div class="bt"><button class="r">● Rekam</button><button class="p" disabled>▶ Dengar</button>${SC.preview&&SC.times?`<button class="vs" data-ix="${ix}">🎬 Adegan</button>`:''}</div></div>`);
+  const c=$('c_'+it.id);c.querySelector('.r').onclick=()=>toggle(it.id);const vb=c.querySelector('.vs');if(vb)vb.onclick=()=>scene(ix);c.querySelector('.p').onclick=()=>{const a=new Audio(URL.createObjectURL(REC[it.id]));a.play()}});
+document.querySelectorAll('.sc').forEach(b=>b.onclick=()=>JVID.open(VID,{si:+b.dataset.si}));
 function draw(){ITEMS.forEach(it=>{const c=$('c_'+it.id),on=cur===it.id;c.classList.toggle('ok',!!REC[it.id]&&!on);c.classList.toggle('rec',on);
   c.querySelector('.r').textContent=on?'■ Stop':REC[it.id]?'↺ Ulang':'● Rekam';c.querySelector('.p').disabled=!REC[it.id]||on;
   c.querySelector('.st').textContent=on?'Merekam… '+((Date.now()-t0)/1000).toFixed(1)+' dtk':REC[it.id]?(TOK?(UP[it.id]==='ok'?'Terkirim ✓':UP[it.id]==='err'?'Gagal terkirim, ketuk ↺ Ulang':UP[it.id]==='up'?'Mengirim…':'Belum terkirim, ketuk ↺ Ulang'):'Sudah direkam')+(DUR[it.id]?' · '+DUR[it.id].toFixed(1)+' dtk':''):''});
