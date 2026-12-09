@@ -431,10 +431,13 @@ export default {
     if (request.method !== 'POST') return reply(200, { ok: true, info: 'Pengirim notifikasi JELAS aktif.' }, origin);
     try {
       if (!SA) SA = JSON.parse(env.SERVICE_ACCOUNT);
-      const uid = await verifyUser((request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''));
-      const { type, id, cid, tid, plan, amount } = await request.json();
+      const body = await request.json();
+      const { type, id, cid, tid, plan, amount } = body;
+      // Pemicu video tidak butuh login: perekam tamu (link dari admin) juga memakainya.
+      // Aman karena hanya menjalankan penerbit bila memang ada rekaman yang menunggu.
+      const uid = type === 'video' ? null : await verifyUser((request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''));
       // Video pembelajaran: admin menekan "Kirim" → langsung jalankan penerbit suara di GitHub Actions.
-      // Hanya berjalan bila memang ada rekaman yang menunggu (koleksi vrek hanya bisa ditulis admin).
+      // Hanya berjalan bila memang ada rekaman yang menunggu (koleksi vrek hanya bisa ditulis admin atau pemegang link perekam).
       if (type === 'video') {
         if (!env.GH_DISPATCH_TOKEN) return reply(200, { ok: false, info: 'GH_DISPATCH_TOKEN belum diatur' }, origin);
         const wait = (await listDocs('vrek')).some((d) => d.kirim && (d.done || 0) < d.kirim);

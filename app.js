@@ -15509,7 +15509,7 @@ function vidPop(ui,row){const u=SUBJ().units[ui],vid=row.dataset.vid,base=ui*NOD
   row.querySelector('.npop').onclick=e=>e.stopPropagation();
   const g=$('#nodeGo');if(g)g.onclick=e=>{e.stopPropagation();closePop();vidLoad().then(()=>window.JVID&&JVID.open(vid,{onEnd:()=>{P.vw=Object.assign({},P.vw||{},{[vid]:Date.now()});try{save()}catch(e){}},onDone:()=>{try{renderPath();const d=progOf().done;if(d>=base&&d<base+NODES.length)startNode(ui,d-base)}catch(e){}}}))};
   {const np=row.querySelector('.npop');const rr=row.getBoundingClientRect(),wd=np.offsetWidth,cx=rr.left+rr.width/2,W=document.documentElement.clientWidth,m=12;let dx=0;if(cx-wd/2<m)dx=m-(cx-wd/2);else if(cx+wd/2>W-m)dx=W-m-(cx+wd/2);if(dx)np.style.setProperty('--dx',Math.round(dx)+'px')}}
-let VIDP=null;function vidLoad(){if(window.JVID)return Promise.resolve();return VIDP||(VIDP=new Promise(r=>{const s=document.createElement('script');s.src='vid.js?v=14';s.onload=()=>r();s.onerror=()=>{VIDP=null;r()};document.head.appendChild(s)}))}
+let VIDP=null;function vidLoad(){if(window.JVID)return Promise.resolve();return VIDP||(VIDP=new Promise(r=>{const s=document.createElement('script');s.src='vid.js?v=15';s.onload=()=>r();s.onerror=()=>{VIDP=null;r()};document.head.appendChild(s)}))}
 function openVideo(id,onDone){vidLoad().then(()=>window.JVID&&JVID.open(id,{onDone}))}
 try{const q=new URLSearchParams(location.search),v=q.get('video');if(v&&/^[a-z0-9_-]+$/i.test(v))setTimeout(()=>openVideo(v),900)}catch(e){}
 
@@ -15530,21 +15530,34 @@ function advState(m){if(!m)return{k:'kosong',l:'Belum ada naskah',ic:'＋'};cons
 async function advInit(){const box=$('#adVid');if(!box)return;if(!ADV.ld){box.innerHTML='<p class="note">Memuat…</p>';await vidLoad();ADV.meta=window.JVID&&JVID.meta?JVID.meta():[];ADV.ld=true}
   if(!ADV.c){const f=advMeta()[0];ADV.c=f?f.unit.c:'sd1';ADV.s=f?f.unit.s:null}
   advDraw();advRefresh()}
+function advTok(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',r=new Uint32Array(22);crypto.getRandomValues(r);return [...r].map(x=>c[x%c.length]).join('')}
+const advLinkUrl=(vid,tok)=>`${location.origin}/rekam-video.html?v=${vid}&t=${tok}`;
+async function advLinkNew(vid){const b=$('#avLB');b.disabled=true;try{const tok=advTok(),exp=Date.now()+7*864e5;await FB.db.doc('vlink/'+tok).set({vid,exp,at:Date.now()});toast('check','Link dibuat, berlaku 7 hari.');advLinksDraw()}catch(e){toast('lock','Gagal membuat link.')}b.disabled=false}
+async function advLinksDraw(){const box=$('#avLL');if(!box)return;let L=[];try{const q=await FB.db.collection('vlink').get();q.forEach(d=>L.push(Object.assign({tok:d.id},d.data())))}catch(e){}
+  L=L.filter(x=>x.exp>Date.now()).sort((x,y)=>y.at-x.at);const meta=id=>advMeta().find(m=>m.id===id)||{title:id};
+  box.innerHTML=L.length?L.map(x=>`<div class="advlr"><div class="grow"><b>${esc(meta(x.vid).title)}</b><small>berlaku sampai ${new Date(x.exp).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</small></div><button class="ghost press" data-lc="${x.tok}">Salin</button><button class="ghost press" data-lw="${x.tok}">WA</button><button class="ghost press" data-ld="${x.tok}" aria-label="Hapus link">✕</button></div>`).join(''):'<small class="advnone">Belum ada link aktif.</small>';
+  const get=t=>L.find(x=>x.tok===t);
+  box.querySelectorAll('[data-lc]').forEach(b=>b.onclick=async()=>{const x=get(b.dataset.lc);try{await navigator.clipboard.writeText(advLinkUrl(x.vid,x.tok));toast('check','Link disalin.')}catch(e){prompt('Salin link ini:',advLinkUrl(x.vid,x.tok))}});
+  box.querySelectorAll('[data-lw]').forEach(b=>b.onclick=()=>{const x=get(b.dataset.lw);window.open('https://wa.me/?text='+encodeURIComponent(`Halo, tolong isi suara untuk "${meta(x.vid).title}" di JELAS ya. Buka link ini, rekam tiap kalimat, lalu tekan Kirim:\n${advLinkUrl(x.vid,x.tok)}`),'_blank')});
+  box.querySelectorAll('[data-ld]').forEach(b=>b.onclick=async()=>{try{await FB.db.doc('vlink/'+b.dataset.ld).delete();advLinksDraw()}catch(e){toast('lock','Gagal menghapus.')}})}
 async function advRefresh(){const ms=advMeta();await Promise.all(ms.map(async m=>{
     try{const r=await fetch(m.audio+'waktu.json',{cache:'no-cache'});ADV.pub[m.id]=r.ok?1:0}catch(e){}
     try{const d=await FB.db.doc('vrek/'+m.id).get();ADV.st[m.id]=d.exists?d.data()||{}:{}}catch(e){}}));advDraw()}
 function advDraw(){const box=$('#adVid');if(!box)return;const CV=COURSE_VIS(),cls=CV.find(c=>c.id===ADV.c)||CV[0];ADV.c=cls.id;
   let sb=cls.subjects.find(x=>x.id===ADV.s)||cls.subjects[0];ADV.s=sb.id;
   const cnt=c=>advMeta().filter(m=>m.unit&&m.unit.c===c).length,cntS=(c,s)=>advMeta().filter(m=>m.unit&&m.unit.c===c&&m.unit.s===s).length;
-  const all=advMeta(),pub=all.filter(m=>ADV.pub[m.id]).length;
+  const allV=advMeta(),all=allV.filter(m=>!m.promo),pub=all.filter(m=>ADV.pub[m.id]).length;
   const pct=all.length?Math.round(pub/all.length*100):0;
-  let h=`<div class="advtop"><div class="advprog"><div class="advpt"><b>${pub}</b> dari <b>${all.length}</b> video sudah terbit</div><div class="advbarx"><i style="width:${pct}%"></i></div></div></div>
+  let h=`<div class="advtop"><div class="advprog"><div class="advpt"><b>${pub}</b> dari <b>${all.length}</b> video sudah terbit</div><div class="advbarx"><i style="width:${pct}%"></i></div></div>
+   <div class="advprog advlink"><div class="advlh"><div><b>Rekam lewat tim</b><small>Buat link untuk pengisi suara. Mereka cukup membuka link, merekam, lalu menekan Kirim.</small></div></div>
+    <div class="advlf"><select id="avLV" aria-label="Video yang direkam">${allV.slice().sort((x,y)=>(y.promo?1:0)-(x.promo?1:0)).map(m=>`<option value="${m.id}">${m.promo?'📣 ':''}${esc(m.title)} · ${esc(m.sub)}</option>`).join('')}</select><button class="primary press" id="avLB">Buat link</button></div><div id="avLL"></div></div></div>
    <div class="advpicks"><button class="pick subjpick" id="avS" aria-haspopup="true"><span class="sg" style="background:${sb.color||'#1CB0F6'}">${sb.glyph||''}</span><span class="sn">${esc(sb.name)}</span><span class="caret">▾</span></button><button class="pick clspick" id="avC" aria-haspopup="true"><span>${esc(cls.name)}</span><span class="caret">▾</span></button></div>
    <div class="vpth" style="--sc:${sb.color||'#1CB0F6'}"><div class="vpthd"><small>${esc(cls.full||cls.name)}</small><b>${esc(sb.name)}</b><span>${sb.units.length} bagian</span></div><div class="advleg">${[['terbit','✓','Terbit'],['proses','⏳','Diproses'],['rekam','🎙','Direkam'],['naskah','🎙','Siap'],['kosong','＋','Kosong']].map(([k,i,l])=>`<span><i class="vdot st-${k}">${i}</i>${l}</span>`).join('')}</div>`;
   const OF=[0,-46,-70,-46,0,46,70,46];
   sb.units.forEach((u,ui)=>{const m=advFor(cls.id,sb.id,u),st=advState(m);
     h+=`<div class="vprow" style="--x:${OF[ui%OF.length]}px"><button class="vnode st-${st.k} press" data-avu="${ui}" aria-label="Video ${esc(u.t)}: ${st.l}"><i data-icon="play"></i><span class="vbad">${st.ic}</span></button><div class="vlab"><small>Bagian ${ui+1}</small><b>${esc(u.t)}</b><span class="vchip st-${st.k}">${st.l}</span></div></div>`});
   h+='</div>';box.innerHTML=h;hydrate(box);
+  $('#avLB').onclick=()=>advLinkNew($('#avLV').value);advLinksDraw();
   {const pp=$('#pop');if(pp&&pp.parentElement!==document.body)document.body.appendChild(pp)}
   $('#avC').onclick=e=>{e.stopPropagation();if(!$('#pop').hidden&&$('#pop').dataset.k==='ac'){closePop();return}
     openPop($('#avC'),`<h4>Pilih kelas</h4>`+gradeGridHTML(cls.id));$('#pop').dataset.k='ac';$('#pop').style.zIndex='100000';

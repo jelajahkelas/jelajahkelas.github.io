@@ -385,11 +385,23 @@ service cloud.firestore {
     }
 
     // Rekaman narasi video pembelajaran (admin). Diproses GitHub Actions lalu diterbitkan ke folder vid/.
+    // Link perekam untuk tim (dibuat admin). Dokumen dibaca dengan id token (tidak bisa didaftar).
+    match /vlink/{tok} {
+      allow get: if true;
+      allow list, create, update, delete: if isAdmin();
+    }
+    function linkOk(vid) {
+      return request.resource.data.t is string
+        && exists(/databases/$(database)/documents/vlink/$(request.resource.data.t))
+        && get(/databases/$(database)/documents/vlink/$(request.resource.data.t)).data.vid == vid
+        && get(/databases/$(database)/documents/vlink/$(request.resource.data.t)).data.exp > request.time.toMillis();
+    }
     match /vrek/{vid} {
-      allow read, write: if isAdmin();
+      allow read: if isAdmin();
+      allow write: if isAdmin() || (vid == '_antre' && request.resource.data.keys().hasOnly(['at'])) || linkOk(vid);
       match /c/{clip} {
         allow read, delete: if isAdmin();
-        allow create, update: if isAdmin() && request.resource.data.d is string && request.resource.data.d.size() < 1000000;
+        allow create, update: if (isAdmin() || linkOk(vid)) && request.resource.data.d is string && request.resource.data.d.size() < 1000000;
       }
     }
 

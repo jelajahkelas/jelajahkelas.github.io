@@ -712,6 +712,17 @@ VIDS.bumi6={title:'Bumi dan Antariksa',sub:'IPAS · Kelas 6',uli:'teropong',musi
   draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,360);g.scale(pop(s),pop(s));glowTxt('TANTANGAN',0,0,96,C.y,1);g.restore()}
    earth(540,780,230,t*.4,Math.PI,k(0,.3,.6));qmark(860,560,130,k(0,'@7',.4),t,C.p);glowTxt('Jawab di soal berikutnya!',540,1220,58,C.w,k(1,.6,1))}}]};
 
+
+/* ===== Narasi iklan (bukan video pelajaran; dipakai untuk video promosi MP4) ===== */
+VIDS.promo1={title:'Iklan JELAS 25 detik',sub:'Narasi video promosi',uli:'lambai',music:'ceria',theme:'vector',audio:'vid/promo1/',unit:null,promo:true,scenes:[
+ {label:'Iklan JELAS',beats:[
+  {say:'PR pecahan bikin pusing?',uli:'ide',min:1.5},
+  {say:'Tenang, ada JELAS!',uli:'sorak',min:1.5},
+  {say:'Belajar lewat jalur seperti game, video animasi tiap bab, dan latihan soal lengkap dengan pembahasan.',uli:'hitung',min:4},
+  {say:'Gratis untuk siswa, dari TK sampai SMA, ringan, dan hemat kuota.',uli:'baca',min:3},
+  {say:'Yuk, unduh JELAS gratis di Google Play sekarang!',uli:'sorak',min:2.5}],
+  draw(k,t){txt('JELAS',540,560,200,C.p,k(1,0,.4));txt('Jelajah Kelas',540,680,64,C.b,k(1,.2,.4))}}]};
+
 /* ---------- sticky note (catatan pojok) ---------- */
 VIDS.pecahan4.note=(si,k)=>{const L=['Pembilang sama:','penyebut besar','→ potongan kecil'],X=['1/2 = 2/4 = 4/8','(× angka yang sama)'];if(si===2){const a=k(2,.4,1.1);return a>0?{a,lines:L}:null}if(si===3){const gr=k(5,2.6,.5);return{a:1,lines:L,extra:X,grow:gr}}return null};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
@@ -845,5 +856,5 @@ function caption(x){if(S.lt<0&&S.bi===0)return;const b=curBeat(),ws=words(b.say)
 function close(){if(!S)return;stopSpeech();try{clearInterval(AU.iv);if(AU.ac){AU.ac.close();AU.ac=null}}catch(e){}if(S.ac)Object.values(S.ac).forEach(a=>{try{a.pause();a.src=''}catch(e){}});removeEventListener('resize',fit);S.el.remove();S=null}
 /* rekam/pratinjau deterministik */
 function seek(sec){if(!S)return;S.play=true;const dt=1/30;for(let t=0;t<sec&&!S.ended;t+=dt)tick(dt);frame()}
-window.JVID={open,close,list:()=>Object.keys(VIDS),meta:()=>Object.entries(VIDS).map(([id,V])=>({id,title:V.title,sub:V.sub,unit:V.unit,audio:V.audio,n:beatCount(V)})),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
+window.JVID={open,close,list:()=>Object.keys(VIDS),meta:()=>Object.entries(VIDS).map(([id,V])=>({id,title:V.title,sub:V.sub,unit:V.unit,audio:V.audio,promo:!!V.promo,n:beatCount(V)})),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
 })();

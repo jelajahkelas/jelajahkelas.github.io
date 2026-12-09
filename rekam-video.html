@@ -24,23 +24,27 @@ button{font:800 14px system-ui,sans-serif;border:0;border-radius:12px;padding:10
 </style></head><body>
 <header><h1 id="ttl">Rekam Suara Video</h1><p>Untuk guru. Suara Bapak/Ibu menjadi narasi video animasi di JELAS.</p></header>
 <main>
-<div class="tip"><b>Cara merekam</b><ol>
+<div class="tip" id="tip"><b>Cara merekam</b><ol>
 <li>Cari tempat yang hening. Pegang HP sekitar sejengkal dari mulut.</li>
 <li>Ketuk <b>● Rekam</b>, bacakan kalimatnya dengan nada bercerita seperti mengajar di kelas, lalu ketuk <b>■ Stop</b>.</li>
 <li>Ketuk <b>▶ Dengar</b>. Kalau kurang pas, rekam ulang saja.</li>
-<li>Kalau semua sudah hijau, ketuk <b>Unduh</b>, lalu kirim file ZIP-nya ke pengelola JELAS.</li></ol>
-Rekaman tersimpan di HP ini (tidak hilang walau halaman ditutup) dan tidak dikirim ke internet.</div>
+<li id="tipL">Kalau semua sudah hijau, ketuk <b>Unduh</b>, lalu kirim file ZIP-nya ke pengelola JELAS.</li></ol>
+<span id="tipN">Rekaman tersimpan di HP ini (tidak hilang walau halaman ditutup) dan tidak dikirim ke internet.</span></div>
 <div id="msg"></div>
 <div class="bar"><div class="prog"><i id="pg"></i></div><span id="cnt">0/0</span><button class="dl" id="dl" disabled>Unduh</button></div>
 <div id="list"></div>
 </main>
-<script src="vid.js?v=14"></script>
+<script src="vid.js?v=15"></script>
 <script>
-const VID=(new URLSearchParams(location.search).get('v')||'pecahan4').replace(/[^a-z0-9_-]/gi,'');
+const QS=new URLSearchParams(location.search),TOK=(QS.get('t')||'').replace(/[^a-zA-Z0-9]/g,'');let VID=(QS.get('v')||'pecahan4').replace(/[^a-z0-9_-]/gi,'');
+/* Mode tim (link dari admin): rekaman langsung dikirim ke server JELAS, lalu diterbitkan otomatis. */
+let FS=null,LINK=null,UP={};
+function loadJS(src){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
+const blobToData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
 const SC=window.JVID&&JVID.script(VID);
 const $=id=>document.getElementById(id),msg=t=>{const m=$('msg');m.textContent=t;m.style.display=t?'block':'none'};
 if(!SC){msg('Naskah video tidak ditemukan.');throw 0}
-$('ttl').textContent='Rekam Suara Video · '+SC.title;document.title='Rekam Suara · '+SC.title+' · JELAS';
+$('ttl').textContent='Rekam Suara Video · '+SC.title;if(TOK){document.querySelector('header p').textContent='Untuk tim pengisi suara JELAS. Bacakan tiap kalimat, rekamannya langsung terkirim.';$('tipL').innerHTML='Kalau semua sudah hijau, ketuk <b>Kirim</b>. Selesai!';$('tipN').textContent='Rekaman langsung dikirim ke server JELAS dan juga tersimpan di HP ini.';$('dl').textContent='Kirim';}document.title='Rekam Suara · '+SC.title+' · JELAS';
 const ITEMS=[];SC.scenes.forEach((s,si)=>s.beats.forEach((t,bi)=>ITEMS.push({id:`${VID}_${si+1}_${bi+1}`,si,t})));
 /* simpan di IndexedDB */
 let db;const dbp=new Promise(res=>{try{const q=indexedDB.open('jelas-rekam-video',1);q.onupgradeneeded=()=>q.result.createObjectStore('r');q.onsuccess=()=>{db=q.result;res()};q.onerror=()=>res()}catch(e){res()}});
@@ -54,13 +58,15 @@ let lastSc=-1,n=0;ITEMS.forEach(it=>{if(it.si!==lastSc){lastSc=it.si;$('list').i
   const c=$('c_'+it.id);c.querySelector('.r').onclick=()=>toggle(it.id);c.querySelector('.p').onclick=()=>{const a=new Audio(URL.createObjectURL(REC[it.id]));a.play()}});
 function draw(){ITEMS.forEach(it=>{const c=$('c_'+it.id),on=cur===it.id;c.classList.toggle('ok',!!REC[it.id]&&!on);c.classList.toggle('rec',on);
   c.querySelector('.r').textContent=on?'■ Stop':REC[it.id]?'↺ Ulang':'● Rekam';c.querySelector('.p').disabled=!REC[it.id]||on;
-  c.querySelector('.st').textContent=on?'Merekam… '+((Date.now()-t0)/1000).toFixed(1)+' dtk':REC[it.id]?'Sudah direkam'+(DUR[it.id]?' · '+DUR[it.id].toFixed(1)+' dtk':''):''});
+  c.querySelector('.st').textContent=on?'Merekam… '+((Date.now()-t0)/1000).toFixed(1)+' dtk':REC[it.id]?(TOK?(UP[it.id]==='ok'?'Terkirim ✓':UP[it.id]==='err'?'Gagal terkirim, ketuk ↺ Ulang':UP[it.id]==='up'?'Mengirim…':'Belum terkirim, ketuk ↺ Ulang'):'Sudah direkam')+(DUR[it.id]?' · '+DUR[it.id].toFixed(1)+' dtk':''):''});
   const k=ITEMS.filter(i=>REC[i.id]).length;$('cnt').textContent=k+'/'+ITEMS.length;$('pg').style.width=Math.round(k/ITEMS.length*100)+'%';$('dl').disabled=!k||!!cur;
+  if(TOK){const u=ITEMS.filter(i=>UP[i.id]==='ok').length;$('cnt').textContent=u+'/'+ITEMS.length;$('pg').style.width=Math.round(u/ITEMS.length*100)+'%';$('dl').disabled=!LINK||u<ITEMS.length||!!cur;if(!$('dl').dataset.sent)$('dl').textContent=u<ITEMS.length?'Kirim ('+(ITEMS.length-u)+' lagi)':'Kirim';return}
   $('dl').textContent=k===ITEMS.length?'Unduh semua':'Unduh ('+k+')'}
 async function toggle(id){if(cur===id){mr.stop();return}if(cur)return;msg('');
   try{stream=stream||await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}})}catch(e){msg('Izin mikrofon ditolak. Izinkan mikrofon untuk situs ini di pengaturan browser, lalu coba lagi.');return}
-  chunks=[];mr=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-  mr.onstop=async()=>{clearInterval(tick);const b=new Blob(chunks,{type:mr.mimeType||mime}),done=cur;DUR[done]=(Date.now()-t0)/1000;REC[done]=b;cur=null;draw();await put(done,{b,d:DUR[done]});
+  if(TOK&&!LINK){msg('Link perekam tidak berlaku. Minta link baru ke admin JELAS.');return}
+  chunks=[];try{mr=new MediaRecorder(stream,Object.assign({audioBitsPerSecond:48000},mime?{mimeType:mime}:{}))}catch(e){mr=new MediaRecorder(stream)}mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  mr.onstop=async()=>{clearInterval(tick);const b=new Blob(chunks,{type:mr.mimeType||mime}),done=cur;DUR[done]=(Date.now()-t0)/1000;REC[done]=b;cur=null;draw();await put(done,{b,d:DUR[done]});if(TOK)upload(done,b);
     const nx=ITEMS.find(i=>!REC[i.id]);if(nx)$('c_'+nx.id).scrollIntoView({behavior:'smooth',block:'center'})};
   cur=id;t0=Date.now();mr.start();tick=setInterval(draw,200);draw()}
 /* ZIP sederhana (tanpa kompresi) */
@@ -73,9 +79,19 @@ async function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
     cen.push(c.buffer,name);off+=30+name.length+data.length}
   const csz=cen.reduce((a,b)=>a+(b.byteLength||b.length),0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,csz,true);e.setUint32(16,off,true);
   return new Blob([...parts,...cen,e.buffer],{type:'application/zip'})}
-$('dl').onclick=async()=>{const files=ITEMS.filter(i=>REC[i.id]).map(i=>({name:`${i.id}.${extOf(REC[i.id])}`,blob:REC[i.id]}));
+async function upload(id,b){UP[id]='up';draw();try{const d=await blobToData(b);if(d.length>900000)throw 0;const now=Date.now();
+  await FS.doc(`vrek/${VID}/c/${id}`).set({d,upd:now,t:TOK});await FS.doc('vrek/'+VID).set({n:{[id]:now},upd:now,tot:ITEMS.length,t:TOK},{merge:true});UP[id]='ok';await put('up_'+id,{ok:1,b})}catch(e){UP[id]='err'}draw()}
+async function kirim(){const bt=$('dl');bt.disabled=true;try{const now=Date.now();await FS.doc('vrek/'+VID).set({kirim:now,t:TOK},{merge:true});FS.doc('vrek/_antre').set({at:now}).catch(()=>{});
+  fetch((window.FB_CONFIG||{}).pushUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'video'})}).catch(()=>{});
+  bt.dataset.sent=1;bt.textContent='Terkirim ✓';msg('Terima kasih! Rekaman sudah dikirim dan akan dirapikan otomatis dalam beberapa menit.')}catch(e){bt.disabled=false;msg('Gagal mengirim. Periksa koneksi, lalu coba lagi.')}}
+$('dl').onclick=async()=>{if(TOK){kirim();return}const files=ITEMS.filter(i=>REC[i.id]).map(i=>({name:`${i.id}.${extOf(REC[i.id])}`,blob:REC[i.id]}));
   files.push({name:'naskah.txt',data:new TextEncoder().encode(ITEMS.map(i=>i.id+'\t'+i.t).join('\n'))});
   const z=await zip(files);const a=document.createElement('a');a.href=URL.createObjectURL(z);a.download=`rekaman-video-${VID}.zip`;a.click()};
-(async()=>{await dbp;for(const it of ITEMS){const v=await get(it.id);if(v&&v.b){REC[it.id]=v.b;DUR[it.id]=v.d}}draw()})();
+(async()=>{await dbp;for(const it of ITEMS){const v=await get(it.id);if(v&&v.b){REC[it.id]=v.b;DUR[it.id]=v.d}if(TOK){const u=await get('up_'+it.id);if(u&&u.ok&&v&&u.b===v.b)UP[it.id]='ok';else if(u&&u.ok&&v)UP[it.id]='ok'}}draw();
+  if(!TOK)return;try{await loadJS('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');await loadJS('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');await loadJS('config.js');
+   firebase.initializeApp(window.FB_CONFIG);FS=firebase.firestore();const L=await FS.doc('vlink/'+TOK).get();const d=L.exists?L.data():null;
+   if(!d||d.vid!==VID||d.exp<Date.now()){msg('Link perekam sudah tidak berlaku. Minta link baru ke admin JELAS.');return}
+   LINK=d;msg('');const tg=new Date(d.exp).toLocaleDateString('id-ID',{day:'numeric',month:'long'});document.querySelector('header p').textContent=`Untuk tim pengisi suara JELAS · link berlaku sampai ${tg}.`;
+   for(const it of ITEMS)if(REC[it.id]&&UP[it.id]!=='ok')upload(it.id,REC[it.id]);draw()}catch(e){msg('Tidak bisa terhubung ke server JELAS. Periksa koneksi internet, lalu muat ulang halaman.')}})();
 draw();
 </script></body></html>
