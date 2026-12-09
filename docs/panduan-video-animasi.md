@@ -108,6 +108,19 @@ Gaya disesuaikan dengan mata pelajaran, tapi tetap satu "keluarga" JELAS: maskot
 | `chalk` (bawaan) | papan tulis kapur | Matematika | pecahan2, pecahan4, kpk5, sudut5, kalipecahan6, bagipecahan6 |
 | `vector` | vektor ceria, latar terang | IPA/IPAS sehari-hari | zat4, siklus3 |
 | `cinema` | ilmiah sinematik: luar angkasa gelap, bintang berkelip, kamera bergerak pelan, label bab berspasi | IPAS antariksa, sejarah/IPS | bumi6 |
+| `vector` + `music:'none'` | vektor tanpa musik latar (hanya narasi dan efek) | PAI | salat2 |
+| `pixel` | pixel art 8-bit, potongan melintang (cross-section) | proses tersembunyi: lapisan bumi, gempa/gunung, erosi/longsor, isi tumbuhan, organ dalam (tanpa wajah) | bumi5 |
+
+### Gaya ke-4: pixel art potongan melintang (dari video referensi pemilik, 9 Des 2026)
+Teknik yang diamati dari referensi (±40 dtk, 9:16, tanpa narasi, label teks saja):
+- Semua digambar sebagai **pixel art**: kanvas kecil (1 piksel = 4 satuan logis, 270×480) lalu diperbesar tanpa penghalusan. Gradasi pakai **dithering** (pola Bayer), bukan gradien halus. Garis pindai CRT tipis di atas gambar.
+- Alur: **pemandangan luar (makro) → bidik dengan bingkai pembidik (sudut-sudut putih berkedip) → zoom piksel masuk → potongan melintang berlapis horizontal** (kulit, otot, tanah, batuan) → proses tak kasatmata ditunjukkan dengan **ratusan partikel kecil bergerak** → kembali ke luar untuk melihat akibatnya.
+- **Label callout**: huruf piksel kapital berbayang hitam, garis penunjuk tipis dari kotak kecil di sasaran ke garis bawah label. Muncul seperti diketik.
+- **Indikator ala kaset/VCR** di pojok kiri atas: "▶ SLOW", "▶▶ HOURS", "◀◀ REWIND" menandai waktu diperlambat/dipercepat. Di JELAS: field `vcr` pada beat (mis. `'> LAMBAT'`, `'>> RATUSAN TAHUN'`). Wajib jujur: tandai setiap kali waktu dipercepat.
+- Label bagian pakai huruf piksel: "▶ 2/7 LAPISAN BUMI". Musik chiptune (`music:'chip'`, gelombang kotak pelan), efek `blip`, `rumble`, `boom`.
+- Syariat: referensi menampilkan ular utuh berwajah; di JELAS **tidak**. Pakai alam, benda, bagian tubuh tanpa wajah.
+Alat di vid.js: `pxc(key,w,h,fn)` (gambar piksel sekali lalu disimpan), `blit`, `pr` (kotak piksel), `pdisk`, `pring`, `ramp` (dither), `pxText` (huruf piksel 5×7), `callout`, `brackets`, `hud` (gambar di resolusi penuh di atas piksel).
+Cocok untuk: materi yang "isinya tersembunyi" dan perlu dibelah: lapisan bumi, gempa, gunung meletus, erosi, longsor, akar dan jaringan tumbuhan, pencernaan/pernapasan (organ saja), lapisan tanah, air tanah.
 
 ## Aturan syariat untuk animasi (keputusan pemilik, 9 Des 2026) — WAJIB
 
