@@ -100,3 +100,11 @@ Gaya disesuaikan dengan mata pelajaran, tapi tetap satu "keluarga" JELAS: maskot
 9. Buka dengan pertanyaan atau keluhan yang dekat dengan anak. Tampilkan label penunjuk bagian (judul topik, nomor contoh) sepanjang video.
 10. Akhiri dengan ringkasan singkat dan tantangan yang langsung dikerjakan di soal berikutnya di jalur pelajaran.
 11. Pemilik JELAS menilai animasi sebelumnya "jelek banget". Buat satu video percobaan dulu, minta penilaian, baru lanjut ke video berikutnya.
+
+## Gaya yang sudah dipakai di JELAS (9 Des 2026)
+
+| Tema di vid.js | Gaya | Dipakai untuk | Contoh video |
+|---|---|---|---|
+| `chalk` (bawaan) | papan tulis kapur | Matematika | pecahan2, pecahan4, kpk5, sudut5, kalipecahan6, bagipecahan6 |
+| `vector` | vektor ceria, latar terang | IPA/IPAS sehari-hari | zat4, siklus3 |
+| `cinema` | ilmiah sinematik: luar angkasa gelap, bintang berkelip, kamera bergerak pelan, label bab berspasi | IPAS antariksa, sejarah/IPS | bumi6 |
