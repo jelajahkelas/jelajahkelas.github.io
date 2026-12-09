@@ -160,7 +160,7 @@ VIDS.pecahan4={title:'Pecahan',sub:'Matematika · Kelas 4',uli:'hitung',music:'c
 
 /* ---------- alat gambar tambahan ---------- */
 function dot(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
-function popAt(p,x,y,fn){if(p<=0)return;const s=pop(p);g.save();g.translate(x,y);g.scale(s,s);fn();g.restore()}
+function popAt(p,x,y,fn){if(p<=0)return;const s=pop(p),fl=S&&(S.th==='vector'||S.th==='cinema')?Math.sin(S.clock*1.7+x*.013+y*.007)*4*ease(clamp(p)):0;g.save();g.translate(x,y+fl);g.scale(s,s);fn();g.restore()}
 function reveal(p,x,y,w,h,fn){if(p<=0)return;g.save();g.beginPath();g.rect(x-20,y-20,(w+40)*clamp(p),h+40);g.clip();fn();g.restore()}
 function rbox(x,y,w,h,r,p,col=C.w,lw=8){if(p<=0)return;reveal(p,x,y,w,h,()=>{stroke(col,lw);rr(g,x,y,w,h,r);g.stroke()})}
 function marble(x,y,r,col,p){popAt(p,x,y,()=>{g.globalAlpha=.32;dot(0,0,r-3,col);g.globalAlpha=1;circ(0,0,r,1,col,6);dot(-r*.35,-r*.35,r*.18,'rgba(255,255,255,.85)')})}
@@ -1170,18 +1170,18 @@ function speakBeat(){stopSpeech();const b=curBeat(),t=clean(b.say);S.bnd=-1;S.sp
    u.onboundary=e=>{if(S&&S.spk===me&&e.charIndex!=null)S.bnd=e.charIndex};
    u.onend=()=>{if(!S||S.spk!==me)return;S.spoken=true;const sec=(performance.now()-t0)/1000;if(sec>.8)S.cps=lerp(S.cps,t.length/sec,.5)};
    u.onerror=()=>{if(S&&S.spk===me)S.fake=true};speechSynthesis.speak(u)}catch(e){S.fake=true}}
-function jump(si){if(!S)return;si=clamp(si,0,S.V.scenes.length-1);S.si=si;S.bi=0;S.lt=-.7;S.ended=false;S.uliPose=curBeat().uli;S.uliT=0;S.wipe=null;stopSpeech();
+function jump(si){if(!S)return;si=clamp(si,0,S.V.scenes.length-1);S.si=si;S.bi=0;S.lt=-.7;S.ended=false;S.uliPose=curBeat().uli;S.uliT=0;S.wipe=null;S.sct=0;stopSpeech();
   S.el.querySelectorAll('.vcov').forEach(c=>c.remove());S.fxd.clear();if(!S.play){S.play=true;S.last=performance.now();setPlayIcon();auInit();musOn(true);loop()}frame()}
 function setPlayIcon(){const b=S.el.querySelector('[data-a=play]');if(b)b.textContent=S.play?'⏸':'▶'}
 function toggle(){if(!S||S.ended)return;S.play=!S.play;setPlayIcon();if(S.play){S.last=performance.now();if(S.aud&&!S.spoken){S.aud.play().catch(()=>{})}else if(!S.aud&&!S.spoken){S.lt=Math.min(S.lt,0);S.fxd.clear()}auInit();musOn(true);loop()}else{if(S.aud)S.aud.pause();else stopSpeech();musOn(false);frame()}}
-function tick(dt){if(!S||!S.play||S.ended)return;S.clock+=dt;S.uliT+=dt;const prev=S.lt;S.lt+=dt;if(S.wipe){S.wipe.t+=dt;if(S.wipe.t>.75)S.wipe=null}
+function tick(dt){if(!S||!S.play||S.ended)return;S.clock+=dt;S.sct=(S.sct||0)+dt;S.uliT+=dt;const prev=S.lt;S.lt+=dt;if(S.wipe){S.wipe.t+=dt;if(S.wipe.t>.75)S.wipe=null}
   if(prev<0&&S.lt>=0)speakBeat();
   {const key=S.si+'_'+S.bi;if(key!==S.fxk){S.fxk=key;S.fxd.clear()}const fb=curBeat();if(fb.fx&&S.lt>=0)fb.fx.forEach((f,i)=>{if(S.fxd.has(i))return;let at=f[1];if(typeof at==='string'){const m=at.match(/^@(\d+)([+-][\d.]+)?$/);at=wordT(+m[1])+(m[2]?+m[2]:0)}if(S.lt>=at){S.fxd.add(i);sfx(f[0],f[2])}})}
   if(AU.ac&&AU.mus){const spk=S.lt>=0&&!S.spoken;AU.mus.gain.setTargetAtTime(spk?.3:.75,AU.ac.currentTime,.25)}
   if(S.lt<0)return;
   const b=curBeat();if(S.fake&&S.lt>=S.est)S.spoken=true;
   const lastB=S.bi===S.V.scenes[S.si].beats.length-1,done=S.spoken&&S.lt>=(b.min||1.2)+(lastB?1.1:.55)||(!S.fake&&S.lt>S.est*1.9+3);if(S.aud&&!S.spoken&&S.lt>S.est+4)S.spoken=true;
-  if(done){const sc=S.V.scenes[S.si];if(S.bi<sc.beats.length-1){S.bi++;S.lt=0;speakBeat()}else if(S.si<S.V.scenes.length-1){S.wipe={si:S.si,t:0};sfx(S.th==='chalk'?'erase':'whoosh');S.si++;S.bi=0;S.lt=-.75}else{finish();return}
+  if(done){const sc=S.V.scenes[S.si];if(S.bi<sc.beats.length-1){S.bi++;S.lt=0;speakBeat()}else if(S.si<S.V.scenes.length-1){S.wipe={si:S.si,t:0,st:S.sct||0};S.sct=0;sfx(S.th==='chalk'?'erase':'whoosh');S.si++;S.bi=0;S.lt=-.75}else{finish();return}
    const nb=curBeat();if(nb.uli!==S.uliPose){S.uliPose=nb.uli;S.uliT=0}}}
 function finish(){S.ended=true;S.play=false;stopSpeech();frame();if(S.rec)return;sfx('tada');musOn(false);try{S.onEnd&&S.onEnd()}catch(e){}
   cover(`<div class="vic" aria-hidden="true">🏆</div><h2>Hebat, videonya selesai!</h2><p>Sekarang coba jawab soalnya.</p><button data-go>Mulai belajar</button><button class="sec" data-re>↺ Putar lagi</button>`,c=>{
@@ -1194,8 +1194,9 @@ function drawScene(si,k){const L=S.lg,kk=S.k;L.setTransform(1,0,0,1,0,0);L.clear
   try{S.V.scenes[si].draw(k,S.clock,S)}catch(e){console.warn(e)}
   if(S.th!=='chalk')return;L.setTransform(1,0,0,1,0,0);L.globalCompositeOperation='destination-out';L.globalAlpha=.7;L.fillStyle=L.createPattern(S.gr,'repeat');L.fillRect(0,0,S.lay.width,S.lay.height);L.globalAlpha=1;L.globalCompositeOperation='source-over'}
 function frame(){if(!S)return;const x=S.ctx,k=S.k,V=S.V;x.setTransform(1,0,0,1,0,0);x.drawImage(S.bg,0,0);
-  const kc=kFor(S.si,S.bi,S.lt);drawScene(S.si,kc);x.drawImage(S.lay,0,0);
-  if(S.wipe&&S.th!=='chalk'){const w=S.wipe;drawScene(w.si,()=>1);x.save();x.globalAlpha=1-easeIO(w.t/.6);x.drawImage(S.bg,0,0);x.drawImage(S.lay,0,0);x.restore()}
+  const kc=kFor(S.si,S.bi,S.lt);drawScene(S.si,kc);
+  {/* kamera hidup: masuk adegan sedikit membesar, lalu bergeser & mendekat sangat pelan */const st=S.sct||0,e=1-Math.pow(1-clamp(st/.9),3),dr=1-Math.exp(-st/14),sc=(.965+.035*e)*(1+.03*dr),px=(S.si%2?1:-1)*16*dr*k,cx=540*k,cy=800*k;x.save();x.translate(cx+px,cy);x.scale(sc,sc);x.translate(-cx,-cy);x.drawImage(S.lay,0,0);x.restore()}
+  if(S.wipe&&S.th!=='chalk'){const w=S.wipe,q=easeIO(clamp(w.t/.6)),cx=540*k,cy=800*k,d0=1-Math.exp(-(w.st||0)/14),sc=(1+.03*d0)*(1+.06*q);drawScene(w.si,()=>1);x.save();x.globalAlpha=1-q;x.drawImage(S.bg,0,0);x.translate(cx+(w.si%2?1:-1)*16*d0*k,cy);x.scale(sc,sc);x.translate(-cx,-cy);x.drawImage(S.lay,0,0);x.restore()}
   else if(S.wipe){const w=S.wipe,p=easeIO(w.t/.75),wx=p*(W+200)-100;drawScene(w.si,()=>1);x.save();x.beginPath();x.rect(wx*k,0,(W-wx)*k+2,S.cv.height);x.clip();x.drawImage(S.bg,0,0);x.drawImage(S.lay,0,0);x.restore();
    x.setTransform(k,0,0,k,0,0);x.fillStyle='#e8e2d4';x.save();x.translate(wx,960);x.rotate(.12);rr(x,-45,-130,90,260,18);x.fill();x.fillStyle='#5a3b22';rr(x,-45,-130,90,80,18);x.fill();x.restore()}
   x.setTransform(k,0,0,k,0,0);

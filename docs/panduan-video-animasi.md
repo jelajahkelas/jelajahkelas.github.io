@@ -176,3 +176,13 @@ Wajib untuk iklan JELAS:
 - Jujur: tanpa rating, testimoni, atau angka unduhan palsu; tanpa klaim yang tidak bisa dibuktikan.
 - Aturan syariat animasi tetap berlaku (tanpa tokoh berwajah).
 - Format 9:16 (Status WA, TikTok, Reels, Shorts), teks besar terbaca tanpa suara, karena banyak penonton menonton tanpa suara.
+
+## Gerak halus, bukan kaku (masukan pemilik, 9 Des 2026)
+Mesin sudah otomatis: kamera hidup (tiap adegan masuk dari 96,5% ke 100%, lalu mendekat ±3% dan bergeser ±16 px sangat pelan; arah bergantian per adegan), transisi antaradegan (adegan lama membesar sambil memudar, adegan baru masuk), dan benda `popAt` mengambang pelan (±4 px) di tema vector/cinema.
+Saat membuat adegan baru, wajib:
+1. Tidak ada gerak linear: pakai `ease`/`easeIO`/`pop` (ancang-ancang dan sedikit memantul).
+2. Muncul bergiliran (stagger 0,1–0,2 dtk), bukan serentak.
+3. Gerak sekunder: benda yang berhenti tetap "hidup" (berkedip, bergoyang, partikel), tapi pelan dan tidak mengganggu.
+4. Benda berpindah tempat, bukan hilang lalu muncul (contoh: lambang sila bergeser ke baris bawah, bumi dibelah lalu berputar).
+5. Durasi gerak penting 1,2–2,5 dtk; beri `min` beat cukup agar gerak selesai sebelum kalimat berikutnya.
+6. Sebelum terbit, render MP4 draf 24 fps (`/tmp/w/vseq.py`) dan periksa urutan frame di bagian yang bergerak.
