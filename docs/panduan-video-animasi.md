@@ -150,3 +150,16 @@ Aturan praktis yang wajib:
 - **Ukuran huruf:** minimal **40 px** pada kanvas 1080 lebar (≈13 px di HP 360 px), kecuali catatan kaki. Kontras tinggi terhadap latar. Label di adegan yang di-zoom (`cam`) digambar di koordinat layar agar ukurannya tetap.
 - **Sinkron suara–gambar:** label, panah, dan sorotan muncul tepat saat kata itu diucapkan (`k(b,'@n')`).
 - **Audio:** narasi jernih (loudnorm −16 LUFS); musik latar turun ke ±30% saat narasi berbicara; sisakan jeda singkat di akhir bagian.
+
+## Video promosi aplikasi JELAS, 15–30 detik (masukan pemilik, 9 Des 2026)
+
+Struktur:
+1. **0–3 dtk, hook:** masalah sehari-hari yang dekat dengan anak/orang tua/guru, visual cepat dan menarik. **Tanpa intro logo panjang.**
+2. **3–12 dtk, masalah → solusi/demo:** tunjukkan JELAS menyelesaikannya secara visual: mockup layar HP yang beranimasi (jalur pelajaran, soal, video, game), transisi mulus.
+3. **12–18 dtk, manfaat utama:** gratis, TK–SMA, mudah, bisa tanpa internet, belajar sambil bermain. Bukti sosial hanya yang **benar dan bisa dibuktikan** (jumlah unduhan/rating asli dari Play Console).
+4. **18–25 dtk, ajakan:** "Unduh gratis di Google Play" + logo JELAS + link/QR `jelajahkelas.github.io/unduh`. Sebut hanya toko tempat JELAS benar-benar ada (saat ini Google Play dan web; **belum** App Store).
+
+Wajib untuk iklan JELAS:
+- Jujur: tanpa rating, testimoni, atau angka unduhan palsu; tanpa klaim yang tidak bisa dibuktikan.
+- Aturan syariat animasi tetap berlaku (tanpa tokoh berwajah).
+- Format 9:16 (Status WA, TikTok, Reels, Shorts), teks besar terbaca tanpa suara, karena banyak penonton menonton tanpa suara.
