@@ -1,9 +1,8 @@
 # Penerbit narasi video pembelajaran JELAS.
-# Admin merekam narasi di Mode Admin → Video lalu menekan "Kirim". Alur ini berjaga terus-menerus:
-# tiap ±50 detik memeriksa satu penanda (vrek/_antre) di Firestore. Bila ada kiriman baru, rekaman
-# dirapikan, waktu tiap kata dihitung (teks karaoke), lalu hasilnya diterbitkan ke folder vid/{video}/.
-# Satu putaran berjaga ±5 jam 40 menit, lalu menyalakan dirinya lagi. Jadwal di bawah hanya cadangan
-# bila rantai itu sempat terputus. Kunci Firebase dibaca dari GitHub Secrets.
+# Admin merekam narasi di Mode Admin → Video lalu menekan "Kirim". Aplikasi memanggil server notifikasi
+# (Cloudflare), yang langsung menyalakan alur ini memakai GH_DISPATCH_TOKEN. Rekaman dirapikan, waktu tiap
+# kata dihitung (teks karaoke), lalu hasilnya diterbitkan ke folder vid/{video}/.
+# Jadwal di bawah hanya cadangan. Kunci Firebase dibaca dari GitHub Secrets.
 name: Video suara
 on:
   schedule:
@@ -12,36 +11,22 @@ on:
 permissions:
   contents: write
   pages: write
-  actions: write
 concurrency:
   group: video-suara
   cancel-in-progress: false
 jobs:
-  jaga:
+  terbitkan:
     runs-on: ubuntu-latest
-    timeout-minutes: 355
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Berjaga dan terbitkan
+      - name: Ambil rekaman dan terbitkan
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          end=$((SECONDS + 20400)); first=1
-          while [ $SECONDS -lt $end ]; do
-            if [ $first = 1 ]; then node .github/scripts/video-suara.mjs cek || true; fi
-            if [ $first = 1 ] || node .github/scripts/video-suara.mjs cek; then
-              first=0
-              node .github/scripts/video-suara.mjs tarik || true
-              if [ -s /tmp/vr/jobs.json ] && [ "$(cat /tmp/vr/jobs.json)" != "[]" ]; then bash .github/scripts/video-proses.sh || echo "Proses gagal, dicoba lagi pada kiriman berikutnya."; fi
-            fi
-            sleep 50
-          done
-      - name: Nyalakan putaran berikutnya
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/video-suara.yml/dispatches" -f ref=main
+          node .github/scripts/video-suara.mjs tarik
+          if [ -s /tmp/vr/jobs.json ] && [ "$(cat /tmp/vr/jobs.json)" != "[]" ]; then bash .github/scripts/video-proses.sh; fi
