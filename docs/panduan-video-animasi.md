@@ -108,3 +108,16 @@ Gaya disesuaikan dengan mata pelajaran, tapi tetap satu "keluarga" JELAS: maskot
 | `chalk` (bawaan) | papan tulis kapur | Matematika | pecahan2, pecahan4, kpk5, sudut5, kalipecahan6, bagipecahan6 |
 | `vector` | vektor ceria, latar terang | IPA/IPAS sehari-hari | zat4, siklus3 |
 | `cinema` | ilmiah sinematik: luar angkasa gelap, bintang berkelip, kamera bergerak pelan, label bab berspasi | IPAS antariksa, sejarah/IPS | bumi6 |
+
+## Aturan syariat untuk animasi (keputusan pemilik, 9 Des 2026) — WAJIB
+
+Pemilik JELAS mengambil pendapat ulama yang **membolehkan animasi dengan syarat**. Semua animasi JELAS, sekarang dan nanti, mengikuti aturan ini:
+
+1. **Makhluk bernyawa (manusia dan hewan) tidak digambar utuh dengan wajah atau mata yang jelas.** Boleh: siluet, bentuk tanpa wajah, bagian tubuh saja (tangan, jejak kaki), atau diganti benda.
+   - Contoh yang sudah diterapkan: ulat dan belalang tanpa mata/mulut, kupu-kupu tanpa wajah, "anak-anak" diganti piring bernama.
+2. **Maskot Uli (burung hantu berwajah) tidak muncul di dalam video.** Pendamping di pojok video diganti ikon benda: lampu ide, kalkulator, pensil, buku, teropong, tabung eksperimen, gelembung "Hai!", bintang, piala.
+3. **Nabi, rasul, sahabat, dan malaikat tidak digambarkan sama sekali**, termasuk siluet. Kisah mereka cukup dengan teks, peta, benda, atau pemandangan.
+4. Tidak ada aurat, simbol kesyirikan/kekufuran, atau konten sia-sia. Musik latar tetap lembut dan pendek.
+5. Benda mati, alam, tumbuhan, angka, diagram, dan antariksa boleh digambar bebas.
+
+Avatar dan maskot di bagian lain aplikasi akan disesuaikan **terpisah** (belum dikerjakan).
