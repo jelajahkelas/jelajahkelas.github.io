@@ -52,7 +52,7 @@ function sfx(name,dur){if(!AU.ac||!S||S.muted)return;const t=AU.ac.currentTime+.
   case'cool':for(let i=0;i<5;i++)ton(t+i*.08,2400+i*300,2600+i*300,.35,.05,'sine');break;
   case'click':ton(t,1800,1800,.03,.12,'square');break}}catch(e){}}
 const MOOD={ceria:{bpm:104,ch:[[60,64,67],[55,59,62],[57,60,64],[53,57,60]],rt:[48,43,45,41]},sains:{bpm:90,ch:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],rt:[45,41,48,43]}};
-function musTick(){if(!AU.ac||!S||!S.play)return;const a=AU.ac,M=MOOD[S.V.music]||MOOD.ceria,sp=60/M.bpm/2;if(AU.next<a.currentTime)AU.next=a.currentTime+.05;
+function musTick(){if(!AU.ac||!S||!S.play||S.V.music==='none')return;const a=AU.ac,M=MOOD[S.V.music]||MOOD.ceria,sp=60/M.bpm/2;if(AU.next<a.currentTime)AU.next=a.currentTime+.05;
   while(AU.next<a.currentTime+.3){const st=AU.step,bar=Math.floor(st/8)%4,ix=st%8,t=AU.next,ch=M.ch[bar];
    if(ix===0||ix===4)ton(t,mf(M.rt[bar]),mf(M.rt[bar]),sp*3.4,.16,'sine',AU.mus);
    if(ix===2||ix===6)ch.forEach(n=>ton(t,mf(n),mf(n),sp*1.2,.025,'triangle',AU.mus));
@@ -841,6 +841,79 @@ VIDS.jam4={title:'What Time Is It?',sub:'Bahasa Inggris · Kelas 4',uli:'baca',m
    const [h,m]=hm(7,30);vclock(540,760,280,k(0,'@1',.5),h,m);digital(540,1150,'07.30',k(0,'@1+.3',.5));qmark(880,520,130,k(0,'@7',.4),t,C.p);
    txt('Jawab di soal berikutnya!',540,1290,58,C.w,k(1,.6,1));stars(540,330,250,k(1,.2,.5),t)}}]};
 VIDS.jam4.note=(si,k)=>{const L=['past = lewat','to = kurang'];if(si===2){const a=k(1,'@5',1);return a>0?{a,lines:L}:null}if(si>2&&si<6)return{a:1,lines:L};return null};
+/* ===== PAI Kelas 2: Alhamdulillah, aku bisa salat (vektor, tanpa musik, tanpa tokoh) ===== */
+function mixHex(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return'rgb('+A.map((v,i)=>Math.round(lerp(v,B[i],clamp(t)))).join(',')+')'}
+function masjid(x,y,s,p,col='#2b3550'){popAt(p,x,y,()=>{g.scale(s,s);g.fillStyle=col;
+ g.fillRect(-230,-120,400,200);g.beginPath();g.moveTo(-200,-120);g.quadraticCurveTo(-200,-330,-30,-330);g.quadraticCurveTo(140,-330,140,-120);g.closePath();g.fill();
+ line(-30,-330,-30,-380,1,col,8);g.beginPath();g.arc(-30,-400,22,RAD(40),RAD(320));g.arc(-22,-400,17,RAD(300),RAD(60),true);g.fill();
+ g.fillRect(200,-420,60,500);g.beginPath();g.moveTo(190,-420);g.lineTo(270,-420);g.lineTo(230,-500);g.closePath();g.fill();g.fillRect(180,-300,100,22);
+ frect(206,-390,48,40,8,'#adb5bd',null);
+ g.fillStyle='#ffd43b';g.beginPath();g.moveTo(-70,80);g.lineTo(-70,-10);g.quadraticCurveTo(-30,-70,10,-10);g.lineTo(10,80);g.closePath();g.fill();
+ [-170,100].forEach(a=>{g.beginPath();g.moveTo(a,-20);g.lineTo(a,-60);g.quadraticCurveTo(a+20,-90,a+40,-60);g.lineTo(a+40,-20);g.closePath();g.fill()})})}
+function waves(x,y,t,p,col,dir=1){if(p<=0)return;g.save();g.globalAlpha=clamp(p);for(let i=0;i<3;i++){const a=(t*.8+i/3)%1;g.globalAlpha=clamp(p)*(1-a);stroke(col,8);g.beginPath();g.arc(x,y,40+a*170,dir>0?-.7:Math.PI-.7,dir>0?.7:Math.PI+.7);g.stroke()}g.restore()}
+function sajadahS(x,y,w,h,p,col='#2b8a3e'){popAt(p,x,y,()=>{frect(-w/2,-h/2,w,h,10,col,'#2b3550',4);frect(-w/2+10,-h/2+10,w-20,h-20,6,null,'#ffd43b',3);g.beginPath();g.moveTo(-w*.22,-h*.05);g.lineTo(-w*.22,-h*.28);g.quadraticCurveTo(0,-h*.45,w*.22,-h*.28);g.lineTo(w*.22,-h*.05);stroke('#ffd43b',4);g.stroke()})}
+const WAKTU=['Subuh','Zuhur','Asar','Magrib','Isya'],RKT=[2,4,4,3,4];
+function skyDay(st,t){const SK=[['#364fc7','#f783ac'],['#4dabf7','#d0ebff'],['#339af0','#ffe8cc'],['#5f3dc4','#ff922b'],['#10173a','#2b3a7a']],U=[-.06,.5,.74,1.02,1.12];
+ const i=Math.min(3,Math.floor(st)),f=st-i,top=mixHex(SK[i][0],SK[i+1][0],f),bot=mixHex(SK[i][1],SK[i+1][1],f),u=lerp(U[i],U[i+1],f);
+ g.save();rr(g,60,200,960,800,40);g.clip();const gr=g.createLinearGradient(0,200,0,880);gr.addColorStop(0,top);gr.addColorStop(1,bot);g.fillStyle=gr;g.fillRect(60,200,960,800);
+ const night=clamp(Math.max(1-st*1.5,st-3));if(night>0){g.globalAlpha=night;for(let j=0;j<26;j++){const sx=90+(j*137)%900,sy=230+(j*89)%500;fcirc(sx,sy,3+(j%3)*1.5+Math.sin(t*2+j),'#fff',null)}g.globalAlpha=1}
+ const mo=clamp(st-3.2);if(mo>0){g.globalAlpha=mo;fcirc(800,360,62,'#fff3bf',null);fcirc(828,342,56,mixHex('#10173a','#2b3a7a',.25),null);g.globalAlpha=1}
+ const sx=lerp(140,940,u),sy=880-560*Math.sin(Math.PI*clamp(u));if(u>-.05&&u<1.08)sun(sx,sy,62,t,1);
+ g.fillStyle='rgba(16,23,58,.85)';g.fillRect(60,880,960,120);masjid(540,880,.62,1,'#1b2040');g.restore();frect(60,200,960,800,40,null,'#2b3550',6)}
+VIDS.salat2={title:'Aku Bisa Salat',sub:'PAI · Kelas 2',uli:'baca',music:'none',theme:'vector',audio:'vid/salat2/',unit:{c:'k2',s:'pai',t:'Alhamdulillah, aku bisa salat'},scenes:[
+ {label:'Tebak dulu',beats:[
+  {say:'Dari masjid terdengar suara memanggil. Suara apa itu, ya?',uli:'lambai',min:3.8,fx:[['whoosh','@2'],['hmm','@5']]},
+  {say:'Itu [azan], panggilan untuk salat.',uli:'ide',min:2.8,fx:[['ding','@1'],['pop','@2']]}],
+  draw(k,t){masjid(540,900,1.25,k(0,0,.6));const sp=k(0,'@2',.4);if(sp>0){[[812,385,1],[812,385,-1]].forEach(([x,y,d])=>waves(x,y,t,sp,C.b,d))}
+   qmark(250,420,130,k(0,'@5',.4)*(1-k(1,0,.3)),t,C.p);chip(540,1110,'azan',C.b,k(1,'@1',.5),64);txt('panggilan untuk salat',540,1240,56,C.w,k(1,'@2',.8))}},
+ {label:'Azan dan ikamah',beats:[
+  {say:'Setelah mendengar azan, kita berwudu lalu datang ke masjid.',uli:'baca',min:3.8,fx:[['pop',.6],['pop',.9],['pop',1.2],['pop',1.5],['pop',1.8],['pop',2.1]]},
+  {say:'Saat salat akan dimulai, dikumandangkan [ikamah].',uli:'ide',min:3.2,fx:[['ding','@5'],['pop','@5+.2']]},
+  {say:'Ikamah adalah tanda salat [segera dimulai].',uli:'sorak',min:3,fx:[['sparkle','@4']]}],
+  draw(k,t){frect(140,230,800,760,30,'#fff4e6','#2b3550',6);popAt(k(0,0,.5),540,300,()=>{g.fillStyle='#e8590c';g.beginPath();g.moveTo(-80,60);g.lineTo(-80,-10);g.quadraticCurveTo(0,-90,80,-10);g.lineTo(80,60);g.closePath();g.fill();txt('mihrab',0,110,40,C.dim)});
+   for(let r=0;r<3;r++)for(let c=0;c<4;c++)sajadahS(255+c*190,540+r*170,150,130,k(0,.6+(r*4+c)*.1,.4),['#2b8a3e','#1971c2','#c2255c'][r]);
+   waves(540,300,t,k(1,'@4',.4)*(1-k(2,'@4',.5)*.6),C.o,1);waves(540,300,t,k(1,'@4',.4)*(1-k(2,'@4',.5)*.6),C.o,-1);
+   chip(540,1110,'ikamah',C.o,k(1,'@5',.5),64);txt('tanda salat segera dimulai',540,1240,54,C.w,k(2,'@4',.8))}},
+ {label:'Lima waktu',beats:[
+  {say:'Salat fardu ada [lima waktu] dalam sehari semalam.',uli:'teropong',min:3.4,fx:[['pop','@3']]},
+  {say:'[Subuh] saat fajar. [Zuhur] saat tengah hari.',uli:'teropong',min:3.6,fx:[['pop','@0'],['slide','@2',1],['pop','@3']]},
+  {say:'[Asar] saat sore. [Magrib] saat matahari terbenam.',uli:'teropong',min:3.8,fx:[['slide','@0',.8],['pop','@0'],['slide','@3',1],['pop','@3']]},
+  {say:'Lalu [Isya] saat malam tiba.',uli:'sorak',min:2.8,fx:[['cool','@1',1],['pop','@1'],['sparkle','@1+.6']]}],
+  draw(k,t){const st=k(1,'@3',1.1)+k(2,'@0',1)+k(2,'@3',1.1)+k(3,'@1',1.1);skyDay(st,t);
+   const p0=k(0,'@3',.5)*(1-k(1,0,.4));if(p0>0)popAt(p0,540,520,()=>{frect(-230,-90,460,180,40,'rgba(255,255,255,.9)',null);txt('5 waktu',0,32,100,C.p)});
+   const W=[k(1,'@0',.45),k(1,'@3',.45),k(2,'@0',.45),k(2,'@3',.45),k(3,'@1',.45)],act=Math.round(st);
+   WAKTU.forEach((w,i)=>{if(W[i]<=0)return;chip(140+i*200,1130,w,act===i?C.o:C.b,W[i],44)})}},
+ {label:'Jumlah rakaat',beats:[
+  {say:'Subuh [dua] rakaat. Zuhur [empat], asar juga [empat].',uli:'hitung',min:4,fx:[['pop','@1'],['pop','@1+.15'],['pop','@4'],['pop','@7']]},
+  {say:'Magrib [tiga] rakaat, isya [empat] rakaat.',uli:'hitung',min:3.4,fx:[['pop','@1'],['pop','@4']]},
+  {say:'Semuanya [tujuh belas] rakaat dalam sehari semalam.',uli:'sorak',min:3.4,fx:[['ding','@1'],['tada','@1+.3']]}],
+  draw(k,t){txt('Jumlah rakaat',540,330,78,C.p,k(0,0,.6));const P=[k(0,'@1',.6),k(0,'@4',.6),k(0,'@7',.6),k(1,'@1',.6),k(1,'@4',.6)];
+   WAKTU.forEach((w,i)=>{const x=140+i*200;txt(w,x,1110,44,C.w,k(0,0,.5));for(let j=0;j<RKT[i];j++){sajadahS(x,1010-j*118,150,100,clamp(P[i]*RKT[i]-j),['#2b8a3e','#1971c2','#1971c2','#c2255c','#7048e8'][i])}
+    popAt(P[i],x,1010-RKT[i]*118,()=>{fcirc(0,0,44,'#fff',C.w,5);txt(String(RKT[i]),0,22,64,C.w)})});
+   txt('2 + 4 + 4 + 3 + 4 = 17',540,1250,62,C.w,k(2,'@0',1));stars(540,1230,330,k(2,'@1+.3',.5),t)}},
+ {label:'Awal dan akhir',beats:[
+  {say:'Salat dimulai dengan [takbiratul ihram].',uli:'baca',min:3,fx:[['pop','@3']]},
+  {say:'Lalu diakhiri dengan [salam].',uli:'baca',min:2.6,fx:[['slide',0,.8],['pop','@3']]},
+  {say:'Jangan [berbicara] saat salat. Berbicara dengan sengaja [membatalkan] salat.',uli:'ide',min:4.4,fx:[['pop','@1'],['erase','@1+.3'],['pop','@7']]}],
+  draw(k,t){const a=k(0,'@3',.5),b=k(1,0,1),c=k(1,'@3',.5);
+   if(a>0){popAt(a,230,560,()=>{fcirc(0,0,44,C.g,'#2b3550',5);txt('mulai',0,-70,44,C.g)});chip(260,700,'takbiratul ihram',C.g,a,46);txt('Allāhu akbar',260,800,46,C.w,k(0,'@3+.3',1))}
+   arrow(290,560,790,560,b,C.dim,8);
+   if(c>0){popAt(c,850,560,()=>{fcirc(0,0,44,C.o,'#2b3550',5);txt('selesai',0,-70,44,C.o)});chip(830,700,'salam',C.o,c,50);txt('Assalāmu‘alaikum',800,800,44,C.w,k(1,'@3+.3',1))}
+   const d=k(2,'@1',.5);if(d>0){popAt(d,540,1000,()=>{frect(-150,-80,300,160,50,'#fff','#2b3550',6);for(let i=0;i<3;i++)fcirc(-60+i*60,0,14,C.w,null)});cross(540,1000,110,k(2,'@1+.3',.5),C.p)}
+   chip(540,1220,'membatalkan salat',C.p,k(2,'@7',.5),52)}},
+ {label:'Ringkasan',beats:[
+  {say:'[Azan] memanggil kita. [Ikamah] tanda salat segera dimulai.',uli:'baca',min:3.8,fx:[['pop','@0'],['pop','@3']]},
+  {say:'Salat fardu [lima waktu], jumlahnya [tujuh belas] rakaat.',uli:'sorak',min:3.8,fx:[['pop','@2'],['pop','@2+.15'],['pop','@2+.3'],['pop','@2+.45'],['pop','@2+.6'],['tada','@5']]}],
+  draw(k,t){txt('Ingat!',540,330,96,C.o,k(0,0,.5));chip(540,480,'azan = panggilan salat',C.b,k(0,'@0',.5),50);chip(540,600,'ikamah = salat segera dimulai',C.o,k(0,'@3',.5),48);
+   WAKTU.forEach((w,i)=>{const p=k(1,'@2+'+(i*.15),.4),x=140+i*200;popAt(p,x,860,()=>{fcirc(0,0,72,'#fff',C.w,5);txt(String(RKT[i]),0,26,76,C.w)});txt(w,x,990,42,C.w,p)});
+   chip(540,1150,'17 rakaat sehari semalam',C.g,k(1,'@5',.5),52)}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Salat subuh terdiri atas berapa [rakaat]?',uli:'ide',min:3.6,fx:[['pop',0],['pop','@4'],['hmm','@6']]},
+  {say:'Ingat-ingat, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
+   chip(540,520,'Salat Subuh = … rakaat',C.b,k(0,'@1',.5),58);[1,2,3,4].forEach((n,i)=>popAt(k(0,'@4+'+(i*.12),.4),240+i*200,780,()=>{fcirc(0,0,76,'#fff',C.w,6);txt(String(n),0,30,84,C.w)}));
+   qmark(540,1030,120,k(0,'@6',.4),t,C.p);txt('Jawab di soal berikutnya!',540,1250,58,C.w,k(1,.6,1));stars(540,330,250,k(1,.2,.5),t)}}]};
+VIDS.salat2.note=(si,k)=>si===4?{a:1,lines:['Subuh 2 · Zuhur 4','Asar 4 · Magrib 3','Isya 4']}:null;
 VIDS.promo1={title:'Iklan JELAS 25 detik',sub:'Narasi video promosi',uli:'lambai',music:'ceria',theme:'vector',audio:'vid/promo1/',unit:null,promo:true,preview:'vid/promo1/preview.mp4',times:[0,3,6,12,18,25],scenes:[
  {label:'Iklan JELAS',beats:[
   {say:'PR pecahan bikin pusing?',uli:'ide',min:1.5},
