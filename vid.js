@@ -494,6 +494,71 @@ VIDS.bagipecahan6={title:'Pembagian Pecahan',sub:'Matematika · Kelas 6',uli:'hi
    txt('Jawab di soal berikutnya!',540,1180,62,C.w,k(1,.6,1));stars(540,340,250,k(1,.2,.5),t)}}]};
 VIDS.bagipecahan6.note=(si,k)=>{const L=['bagi = kali','kebalikan pembagi'];if(si===4){const a=k(2,.3,1);return a>0?{a,lines:L}:null}if(si===5)return{a:1,lines:L};return null};
 
+
+/* ===== Sudut · Kelas 5 (papan tulis) ===== */
+const RAD=d=>d*Math.PI/180;
+function angType(d){d=Math.round(d);return d<=0?['nol',C.w]:d<90?['lancip',C.g]:d===90?['siku-siku',C.b]:d<180?['tumpul',C.o]:d===180?['lurus',C.y]:d<360?['refleks',C.p]:['penuh',C.y]}
+function arm(cx,cy,R,deg,p,col,ar=90,base=C.w){if(p<=0)return;line(cx,cy,cx+R,cy,clamp(p*2),base,9);const a=RAD(deg);line(cx,cy,cx+R*Math.cos(a),cy-R*Math.sin(a),clamp(p*2-1),C.w,9);
+  if(p>=1&&deg>0.5){const r=Math.abs(deg-90)<.5?0:ar;if(r){stroke(col,8);g.beginPath();g.arc(cx,cy,ar,0,-a,true);g.stroke()}else{stroke(col,7);g.beginPath();g.moveTo(cx+55,cy);g.lineTo(cx+55,cy-55);g.lineTo(cx,cy-55);g.stroke()}}dot(cx,cy,10,C.y)}
+function protractor(cx,cy,R,p){if(p<=0)return;stroke(C.w,7);g.beginPath();g.arc(cx,cy,R,Math.PI,Math.PI+Math.PI*clamp(p*1.4));g.stroke();line(cx-R-20,cy,cx+R+20,cy,clamp(p*2-.4),C.w,7);
+  if(p<.6)return;const q=clamp((p-.6)/.4);for(let d=0;d<=180;d+=10){if(d/180>q)break;const a=RAD(d),l=d%30?22:40;line(cx+(R-l)*Math.cos(a),cy-(R-l)*Math.sin(a),cx+R*Math.cos(a),cy-R*Math.sin(a),1,C.w,d%30?4:6);if(d%30===0){const rr2=R-80;txt(String(d),cx+rr2*Math.cos(a),cy-rr2*Math.sin(a)+14,36,C.w)}}}
+function clockFace(cx,cy,R,p,hDeg,mDeg){if(p<=0)return;circ(cx,cy,R,p,C.w,9);if(p<1)return;for(let i=1;i<=12;i++){const a=RAD(90-i*30);txt(String(i),cx+(R-60)*Math.cos(a),cy-(R-60)*Math.sin(a)+20,52,C.w);line(cx+(R-18)*Math.cos(a),cy-(R-18)*Math.sin(a),cx+(R-4)*Math.cos(a),cy-(R-4)*Math.sin(a),1,C.w,6)}
+  const hm=(deg,l,w,col)=>{const a=RAD(90-deg);line(cx,cy,cx+l*Math.cos(a),cy-l*Math.sin(a),1,col,w)};hm(mDeg,R*.8,9,C.b);hm(hDeg,R*.52,14,C.p);dot(cx,cy,14,C.y)}
+const SUDT=[0,50,90,135,180,250,360];
+VIDS.sudut5={title:'Sudut',sub:'Matematika · Kelas 5',uli:'hitung',music:'ceria',audio:'vid/sudut5/',unit:{c:'k5',s:'mtk',t:'Sudut'},scenes:[
+ {label:'Tebak dulu',beats:[
+  {say:'Coba buka pintu kelasmu pelan-pelan. Celah antara pintu dan dinding itulah [sudut].',uli:'lambai',min:4,fx:[['chalk',0,1],['slide','@2',1.4],['pop','@11']]},
+  {say:'Makin lebar pintunya dibuka, makin [besar] sudutnya.',uli:'ide',min:3,fx:[['slide','@1',1.2]]},
+  {say:'Besar sudut diukur dengan satuan [derajat]. Lambangnya bulatan kecil di atas angka.',uli:'tulis',min:4,fx:[['pop','@6'],['chalk','@8',.8]]}],
+  draw(k,t){const hx=280,hy=860,L=460,o=lerp(lerp(0,45,easeIO(k(0,'@2',1.6))),120,easeIO(k(1,'@1',1.4)));
+   line(120,hy,960,hy,k(0,0,.8),C.w,10);for(let i=0;i<9;i++)line(150+i*95,hy,120+i*95,hy+36,k(0,.4+i*.04,.2),C.dim,5);
+   const a=RAD(o);if(k(0,'@2',.2)>0){line(hx,hy,hx+L*Math.cos(a),hy-L*Math.sin(a),1,C.o,24);dot(hx,hy,16,C.y);if(o>3){stroke(C.y,8);g.beginPath();g.arc(hx,hy,140,0,-a,true);g.stroke()}}
+   txt('pintu',hx+(L+70)*Math.cos(a),hy-(L+70)*Math.sin(a)+14,44,C.o,k(0,'@3',.4));txt('dinding',820,hy+90,44,C.w,k(0,.6,.4));
+   popAt(k(0,'@11',.4),hx+190*Math.cos(a/2),hy-190*Math.sin(a/2),()=>txt('sudut',0,0,48,C.y));
+   txt(Math.round(o)+'°',760,520,140,C.y,k(2,'@6',.5));txt('derajat',760,640,56,C.w,k(2,'@8',.5))}},
+ {label:'Jenis-jenis sudut',beats:[
+  {say:'Kalau kedua garis berimpit, besarnya [nol] derajat.',uli:'hitung',min:2.8,fx:[['chalk',0,1]]},
+  {say:'Kurang dari sembilan puluh derajat, namanya sudut [lancip].',uli:'ide',min:3.2,fx:[['slide',.2,1],['pop','@7']]},
+  {say:'Tepat sembilan puluh derajat, namanya sudut [siku-siku]. Tandanya kotak kecil.',uli:'ide',min:3.6,fx:[['slide',.2,1],['pop','@5'],['chalk','@8',.5]]},
+  {say:'Antara sembilan puluh dan seratus delapan puluh derajat, namanya sudut [tumpul].',uli:'ide',min:3.6,fx:[['slide',.2,1],['pop','@11']]},
+  {say:'Seratus delapan puluh derajat membentuk garis lurus. Itu sudut [lurus].',uli:'hitung',min:3.4,fx:[['slide',.2,1],['pop','@9']]},
+  {say:'Lebih dari seratus delapan puluh derajat, namanya sudut [refleks].',uli:'ide',min:3.4,fx:[['slide',.2,1.2],['pop','@8']]},
+  {say:'Satu putaran penuh, tiga ratus enam puluh derajat. Itu sudut [penuh].',uli:'sorak',min:3.4,fx:[['slide',.2,1.2],['ding','@9'],['sparkle','@9+.2']]}],
+  draw(k,t){let d=0;SUDT.forEach((v,b)=>{if(b)d=lerp(d,v,easeIO(k(b,.2,1.3)))});const cx=470,cy=720;arm(cx,cy,330,d,k(0,0,.8),angType(d)[1]);
+   const [nm,col]=angType(d);txt(Math.round(d)+'°',540,1170,130,col,k(0,.6,.4));if(k(1,.2,.01)>0||d>0)txt(nm==='nol'?'':'sudut '+nm,540,1290,70,col,1)}},
+ {label:'Mengukur dengan busur',beats:[
+  {say:'Untuk mengukur sudut, kita pakai [busur derajat].',uli:'tulis',min:3,fx:[['chalk',0,1.6]]},
+  {say:'Letakkan titik tengah busur tepat di [titik sudut].',uli:'ide',min:3,fx:[['pop','@4']]},
+  {say:'Garis pertama harus lurus dengan angka [nol].',uli:'ide',min:2.8,fx:[['chalk','@1',.8]]},
+  {say:'Lalu baca angka yang dilewati garis kedua. Ini [enam puluh] derajat!',uli:'sorak',min:3.6,fx:[['chalk','@2',.8],['ding','@8'],['sparkle','@8+.2']]}],
+  draw(k,t){const cx=540,cy=980,R=390;protractor(cx,cy,R,k(0,0,1.8));
+   const pc=k(1,'@4',.4);if(pc>0){g.globalAlpha=pc*(.6+.4*Math.sin(t*6));circ(cx,cy,30,1,C.y,6);g.globalAlpha=1;dot(cx,cy,12,C.y)}
+   line(cx,cy,cx+R+60,cy,k(2,'@1',.6),C.p,10);ell(cx+R-80,cy-40,48,40,k(2,'@5',.4),C.p,6);
+   const a=RAD(60);line(cx,cy,cx+(R+60)*Math.cos(a),cy-(R+60)*Math.sin(a),k(3,'@2',.6),C.p,10);ell(cx+(R-80)*Math.cos(a),cy-(R-80)*Math.sin(a)-14,52,44,k(3,'@8',.4),C.y,7);
+   txt('60°',300,520,120,C.y,k(3,'@8',.4))}},
+ {label:'Sudut pada jam',beats:[
+  {say:'Jam juga punya sudut! Satu putaran jam adalah tiga ratus enam puluh derajat.',uli:'ide',min:4,fx:[['chalk',0,1.4],['tick','@4',1.5]]},
+  {say:'Ada dua belas angka, jadi jarak antar angka adalah [tiga puluh] derajat.',uli:'hitung',min:4,fx:[['chalk','@8',.8],['pop','@9']]},
+  {say:'Pukul tiga: jarum panjang di dua belas, jarum pendek di tiga.',uli:'hitung',min:3.4,fx:[['slide',.3,1],['click','@8']]},
+  {say:'Jaraknya tiga angka. Tiga kali tiga puluh, sama dengan [sembilan puluh] derajat. Siku-siku!',uli:'sorak',min:4.4,fx:[['click','@0'],['click','@0+.3'],['click','@0+.6'],['chalk','@3',1],['ding','@8'],['sparkle','@10']]}],
+  draw(k,t){const cx=540,cy=700,R=300,hd=lerp(300,90,easeIO(k(2,.3,1.2)));clockFace(cx,cy,R,k(0,0,1.2),k(2,.3,.01)>0?hd:300,0);
+   const s=k(1,'@8',.5);if(s>0){stroke(C.y,10);g.beginPath();g.arc(cx,cy,R+30,RAD(-90),RAD(-90)+RAD(30)*s);g.stroke();txt('30°',cx+150,cy-R-40,52,C.y,s)}
+   txt('360° : 12 = 30°',540,1160,66,C.w,k(1,'@8',.9));
+   const q=k(3,0,1);if(q>0){stroke(C.g,10);g.beginPath();g.arc(cx,cy,110,RAD(-90),RAD(-90)+RAD(90)*q);g.stroke()}
+   txt('3 × 30° = 90°',540,1270,72,C.g,k(3,'@3',1))}},
+ {label:'Ringkasan',beats:[
+  {say:'Lancip kurang dari sembilan puluh. Siku-siku tepat sembilan puluh. Tumpul di antara sembilan puluh dan seratus delapan puluh.',uli:'baca',min:5,fx:[['pop',0],['pop','@5'],['pop','@10']]},
+  {say:'Lurus seratus delapan puluh. Refleks lebih dari itu. Penuh tiga ratus enam puluh.',uli:'baca',min:4.4,fx:[['pop',0],['pop','@3'],['pop','@7']]}],
+  draw(k,t){txt('Ingat!',540,300,96,C.y,k(0,0,.5));
+   [['lancip','< 90°',C.g,40,0,0],['siku-siku','= 90°',C.b,90,0,'@5'],['tumpul','90°–180°',C.o,135,0,'@10'],['lurus','= 180°',C.y,180,1,0],['refleks','180°–360°',C.p,250,1,'@3'],['penuh','= 360°',C.y,360,1,'@7']].forEach(([n,r,col,d,b,w],i)=>{const p=k(b,w,.5),y=470+i*140;if(p<=0)return;g.save();g.globalAlpha=clamp(p*2);
+    g.save();g.translate(170,y);g.scale(.32,.32);arm(0,0,200,d,1,col,70);g.restore();txt(n,290,y+10,56,col,1,'left');txt(r,700,y+10,50,C.w,1,'left');g.restore()})}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Pukul [dua], berapa derajat sudut terkecil antara kedua jarum?',uli:'ide',min:4,fx:[['pop',0],['tick','@2',1],['hmm','@10']]},
+  {say:'Hitung jarak angkanya, lalu kalikan tiga puluh. Ayo, mulai!',uli:'sorak',min:3,fx:[['tick',.1,2],['sparkle',2.2]]}],
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.rotate(-.05);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
+   clockFace(540,760,260,k(0,'@1',1),60,0);qmark(880,560,130,k(0,'@10',.4),t);
+   txt('Jawab di soal berikutnya!',540,1180,62,C.w,k(1,.6,1));stars(540,300,250,k(1,.2,.5),t)}}]};
+
 /* ---------- sticky note (catatan pojok) ---------- */
 VIDS.pecahan4.note=(si,k)=>{const L=['Pembilang sama:','penyebut besar','→ potongan kecil'],X=['1/2 = 2/4 = 4/8','(× angka yang sama)'];if(si===2){const a=k(2,.4,1.1);return a>0?{a,lines:L}:null}if(si===3){const gr=k(5,2.6,.5);return{a:1,lines:L,extra:X,grow:gr}}return null};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
