@@ -559,6 +559,69 @@ VIDS.sudut5={title:'Sudut',sub:'Matematika · Kelas 5',uli:'hitung',music:'ceria
    clockFace(540,760,260,k(0,'@1',1),60,0);qmark(880,560,130,k(0,'@10',.4),t);
    txt('Jawab di soal berikutnya!',540,1180,62,C.w,k(1,.6,1));stars(540,300,250,k(1,.2,.5),t)}}]};
 
+
+/* ===== Siklus makhluk hidup · IPAS Kelas 3 (vektor/sains) ===== */
+function leafV(x,y,s,rot,p){popAt(p,x,y,()=>{g.rotate(rot);g.scale(s,s);g.beginPath();g.ellipse(0,0,110,52,0,0,TAU);g.fillStyle='#69db7c';g.fill();stroke('#2b8a3e',5);g.stroke();line(-100,0,100,0,1,'#2b8a3e',4);for(let i=-2;i<=2;i++){line(i*35,0,i*35+22,-30,1,'#2b8a3e',3);line(i*35,0,i*35+22,30,1,'#2b8a3e',3)}})}
+function eggs(x,y,n,p){for(let i=0;i<n;i++)popAt(clamp(p*n-i),x+(i-(n-1)/2)*30,y+(i%2)*10,()=>fcirc(0,0,13,'#fff3bf','#e0a800',4))}
+function cater(x,y,s,t,p,dir=1){popAt(p,x,y,()=>{g.scale(s*dir,s);for(let i=5;i>=0;i--){const cx=-i*34,cy=Math.sin(t*6+i*.9)*6;fcirc(cx,cy,i?24:30,i%2?'#8ce99a':'#51cf66','#2b8a3e',4);if(i&&i<5){line(cx-6,cy+22,cx-10,cy+36,1,'#2b8a3e',4);line(cx+6,cy+22,cx+10,cy+36,1,'#2b8a3e',4)}}
+  const hy=Math.sin(t*6)*6;dot(8,hy-8,5,'#212529');dot(-6,hy-8,4,'#212529');stroke('#212529',3);g.beginPath();g.arc(2,hy+4,8,.2*Math.PI,.8*Math.PI);g.stroke();line(0,hy-28,-10,hy-52,1,'#2b8a3e',4);line(12,hy-26,18,hy-50,1,'#2b8a3e',4)})}
+function pupa(x,y,s,t,p){popAt(p,x,y,()=>{g.scale(s,s);line(0,-110,0,-60,1,'#8d6e63',5);line(-60,-110,60,-110,1,'#8d6e63',10);g.rotate(Math.sin(t*2)*.08);g.beginPath();g.moveTo(0,-62);g.bezierCurveTo(48,-40,44,50,0,80);g.bezierCurveTo(-44,50,-48,-40,0,-62);g.fillStyle='#a9e34b';g.fill();stroke('#5c940d',5);g.stroke();line(-22,-10,22,-4,1,'#5c940d',3);line(-24,20,24,26,1,'#5c940d',3)})}
+function bfly(x,y,s,t,p){popAt(p,x,y,()=>{g.scale(s,s);const f=.55+.45*Math.abs(Math.sin(t*5));[[-1],[1]].forEach(([d])=>{g.save();g.scale(d*f,1);g.beginPath();g.ellipse(48,-36,56,44,-.5,0,TAU);g.fillStyle='#ff922b';g.fill();stroke('#d9480f',5);g.stroke();
+   g.beginPath();g.ellipse(40,34,38,32,.5,0,TAU);g.fillStyle='#cc5de8';g.fill();stroke('#862e9c',5);g.stroke();dot(58,-40,10,'#fff');dot(40,36,7,'#fff');g.restore()});
+  g.beginPath();g.ellipse(0,0,10,48,0,0,TAU);g.fillStyle='#343a40';g.fill();line(-4,-44,-24,-80,1,'#343a40',4);line(4,-44,24,-80,1,'#343a40',4);dot(-24,-80,5,'#343a40');dot(24,-80,5,'#343a40')})}
+function hopper(x,y,s,t,p,adult){popAt(p,x,y,()=>{g.scale(s,s);const b=Math.sin(t*4)*3;line(-20,10+b,-60,-34,1,'#2f9e44',7);line(-60,-34,-90,30,1,'#2f9e44',6);line(20,14+b,30,40,1,'#2f9e44',5);line(0,14+b,-4,40,1,'#2f9e44',5);
+  g.beginPath();g.ellipse(0,b,70,24,0,0,TAU);g.fillStyle='#82c91e';g.fill();stroke('#2f9e44',4);g.stroke();
+  if(adult){g.beginPath();g.ellipse(-10,b-12,62,16,-.12,0,TAU);g.fillStyle='rgba(216,245,162,.95)';g.fill();stroke('#5c940d',3);g.stroke()}
+  fcirc(72,b-6,24,'#94d82d','#2f9e44',4);dot(80,b-12,5,'#212529');line(78,b-28,120,b-70,1,'#2f9e44',3);line(70,b-28,96,b-76,1,'#2f9e44',3)})}
+function cycArrow(cx,cy,R,a0,a1,p,col){if(p<=0)return;const pts=[];for(let i=0;i<=24;i++){const a=RAD(lerp(a0,a1,i/24));pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a)])}poly(pts,p,col,9);if(p>=.98){const a=RAD(a1),dx=-Math.sin(a),dy=Math.cos(a),ex=cx+R*Math.cos(a),ey=cy+R*Math.sin(a),h=26;poly([[ex-h*dx-h*.6*Math.cos(a),ey-h*dy-h*.6*Math.sin(a)],[ex,ey],[ex-h*dx+h*.6*Math.cos(a),ey-h*dy+h*.6*Math.sin(a)]],1,col,9)}}
+const SK={cx:540,cy:760,R:320};
+function stageAt(i){const a=RAD(-90+i*90);return[SK.cx+SK.R*Math.cos(a),SK.cy+SK.R*Math.sin(a)]}
+VIDS.siklus3={title:'Siklus Makhluk Hidup',sub:'IPAS · Kelas 3',uli:'teropong',music:'sains',theme:'vector',audio:'vid/siklus3/',unit:{c:'k3',s:'ipas',t:'Siklus makhluk hidup'},scenes:[
+ {label:'Tebak dulu',beats:[
+  {say:'Lihat ulat ini! Kalau sudah besar, ulat ini akan menjadi apa, ya?',uli:'teropong',min:3.6,fx:[['pop',.2],['pop',.6],['hmm','@9']]},
+  {say:'Jawabannya: [kupu-kupu]! Kok bisa berubah sejauh itu?',uli:'ide',min:3.4,fx:[['whoosh','@0'],['pop','@1'],['sparkle','@1+.2'],['hmm','@4']]}],
+  draw(k,t){const mv=k(0,.6,4);leafV(540,780,2.2,-.08,k(0,0,.5));cater(lerp(380,700,mv),760,1.4,t,k(0,.6,.4));
+   qmark(800,500,130,k(0,'@9',.4),t,C.p);const b=k(1,'@1',.5);if(b>0){g.globalAlpha=clamp(b*2);bfly(800,480,1.5,t,b);g.globalAlpha=1;stars(800,480,180,k(1,'@1+.2',.5),t)}}},
+ {label:'Siklus kupu-kupu',beats:[
+  {say:'Semua berawal dari [telur] kecil di bawah daun.',uli:'teropong',min:3,fx:[['pop','@4'],['pop','@4+.2'],['pop','@4+.4'],['pop','@4+.6']]},
+  {say:'Telur menetas menjadi [ulat]. Ulat makan daun terus sampai gemuk.',uli:'eksperimen',min:3.8,fx:[['slide',0,.5],['pop','@3'],['click','@6'],['click','@6+.3'],['click','@6+.6']]},
+  {say:'Lalu ulat membungkus dirinya menjadi [kepompong].',uli:'ide',min:3,fx:[['slide',0,.5],['pop','@5']]},
+  {say:'Beberapa hari kemudian, keluarlah [kupu-kupu] yang cantik!',uli:'sorak',min:3.2,fx:[['slide',0,.5],['pop','@5'],['sparkle','@5+.2']]},
+  {say:'Kupu-kupu bertelur lagi, dan semuanya [berulang]. Inilah siklus hidup.',uli:'sorak',min:3.6,fx:[['slide',0,.5],['ding','@5'],['chalk','@6',.8]]}],
+  draw(k,t){const st=['telur','ulat','kepompong','kupu-kupu'],cols=[C.y,C.g,'#5c940d',C.o];
+   for(let i=0;i<4;i++){const [x,y]=stageAt(i),p=k(i,i?'@'+(i===2?5:i===3?5:3):'@4',.5);if(p<=0)continue;fcirc(x,y,118,'#fff',null);
+    if(i===0){leafV(x,y+10,.9,-.1,1);eggs(x,y-4,4,clamp(p*1.2))}if(i===1)cater(x+50,y+10,.8,t,1);if(i===2)pupa(x,y+20,.9,t,1);if(i===3)bfly(x,y,.9,t,1);
+    circ(x,y,118,1,cols[i],6);chip(x,y+(i===0?-160:160),st[i],cols[i],p,38)}
+   cycArrow(SK.cx,SK.cy,SK.R,-90+26,0-26,k(1,'@3-.5',.5),C.w);cycArrow(SK.cx,SK.cy,SK.R,26,90-26,k(2,'@5-.5',.5),C.w);cycArrow(SK.cx,SK.cy,SK.R,90+26,180-26,k(3,'@5-.5',.5),C.w);cycArrow(SK.cx,SK.cy,SK.R,180+26,270-26,k(4,0,.5),C.w);
+   const c=k(4,'@6',.6);if(c>0){popAt(c,SK.cx,SK.cy,()=>{g.rotate(Math.sin(t)*.04);txt('siklus',0,-10,56,C.b);txt('hidup',0,50,56,C.b)})}}},
+ {label:'Metamorfosis',beats:[
+  {say:'Perubahan bentuk tubuh seperti ini disebut [metamorfosis].',uli:'ide',min:3.2,fx:[['whoosh','@5'],['pop','@5+.3']]},
+  {say:'Kupu-kupu melewati empat tahap, termasuk kepompong. Namanya metamorfosis [sempurna].',uli:'sorak',min:4.4,fx:[['pop',.4],['pop',.7],['pop',1],['pop',1.3],['ding','@10']]}],
+  draw(k,t){popAt(k(0,'@5',.5),540,420,()=>{g.rotate(-.04);txt('METAMORFOSIS',0,0,96,C.p)});txt('= perubahan bentuk tubuh',540,520,50,C.w,k(0,'@5+.4',.6));
+   const X=[150,400,650,900];X.forEach((x,i)=>{const p=k(1,.4+i*.3,.4);if(p<=0)return;fcirc(x,800,95,'#fff','rgba(43,53,80,.2)',4);if(i===0){leafV(x,810,.75,-.1,1);eggs(x,800,3,1)}if(i===1)cater(x+40,810,.62,t,1);if(i===2)pupa(x,820,.7,t,1);if(i===3)bfly(x,800,.72,t,1);if(i<3)arrow(x+100,800,x+150,800,1,C.w,6)});
+   chip(540,1080,'metamorfosis sempurna',C.g,k(1,'@10',.5),50)}},
+ {label:'Belalang berbeda',beats:[
+  {say:'Belalang berbeda. Telurnya menetas menjadi [nimfa], yaitu belalang kecil tanpa sayap.',uli:'teropong',min:4.4,fx:[['pop',.2],['pop','@4'],['hop','@4+.5']]},
+  {say:'Nimfa tumbuh dan berganti kulit, menjadi belalang [dewasa] yang bersayap.',uli:'eksperimen',min:3.8,fx:[['hop',.3],['pop','@7'],['sparkle','@8']]},
+  {say:'Tanpa kepompong! Ini metamorfosis [tidak sempurna].',uli:'sorak',min:3.4,fx:[['erase','@0'],['ding','@4']]}],
+  draw(k,t){const y=700,bub=(x,r,p)=>popAt(p,x,y,()=>fcirc(0,0,r,'#fff','rgba(43,53,80,.2)',4));bub(180,100,k(0,.2,.4));leafV(180,y+12,.75,-.1,k(0,.2,.4));eggs(180,y,3,k(0,.2,.6));chip(180,y+160,'telur',C.y,k(0,.2,.4),36);
+   arrow(290,y,370,y,k(0,'@4',.4),C.w,7);bub(500,110,k(0,'@4',.4));hopper(490,y+10,.72,t,k(0,'@4',.4),false);chip(500,y+170,'nimfa',C.g,k(0,'@4+.3',.4),36);
+   arrow(620,y,700,y,k(1,.3,.4),C.w,7);bub(860,130,k(1,'@7',.4));hopper(840,y+10,1,t,k(1,'@7',.4),true);chip(860,y+190,'dewasa',C.o,k(1,'@7+.3',.4),36);
+   const nk=k(2,0,.5);if(nk>0){txt('kepompong',540,1110,52,C.dim,1);cross(540,1095,80,nk,C.p)}chip(540,1260,'metamorfosis tidak sempurna',C.p,k(2,'@4',.5),46)}},
+ {label:'Ringkasan',beats:[
+  {say:'Sempurna: telur, ulat, kepompong, kupu-kupu.',uli:'baca',min:3.4,fx:[['pop',0],['pop','@1'],['pop','@2'],['pop','@3'],['pop','@4']]},
+  {say:'Tidak sempurna: telur, nimfa, dewasa. Tanpa kepompong.',uli:'baca',min:3.4,fx:[['pop',0],['pop','@2'],['pop','@3'],['pop','@4']]}],
+  draw(k,t){txt('Ingat!',540,300,96,C.o,k(0,0,.5));chip(540,440,'sempurna',C.g,k(0,0,.4),44);
+   [150,400,650,900].forEach((x,i)=>{const p=k(0,'@'+(i+1),.4);if(p<=0)return;fcirc(x,600,80,'#fff','rgba(43,53,80,.2)',4);if(i===0){leafV(x,608,.6,-.1,1);eggs(x,600,3,1)}if(i===1)cater(x+32,608,.5,t,1);if(i===2)pupa(x,616,.58,t,1);if(i===3)bfly(x,600,.6,t,1)});
+   chip(540,840,'tidak sempurna',C.p,k(1,0,.4),44);
+   [250,540,830].forEach((x,i)=>{const p=k(1,'@'+(i+2),.4);if(p<=0)return;fcirc(x,1010,85,'#fff','rgba(43,53,80,.2)',4);if(i===0){leafV(x,1018,.6,-.1,1);eggs(x,1010,3,1)}if(i===1)hopper(x-8,1016,.55,t,1,false);if(i===2)hopper(x-14,1016,.62,t,1,true)})}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Urutkan metamorfosis kupu-kupu. Mana yang [pertama]?',uli:'ide',min:3.6,fx:[['pop',0],['pop','@2'],['pop','@2+.2'],['pop','@2+.4'],['pop','@2+.6'],['hmm','@7']]},
+  {say:'Ingat siklusnya, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,360);g.rotate(-.05);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
+   [[3,280,620],[1,800,620],[0,280,960],[2,800,960]].forEach(([i,x,y],j)=>{const p=k(0,'@2+'+(j*.2),.4);if(p<=0)return;fcirc(x,y,120,'#fff','rgba(43,53,80,.25)',4);if(i===0){leafV(x,y+8,.8,-.1,1);eggs(x,y,3,1)}if(i===1)cater(x+45,y+10,.72,t,1);if(i===2)pupa(x,y+18,.8,t,1);if(i===3)bfly(x,y,.82,t,1)});
+   qmark(540,790,130,k(0,'@7',.4),t,C.p);txt('Jawab di soal berikutnya!',540,1250,58,C.w,k(1,.6,1));stars(540,320,250,k(1,.2,.5),t)}}]};
+
 /* ---------- sticky note (catatan pojok) ---------- */
 VIDS.pecahan4.note=(si,k)=>{const L=['Pembilang sama:','penyebut besar','→ potongan kecil'],X=['1/2 = 2/4 = 4/8','(× angka yang sama)'];if(si===2){const a=k(2,.4,1.1);return a>0?{a,lines:L}:null}if(si===3){const gr=k(5,2.6,.5);return{a:1,lines:L,extra:X,grow:gr}}return null};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
