@@ -186,3 +186,8 @@ Saat membuat adegan baru, wajib:
 4. Benda berpindah tempat, bukan hilang lalu muncul (contoh: lambang sila bergeser ke baris bawah, bumi dibelah lalu berputar).
 5. Durasi gerak penting 1,2–2,5 dtk; beri `min` beat cukup agar gerak selesai sebelum kalimat berikutnya.
 6. Sebelum terbit, render MP4 draf 24 fps (`/tmp/w/vseq.py`) dan periksa urutan frame di bagian yang bergerak.
+
+## Menerbitkan video (mulai v530, 9 Des 2026)
+Daftar video per bagian (`VID_UNIT`) dan versi mesin (`VID_V`) ada di `vid-unit.js`. Untuk video baru atau perbaikan video:
+ubah `vid.js` + `vid-unit.js` (naikkan `VID_V`) saja. **Jangan** menaikkan `?v=` di index.html atau sw.js, supaya HP pengguna tidak mengunduh ulang seluruh aplikasi (±900 KB).
+Service worker: berkas berversi diambil dari HP; halaman dan berkas lain tampil dari salinan seketika lalu diperbarui diam-diam (versi baru terlihat saat dibuka berikutnya); folder `vid/` selalu dari internet.

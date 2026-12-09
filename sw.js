@@ -1,9 +1,10 @@
-// Selalu ambil versi terbaru dari internet; pakai salinan tersimpan hanya saat offline.
-const CACHE = 'jelajah-kelas-v529';
+// Cepat dibuka: aplikasi langsung tampil dari salinan di HP, versi terbaru diunduh diam-diam dan dipakai saat dibuka berikutnya.
+// Nama cache tetap (tidak ikut versi) supaya pembaruan tidak menghapus semua salinan dan memaksa unduh ulang seluruh aplikasi.
+const CACHE = 'jelas-app';
+const SW_V = 530; // naikkan hanya jika sw.js sendiri berubah
 // AI pendeteksi push-up (MediaPipe, versi tetap): disimpan terpisah supaya tidak diunduh ulang setiap pembaruan.
 const MP_CACHE = 'jk-mediapipe-0.10.14';
 self.addEventListener('install', e => self.skipWaiting());
-// Hapus salinan versi lama supaya penyimpanan di HP tidak menumpuk setiap kali aplikasi diperbarui.
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== MP_CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -21,23 +22,28 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
-  // Halaman utama disimpan satu kali saja (tanpa ?parameter), berkas lain hanya jika berhasil diunduh.
-  // Hanya halaman aplikasi yang disimpan sebagai './'; halaman lain (materi, privasi) disimpan dengan alamatnya sendiri.
+  if (req.headers.has('range')) return; // potongan audio/video: biarkan browser yang mengatur
+  if (url.pathname.includes('/vid/')) return; // suara narasi & waktu.json: selalu terbaru dari internet
+  const ok = res => res && res.ok && res.type === 'basic';
+  // 1) Berkas berversi (app.js?v=530 dst.) tidak pernah berubah: ambil dari HP kalau ada. Versi lama berkas yang sama dibuang.
+  if (url.searchParams.has('v') && req.mode !== 'navigate') {
+    const key = url.origin + url.pathname + url.search;
+    e.respondWith(caches.open(CACHE).then(c => c.match(key).then(hit => hit || fetch(req).then(res => {
+      if (ok(res)) { const copy = res.clone(); c.put(key, copy).then(() => c.keys()).then(ks => ks.forEach(k => { const u = new URL(k.url); if (u.pathname === url.pathname && u.search && u.search !== url.search) c.delete(k); })).catch(() => {}); }
+      return res;
+    }))));
+    return;
+  }
+  // 2) Halaman dan berkas lain: tampilkan salinan di HP seketika, sambil memperbarui salinannya di belakang layar.
+  //    Belum ada salinan → tunggu internet. Internet mati → pakai salinan.
   const isApp = url.pathname === '/' || url.pathname.endsWith('/index.html') && !url.pathname.includes('/belajar/');
   const key = req.mode === 'navigate' ? (isApp ? './' : url.origin + url.pathname) : url.origin + url.pathname;
-  // Selalu coba ambil versi terbaru dari internet. Kalau sinyal lemah dan belum ada jawaban dalam 3,5 detik,
-  // pakai salinan tersimpan dulu supaya aplikasi tetap cepat terbuka; versi baru tetap disimpan di belakang layar.
-  const net = (req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req)).then(res => {
-    if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)).catch(() => {}); }
+  const net = (req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req, { cache: 'no-cache' })).then(res => {
+    if (ok(res)) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)).catch(() => {}); }
     return res;
   });
-  const saved = () => caches.match(key).then(r => r || (req.mode === 'navigate' && isApp ? caches.match('./') : undefined));
-  e.respondWith(new Promise(resolve => {
-    let done = false; const fin = r => { if (!done && r) { done = true; resolve(r); } };
-    const t = setTimeout(() => saved().then(fin), 3500);
-    net.then(r => { clearTimeout(t); fin(r); }).catch(() => { clearTimeout(t); saved().then(r => { if (!done) { done = true; resolve(r || Response.error()); } }); });
-  }));
   e.waitUntil(net.catch(() => {}));
+  e.respondWith(caches.match(key).then(hit => hit || net.catch(() => req.mode === 'navigate' && isApp ? caches.match('./') : Response.error()).then(r => r || Response.error())));
 });
 
 // Pemberitahuan tantangan: tombol Terima / Tolak, atau ketuk untuk membuka aplikasi.
