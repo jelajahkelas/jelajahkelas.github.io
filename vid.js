@@ -148,7 +148,7 @@ VIDS.pecahan4={title:'Pecahan',sub:'Matematika · Kelas 4',uli:'hitung',music:'c
  {label:'Tantangan',beats:[
   {say:'Tantangan! Mana yang lebih besar: [sepertiga], atau [seperlima]?',uli:'ide',min:3,fx:[['pop',0],['chalk','@5',.8],['chalk','@7',.8],['hmm','@7+.5']]},
   {say:'Pikirkan dulu. Lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.6,fx:[['tick',.1,2],['sparkle',2.2]]}],
-  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,400);g.rotate(-.05);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,400);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
    frac(1,3,290,760,200,C.y,k(0,'@5',.8));frac(1,5,790,760,200,C.y,k(0,'@7',.8));const q=k(0,'@7+.5',.4);
    if(q>0){const sc=pop(q)*(1+.08*Math.sin(t*5));g.save();g.translate(540,840);g.scale(sc,sc);circ(0,-55,95,1,C.p,8);txt('?',0,0,130,C.p);g.restore()}
    txt('Jawab di soal berikutnya!',540,1180,62,C.w,k(1,.6,1));stars(540,340,250,k(1,.2,.5),t)}}]};
@@ -230,7 +230,7 @@ VIDS.pecahan2={title:'Setengah dan Seperempat',sub:'Matematika · Kelas 2',uli:'
  {label:'Tantangan',beats:[
   {say:'Tantangan! Berapa setengah dari [enam] kelereng?',uli:'ide',min:3,fx:[['pop',0],...[0,1,2,3,4,5].map(i=>['pop','@4+'+(i*.12)]),['hmm','@5+.3']]},
   {say:'Hitung dulu, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.6,fx:[['tick',.1,2],['sparkle',2.2]]}],
-  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,380);g.rotate(-.05);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,380);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
    const cols=[C.b,C.p,C.y,C.g];for(let i=0;i<6;i++)marble(230+i*125,700,42,cols[i%4],k(0,'@4+'+(i*.12),.4));
    frac(1,2,330,960,90,C.y,k(0,'@4',.5));txt('dari 6 =',600,990,76,C.w,k(0,'@4',.5));qmark(850,960,140,k(0,'@5+.3',.4),t);
    txt('Jawab di soal berikutnya!',540,1220,62,C.w,k(1,.6,1));stars(540,340,250,k(1,.2,.5),t)}}]};
@@ -285,7 +285,7 @@ VIDS.kpk5={title:'KPK dan FPB',sub:'Matematika · Kelas 5',uli:'hitung',music:'c
  {label:'Tantangan',beats:[
   {say:'Tantangan! Berapa KPK dari [empat] dan [enam]?',uli:'ide',min:3,fx:[['pop',0],['chalk','@4',.8],['hmm','@6+.3']]},
   {say:'Coba lompat di kepalamu, lalu jawab di soal berikutnya!',uli:'sorak',min:2.6,fx:[['tick',.1,2],['sparkle',2.2]]}],
-  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,400);g.rotate(-.05);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,400);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
    txt('KPK dari 4 dan 6 =',470,780,80,C.w,k(0,'@4',1));qmark(900,760,150,k(0,'@6+.3',.4),t);
    txt('Jawab di soal berikutnya!',540,1180,62,C.w,k(1,.6,1));stars(540,340,250,k(1,.2,.5),t)}}]};
 VIDS.kpk5.note=(si,k)=>{const L=['KPK = kelipatan','sama terkecil'],X=['FPB = faktor','sama terbesar'];if(si===1){const a=k(3,'@7',1);return a>0?{a,lines:L}:null}if(si===2)return{a:1,lines:L,extra:X,grow:k(3,'@8',.6)};return null};
@@ -340,7 +340,7 @@ VIDS.zat4={title:'Wujud Zat',sub:'IPAS · Kelas 4',uli:'eksperimen',music:'sains
  {label:'Tantangan',beats:[
   {say:'Tantangan! Kapur barus di lemari lama-lama habis. Itu peristiwa [apa]?',uli:'ide',min:3.4,fx:[['pop',0],['whoosh','@5'],['hmm','@8+.2']]},
   {say:'Ingat diagram tadi, lalu jawab di soal berikutnya!',uli:'sorak',min:2.6,fx:[['tick',.1,2],['sparkle',2.2]]}],
-  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,380);g.rotate(-.05);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,380);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
    const p=k(0,'@1',.4),m=k(0,'@5',2.5);popAt(p,540,760,()=>{frect(-260,-170,520,300,24,'#f1e3c8',C.w,6);frect(-230,-120,460,200,14,'#fff8eb',C.w,4);fcirc(0,-145,10,C.w,null);
     for(let i=0;i<5;i++)fcirc(-160+i*80,0,lerp(30,4,m),'#f8f9fa','#adb5bd',3)});
    qmark(870,560,130,k(0,'@8+.2',.4),t,C.p);
@@ -419,7 +419,7 @@ VIDS.kalipecahan6={title:'Perkalian Pecahan',sub:'Matematika · Kelas 6',uli:'hi
  {label:'Tantangan',beats:[
   {say:'Tantangan! Berapa sepertiga dikali tiga per empat?',uli:'ide',min:3.4,fx:[['pop',0],['chalk','@2',.5],['chalk','@4',.6],['hmm','@6+.2']]},
   {say:'Atas kali atas, bawah kali bawah, lalu sederhanakan. Ayo, mulai!',uli:'sorak',min:3,fx:[['tick',.1,2.4],['sparkle',2.6]]}],
-  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,400);g.rotate(-.05);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,400);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
    expr([['f',[1,3],250,k(0,'@2',.5),C.y],['t','×',390,k(0,'@3',.3)],['f',[3,4],530,k(0,'@4',.5),C.y],['t','=',670,k(0,'@4+.4',.3)]],760,130);qmark(830,780,150,k(0,'@6+.2',.4),t);
    txt('Jawab di soal berikutnya!',540,1180,62,C.w,k(1,.6,1));stars(540,340,250,k(1,.2,.5),t)}}]};
 VIDS.kalipecahan6.note=(si,k)=>{const L=['atas × atas','bawah × bawah'];if(si===2){const a=k(3,.3,1);return a>0?{a,lines:L}:null}if(si===3)return{a:1,lines:L};return null};
@@ -501,7 +501,7 @@ VIDS.bagipecahan6={title:'Pembagian Pecahan',sub:'Matematika · Kelas 6',uli:'hi
  {label:'Tantangan',beats:[
   {say:'Tantangan! Berapa setengah dibagi [seperempat]?',uli:'ide',min:3,fx:[['pop',0],['chalk','@3',.5],['chalk','@5',.6],['hmm','@5+.4']]},
   {say:'Balik pembaginya, lalu kalikan. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
-  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,400);g.rotate(-.05);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,400);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
    expr([['f',[1,2],270,k(0,'@3',.5),C.y],['t',':',410,k(0,'@4',.3)],['f',[1,4],550,k(0,'@5',.5),C.y],['t','=',690,k(0,'@5+.3',.3)]],760,130);qmark(840,780,150,k(0,'@5+.4',.4),t);
    txt('Jawab di soal berikutnya!',540,1180,62,C.w,k(1,.6,1));stars(540,340,250,k(1,.2,.5),t)}}]};
 VIDS.bagipecahan6.note=(si,k)=>{const L=['bagi = kali','kebalikan pembagi'];if(si===4){const a=k(2,.3,1);return a>0?{a,lines:L}:null}if(si===5)return{a:1,lines:L};return null};
@@ -567,7 +567,7 @@ VIDS.sudut5={title:'Sudut',sub:'Matematika · Kelas 5',uli:'hitung',music:'ceria
  {label:'Tantangan',beats:[
   {say:'Tantangan! Pukul [dua], berapa derajat sudut terkecil antara kedua jarum?',uli:'ide',min:4,fx:[['pop',0],['tick','@2',1],['hmm','@10']]},
   {say:'Hitung jarak angkanya, lalu kalikan tiga puluh. Ayo, mulai!',uli:'sorak',min:3,fx:[['tick',.1,2],['sparkle',2.2]]}],
-  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.rotate(-.05);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
    clockFace(540,760,260,k(0,'@1',1),60,0);qmark(880,560,130,k(0,'@10',.4),t);
    txt('Jawab di soal berikutnya!',540,1180,62,C.w,k(1,.6,1));stars(540,300,250,k(1,.2,.5),t)}}]};
 
@@ -605,11 +605,11 @@ VIDS.siklus3={title:'Siklus Makhluk Hidup',sub:'IPAS · Kelas 3',uli:'teropong',
     if(i===0){leafV(x,y+10,.9,-.1,1);eggs(x,y-4,4,clamp(p*1.2))}if(i===1)cater(x+50,y+10,.8,t,1);if(i===2)pupa(x,y+20,.9,t,1);if(i===3)bfly(x,y,.9,t,1);
     circ(x,y,118,1,cols[i],6);chip(x,y+(i===0?-160:160),st[i],cols[i],p,38)}
    cycArrow(SK.cx,SK.cy,SK.R,-90+26,0-26,k(1,'@3-.5',.5),C.w);cycArrow(SK.cx,SK.cy,SK.R,26,90-26,k(2,'@5-.5',.5),C.w);cycArrow(SK.cx,SK.cy,SK.R,90+26,180-26,k(3,'@5-.5',.5),C.w);cycArrow(SK.cx,SK.cy,SK.R,180+26,270-26,k(4,0,.5),C.w);
-   const c=k(4,'@6',.6);if(c>0){popAt(c,SK.cx,SK.cy,()=>{g.rotate(Math.sin(t)*.04);txt('siklus',0,-10,56,C.b);txt('hidup',0,50,56,C.b)})}}},
+   const c=k(4,'@6',.6);if(c>0){popAt(c,SK.cx,SK.cy,()=>{txt('siklus',0,-10,56,C.b);txt('hidup',0,50,56,C.b)})}}},
  {label:'Metamorfosis',beats:[
   {say:'Perubahan bentuk tubuh seperti ini disebut [metamorfosis].',uli:'ide',min:3.2,fx:[['whoosh','@5'],['pop','@5+.3']]},
   {say:'Kupu-kupu melewati empat tahap, termasuk kepompong. Namanya metamorfosis [sempurna].',uli:'sorak',min:4.4,fx:[['pop',.4],['pop',.7],['pop',1],['pop',1.3],['ding','@10']]}],
-  draw(k,t){popAt(k(0,'@5',.5),540,420,()=>{g.rotate(-.04);txt('METAMORFOSIS',0,0,96,C.p)});txt('= perubahan bentuk tubuh',540,520,50,C.w,k(0,'@5+.4',.6));
+  draw(k,t){popAt(k(0,'@5',.5),540,420,()=>{txt('METAMORFOSIS',0,0,96,C.p)});txt('= perubahan bentuk tubuh',540,520,50,C.w,k(0,'@5+.4',.6));
    const X=[150,400,650,900];X.forEach((x,i)=>{const p=k(1,.4+i*.3,.4);if(p<=0)return;fcirc(x,800,95,'#fff','rgba(43,53,80,.2)',4);if(i===0){leafV(x,810,.75,-.1,1);eggs(x,800,3,1)}if(i===1)cater(x+40,810,.62,t,1);if(i===2)pupa(x,820,.7,t,1);if(i===3)bfly(x,800,.72,t,1);if(i<3)arrow(x+100,800,x+150,800,1,C.w,6)});
    chip(540,1080,'metamorfosis sempurna',C.g,k(1,'@10',.5),50)}},
  {label:'Belalang berbeda',beats:[
@@ -630,7 +630,7 @@ VIDS.siklus3={title:'Siklus Makhluk Hidup',sub:'IPAS · Kelas 3',uli:'teropong',
  {label:'Tantangan',beats:[
   {say:'Tantangan! Urutkan metamorfosis kupu-kupu. Mana yang [pertama]?',uli:'ide',min:3.6,fx:[['pop',0],['pop','@2'],['pop','@2+.2'],['pop','@2+.4'],['pop','@2+.6'],['hmm','@7']]},
   {say:'Ingat siklusnya, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
-  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,360);g.rotate(-.05);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,360);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
    [[3,280,620],[1,800,620],[0,280,960],[2,800,960]].forEach(([i,x,y],j)=>{const p=k(0,'@2+'+(j*.2),.4);if(p<=0)return;fcirc(x,y,120,'#fff','rgba(43,53,80,.25)',4);if(i===0){leafV(x,y+8,.8,-.1,1);eggs(x,y,3,1)}if(i===1)cater(x+45,y+10,.72,t,1);if(i===2)pupa(x,y+18,.8,t,1);if(i===3)bfly(x,y,.82,t,1)});
    qmark(540,790,130,k(0,'@7',.4),t,C.p);txt('Jawab di soal berikutnya!',540,1250,58,C.w,k(1,.6,1));stars(540,320,250,k(1,.2,.5),t)}}]};
 

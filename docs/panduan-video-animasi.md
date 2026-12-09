@@ -121,3 +121,21 @@ Pemilik JELAS mengambil pendapat ulama yang **membolehkan animasi dengan syarat*
 5. Benda mati, alam, tumbuhan, angka, diagram, dan antariksa boleh digambar bebas.
 
 Avatar dan maskot di bagian lain aplikasi akan disesuaikan **terpisah** (belum dikerjakan).
+
+## Sudut kamera untuk video pembelajaran (masukan pemilik, 9 Des 2026)
+
+Video pembelajaran mengutamakan **kejelasan hubungan antarbagian** dan **keterbacaan teks/diagram**, bukan drama.
+
+| Sudut | Kapan dipakai di JELAS | Contoh |
+|---|---|---|
+| Lurus / sejajar mata (bawaan) | Konsep utama, diagram, grafik, rumus, teks | papan tulis pecahan, diagram wujud zat |
+| Dari atas (top-down) | Tata letak, urutan langkah, perbandingan berdampingan | orbit revolusi, peta, percobaan di meja, keranjang FPB |
+| Sudut tinggi (gambaran besar) | Sistem dan keterkaitan antarbagian; pakai `cam()` mundur | ekosistem, tata surya, aliran energi |
+| POV (sudut pandang siswa) | Membaca alat ukur, simulasi langkah demi langkah; alat memenuhi layar | busur derajat, termometer, timbangan, jam |
+| Sudut rendah | Jarang. Hanya untuk benda menjulang atau penanda bab penting | gunung, gedung, pembuka bab |
+
+Aturan praktis yang wajib:
+1. **Teks, label, tabel, dan rumus selalu tegak dan datar** (0°) atau dilihat tegak lurus dari atas (90°). Tidak ada tulisan miring/berputar untuk gaya.
+2. **Tanpa sudut ekstrem berkepanjangan** (dutch angle, worm's eye). Gerak kamera (`cam`) pelan, tanpa rotasi.
+3. **Arah gerak konsisten:** waktu/proses/urutan bergerak **kiri → kanan**; siklus searah jarum jam; arah yang sama dipertahankan antar-adegan. Pengecualian yang disengaja: sudut matematika diukur berlawanan jarum jam dari garis kanan (konvensi).
+4. **Zona aman:** kanan atas untuk catatan/rumus, bawah untuk teks narasi, kanan bawah untuk ikon pendamping. Subjek utama tetap di x 60–1020, y 180–1300 dan tidak tertutup label.
