@@ -15502,14 +15502,14 @@ window.renderTPer=renderTPer;window.renderTAdm=renderTAdm;window.__perangkat={pr
 
 /* video animasi pembelajaran (uji coba): buka dengan ?video=<id> */
 /* video pembuka per bagian pelajaran: kelas → mapel → judul bagian → id video (lihat vid.js) */
-const VID_UNIT={k2:{mtk:{'Pecahan':'pecahan2'}},k3:{ipas:{'Siklus makhluk hidup':'siklus3'},pancasila:{'Ayo mengenal Pancasila':'pancasila3'}},k4:{mtk:{'Pecahan':'pecahan4'},ipas:{'Wujud zat dan perubahannya':'zat4'}},k5:{mtk:{'KPK dan FPB':'kpk5','Sudut':'sudut5'}},k6:{mtk:{'Perkalian pecahan':'kalipecahan6','Pembagian pecahan':'bagipecahan6'},ipas:{'Bumi dan antariksa':'bumi6'}}};
+const VID_UNIT={k2:{mtk:{'Pecahan':'pecahan2'}},k3:{ipas:{'Siklus makhluk hidup':'siklus3'},pancasila:{'Ayo mengenal Pancasila':'pancasila3'}},k4:{mtk:{'Pecahan':'pecahan4'},ipas:{'Wujud zat dan perubahannya':'zat4'},eng:{'Membaca jam':'jam4'}},k5:{mtk:{'KPK dan FPB':'kpk5','Sudut':'sudut5'}},k6:{mtk:{'Perkalian pecahan':'kalipecahan6','Pembagian pecahan':'bagipecahan6'},ipas:{'Bumi dan antariksa':'bumi6'}}};
 function vidOf(ui){try{const c=CLS(),s=SUBJ(),u=s.units[ui];return ((VID_UNIT[c.id]||{})[s.id]||{})[u.t]||null}catch(e){return null}}
 function vidPop(ui,row){const u=SUBJ().units[ui],vid=row.dataset.vid,base=ui*NODES.length,locked=progOf().done<base,w=!!(P.vw&&P.vw[vid]);
   row.insertAdjacentHTML('beforeend',`<div class="npop ${locked?'lock':''} ${w?'done':''}"><b>Video pembelajaran</b><p>${locked?'Selesaikan unit sebelumnya untuk membuka video ini.':esc(u.t)+' · sekitar 2 menit. Tonton dulu supaya mudah memahami soalnya.'}</p>${locked?'<button class="primary nplock" disabled>Terkunci</button>':`<button class="primary press" id="nodeGo">▶ ${w?'Tonton lagi':'Tonton video'}</button>`}</div>`);row.classList.add('popopen');
   row.querySelector('.npop').onclick=e=>e.stopPropagation();
   const g=$('#nodeGo');if(g)g.onclick=e=>{e.stopPropagation();closePop();vidLoad().then(()=>window.JVID&&JVID.open(vid,{onEnd:()=>{P.vw=Object.assign({},P.vw||{},{[vid]:Date.now()});try{save()}catch(e){}},onDone:()=>{try{renderPath();const d=progOf().done;if(d>=base&&d<base+NODES.length)startNode(ui,d-base)}catch(e){}}}))};
   {const np=row.querySelector('.npop');const rr=row.getBoundingClientRect(),wd=np.offsetWidth,cx=rr.left+rr.width/2,W=document.documentElement.clientWidth,m=12;let dx=0;if(cx-wd/2<m)dx=m-(cx-wd/2);else if(cx+wd/2>W-m)dx=W-m-(cx+wd/2);if(dx)np.style.setProperty('--dx',Math.round(dx)+'px')}}
-let VIDP=null;function vidLoad(){if(window.JVID)return Promise.resolve();return VIDP||(VIDP=new Promise(r=>{const s=document.createElement('script');s.src='vid.js?v=17';s.onload=()=>r();s.onerror=()=>{VIDP=null;r()};document.head.appendChild(s)}))}
+let VIDP=null;function vidLoad(){if(window.JVID)return Promise.resolve();return VIDP||(VIDP=new Promise(r=>{const s=document.createElement('script');s.src='vid.js?v=18';s.onload=()=>r();s.onerror=()=>{VIDP=null;r()};document.head.appendChild(s)}))}
 function openVideo(id,onDone){vidLoad().then(()=>window.JVID&&JVID.open(id,{onDone}))}
 try{const q=new URLSearchParams(location.search),v=q.get('video');if(v&&/^[a-z0-9_-]+$/i.test(v))setTimeout(()=>openVideo(v),900)}catch(e){}
 

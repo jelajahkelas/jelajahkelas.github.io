@@ -784,6 +784,63 @@ VIDS.pancasila3={title:'Ayo Mengenal Pancasila',sub:'Pendidikan Pancasila · Kel
    [['17','AGT',230],['1','JUNI',540],['2','MEI',850]].forEach(([d,m,x],i)=>calendar(x,720,.85,d,m,k(0,'@2+'+(i*.2),.4)));qmark(540,1020,130,k(0,'@8',.4),t,C.p);
    txt('Jawab di soal berikutnya!',540,1250,58,C.w,k(1,.6,1));stars(540,340,250,k(1,.2,.5),t)}}]};
 VIDS.pancasila3.note=(si,k)=>{const L=['Hari Lahir Pancasila','1 Juni 1945'];if(si===2){const a=k(0,'@3',1);return a>0?{a,lines:L}:null}return null};
+/* ===== Bahasa Inggris Kelas 4: Membaca jam (vektor, POV jam) ===== */
+function vclock(cx,cy,R,p,hDeg,mDeg,o={}){popAt(p,cx,cy,()=>{fcirc(0,0,R+22,'#ffd8a8','#2b3550',8);fcirc(0,0,R,'#fff','#2b3550',5);
+ const sec=(a0,a1,col)=>{g.beginPath();g.moveTo(0,0);g.arc(0,0,R-8,RAD(a0-90),RAD(a1-90));g.closePath();g.fillStyle=col;g.fill()};
+ (o.sh||[]).forEach(([a0,a1,col])=>{if(a1>a0)sec(a0,a1,col)});
+ if(o.split>0)line(0,-R,0,lerp(-R,R,o.split),1,'#868e96',6,[18,14]);
+ for(let i=0;i<60;i++){const a=RAD(i*6-90),r0=i%5?R-22:R-36;line(Math.cos(a)*r0,Math.sin(a)*r0,Math.cos(a)*(R-8),Math.sin(a)*(R-8),1,'#2b3550',i%5?3:7)}
+ for(let i=1;i<=12;i++){const a=RAD(i*30-90),hl=o.num===i;if(hl){g.save();g.globalAlpha=o.numA==null?1:o.numA;fcirc(Math.cos(a)*(R-82),Math.sin(a)*(R-82),R*.15,'#ffe066',null);g.restore()}txt(String(i),Math.cos(a)*(R-82),Math.sin(a)*(R-82)+R*.075,R*.2,'#2b3550',1,'center',700)}
+ const hand=(deg,len,w,col,glow)=>{const a=RAD(deg-90);if(glow>0){g.save();g.globalAlpha=glow*.5;line(0,0,Math.cos(a)*len,Math.sin(a)*len,1,'#ffe066',w+22);g.restore()}line(0,0,Math.cos(a)*len,Math.sin(a)*len,1,col,w)};
+ hand(hDeg,R*.5,R*.075,'#f76707',o.hg||0);hand(mDeg,R*.8,R*.05,'#1c7ed6',o.mg||0);fcirc(0,0,R*.06,'#2b3550',null)})}
+function digital(x,y,s,p){popAt(p,x,y,()=>{frect(-150,-62,300,124,24,'#2b3550',null);g.font=`700 84px ${FONT}`;g.fillStyle='#8ce99a';g.textAlign='center';g.textBaseline='middle';g.fillText(s,0,4)})}
+function sayBubble(x,y,s,p,size=60){popAt(p,x,y,()=>{g.font=`700 ${size}px ${FONT}`;const w=g.measureText(s).width+80;frect(-w/2,-60,w,120,40,'#fff','#1c7ed6',7);g.beginPath();g.moveTo(-30,58);g.lineTo(-50,110);g.lineTo(20,58);g.fillStyle='#fff';g.fill();stroke('#1c7ed6',7);g.stroke();line(-28,58,18,58,1,'#fff',10);g.fillStyle='#1c7ed6';g.textAlign='center';g.textBaseline='middle';g.fillText(s,0,4)})}
+const hm=(h,m)=>[(h%12)*30+m*.5,m*6],GP='rgba(64,192,87,.28)',GT='rgba(240,62,62,.22)';
+VIDS.jam4={title:'What Time Is It?',sub:'Bahasa Inggris · Kelas 4',uli:'baca',music:'ceria',theme:'vector',audio:'vid/jam4/',unit:{c:'k4',s:'eng',t:'Membaca jam'},scenes:[
+ {label:'Tebak dulu',beats:[
+  {say:'Temanmu bertanya, [What time is it?] Artinya apa, ya?',uli:'lambai',min:3.6,fx:[['pop','@2'],['hmm','@6']]},
+  {say:'Artinya, [jam berapa sekarang]? Yuk, belajar menjawabnya!',uli:'ide',min:3.4,fx:[['ding','@1'],['sparkle','@4']]}],
+  draw(k,t){const [h,m]=hm(7,0);vclock(540,820,300,k(0,0,.5),h,m);sayBubble(540,330,'What time is it?',k(0,'@2',.5),66);
+   qmark(900,560,130,k(0,'@6',.4)*(1-k(1,0,.3)),t,C.p);chip(540,1240,'= jam berapa sekarang?',C.b,k(1,'@1',.5),54)}},
+ {label:"O'clock",beats:[
+  {say:"Lihat jarum [panjang]. Kalau menunjuk angka [dua belas], kita sebut [o'clock].",uli:'baca',min:4.4,fx:[['pop','@1'],['ding','@6'],['pop','@10']]},
+  {say:"Jarum [pendek] di angka tujuh. Jadi, [seven o'clock], pukul tujuh tepat.",uli:'sorak',min:4,fx:[['pop','@1'],['pop','@6'],['tada','@8']]}],
+  draw(k,t){const [h,m]=hm(7,0),mg=k(0,'@1',.4)*(1-k(1,0,.4)),hg=k(1,'@1',.4);
+   vclock(540,760,330,k(0,0,.4),h,m,{mg,hg,num:k(0,'@6',.1)>0?(k(1,'@3',.1)>0?7:12):0});
+   chip(540,1180,"o'clock",C.b,k(0,'@10',.5)*(1-k(1,'@6',.3)),60);chip(540,1180,"seven o'clock",C.o,k(1,'@6',.5),62);digital(540,1310,'07.00',k(1,'@8',.5))}},
+ {label:'Past dan to',beats:[
+  {say:'Bagi jam menjadi dua. Sisi kanan adalah [past], artinya [lewat].',uli:'ide',min:4,fx:[['chalk',.2,.8],['slide','@4'],['pop','@7']]},
+  {say:'Sisi kiri adalah [to], artinya [kurang].',uli:'ide',min:3,fx:[['slide','@0'],['pop','@3']]}],
+  draw(k,t){const r=k(0,'@4',.8),l=k(1,'@0',.8);vclock(540,760,330,1,0,0,{split:k(0,.2,.8),sh:[[0,180*ease(r),GP],[360-180*ease(l),360,GT]]});
+   chip(810,1180,'past',C.g,k(0,'@7',.5),62);txt('lewat',810,1280,52,C.w,k(0,'@9',.6));chip(270,1180,'to',C.p,k(1,'@3',.5),62);txt('kurang',270,1280,52,C.w,k(1,'@5',.6));
+   cycArrow(540,760,385,-80,80,k(0,'@4',.8),C.g);cycArrow(540,760,385,100,260,k(1,'@0',.8),C.p)}},
+ {label:'Half past',beats:[
+  {say:'Jarum panjang bergerak ke angka enam, setengah putaran. Itu [half past].',uli:'hitung',min:4.6,fx:[['slide','@2',1.2],['pop','@9']]},
+  {say:'Pukul tujuh tiga puluh dibaca [half past seven].',uli:'sorak',min:3.2,fx:[['pop','@0'],['tada','@5']]}],
+  draw(k,t){const s=easeIO(k(0,'@2',1.4)),[h,m]=hm(7,30*s);vclock(540,760,330,1,h,m,{sh:[[0,m,GP]],mg:k(0,'@2',.3)*(1-k(1,0,.4)),num:s>=1?6:0});
+   chip(540,1180,'half past',C.g,k(0,'@9',.5)*(1-k(1,'@5',.3)),60);chip(540,1180,'half past seven',C.g,k(1,'@5',.5),60);digital(540,1310,'07.30',k(1,'@0',.5))}},
+ {label:'Quarter past',beats:[
+  {say:'Kalau jarum panjang di angka tiga, seperempat putaran: [quarter past].',uli:'hitung',min:4.4,fx:[['slide','@3',.9],['pop','@8']]},
+  {say:'Pukul delapan lewat lima belas: [quarter past eight].',uli:'sorak',min:3.2,fx:[['pop','@0'],['tada','@5']]}],
+  draw(k,t){const s=easeIO(k(0,'@3',1)),[h,m]=hm(8,15*s);vclock(540,760,330,1,h,m,{sh:[[0,m,GP]],mg:k(0,'@1',.3)*(1-k(1,0,.4)),num:s>=1?3:0});
+   chip(540,1180,'quarter past',C.g,k(0,'@8',.5)*(1-k(1,'@5',.3)),60);chip(540,1180,'quarter past eight',C.g,k(1,'@5',.5),58);digital(540,1310,'08.15',k(1,'@0',.5))}},
+ {label:'Quarter to',beats:[
+  {say:'Kalau jarum panjang di angka [sembilan], tinggal seperempat lagi: [quarter to].',uli:'hitung',min:4.6,fx:[['slide','@0',1.2],['pop','@5'],['pop','@9']]},
+  {say:'Pukul delapan empat puluh lima: [quarter to nine], kurang seperempat jam sembilan.',uli:'sorak',min:4.8,fx:[['pop','@0'],['tada','@5'],['pop','@11']]}],
+  draw(k,t){const s=easeIO(k(0,0,1.4)),[h,m]=hm(8,45*s),q=k(0,'@6',.8);vclock(540,760,330,1,h,m,{sh:[[m,m+90*ease(q),GT]],mg:k(0,'@0',.3)*(1-k(1,0,.4)),hg:k(1,'@8',.4),num:k(1,'@11',.1)>0?9:(s>=1?9:0)});
+   chip(540,1180,'quarter to',C.p,k(0,'@9',.5)*(1-k(1,'@5',.3)),60);chip(540,1180,'quarter to nine',C.p,k(1,'@5',.5),60);digital(540,1310,'08.45',k(1,'@0',.5))}},
+ {label:'Ringkasan',beats:[
+  {say:"[O'clock] tepat. [Quarter past] lewat seperempat. [Half past] lewat setengah.",uli:'baca',min:4.6,fx:[['pop','@0'],['pop','@2'],['pop','@6']]},
+  {say:'[Quarter to] artinya kurang seperempat.',uli:'sorak',min:2.8,fx:[['pop','@0'],['sparkle','@3']]}],
+  draw(k,t){txt('Ingat!',540,320,96,C.o,k(0,0,.5));const Q=[[300,610,7,0,"o'clock",C.b,k(0,'@0',.5),null],[780,610,7,15,'quarter past',C.g,k(0,'@2',.5),GP],[300,1060,7,30,'half past',C.g,k(0,'@6',.5),GP],[780,1060,7,45,'quarter to',C.p,k(1,'@0',.5),GT]];
+   Q.forEach(([x,y,hh,mm,lb,c,p,sc])=>{if(p<=0)return;const [h,m]=hm(hh,mm);vclock(x,y,165,p,h,m,{sh:sc?(mm===45?[[270,360,sc]]:[[0,m,sc]]):[]});chip(x,y+240,lb,c,p,46)})}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Pukul tujuh tiga puluh, bahasa Inggrisnya [apa]?',uli:'ide',min:3.6,fx:[['pop',0],['pop','@1'],['hmm','@7']]},
+  {say:'Pikirkan dulu, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
+   const [h,m]=hm(7,30);vclock(540,760,280,k(0,'@1',.5),h,m);digital(540,1150,'07.30',k(0,'@1+.3',.5));qmark(880,520,130,k(0,'@7',.4),t,C.p);
+   txt('Jawab di soal berikutnya!',540,1290,58,C.w,k(1,.6,1));stars(540,330,250,k(1,.2,.5),t)}}]};
+VIDS.jam4.note=(si,k)=>{const L=['past = lewat','to = kurang'];if(si===2){const a=k(1,'@5',1);return a>0?{a,lines:L}:null}if(si>2&&si<6)return{a:1,lines:L};return null};
 VIDS.promo1={title:'Iklan JELAS 25 detik',sub:'Narasi video promosi',uli:'lambai',music:'ceria',theme:'vector',audio:'vid/promo1/',unit:null,promo:true,preview:'vid/promo1/preview.mp4',times:[0,3,6,12,18,25],scenes:[
  {label:'Iklan JELAS',beats:[
   {say:'PR pecahan bikin pusing?',uli:'ide',min:1.5},
