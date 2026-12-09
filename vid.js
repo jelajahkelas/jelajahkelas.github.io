@@ -714,6 +714,76 @@ VIDS.bumi6={title:'Bumi dan Antariksa',sub:'IPAS · Kelas 6',uli:'teropong',musi
 
 
 /* ===== Narasi iklan (bukan video pelajaran; dipakai untuk video promosi MP4) ===== */
+/* ===== Pendidikan Pancasila Kelas 3: Ayo mengenal Pancasila (vektor, tanpa tokoh bergambar) ===== */
+function star5(r,col){g.beginPath();for(let i=0;i<10;i++){const rr2=i%2?r*.42:r,a=-Math.PI/2+i*Math.PI/5;g.lineTo(Math.cos(a)*rr2,Math.sin(a)*rr2)}g.closePath();g.fillStyle=col;g.fill()}
+function silaSym(i,x,y,s,p){/* lambang sila ke-(i+1) di lingkaran berwarna, s = skala (1 → jari-jari 170) */popAt(p,x,y,()=>{g.scale(s,s);const R=170,bg=['#212529','#c92a2a','#fff','#c92a2a','#fff'][i];fcirc(0,0,R,bg,i===2||i===4?'#2b3550':'#2b3550',8);
+ if(i===0){g.save();g.shadowColor='#ffd43b';g.shadowBlur=30;star5(120,'#ffd43b');g.restore()}
+ if(i===1){for(let j=0;j<12;j++){const a=j*TAU/12,cx=Math.cos(a)*100,cy=Math.sin(a)*100;g.save();g.translate(cx,cy);g.rotate(a);stroke('#ffd43b',11);g.beginPath();if(j%2)g.arc(0,0,22,0,TAU);else rr(g,-16,-26,32,52,12);g.stroke();g.restore()}}
+ if(i===2){frect(-16,10,32,120,8,'#8d6e63');for(let j=0;j<6;j++)line(-70+j*28,10,-74+j*28,110,1,'#8d6e63',5);[[-70,-20,62],[70,-20,62],[0,-60,80],[-40,-90,55],[45,-90,55],[0,0,70]].forEach(([a,b,r])=>fcirc(a,b,r,'#2f9e44',null));[[-20,-70,14],[40,-30,12],[-60,-10,10]].forEach(([a,b,r])=>fcirc(a,b,r,'#69db7c',null))}
+ if(i===3){g.fillStyle='#111';g.beginPath();g.moveTo(-58,-40);g.quadraticCurveTo(-120,-60,-130,-120);g.quadraticCurveTo(-95,-80,-48,-78);g.lineTo(48,-78);g.quadraticCurveTo(95,-80,130,-120);g.quadraticCurveTo(120,-60,58,-40);g.lineTo(52,40);g.quadraticCurveTo(40,110,0,118);g.quadraticCurveTo(-40,110,-52,40);g.closePath();g.fill();[-1,1].forEach(d=>{g.beginPath();g.ellipse(d*72,-50,26,14,d*.5,0,TAU);g.fill()})}
+ if(i===4){stroke('#2f9e44',7);g.beginPath();g.moveTo(-40,130);g.quadraticCurveTo(-60,0,-20,-120);g.stroke();for(let j=0;j<8;j++){const t2=j/8,px=lerp(-48,-22,t2),py=lerp(80,-110,t2);[-1,1].forEach(d=>{g.save();g.translate(px+d*16,py);g.rotate(d*.5);g.beginPath();g.ellipse(0,0,10,18,0,0,TAU);g.fillStyle='#f59f00';g.fill();g.restore()})}
+  stroke('#2f9e44',7);g.beginPath();g.moveTo(40,130);g.quadraticCurveTo(60,20,30,-110);g.stroke();[[52,60],[58,-10],[44,-80]].forEach(([a,b])=>{g.save();g.translate(a,b);g.rotate(.6);g.beginPath();g.ellipse(0,0,30,12,0,0,TAU);g.fillStyle='#69db7c';g.fill();g.restore();fcirc(a+26,b-18,22,'#f8f9fa','#adb5bd',4);fcirc(a+40,b-2,16,'#f8f9fa','#adb5bd',4)})}})}
+const SILA=[['Ketuhanan Yang Maha Esa'],['Kemanusiaan yang adil','dan beradab'],['Persatuan Indonesia'],['Kerakyatan yang dipimpin oleh','hikmat kebijaksanaan dalam','permusyawaratan/perwakilan'],['Keadilan sosial bagi seluruh','rakyat Indonesia']],SILAN=['bintang','rantai','pohon beringin','kepala banteng','padi dan kapas'];
+function calendar(x,y,s,day,mon,p,yr){popAt(p,x,y,()=>{g.scale(s,s);frect(-130,-150,260,300,28,'#fff','#2b3550',7);g.save();rr(g,-130,-150,260,90,28);g.clip();g.fillStyle='#e03131';g.fillRect(-130,-150,260,90);g.restore();line(-130,-60,130,-60,1,'#2b3550',6);
+ [-70,70].forEach(a=>{frect(a-9,-172,18,46,9,'#868e96')});txt(mon,0,-88,56,'#fff');txt(day,0,yr?42:62,yr?120:140,'#2b3550');if(yr)txt(yr,0,118,50,'#495057')})}
+function podium(x,y,p,t){popAt(p,x,y,()=>{g.scale(1.3,1.3);g.beginPath();g.moveTo(-120,0);g.lineTo(120,0);g.lineTo(95,260);g.lineTo(-95,260);g.closePath();g.fillStyle='#8d5a3b';g.fill();stroke('#2b3550',6);g.stroke();frect(-150,-24,300,34,10,'#a9744f','#2b3550',6);
+ g.save();g.translate(0,110);star5(36,'#ffd43b');g.restore();line(40,-24,90,-150,1,'#495057',8);frect(70,-205,44,70,20,'#343a40');
+ for(let i=0;i<3;i++){const a=((t*.9+i/3)%1);g.globalAlpha=1-a;stroke(C.b,7);g.beginPath();g.arc(92,-170,60+a*140,-1.2,.2);g.stroke()}g.globalAlpha=1})}
+function bubble(x,y,w,p,col){popAt(p,x,y,()=>{frect(-w/2,-42,w,84,30,'#fff',col,6);g.beginPath();g.moveTo(-14,40);g.lineTo(-26,70);g.lineTo(10,40);g.fillStyle='#fff';g.fill();stroke(col,6);g.stroke();for(let i=0;i<3;i++)dot(-28+i*28,0,9,col)})}
+function table9(x,y,p,ok){popAt(p,x,y,()=>{for(let i=0;i<9;i++){const a=-Math.PI/2+i*TAU/9,cx=Math.cos(a)*235,cy=Math.sin(a)*235;g.save();g.translate(cx,cy);g.rotate(a+Math.PI/2);frect(-34,-30,68,60,14,'#ffd8a8','#2b3550',5);g.restore()}
+ fcirc(0,0,180,'#c0884f','#2b3550',7);fcirc(0,0,150,null,'rgba(255,255,255,.35)',4);frect(-60,-40,120,80,8,'#fff','#adb5bd',4);for(let i=0;i<3;i++)line(-44,-18+i*18,44,-18+i*18,1,'#adb5bd',4);if(ok>0)check(0,0,70,ok,C.g)})}
+function sajadah(x,y,p){popAt(p,x,y,()=>{frect(-80,-120,160,240,16,'#2b8a3e','#2b3550',6);frect(-62,-102,124,204,10,null,'#ffd43b',5);g.beginPath();g.moveTo(-40,-30);g.lineTo(-40,-70);g.quadraticCurveTo(0,-110,40,-70);g.lineTo(40,-30);stroke('#ffd43b',6);g.stroke();for(let i=0;i<4;i++)line(-60+i*40,120,-60+i*40,138,1,'#ffd43b',5)})}
+function backpack(x,y,p){popAt(p,x,y,()=>{stroke('#2b3550',6);g.beginPath();g.arc(0,-110,40,Math.PI,0);g.stroke();frect(-95,-110,190,230,46,'#1c7ed6','#2b3550',6);frect(-60,10,120,80,20,'#4dabf7','#2b3550',5);line(-60,40,60,40,1,'#2b3550',4);frect(-20,-70,40,26,8,'#ffd43b','#2b3550',4)})}
+function broom(x,y,s,rot,p){popAt(p,x,y,()=>{g.scale(s,s);g.rotate(rot);line(0,-150,0,40,1,'#a9744f',12);g.beginPath();g.moveTo(-18,40);g.lineTo(18,40);g.lineTo(55,140);g.lineTo(-55,140);g.closePath();g.fillStyle='#f59f00';g.fill();stroke('#2b3550',5);g.stroke();for(let i=-2;i<=2;i++)line(i*8,50,i*20,136,1,'#e67700',4)})}
+VIDS.pancasila3={title:'Ayo Mengenal Pancasila',sub:'Pendidikan Pancasila · Kelas 3',uli:'baca',music:'ceria',theme:'vector',audio:'vid/pancasila3/',unit:{c:'k3',s:'pancasila',t:'Ayo mengenal Pancasila'},scenes:[
+ {label:'Tebak dulu',beats:[
+  {say:'Setiap tanggal [satu Juni], ada hari penting untuk bangsa kita. Hari apa, ya?',uli:'ide',min:3.8,fx:[['pop','@2'],['hmm','@10']]},
+  {say:'Itu [Hari Lahir Pancasila]! Pancasila adalah [dasar negara] Indonesia.',uli:'sorak',min:3.8,fx:[['whoosh','@1'],['ding','@3'],['pop','@6']]}],
+  draw(k,t){const sl=ease(k(1,'@1',.6));calendar(lerp(540,300,sl),lerp(720,640,sl),lerp(1.6,1.15,sl),'1','JUNI',k(0,'@2',.5));
+   qmark(860,480,140,k(0,'@10',.4)*(1-k(1,0,.3)),t,C.p);
+   const h=k(1,'@1',.5);if(h>0){popAt(h,730,600,()=>{txt('Hari Lahir',0,-20,74,C.p);txt('Pancasila',0,62,86,C.p)});stars(730,620,260,k(1,'@3',.5),t)}
+   chip(540,1080,'dasar negara Indonesia',C.b,k(1,'@6',.5),54)}},
+ {label:'Lima sila',beats:[
+  {say:'Pancasila punya [lima sila]. Setiap sila punya lambangnya sendiri.',uli:'baca',min:3.6,fx:[['pop','@3'],['pop','@3+.15'],['pop','@3+.3'],['pop','@3+.45'],['pop','@3+.6']]},
+  {say:'Sila pertama, lambangnya [bintang]: Ketuhanan Yang Maha Esa.',uli:'baca',min:3.6,fx:[['slide',0,.4],['sparkle','@4']]},
+  {say:'Sila kedua, lambangnya [rantai]: Kemanusiaan yang adil dan beradab.',uli:'baca',min:3.8,fx:[['slide',0,.4],['pop','@4']]},
+  {say:'Sila ketiga, lambangnya [pohon beringin]: Persatuan Indonesia.',uli:'baca',min:3.4,fx:[['slide',0,.4],['pop','@4']]},
+  {say:'Sila keempat, [kepala banteng]: Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan perwakilan.',uli:'baca',min:5.4,fx:[['slide',0,.4],['pop','@3']]},
+  {say:'Sila kelima, [padi dan kapas]: Keadilan sosial bagi seluruh rakyat Indonesia.',uli:'sorak',min:4,fx:[['slide',0,.4],['pop','@3'],['tada','@11']]}],
+  draw(k,t){const RX=i=>180+i*180,RY=1240,intro=k(0,'@3',.3);
+   for(let i=0;i<5;i++){const b=i+1,isW=i===3||i===4?'@2':'@4',p=k(b,isW,.45),out=i<4?ease(k(b+1,0,.5)):ease(k(5,'@10',.6));
+    if(p<=0){const q=clamp(intro*5-i);if(q>0){g.globalAlpha=.9;fcirc(RX(i),RY,58,'#fff','rgba(43,53,80,.25)',4);txt(String(i+1),RX(i),RY+16,48,C.dim,q);g.globalAlpha=1}continue}
+    const x=lerp(540,RX(i),out),y=lerp(600,RY,out),s=lerp(1.25,.34,out);silaSym(i,x,y,s,p);
+    if(out<1){g.globalAlpha=1-out;chip(540,330,'Sila ke-'+(i+1),[C.y,C.p,C.g,C.b,C.o][i],p,50);SILA[i].forEach((l,j)=>txt(l,540,880+j*66,SILA[i].length>2?52:60,C.w,k(b,isW,1.2)));txt(SILAN[i],540,880+SILA[i].length*66+20,46,C.dim,p);g.globalAlpha=1}}
+   popAt(k(5,'@10+.4',.5),540,700,()=>{txt('Pancasila',0,0,120,C.p);txt('dasar negara Indonesia',0,90,52,C.w)});
+   if(k(0,0,1)>0&&k(1,0,.1)<=0){popAt(k(0,'@3',.5),540,640,()=>{txt('5',0,60,300,C.p)});txt('sila',540,800,80,C.w,k(0,'@4',.4))}}},
+ {label:'Lahirnya Pancasila',beats:[
+  {say:'Pada [satu Juni] seribu sembilan ratus empat puluh lima, Insinyur [Soekarno] berpidato tentang dasar negara.',uli:'tulis',min:5.4,fx:[['pop','@1'],['pop','@10'],['whoosh','@12']]},
+  {say:'Gagasan itu lalu [dimusyawarahkan] para tokoh bangsa, sampai disepakati bersama.',uli:'ide',min:4.4,fx:[['pop','@3'],['bubble','@3+.3'],['bubble','@3+.6'],['bubble','@3+.9'],['ding','@8']]},
+  {say:'Teladan mereka: [cinta tanah air] dan mau [bermusyawarah].',uli:'sorak',min:3.4,fx:[['pop','@2'],['pop','@7'],['sparkle','@7+.2']]}],
+  draw(k,t){const fo=1-k(1,0,.5);if(fo>0){g.globalAlpha=fo;calendar(280,720,1.1,'1','JUNI',k(0,'@1',.5),'1945');podium(770,720,k(0,'@10',.5),t);chip(770,1150,'Ir. Soekarno',C.o,k(0,'@10+.2',.5),52);txt('pidato dasar negara',540,1260,52,C.w,k(0,'@12',.8));g.globalAlpha=1}
+   const tb=k(1,.45,.5);if(tb>0){table9(540,640,tb,k(1,'@8',.5));[[220,420,C.b],[890,470,C.p],[880,880,C.g],[210,900,C.o]].forEach(([x,y,c],i)=>bubble(x,y,150,k(1,'@3+'+(i*.3),.4)*(1-k(1,'@8',.4)),c));chip(540,980,'musyawarah',C.b,k(1,'@3',.5),52)}
+   chip(540,1130,'cinta tanah air',C.p,k(2,'@2',.5),54);chip(540,1250,'mau bermusyawarah',C.g,k(2,'@7',.5),54)}},
+ {label:'Pelajar Pancasila',beats:[
+  {say:'Kita juga bisa menjadi [pelajar Pancasila]. Bagaimana caranya?',uli:'ide',min:3.4,fx:[['pop','@4'],['hmm','@6']]},
+  {say:'[Beriman]: rajin berdoa dan beribadah.',uli:'baca',min:2.8,fx:[['pop',.1],['ding','@0+.3']]},
+  {say:'[Mandiri]: menyiapkan tas sekolah sendiri.',uli:'tulis',min:2.8,fx:[['pop',.1],['ding','@0+.3']]},
+  {say:'[Gotong royong]: membersihkan kelas bersama-sama.',uli:'sorak',min:3.2,fx:[['pop',.1],['pop',.3],['pop',.5],['ding','@1']]}],
+  draw(k,t){txt('Pelajar Pancasila',540,400,80,C.p,k(0,'@4',.8));const R=[[600,C.g,'beriman','berdoa dan beribadah'],[880,C.b,'mandiri','siapkan tas sendiri'],[1160,C.o,'gotong royong','bersihkan kelas bersama']];
+   R.forEach(([y,c,a,b],i)=>{const p=k(i+1,0,.5);if(p<=0)return;if(i===0)sajadah(220,y,p);if(i===1)backpack(220,y+10,p);if(i===2){broom(150,y,.62,-.15,p);broom(230,y,.62,0,k(3,.2,.5));broom(310,y,.62,.15,k(3,.4,.5))}
+    chip(640,y-40,a,c,p,56);txt(b,640,y+60,46,C.w,k(i+1,.4,1))})}},
+ {label:'Ringkasan',beats:[
+  {say:'Pancasila punya [lima sila]. Hari lahirnya [satu Juni].',uli:'baca',min:3.4,fx:[['pop','@3'],['pop','@3+.15'],['pop','@3+.3'],['pop','@3+.45'],['pop','@3+.6'],['ding','@6']]},
+  {say:'Pelajar Pancasila: [beriman], [mandiri], dan [gotong royong].',uli:'sorak',min:3.6,fx:[['pop','@2'],['pop','@3'],['pop','@5'],['sparkle','@6']]}],
+  draw(k,t){txt('Ingat!',540,330,96,C.o,k(0,0,.5));for(let i=0;i<5;i++)silaSym(i,140+i*200,540,.48,k(0,'@3+'+(i*.15),.4));calendar(540,850,.95,'1','JUNI',k(0,'@6',.5));
+   [['beriman',C.g,'@2',240],['mandiri',C.b,'@3',540],['gotong royong',C.o,'@5',860]].forEach(([s,c,w,x])=>chip(x,1170,s,c,k(1,w,.45),44))}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Hari Lahir Pancasila diperingati setiap tanggal [berapa]?',uli:'ide',min:3.6,fx:[['pop',0],['pop','@2'],['pop','@2+.2'],['pop','@2+.4'],['hmm','@8']]},
+  {say:'Ingat-ingat, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,360);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,C.o);g.restore()}
+   [['17','AGT',230],['1','JUNI',540],['2','MEI',850]].forEach(([d,m,x],i)=>calendar(x,720,.85,d,m,k(0,'@2+'+(i*.2),.4)));qmark(540,1020,130,k(0,'@8',.4),t,C.p);
+   txt('Jawab di soal berikutnya!',540,1250,58,C.w,k(1,.6,1));stars(540,340,250,k(1,.2,.5),t)}}]};
+VIDS.pancasila3.note=(si,k)=>{const L=['Hari Lahir Pancasila','1 Juni 1945'];if(si===2){const a=k(0,'@3',1);return a>0?{a,lines:L}:null}return null};
 VIDS.promo1={title:'Iklan JELAS 25 detik',sub:'Narasi video promosi',uli:'lambai',music:'ceria',theme:'vector',audio:'vid/promo1/',unit:null,promo:true,preview:'vid/promo1/preview.mp4',times:[0,3,6,12,18,25],scenes:[
  {label:'Iklan JELAS',beats:[
   {say:'PR pecahan bikin pusing?',uli:'ide',min:1.5},
