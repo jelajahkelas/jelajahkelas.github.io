@@ -1,13 +1,16 @@
 // Cepat dibuka: aplikasi langsung tampil dari salinan di HP, versi terbaru diunduh diam-diam dan dipakai saat dibuka berikutnya.
 // Nama cache tetap (tidak ikut versi) supaya pembaruan tidak menghapus semua salinan dan memaksa unduh ulang seluruh aplikasi.
 const CACHE = 'jelas-app';
-const SW_V = 532;
+const SW_V = 533;
 // Suara (hewan, hijaiyah, narasi video) disimpan terpisah supaya bisa diputar tanpa internet.
 // Narasi video: hanya video yang pernah ditonton, maksimal 20 video terakhir (±10–12 MB); yang paling lama dihapus otomatis.
 const SND = 'jelas-suara', VID_MAX = 20; // naikkan hanya jika sw.js sendiri berubah
 // AI pendeteksi push-up (MediaPipe, versi tetap): disimpan terpisah supaya tidak diunduh ulang setiap pembaruan.
 const MP_CACHE = 'jk-mediapipe-0.10.14';
-self.addEventListener('install', e => self.skipWaiting());
+// Suara bawaan (hewan TK + huruf hijaiyah, ±0,4 MB) langsung disimpan saat aplikasi pertama kali dibuka setelah diunduh,
+// jadi sudah siap dipakai tanpa internet tanpa perlu diputar dulu.
+const SND_PRE = ["sounds/hewan/anjing.mp3", "sounds/hewan/ayam.mp3", "sounds/hewan/bebek.mp3", "sounds/hewan/burung.mp3", "sounds/hewan/kambing.mp3", "sounds/hewan/katak.mp3", "sounds/hewan/kucing.mp3", "sounds/hewan/lebah.mp3", "sounds/hewan/sapi.mp3", "sounds/hewan/singa.mp3", "sounds/hijaiyah/huruf_ain.mp3", "sounds/hijaiyah/huruf_alif.mp3", "sounds/hijaiyah/huruf_ba.mp3", "sounds/hijaiyah/huruf_dal.mp3", "sounds/hijaiyah/huruf_dhod.mp3", "sounds/hijaiyah/huruf_dzal.mp3", "sounds/hijaiyah/huruf_fa.mp3", "sounds/hijaiyah/huruf_ghoin.mp3", "sounds/hijaiyah/huruf_ha_h.mp3", "sounds/hijaiyah/huruf_ha_kecil.mp3", "sounds/hijaiyah/huruf_hamzah.mp3", "sounds/hijaiyah/huruf_jim.mp3", "sounds/hijaiyah/huruf_kaf.mp3", "sounds/hijaiyah/huruf_kho.mp3", "sounds/hijaiyah/huruf_lam.mp3", "sounds/hijaiyah/huruf_mim.mp3", "sounds/hijaiyah/huruf_nun.mp3", "sounds/hijaiyah/huruf_qof.mp3", "sounds/hijaiyah/huruf_ro.mp3", "sounds/hijaiyah/huruf_shod.mp3", "sounds/hijaiyah/huruf_sin.mp3", "sounds/hijaiyah/huruf_syin.mp3", "sounds/hijaiyah/huruf_ta.mp3", "sounds/hijaiyah/huruf_tho.mp3", "sounds/hijaiyah/huruf_tsa.mp3", "sounds/hijaiyah/huruf_wau.mp3", "sounds/hijaiyah/huruf_ya.mp3", "sounds/hijaiyah/huruf_za.mp3", "sounds/hijaiyah/huruf_zho.mp3"];
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SND).then(c => Promise.all(SND_PRE.map(p => { const key = self.location.origin + '/' + p; return c.match(key).then(h => h || fetch(p).then(r => { if (r.ok) return c.put(key, r); }).catch(() => {})); }))).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== MP_CACHE && k !== SND).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const req = e.request;
