@@ -1,11 +1,14 @@
 // Cepat dibuka: aplikasi langsung tampil dari salinan di HP, versi terbaru diunduh diam-diam dan dipakai saat dibuka berikutnya.
 // Nama cache tetap (tidak ikut versi) supaya pembaruan tidak menghapus semua salinan dan memaksa unduh ulang seluruh aplikasi.
 const CACHE = 'jelas-app';
-const SW_V = 530; // naikkan hanya jika sw.js sendiri berubah
+const SW_V = 532;
+// Suara (hewan, hijaiyah, narasi video) disimpan terpisah supaya bisa diputar tanpa internet.
+// Narasi video: hanya video yang pernah ditonton, maksimal 20 video terakhir (±10–12 MB); yang paling lama dihapus otomatis.
+const SND = 'jelas-suara', VID_MAX = 20; // naikkan hanya jika sw.js sendiri berubah
 // AI pendeteksi push-up (MediaPipe, versi tetap): disimpan terpisah supaya tidak diunduh ulang setiap pembaruan.
 const MP_CACHE = 'jk-mediapipe-0.10.14';
 self.addEventListener('install', e => self.skipWaiting());
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== MP_CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== MP_CACHE && k !== SND).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -22,9 +25,27 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
-  if (req.headers.has('range')) return; // potongan audio/video: biarkan browser yang mengatur
-  if (url.pathname.includes('/vid/')) return; // suara narasi & waktu.json: selalu terbaru dari internet
   const ok = res => res && res.ok && res.type === 'basic';
+  const isVid = url.pathname.includes('/vid/'), isSnd = url.pathname.includes('/sounds/');
+  if (isVid || isSnd) {
+    // waktu.json: utamakan internet (bisa baru direkam), pakai salinan saat offline
+    if (url.pathname.endsWith('.json')) {
+      const key = url.origin + url.pathname;
+      e.respondWith(fetch(req, { cache: 'no-cache' }).then(res => { if (ok(res)) { const c2 = res.clone(); caches.open(SND).then(c => c.put(key, c2)).catch(() => {}); } return res; })
+        .catch(() => caches.open(SND).then(c => c.match(key)).then(r => r || Response.error())));
+      return;
+    }
+    if (/\.(mp3|m4a|ogg|opus|wav)$/i.test(url.pathname)) {
+      const key = url.origin + url.pathname + url.search;
+      e.respondWith(caches.open(SND).then(c => c.match(key).then(hit => hit || fetch(url.href, { credentials: 'same-origin' }).then(res => {
+        if (ok(res)) { const c2 = res.clone(); e.waitUntil(c.put(key, c2).then(() => sndTidy(c, url)).catch(() => {})); }
+        return res;
+      }))));
+      return;
+    }
+    return; // pratinjau mp4 dll.: langsung dari internet
+  }
+  if (req.headers.has('range')) return;
   // 1) Berkas berversi (app.js?v=530 dst.) tidak pernah berubah: ambil dari HP kalau ada. Versi lama berkas yang sama dibuang.
   if (url.searchParams.has('v') && req.mode !== 'navigate') {
     const key = url.origin + url.pathname + url.search;
@@ -45,6 +66,19 @@ self.addEventListener('fetch', e => {
   e.waitUntil(net.catch(() => {}));
   e.respondWith(caches.match(key).then(hit => hit || net.catch(() => req.mode === 'navigate' && isApp ? caches.match('./') : Response.error()).then(r => r || Response.error())));
 });
+
+// Rapikan simpanan suara: buang versi lama klip yang sama; catat waktu tonton per video dan hapus video tertua bila lebih dari VID_MAX.
+async function sndTidy(c, url) {
+  const ks = await c.keys();
+  for (const k of ks) { const u = new URL(k.url); if (u.pathname === url.pathname && u.search !== url.search) await c.delete(k); }
+  const m = url.pathname.match(/\/vid\/([^/]+)\//); if (!m) return;
+  const LK = self.location.origin + '/__vidlru.json';
+  let lru = {}; try { const r = await c.match(LK); if (r) lru = await r.json(); } catch (e) {}
+  lru[m[1]] = Date.now();
+  const ids = Object.keys(lru).sort((a, b) => lru[b] - lru[a]);
+  for (const old of ids.slice(VID_MAX)) { delete lru[old]; for (const k of ks) if (new URL(k.url).pathname.includes('/vid/' + old + '/')) await c.delete(k); }
+  await c.put(LK, new Response(JSON.stringify(lru), { headers: { 'Content-Type': 'application/json' } }));
+}
 
 // Pemberitahuan tantangan: tombol Terima / Tolak, atau ketuk untuk membuka aplikasi.
 self.addEventListener('notificationclick', e => {

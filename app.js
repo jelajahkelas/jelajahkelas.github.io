@@ -166,7 +166,9 @@ const TK_KERJA_PAIR=[['👨‍🚒','pemadam kebakaran','🚒','mobil pemadam'],
 /* --- Sains --- */
 const TK_SUARA=[['🐱','kucing','meong meong','kucing'],['🐶','anjing','guk guk','anjing'],['🐄','sapi','mooo','sapi'],['🐓','ayam jago','kukuruyuk','ayam'],['🦆','bebek','kwek kwek','bebek'],['🐐','kambing','mbeek','kambing'],['🦁','singa','auum','singa'],['🐦','burung','cuit cuit','burung'],['🐝','lebah','nguuung','lebah'],['🐸','katak','kwak kwak','katak']];
 /* suara hewan asli (sounds/hewan/*.mp3); jika gagal diputar, suara ditirukan dengan pembaca teks */
-const tkSuara=()=>{const t=pick(TK_SUARA),o=[t,...shuffle(TK_SUARA.filter(x=>x!==t)).slice(0,3)];return tkPQ(`Dengarkan suaranya! Hewan apa ini?<span class="sfxrow"><button class="sfxbtn press" type="button" aria-label="Putar suara hewan">🔊 Putar suara</button><span class="sfxtx">“${t[2]}”</span></span>`,'Dengarkan suaranya. Hewan apa ini?',o.map(x=>[x[0],x[1]]),`${t[1][0].toUpperCase()+t[1].slice(1)} bersuara ${t[2]}.`,{sfx:'sounds/hewan/'+t[3]+'.mp3',sfxSay:t[2]})};
+/* simpan semua suara hewan di HP sekali saja, supaya bisa diputar tanpa internet */
+let tkSuaraKept=0;function tkSuaraKeep(){if(tkSuaraKept||navigator.onLine===false)return;tkSuaraKept=1;TK_SUARA.forEach((t,i)=>setTimeout(()=>fetch('sounds/hewan/'+t[3]+'.mp3').catch(()=>{}),300+i*150))}
+const tkSuara=()=>{tkSuaraKeep();const t=pick(TK_SUARA),o=[t,...shuffle(TK_SUARA.filter(x=>x!==t)).slice(0,3)];return tkPQ(`Dengarkan suaranya! Hewan apa ini?<span class="sfxrow"><button class="sfxbtn press" type="button" aria-label="Putar suara hewan">🔊 Putar suara</button><span class="sfxtx">“${t[2]}”</span></span>`,'Dengarkan suaranya. Hewan apa ini?',o.map(x=>[x[0],x[1]]),`${t[1][0].toUpperCase()+t[1].slice(1)} bersuara ${t[2]}.`,{sfx:'sounds/hewan/'+t[3]+'.mp3',sfxSay:t[2]})};
 const TK_MAKAN_PAIR=[['🐰','kelinci','🥕','wortel'],['🐒','monyet','🍌','pisang'],['🐄','sapi','🌿','rumput'],['🐱','kucing','🐟','ikan'],['🐝','lebah','🌸','bunga'],['🐼','panda','🎋','bambu'],['🐿️','tupai','🥜','kacang'],['🐔','ayam','🌽','jagung']];
 const tkMakan=()=>{const t=pick(TK_MAKAN_PAIR),o=[t,...shuffle(TK_MAKAN_PAIR.filter(x=>x!==t)).slice(0,3)];return tkPQ(`${t[1][0].toUpperCase()+t[1].slice(1)} suka makan apa?<span class="big">${t[0]}</span>`,`${t[1]} suka makan apa?`,o.map(x=>[x[2],x[3]]),`${t[1][0].toUpperCase()+t[1].slice(1)} suka makan ${t[3]}.`)};
 const TK_TUMBUH=[
@@ -9738,7 +9740,7 @@ function renderTk(){tkMig();try{suaraInit()}catch(e){}const cards=tkCardList();d
   if(cat)$('#path').querySelectorAll('.tkact').forEach(b=>b.onclick=()=>{const r=cat.items[+b.dataset.i];tkStart(r.sb,r.ui)})}
 function tkStart(sb,ui){const u=sb.units[ui],tn=u.n||5;let qs=[];try{qs=mixTypes(unitQs(u,tn),u)}catch(e){qs=unitQs(u,tn)}if(!qs||!qs.length)return;
   beginRun({kind:'lesson',ui,ni:0,idx:-1,replay:false,qs,mode:'kuis',title:u.t,subj:sb,noHearts:true,tkKey:CLS().id+'/'+sb.id+'/'+ui})}
-function renderPath(){if(isTkCards())return renderTk();document.body.classList.remove('tkcards');const s=SUBJ(),pr=progOf(),done=pr.done;let h='';
+function renderPath(){try{if(CLS().id==='tk')setTimeout(tkSuaraKeep,4000)}catch(e){}if(isTkCards())return renderTk();document.body.classList.remove('tkcards');const s=SUBJ(),pr=progOf(),done=pr.done;let h='';
   s.units.forEach((u,ui)=>{const base=ui*NODES.length,locked=done<base,sign=ui%2?-1:1;
     h+=`<div class="unit ${locked?'locked':''}" style="--uc:${unitColor(ui)}" id="unit${ui}"><div class="uhead"><div><div class="ue">Unit ${ui+1} · ${esc(s.name)}</div><h2>${esc(u.t)}</h2><p>${esc(u.d)}</p></div><button class="guide" data-guide="${ui}" aria-label="Panduan">${ico('book')}<span class="gl">Panduan</span></button></div><div class="nodes">`;
     const spP=spPending(ui),spD=spDone(ui);

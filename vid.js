@@ -1126,7 +1126,7 @@ function open(id,opt={}){const V=VIDS[id];if(!V)return false;close();const th=['
   const lay=document.createElement('canvas'),bg=document.createElement('canvas'),gr=document.createElement('canvas');
   S={V,id,el,cv,ctx:cv.getContext('2d'),lay,lg:lay.getContext('2d'),bg,gr,si:0,bi:0,lt:-.7,play:false,ended:false,muted:false,spk:null,bnd:-1,cps:14.5,rec:!!opt.rec,onDone:opt.onDone,onEnd:opt.onEnd,startSi:opt.si||0,th,fxd:new Set(),fxk:'',clock:0,uliPose:V.scenes[0].beats[0].uli,uliT:9,wipe:null};
   mkGrain(gr);
-  if(V.audio&&!V.wt){fetch(V.audio+'waktu.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{V.wt=j}).catch(()=>{})}
+  if(V.audio&&!V.wt){fetch(V.audio+'waktu.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{V.wt=j;vidKeep(V)}).catch(()=>{})}else if(V.wt)vidKeep(V);
   el.querySelector('.vx').onclick=close;
   el.querySelector('.vbar').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;e.stopPropagation();
     if(a==='play')toggle();if(a==='prev')jump(S.si-(S.bi===0&&S.lt<1.2?1:0));if(a==='next')jump(S.si+1);if(a==='mute'){S.muted=!S.muted;auVol();e.target.textContent=S.muted?'🔇':'🔊';if(S.aud)S.aud.muted=S.muted;else if(S.muted)stopSpeech();else if(S.play)speakBeat()}};
@@ -1153,6 +1153,8 @@ function drawBoard(){const x=S.bg.getContext('2d'),k=S.k;x.setTransform(k,0,0,k,
   for(let i=0;i<9;i++){const cx=hash(i+1)*W,cy=hash(i+20)*H,r=200+hash(i+40)*320,rg=x.createRadialGradient(cx,cy,0,cx,cy,r);rg.addColorStop(0,'rgba(255,255,255,.055)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,W,H)}
   x.strokeStyle='rgba(255,255,255,.035)';x.lineWidth=40;x.lineCap='round';for(let i=0;i<5;i++){x.beginPath();const y=300+i*330;x.moveTo(80,y+hash(i)*60);x.bezierCurveTo(400,y-90,700,y+120,1000,y-hash(i+3)*60);x.stroke()}
   x.lineWidth=26;x.strokeStyle='#8a5a32';x.strokeRect(13,13,W-26,H-26);x.lineWidth=4;x.strokeStyle='#b07a48';x.strokeRect(24,24,W-48,H-48)}
+/* simpan semua klip narasi video ini di HP (lewat service worker) supaya bisa ditonton lagi tanpa internet */
+function vidKeep(V){try{if(!V.wt||V._kept||navigator.onLine===false||(navigator.connection&&navigator.connection.saveData))return;V._kept=1;Object.keys(V.wt).filter(k=>k!=='_v').forEach((id,i)=>setTimeout(()=>fetch(V.audio+id+'.mp3'+(V.wt._v?'?v='+V.wt._v:'')).catch(()=>{}),400+i*120))}catch(e){}}
 function stopSpeech(){S.spk=null;try{speechSynthesis.cancel()}catch(e){}if(S.aud){try{S.aud.pause()}catch(e){}S.aud=null}}
 function curBeat(){return S.V.scenes[S.si].beats[S.bi]}
 function beatId(si,bi){return S.id+'_'+(si+1)+'_'+(bi+1)}
