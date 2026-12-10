@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin · JELAS</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>JELAS Admin</title><link rel="manifest" href="/admin/admin.webmanifest"><meta name="theme-color" content="#2E2478"><link rel="icon" type="image/png" href="/admin/icon-192.png"><link rel="apple-touch-icon" href="/admin/icon-192.png">
 <style>body{margin:0;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;color:#555}</style></head>
 <body><p id="w">Memuat Web Admin…</p>
 <script>
@@ -7,7 +7,12 @@
    Aplikasi murid, guru, dan orang tua (termasuk di Play Store) tidak lagi membuka Mode Admin. */
 window.ADMIN_WEB=1;
 fetch('../index.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>{
-  h=h.replace(/<head([^>]*)>/i,'<head$1><base href="../"><script>window.ADMIN_WEB=1<\/script>').replace(/<link[^>]+rel="manifest"[^>]*>/i,'');
+  h=h.replace(/<head([^>]*)>/i,'<head$1><base href="../"><script>window.ADMIN_WEB=1<\/script>')
+   .replace(/<link[^>]+rel="manifest"[^>]*>/i,'<link rel="manifest" href="/admin/admin.webmanifest">')
+   .replace(/<meta name="theme-color"[^>]*>/i,'<meta name="theme-color" content="#2E2478">')
+   .replace(/<link rel="apple-touch-icon"[^>]*>/i,'<link rel="apple-touch-icon" href="/admin/icon-192.png">')
+   .replace(/<link rel="icon" type="image\/png" sizes="192x192"[^>]*>/i,'<link rel="icon" type="image/png" sizes="192x192" href="/admin/icon-192.png">')
+   .replace(/<title>[^<]*<\/title>/i,'<title>JELAS Admin</title>');
   document.open();document.write(h);document.close();
 }).catch(()=>{document.getElementById('w').textContent='Web Admin gagal dimuat. Periksa internet, lalu muat ulang.'});
 </script></body></html>
