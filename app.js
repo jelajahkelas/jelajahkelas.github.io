@@ -11375,7 +11375,7 @@ async function fbRoute(u){if(u){FBX.routedUid=u.uid;FBX.routedAt=Date.now()}fbSt
   if(u.email&&!u.emailVerified&&!(u.email||'').endsWith('@'+MAIL_DOM)){try{await u.reload();if(FB.auth.currentUser&&FB.auth.currentUser.emailVerified)await FB.auth.currentUser.getIdToken(true)}catch(e){}}
   let snap=null;try{snap=await FB.db.doc('users/'+u.uid).get()}catch(e){fbOffline(e);return}
   /* data dari cache perangkat bisa usang: pastikan langsung ke server sebelum menganggap akun belum punya data */
-  if(!snap||!snap.exists||snap.metadata&&snap.metadata.fromCache){for(let k=0;k<3;k++){try{const s2=await FB.db.doc('users/'+u.uid).get({source:'server'});snap=s2;break}catch(e){if(k===2&&(!snap||!snap.exists)){fbOffline(e);return}await new Promise(r=>setTimeout(r,1200))}}}
+  if(!snap||!snap.exists||snap.metadata&&snap.metadata.fromCache&&navigator.onLine!==false){for(let k=0;k<3;k++){try{const s2=await FB.db.doc('users/'+u.uid).get({source:'server'});snap=s2;break}catch(e){if(k===2&&(!snap||!snap.exists)){fbOffline(e);return}await new Promise(r=>setTimeout(r,1200))}}}
   if(!(u.email||'').endsWith('@'+MAIL_DOM)){try{await FB.db.doc('config/admin').get();FBX.admin=true}catch(e){FBX.admin=false}}
   try{const c=await FB.db.doc('config/app').get();FBX.cfg=c.exists?c.data():{}}catch(e){FBX.cfg={}}
   LIC.announce=FBX.cfg.announce||'';LIC.contact=FBX.cfg.wa||'';
