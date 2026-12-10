@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin · JELAS</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;color:#555}</style></head>
+<body><p id="w">Memuat Web Admin…</p>
+<script>
+/* Web Admin JELAS: memakai mesin yang sama dengan aplikasi, tetapi hanya membuka Mode Admin.
+   Aplikasi murid, guru, dan orang tua (termasuk di Play Store) tidak lagi membuka Mode Admin. */
+window.ADMIN_WEB=1;
+fetch('../index.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>{
+  h=h.replace(/<head([^>]*)>/i,'<head$1><base href="../"><script>window.ADMIN_WEB=1<\/script>').replace(/<link[^>]+rel="manifest"[^>]*>/i,'');
+  document.open();document.write(h);document.close();
+}).catch(()=>{document.getElementById('w').textContent='Web Admin gagal dimuat. Periksa internet, lalu muat ulang.'});
+</script></body></html>
