@@ -11882,7 +11882,7 @@ renderTSet=function(){_rTS();const u=FBX.user;if(!u)return;
   const sec=$('#stPinSave')&&$('#stPinSave').closest('.tcard');
   if(sec){sec.innerHTML=`<h3>Akun guru</h3><p class="sub" style="margin:0">Email: <b>${esc(u.email)}</b> ${u.emailVerified?'<span class="pill ok">Terverifikasi</span>':'<span class="pill mute">Belum diverifikasi</span>'}</p>
     <div class="tform"><div class="tfield"><label for="fbOld">Sandi sekarang</label><input id="fbOld" type="password" autocomplete="current-password"></div><div class="tfield"><label for="fbNew">Sandi baru (minimal 6 karakter)</label><input id="fbNew" type="password" autocomplete="new-password"></div></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="ghost" id="fbPw">Ganti sandi</button>${FBX.admin?'<button class="primary" id="fbAdm">Buka Panel Admin</button>':''}<button class="ghost" id="fbOut" style="color:var(--bad)">Keluar</button></div>`;
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="ghost" id="fbPw">Ganti sandi</button>${FBX.admin?'<a class="primary" href="https://jelasadmin.github.io/" target="_blank" rel="noopener" style="text-decoration:none">Buka Web Admin</a>':''}<button class="ghost" id="fbOut" style="color:var(--bad)">Keluar</button></div>`;
     $('#fbPw').onclick=async()=>{const o=$('#fbOld').value,n=$('#fbNew').value;if(n.length<6){toast('lock','Sandi baru minimal 6 karakter.');return}
       try{await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,o));await u.updatePassword(n);toast('check','Sandi guru diganti.');renderTSet()}catch(e){toast('lock',/wrong|invalid/.test(String(e.code||''))?'Sandi sekarang salah.':fbErr(e))}};
     if(googleOnly(u)){const f=sec.querySelector('.tform');if(f)f.remove();$('#fbPw').remove();sec.querySelector('.sub').insertAdjacentHTML('beforeend',' <span class="pill ok">Masuk dengan Google</span>')}
@@ -13861,11 +13861,16 @@ function parLogLesson(o,acc,secs,xp){try{if(!P)return;const dk=dayKey();P.tmd=P.
 /* ---------- tampilan orang tua ---------- */
 const PAR={kids:{},cur:null,tab:'prog',unsub:[],week:0,tasks:{}};
 function fbEnterParent(u,me){busy(false);fbHideAuth();P=null;APP={profiles:[],cur:null,sessions:[],deleted:[],bank:[]};setSession({role:'parent',uid:u.uid});FBX.me=me;
-  document.body.classList.remove('teacher','fb-student');document.body.classList.add('parentmode');
+  document.body.classList.remove('teacher','fb-student');PAR.back=null;parMount(u)}
+/* guru yang juga orang tua: tampilan orang tua dibuka di atas tampilan guru, dengan akun yang sama */
+function parOpenAsTeacher(){const u=FBX.user;if(!u)return;PAR.back='teacher';parMount(u)}
+function parCloseToTeacher(){PAR.unsub.forEach(f=>{try{f()}catch(e){}});PAR.unsub=[];PAR.kids={};PAR.tasks={};const pa=$('#parentApp');if(pa)pa.remove();document.body.classList.remove('parentmode');PAR.back=null;
+  try{if(TEACH_R[curTab])TEACH_R[curTab]()}catch(e){}}
+function parMount(u){document.body.classList.add('parentmode');
   let pa=$('#parentApp');if(!pa){pa=document.createElement('div');pa.id='parentApp';document.body.appendChild(pa)}
   PAR.unsub.forEach(f=>{try{f()}catch(e){}});PAR.unsub=[];PAR.kids={};
   PAR.unsub.push(FB.db.doc('users/'+u.uid).onSnapshot(s=>{if(!s.exists)return;FBX.me=s.data();parWatchKids();parRender()},()=>{}));
-  parWatchKids();parRender();try{fbPushRegister&&setTimeout(fbPushRegister,4000)}catch(e){}}
+  parWatchKids();parRender();if(!PAR.back)try{fbPushRegister&&setTimeout(fbPushRegister,4000)}catch(e){}}
 function parWatchKids(){const ids=(FBX.me&&FBX.me.kids)||[];ids.forEach(id=>{if(PAR.kids[id])return;PAR.kids[id]={uid:id,loading:true};
   PAR.unsub.push(FB.db.doc('users/'+id).onSnapshot(s=>{if(!s.exists){PAR.kids[id]={uid:id,gone:true};parRender();return}const x=s.data();let p=null;try{p=JSON.parse(x.p||'null')}catch(e){}
     PAR.kids[id]={uid:id,x,p};if(x.classId)FB.db.doc('classes/'+x.classId+'/par/'+FBX.user.uid).set({kid:id,at:Date.now()}).catch(()=>{});parRender()},()=>{PAR.kids[id]={uid:id,denied:true};parRender()}))});
@@ -13875,7 +13880,7 @@ function parFmtMin(m){return m>=60?Math.floor(m/60)+' j '+(m%60)+' mnt':m+' mnt'
 function parAgo(t){const d=dayNum(dayKey())-dayNum(dayKey(new Date(t)));const hm=new Date(t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});return d===0?'Hari ini, '+hm:d===1?'Kemarin, '+hm:new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short'})+', '+hm}
 function parAvatar(p){try{return avatarSVG(p.avatar||avNorm(null),{})}catch(e){return''}}
 function parRender(){const pa=$('#parentApp');if(!pa)return;const me=FBX.me||{},ids=me.kids||[],k=PAR.kids[PAR.cur];
-  const head=`<div class="pahead"><h1><small>Orang tua</small>Halo, ${esc(me.name||'Bapak/Ibu')}!</h1><button class="pamenu press" id="paMenu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>`;
+  const head=`${PAR.back?'<button class="ghost press" id="paBack" style="align-self:flex-start;padding:8px 14px">← Kembali ke tampilan guru</button>':''}<div class="pahead"><h1><small>${PAR.back?'Anak saya':'Orang tua'}</small>Halo, ${esc(me.name||'Bapak/Ibu')}!</h1><button class="pamenu press" id="paMenu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>`;
   const kids=ids.length?`<div class="pakids">${ids.map(id=>{const q=PAR.kids[id]||{},nm=q.p?q.p.name:(q.x&&q.x.name)||'…';return `<button class="pakid press ${id===PAR.cur?'on':''}" data-kid="${id}"><span class="pav">${q.p?parAvatar(q.p):''}</span>${esc(nm)}</button>`}).join('')}<button class="pakid add press" id="paAdd">+ Anak</button></div>`:'';
   let body='';
   if(!ids.length)body=parLinkCard(true);
@@ -13884,14 +13889,14 @@ function parRender(){const pa=$('#parentApp');if(!pa)return;const me=FBX.me||{},
   else{const p=k.p;
     body=`<div class="patabs" role="tablist">${[['prog','Kemajuan'],['week','Laporan'],['task','Tugas guru']].map(([id,t])=>`<button class="${PAR.tab===id?'on':''}" data-tab="${id}" role="tab">${t}</button>`).join('')}</div>`+
       (!p?'<div class="pacard"><p>Anak belum mulai belajar. Data muncul setelah anak menyelesaikan pelajaran pertama.</p></div>':PAR.tab==='prog'?parProg(k):PAR.tab==='week'?parWeek(k):parTasks(k))}
-  const nAsk=ids.length&&'Notification' in window&&Notification.permission==='default'&&!PAR.nDismiss?`<div class="pacard" style="flex-direction:row;align-items:center;gap:12px"><span style="font-size:30px">🔔</span><div style="flex:1"><b>Laporan tiap Minggu malam</b><p style="font-size:14px;color:var(--muted,#777)">Nyalakan notifikasi supaya ringkasan belajar anak dikirim ke HP ini.</p></div><button class="primary press" id="paNotif" style="padding:8px 14px">Nyalakan</button></div>`:'';
+  const nAsk=!PAR.back&&ids.length&&'Notification' in window&&Notification.permission==='default'&&!PAR.nDismiss?`<div class="pacard" style="flex-direction:row;align-items:center;gap:12px"><span style="font-size:30px">🔔</span><div style="flex:1"><b>Laporan tiap Minggu malam</b><p style="font-size:14px;color:var(--muted,#777)">Nyalakan notifikasi supaya ringkasan belajar anak dikirim ke HP ini.</p></div><button class="primary press" id="paNotif" style="padding:8px 14px">Nyalakan</button></div>`:'';
   pa.innerHTML=`<div class="pa">${head}${kids}${nAsk}${body}</div>`;hydrate(pa);
   const pn=$('#paNotif');if(pn)pn.onclick=async()=>{try{const r=await Notification.requestPermission();if(r==='granted'){await fbPushRegister();toast('check','Notifikasi laporan mingguan menyala.')}else PAR.nDismiss=1}catch(e){PAR.nDismiss=1}parRender()};
   pa.querySelectorAll('[data-kid]').forEach(b=>b.onclick=()=>{PAR.cur=b.dataset.kid;parRender()});
   pa.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{PAR.tab=b.dataset.tab;parRender()});
   const ad=$('#paAdd');if(ad)ad.onclick=()=>parLinkModal();
   const dr=$('#paDrop');if(dr)dr.onclick=()=>parUnlink(PAR.cur,true);
-  $('#paMenu').onclick=parMenu;parBindLink(pa);
+  $('#paMenu').onclick=parMenu;parBindLink(pa);const pb=$('#paBack');if(pb)pb.onclick=parCloseToTeacher;
   pa.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{PAR.week=+b.dataset.wk;parRender()});
   const pdf=$('#paPdf');if(pdf)pdf.onclick=e=>pdfRun(e.currentTarget,J=>parPdf(J,k));
   if(PAR.tab==='task'&&k&&k.x&&k.x.classId&&!PAR.tasks[k.uid])parLoadTasks(k)}
@@ -13916,9 +13921,9 @@ async function parUnlink(kid,quiet){const uid=FBX.user.uid;try{await FB.db.doc('
 function parMenu(){const k=PAR.kids[PAR.cur],nm=k&&k.p?k.p.name:'';
   openModal(`<h3>Menu</h3><div style="display:flex;flex-direction:column;gap:10px;width:min(360px,100%)">
     <button class="ghost press" id="pmAdd">Hubungkan anak lain</button>${nm?`<button class="ghost press" id="pmUn" style="color:var(--bad)">Putuskan tautan dengan ${esc(nm)}</button>`:''}
-    <button class="ghost press" id="pmTh">Mode ${THEME.eff()==='malam'?'siang':'malam'}</button><button class="ghost press" id="pmOut" style="color:var(--bad)">Keluar dari akun</button><button class="linkbtn" id="pmDel" style="color:var(--bad)">Hapus akun</button><button class="ghost" id="mNo">Tutup</button></div>`);
-  $('#pmDel').onclick=()=>{closeModal();parDeleteAsk()};
-  $('#mNo').onclick=closeModal;$('#pmAdd').onclick=()=>{closeModal();parLinkModal()};$('#pmOut').onclick=()=>{closeModal();logout()};
+    <button class="ghost press" id="pmTh">Mode ${THEME.eff()==='malam'?'siang':'malam'}</button>${PAR.back?'<button class="ghost press" id="pmBack">Kembali ke tampilan guru</button>':'<button class="ghost press" id="pmOut" style="color:var(--bad)">Keluar dari akun</button><button class="linkbtn" id="pmDel" style="color:var(--bad)">Hapus akun</button>'}<button class="ghost" id="mNo">Tutup</button></div>`);
+  if(PAR.back){$('#pmBack').onclick=()=>{closeModal();parCloseToTeacher()}}else $('#pmDel').onclick=()=>{closeModal();parDeleteAsk()};
+  $('#mNo').onclick=closeModal;$('#pmAdd').onclick=()=>{closeModal();parLinkModal()};const po=$('#pmOut');if(po)po.onclick=()=>{closeModal();logout()};
   $('#pmTh').onclick=()=>{closeModal();try{THEME.set(THEME.eff()==='malam'?'siang':'malam');applyUITheme()}catch(e){}parRender()};
   const un=$('#pmUn');if(un)un.onclick=()=>{closeModal();openModal(`<h3>Putuskan tautan?</h3><p>Bapak/Ibu tidak lagi bisa melihat kemajuan belajar ${esc(nm)}. Bisa dihubungkan lagi dengan kode baru.</p><div class="acts"><button class="ghost" id="mNo">Batal</button><button class="primary" id="mYes" style="--green:var(--bad)">Putuskan</button></div>`);$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{closeModal();parUnlink(PAR.cur)}}}
 function parDeleteAsk(){const g=googleOnly(FBX.user);
@@ -13998,13 +14003,17 @@ function admInstallMount(){if(!window.ADMIN_WEB)return;const host=!$('#adminPane
   const anchor=host.querySelector('.dbtns')||host.firstElementChild;if(!anchor)return;anchor.insertAdjacentHTML(host.id==='auth'?'beforeend':'afterbegin',h);admBindInstall(host)}
 if(window.ADMIN_WEB){window.instReady=()=>admInstallMount();{const _aw=adminWelcome;adminWelcome=function(){_aw();admInstallMount()}}{const _oa=openAdmin;openAdmin=function(){const r=_oa.apply(this,arguments);try{admInstallMount()}catch(e){}return r}}
   window.addEventListener('appinstalled',()=>{window.__bip=null;document.querySelectorAll('.adminst').forEach(x=>x.remove())})}
+/* ---------- guru: menu Atur → Anak saya ---------- */
+{const _rTSP=renderTSet;renderTSet=function(){_rTSP();try{if(!FBX.user||$('#tParCard'))return;const v=$('#vTSet');if(!v)return;const n=((FBX.me&&FBX.me.kids)||[]).length;
+  const host=($('#fbOut')&&$('#fbOut').closest('.tcard'))||v.querySelector('.tcard');const html=`<div class="tcard" id="tParCard"><h3>Anak saya</h3><p class="sub" style="margin:0">${n?`${n} anak terhubung. Pantau kemajuan, laporan mingguan, dan tugasnya dengan akun guru ini.`:'Punya anak yang belajar di JELAS (di kelas mana pun)? Pantau kemajuannya dengan akun guru ini, tanpa membuat akun baru.'}</p><div><button class="primary press" id="tParOpen">${n?'Buka tampilan orang tua':'Pantau anak saya'}</button></div></div>`;
+  if(host)host.insertAdjacentHTML('afterend',html);else v.insertAdjacentHTML('beforeend',html);$('#tParOpen').onclick=parOpenAsTeacher}catch(e){console.warn(e)}}}
 /* ---------- di HP anak: Profil → Hubungkan orang tua ---------- */
 {const _rPO=renderProfile;renderProfile=function(){_rPO();try{const host=$('#profileList');if(!host||!FBX.user||!P||isT()||!SESSION||SESSION.role!=='student')return;const m=FBX.me||{},pn=m.pnames||{},ps=(m.parents||[]).filter(u=>pn[u]!==undefined||true);
   host.insertAdjacentHTML('beforeend',`<div class="prow" id="kidPar"><span style="width:44px;height:44px;flex:none;color:#FF9600">${ROLE_IC.ortu}</span><span class="grow"><b>Orang tua</b><small>${ps.length?`Terhubung dengan ${ps.map(u=>'<b>'+esc(pn[u]||'orang tua')+'</b>').join(', ')}. Mereka bisa melihat kemajuan belajarmu.`:'Hubungkan supaya orang tuamu bisa melihat kemajuan belajarmu.'}</small></span><button class="smallbtn" id="kpLink">${ps.length?'Atur':'Hubungkan'}</button></div>`);
   $('#kpLink').onclick=kidParModal}catch(e){console.warn(e)}}}
 async function kidParCode(){const uid=FBX.user.uid;for(let i=0;i<4;i++){const code=String(Math.floor(100000+Math.random()*900000));try{await FB.db.doc('pcode/'+code).set({kid:uid,name:P.name,exp:Date.now()+10*60e3,at:Date.now()});return code}catch(e){if(i===3)throw e}}}
 function kidParModal(){const m=FBX.me||{},pn=m.pnames||{},ps=m.parents||[];
-  openModal(`<h3>Hubungkan orang tua</h3><p>Orang tua memasang JELAS di HP-nya, memilih <b>Orang tua</b>, lalu memasukkan kode ini.</p><div class="bigcode" id="kpCode">······</div><p class="note" id="kpInfo" style="text-align:center;font-weight:700">Membuat kode…</p>
+  openModal(`<h3>Hubungkan orang tua</h3><p>Orang tua memasang JELAS di HP-nya, memilih <b>Orang tua</b>, lalu memasukkan kode ini. Kalau orang tuamu guru di JELAS: buka menu <b>Atur → Anak saya</b>.</p><div class="bigcode" id="kpCode">······</div><p class="note" id="kpInfo" style="text-align:center;font-weight:700">Membuat kode…</p>
    ${ps.length?`<div style="display:flex;flex-direction:column;gap:8px;margin-top:6px"><b>Sudah terhubung</b>${ps.map(u=>`<div style="display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(pn[u]||'Orang tua')}</span><button class="smallbtn" data-unp="${u}">Putuskan</button></div>`).join('')}</div>`:''}
    <div class="acts"><button class="ghost" id="mNo">Tutup</button><button class="primary" id="kpNew">Kode baru</button></div>`);
   let tmr=null;const close=()=>{clearInterval(tmr);closeModal()};$('#mNo').onclick=close;

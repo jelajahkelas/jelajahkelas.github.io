@@ -405,7 +405,7 @@ async function daily(now) {
     const monMs = Date.parse(mon + 'T00:00:00Z') - 8 * 3600e3;
     let n = 0;
     for (const u of users) {
-      if (u.role !== 'parent' || !Array.isArray(u.push) || !u.push.length || !Array.isArray(u.kids)) continue;
+      if (!['parent', 'teacher'].includes(u.role) || !Array.isArray(u.push) || !u.push.length || !Array.isArray(u.kids)) continue;
       for (const kid of u.kids.slice(0, 4)) {
         const k = byId[kid]; if (!k || !Array.isArray(k.parents) || !k.parents.includes(u.id)) continue;
         let p = {}; try { p = JSON.parse(k.p || '{}'); } catch (_) {}
