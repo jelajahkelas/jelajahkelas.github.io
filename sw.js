@@ -1,7 +1,7 @@
 // Cepat dibuka: aplikasi langsung tampil dari salinan di HP, versi terbaru diunduh diam-diam dan dipakai saat dibuka berikutnya.
 // Nama cache tetap (tidak ikut versi) supaya pembaruan tidak menghapus semua salinan dan memaksa unduh ulang seluruh aplikasi.
 const CACHE = 'jelas-app';
-const SW_V = 533;
+const SW_V = 537;
 // Suara (hewan, hijaiyah, narasi video) disimpan terpisah supaya bisa diputar tanpa internet.
 // Narasi video: hanya video yang pernah ditonton, maksimal 20 video terakhir (±10–12 MB); yang paling lama dihapus otomatis.
 const SND = 'jelas-suara', VID_MAX = 20; // naikkan hanya jika sw.js sendiri berubah
@@ -108,7 +108,7 @@ self.addEventListener('notificationclick', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { const j = e.data ? e.data.json() : {}; d = j.data || j; } catch (_) {}
-  const opt = { body: d.body || '', icon: 'icons/icon-192.png', badge: 'icons/badge-96.png?v=2', tag: d.inv ? 'inv-' + d.inv : (d.type || 'jelas'),
+  const opt = { body: d.body || '', icon: 'icons/icon-192.png', badge: 'icons/badge-96.png?v=2', tag: d.inv ? 'inv-' + d.inv : (d.tag || d.type || 'jelas'),
     renotify: true, vibrate: [200, 100, 200], data: d };
   if (d.type === 'invite') {
     if (d.exp && Date.now() > +d.exp) return;

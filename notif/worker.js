@@ -345,8 +345,10 @@ async function daily(now) {
   const needLiga = [3, 5, 0].includes(dow) && hour >= 15 && hour < 21 && log.liga !== today;
   const needDaily = hour >= 15 && hour < 21 && log.harian !== today;
   const needStreak = hour >= 19 && hour < 23 && log.streak !== today;
-  if (!needLiga && !needDaily && !needStreak) return out;
-  const users = await listAllDocs('users', ['push', 'role', 'p']);
+  // Laporan mingguan untuk orang tua: Minggu malam
+  const needOrtu = dow === 0 && hour >= 18 && hour < 22 && log.ortu !== today;
+  if (!needLiga && !needDaily && !needStreak && !needOrtu) return out;
+  const users = await listAllDocs('users', ['push', 'role', 'p', 'kids', 'name', 'parents']);
   const info = {};
   for (const u of users) {
     if (u.role !== 'student' || !Array.isArray(u.push) || !u.push.length) continue;
@@ -394,6 +396,30 @@ async function daily(now) {
       n += await pushTo(uid, { type: 'streak', title: `🔥 Runtunan ${u.streak} hari hampir padam!`, body: 'Selesaikan satu pelajaran sebelum tengah malam supaya apimu tetap menyala.' }, 4 * 3600);
     }
     out.streak = n;
+  }
+  // 4. Orang tua: ringkasan belajar tiap anak yang tertaut (hanya jika tautan masih berlaku di akun anak)
+  if (needOrtu) {
+    await patchDoc('config/pushlog', { ortu: today });
+    const byId = {}; users.forEach((u) => { byId[u.id] = u; });
+    const days = []; for (let i = 0; i < 7; i++) days.push(new Date(Date.parse(mon + 'T00:00:00Z') + i * 86400e3).toISOString().slice(0, 10));
+    const monMs = Date.parse(mon + 'T00:00:00Z') - 8 * 3600e3;
+    let n = 0;
+    for (const u of users) {
+      if (u.role !== 'parent' || !Array.isArray(u.push) || !u.push.length || !Array.isArray(u.kids)) continue;
+      for (const kid of u.kids.slice(0, 4)) {
+        const k = byId[kid]; if (!k || !Array.isArray(k.parents) || !k.parents.includes(u.id)) continue;
+        let p = {}; try { p = JSON.parse(k.p || '{}'); } catch (_) {}
+        const tmd = p.tmd || {}, xpd = p.xpd || {};
+        const les = (p.lh || []).filter((e) => +e.at >= monMs).length;
+        const sec = days.reduce((a, d) => a + (+tmd[d] || 0), 0);
+        const act = days.filter((d) => (+tmd[d] || 0) > 0 || (+xpd[d] || 0) > 0).length;
+        const nm = String(p.name || k.name || 'Anak').split(' ')[0];
+        const title = `📊 Laporan belajar ${nm} minggu ini`;
+        const body = (les || act) ? `${act} hari aktif · ${les} pelajaran${sec >= 60 ? ` · ${Math.round(sec / 60)} menit` : ''}. Ketuk untuk melihat laporannya.` : `${nm} belum belajar minggu ini. Ajak belajar 10 menit sehari, yuk!`;
+        n += await pushTo(u.id, { type: 'ortu', title, body, tag: 'ortu-' + kid }, 12 * 3600);
+      }
+    }
+    out.ortu = n;
   }
   return out;
 }
