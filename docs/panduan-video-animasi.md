@@ -126,8 +126,9 @@ Cocok untuk: materi yang "isinya tersembunyi" dan perlu dibelah: lapisan bumi, g
 
 Pemilik JELAS mengambil pendapat ulama yang **membolehkan animasi dengan syarat**. Semua animasi JELAS, sekarang dan nanti, mengikuti aturan ini:
 
-1. **Makhluk bernyawa (manusia dan hewan) tidak digambar utuh dengan wajah atau mata yang jelas.** Boleh: siluet, bentuk tanpa wajah, bagian tubuh saja (tangan, jejak kaki), atau diganti benda.
-   - Contoh yang sudah diterapkan: ulat dan belalang tanpa mata/mulut, kupu-kupu tanpa wajah, "anak-anak" diganti piring bernama.
+1. **Manusia boleh digambar, tetapi tanpa wajah** (keputusan pemilik, 11 Des 2026). Badan, rambut/kerudung, pakaian, tangan, dan gerak boleh utuh; kepala polos tanpa mata, hidung, mulut, alis. Tetap menutup aurat.
+   - Hewan tetap seperti sebelumnya: tanpa wajah/mata yang jelas (siluet, bentuk tanpa wajah, bagian tubuh, atau diganti benda).
+   - Contoh yang sudah diterapkan: ulat dan belalang tanpa mata/mulut, kupu-kupu tanpa wajah, "anak-anak" diganti piring bernama (kini boleh diganti anak tanpa wajah).
 2. **Maskot Uli (burung hantu berwajah) tidak muncul di dalam video.** Pendamping di pojok video diganti ikon benda: lampu ide, kalkulator, pensil, buku, teropong, tabung eksperimen, gelembung "Hai!", bintang, piala.
 3. **Nabi, rasul, sahabat, dan malaikat tidak digambarkan sama sekali**, termasuk siluet. Kisah mereka cukup dengan teks, peta, benda, atau pemandangan.
 4. Tidak ada aurat, simbol kesyirikan/kekufuran, atau konten sia-sia. Musik latar tetap lembut dan pendek.
@@ -174,7 +175,7 @@ Struktur:
 
 Wajib untuk iklan JELAS:
 - Jujur: tanpa rating, testimoni, atau angka unduhan palsu; tanpa klaim yang tidak bisa dibuktikan.
-- Aturan syariat animasi tetap berlaku (tanpa tokoh berwajah).
+- Aturan syariat animasi tetap berlaku (manusia boleh, tanpa wajah).
 - Format 9:16 (Status WA, TikTok, Reels, Shorts), teks besar terbaca tanpa suara, karena banyak penonton menonton tanpa suara.
 
 ## Gerak halus, bukan kaku (masukan pemilik, 9 Des 2026)
