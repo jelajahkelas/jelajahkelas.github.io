@@ -13835,7 +13835,7 @@ function parentSetup(existing){const el=$('#onb');el.hidden=false;closeAuth();
   return r}}
 function adminElsewhere(){const el=$('#auth');el.hidden=false;$('#onb').hidden=true;
   el.innerHTML=`<div class="onbin dwel"><div class="dmid"><div class="mascot dmas" data-mascot data-mood="idle"></div><h1 class="dlogo" style="font-size:32px">Akun admin</h1><p class="dtag">Mode Admin sekarang ada di web khusus, terpisah dari aplikasi murid, guru, dan orang tua.</p></div>
-   <div class="dbtns"><a class="primary press dbig" href="https://jelajahkelas.github.io/admin/" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">BUKA WEB ADMIN</a><button class="ghost press dbig dalt" id="aeOut">KELUAR</button></div></div>`;
+   <div class="dbtns"><a class="primary press dbig" href="https://jelasadmin.github.io/" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">BUKA WEB ADMIN</a><button class="ghost press dbig dalt" id="aeOut">KELUAR</button></div></div>`;
   hydrate(el);$('#aeOut').onclick=()=>{try{FB.auth.signOut()}catch(e){}setSession(null);WEL.force=true;showWelcome()}}
 function adminWelcome(){const el=$('#auth');el.hidden=false;$('#onb').hidden=true;$('#picker').hidden=true;document.title='Admin · JELAS';
   el.innerHTML=`<div class="onbin dwel"><div class="dmid"><h1 class="dlogo">jelas</h1><p class="dtag"><b>Web Admin</b>. Khusus pemilik aplikasi.</p></div>
