@@ -1003,11 +1003,32 @@ function cRock(L){return pxc('rock'+L,120,90,(P)=>{for(let y=0;y<90;y++)for(let 
 function cEkso(){return pxc('ekso',270,280,(P)=>{pxSky(P,270,0,200);for(let y=0;y<200;y++)for(let x=0;x<270;x++){const m1=30+Math.abs(x-60)*1.05,m2=95+Math.abs(x-200)*.7;if(y>=m2&&y<200)P(x,y,ramp(['#8aa3c2','#6f88a8'],(y-m2)/100,x,y));if(y>=m1&&y<200)P(x,y,y<52+h2(x,2)*6?(x>60?'#d7e3f0':'#f1f5f9'):(x>60?'#6e7f96':'#7d8fa6'))}
  for(let y=200;y<280;y++)for(let x=0;x<270;x++){const riv=x>172&&y<216+Math.sin(x*.2)*2;if(riv){P(x,y,(h2(x>>1,y)<.12)?'#9fd3ff':'#3a86d4');continue}P(x,y,y<204?(y===200?'#7bd389':'#4caf50'):'#7a4a2a');if(y>=204)pxSoil(P,x,y,y>240)}
  [12,30,150].forEach(x=>pxTree(P,x,200,.9))})}
-/* lereng untuk tanah longsor */
-const SY=x=>50+.6*x;
-function cSlope(){return pxc('slope',270,280,(P)=>{pxSky(P,270,0,200);for(let x=0;x<270;x++)for(let y=Math.floor(SY(x));y<280;y++){const d=y-SY(x);if(d<2)P(x,y,d<1?'#7bd389':'#4caf50');else if(d<26)pxSoil(P,x,y,d>16);else pxRock(P,x,y,2)}})}
-function cChunk(){return pxc('chunk',100,90,(P)=>{for(let y=0;y<90;y++)for(let x=0;x<100;x++){const X=x+115,top=SY(X)-SY(115)+4,d=y-top;if(d<0||d>=26)continue;if(d<2)P(x,y,d<1?'#7bd389':'#4caf50');else pxSoil(P,X,y+200,d>16)}})}
-const CH0=[115*Q,180+(SY(115)-4)*Q];/* titik kiri atas bongkah longsor (logis) */
+/* lereng untuk tanah longsor: bukit melengkung, bidang gelincir, massa tanah jadi butiran yang mengalir */
+const LG=x=>228-150/(1+Math.exp((x-118)/26)),LXA=72,LXB=168,LD=18;
+const LB=x=>x>LXA&&x<LXB?LG(x)+LD*Math.pow(Math.sin(Math.PI*(x-LXA)/(LXB-LXA)),.75):LG(x);
+const lsMass=(x,y)=>x>LXA&&x<LXB&&y>=Math.ceil(LG(x))&&y<LB(x);
+function dkHex(h,t){const c=rgbOf(h);return'#'+c.map(v=>Math.round(v*(1-t)).toString(16).padStart(2,'0')).join('')}
+function lsBack(x,y){const m=118+16*Math.sin(x*.03+1)+7*Math.sin(x*.09),m2=150+10*Math.sin(x*.05+3);if(y>=m2)return ramp(['#5f7f73','#4f6f63'],(y-m2)/60,x,y);if(y>=m)return ramp(['#8aa3c2','#7590b0'],(y-m)/60,x,y);return ramp(SKY,y/200,x,y)}
+function lsCell(x,y,wet){const d=y-LG(x);let c;
+ if(x>=196&&d<3)c=d<1?((x>>2)%3===0?'#c9ccd2':'#7a7680'):'#5e5a63';
+ else if(d<1)c='#7bd389';else if(d<2)c='#4caf50';else if(d<24)pxSoil((a,b,k)=>c=k,x,y,d>15);else pxRock((a,b,k)=>c=k,x,y,2);
+ return wet&&!(x>=196&&d<3)&&d<24?dkHex(c,.3):c}
+function lsHouse(P){const x0=232,y0=Math.ceil(LG(240))-1;for(let y=0;y<13;y++)for(let x=0;x<20;x++){const door=x>=8&&x<12&&y>5,win=(x>=2&&x<6||x>=14&&x<18)&&y>=3&&y<7;P(x0+x,y0-y,door?'#6e4428':win?(y===5||x===4||x===16?'#3a86d4':'#9fd3ff'):(x===0||x===19?'#d8c9a8':'#efe3c4'))}
+ for(let y=0;y<9;y++)for(let x=-2-y;x<22+y;x++)if(x+y>=-2&&x-y<=21)P(x0+x+0,y0-13-(8-y),y===8?'#8f2d2d':((x+y)&3)?'#c0392b':'#a83224')}
+function lsMap(mode){return pxc('ls'+mode,270,280,(P)=>{const wet=mode!=='dry';for(let y=0;y<280;y++)for(let x=0;x<270;x++){
+  if(y<LG(x)||(mode==='scar'&&lsMass(x,y))){P(x,y,lsBack(x,y));continue}
+  if(mode==='scar'&&x>=LXB&&x<228&&y-LG(x)<2){pxSoil((p,q,kk)=>P(x,y,dkHex(kk,.3)),x,y+3,false);continue}if(mode==='scar'&&x>LXA&&x<LXB){const d=y-LB(x);P(x,y,d<1?'#4a2e1a':d<7?dkHex(h2(x,y)<.5?'#6e4428':'#7a4a2a',.35):lsCell(x,y,true));continue}
+  P(x,y,lsCell(x,y,wet))}lsHouse(P)})}
+function lsParts(){if(S.lsP)return S.lsP;const src=[];for(let x=LXA+1;x<LXB;x++)for(let y=Math.ceil(LG(x));y<LB(x);y++){let c=lsCell(x,y,true);if(y-LG(x)<2&&h2(x,y*3)<.6)pxSoil((p,q,kk)=>c=dkHex(kk,.3),x,y+5,false);src.push({x0:x,y0:y,c})};
+ const N=src.length,xc=190,R=36,ws=[];let sw=0;for(let x=xc-R-14;x<=xc+R;x++){const v=Math.pow(Math.max(0,1-((x-xc)/(x<xc?R+14:R))**2),.8);ws.push([x,v]);sw+=v}
+ const tg=[];ws.forEach(([x,v])=>{const hh=Math.max(0,Math.round(v/sw*N+(h2(x,9)-.5)*3*v)),b=Math.ceil(LB(x))-1;for(let j=0;j<hh;j++)tg.push([x,b-j])});
+ let e=0;while(tg.length<N){const x=xc-6+(e%12),b=Math.ceil(LB(x))-1;let top=b;tg.forEach(([tx,ty])=>{if(tx===x&&ty<=top)top=ty-1});tg.push([x,top]);e++}tg.length=N;
+ src.sort((p,q)=>q.x0-p.x0||p.y0-q.y0);tg.sort((p,q)=>q[0]-p[0]||p[1]-q[1]);
+ src.forEach((p,i)=>{p.x1=tg[i][0];p.y1=tg[i][1];p.h0=LB(p.x0)-p.y0;p.h1=LB(p.x1)-p.y1;const f=(p.x0-LXA)/(LXB-LXA);p.dl=.16*(1-f)+.06*h2(p.x0,p.y0);p.du=.62+.18*h2(p.y0,p.x0);p.j=h2(p.x0*3,p.y0*5)});
+ const tr={};[96,124,150].forEach(tx=>{let b=null,bd=1e9;src.forEach(p=>{const dd=Math.abs(p.x0-tx)+Math.abs(p.y0-Math.ceil(LG(tx)));if(dd<bd){bd=dd;b=p}});tr[tx]=b});
+ return S.lsP={src,tr}}
+function lsPos(p,sl){const l=clamp((sl-p.dl)/p.du),u=l<.5?2*l*l:1-2*(1-l)*(1-l),x=lerp(p.x0,p.x1,u);return[x,LB(x)-lerp(p.h0,p.h1,u)-Math.sin(Math.PI*u)*p.j*2.5,u]}
+const lsX=x=>x*Q,lsY=y=>180+y*Q;
 function roots(x,y,col,p){if(p<=0)return;[[-60,50],[-30,90],[0,110],[35,85],[65,45],[-45,20],[50,20]].forEach(([dx,dy],i)=>{const n=8;for(let j=0;j<=n*clamp(p*1.4-i*.06);j++){const f=j/n;pr(x+dx*f+Math.sin(f*6+i)*6,y+dy*f,Q*2,Q*2,col)}})}
 function ptree(x,y,s,p){if(p<=0)return;const yy=y-(1-ease(clamp(p)))*0;pr(x-4,yy-60*s,8,60*s,'#5b3a22');pdisk(x,yy-70*s-28*s,36*s*pop(clamp(p)),'#2f7d32');pdisk(x-8,yy-70*s-36*s,24*s*pop(clamp(p)),'#3f9b3f');pdisk(x-14,yy-70*s-44*s,10*s*pop(clamp(p)),'#57b84a')}
 VIDS.bumi5={title:'Berkenalan dengan Bumi',sub:'IPAS · Kelas 5',uli:'teropong',music:'chip',theme:'pixel',audio:'vid/bumi5/',unit:{c:'k5',s:'ipas',t:'Berkenalan dengan bumi'},scenes:[
@@ -1063,18 +1084,23 @@ VIDS.bumi5={title:'Berkenalan dengan Bumi',sub:'IPAS · Kelas 5',uli:'teropong',
   {say:'Kalau hutan [ditebang], tidak ada lagi akar yang menahan.',uli:'ide',min:4,fx:[['click','@2'],['click','@2+.2'],['click','@2+.4']]},
   {say:'Saat hujan deras, tanah pun [longsor]!',uli:'ide',min:3.4,fx:[['rumble','@4',1.6]]},
   {say:'Jadi, jaga hutan dan tanam pohon di lereng.',uli:'sorak',min:3.4,fx:[['pop','@4'],['pop','@4+.2'],['sparkle','@5']]}],
-  draw(k,t){blit(cSlope(),0,180);const cut=k(1,'@2',.4),sl=easeIO(k(2,'@4',1.4)),d=sl*260,dx=d*.857,dy=d*.514;
-   const T=[[200,180+SY(50)*Q],[460,180+SY(115)*Q],[700,180+SY(175)*Q]];
-   const rc=cut>0?'#6b4a2a':(Math.sin(t*6)>0&&k(0,'@2',.1)>0?'#ffe066':'#e9c46a');T.forEach(([x,y],i)=>{if(i<2||sl===0)roots(x,y+12,rc,k(0,0,1.2))});
-   if(sl>0){g.fillStyle='#5e5a63';g.beginPath();g.moveTo(CH0[0],CH0[1]+16);g.lineTo(CH0[0]+400,CH0[1]+16+240);g.lineTo(CH0[0]+400,CH0[1]+16+240+104);g.lineTo(CH0[0],CH0[1]+16+104);g.closePath();g.fill()}
-   g.save();g.translate(snp(dx),snp(dy));if(sl>0){blit(cChunk(),CH0[0],CH0[1]);if(sl<1||sl===1)roots(T[2][0],T[2][1]+12,rc,1)}
-   const [x3,y3]=T[2];if(cut<=0)ptree(x3,y3,1,1);else pr(x3-6,y3-24,12,24,'#5b3a22');g.restore();
-   [0,1].forEach(i=>{const [x,y]=T[i];if(cut<=0)ptree(x,y,1,1);else pr(x-6,y-24,12,24,'#5b3a22')});
-   if(sl>0&&sl<1)for(let i=0;i<20;i++){const f=(t*.8+hash(i))%1;pr(CH0[0]+200+dx+f*120,CH0[1]+120+dy+f*f*120-hash(i*3)*60,Q*2,Q*2,'#8f5a33')}
-   const rn=k(2,0,.4);if(rn>0)for(let i=0;i<70;i++){const x=(hash(i)*1180+t*160)%1180-50,y=180+((hash(i+7)*1100+t*1000)%1100);pr(x,y,Q,12,'rgba(165,216,255,.8)')}
-   const pl=k(3,'@4',.5);if(pl>0){[[300,180+SY(75)*Q],[620,180+SY(155)*Q]].forEach(([x,y],i)=>ptree(x,y,.55,clamp(pl*1.5-i*.3)))}
-   callout(460,700,520,300,'AKAR POHON',k(0,'@2',.6)*(1-k(1,0,.3)),'#ffe066');callout(460,630,520,300,'DITEBANG',k(1,'@2',.6)*(1-k(2,0,.3)),'#ff6b9d');
-   callout(CH0[0]+200+dx,CH0[1]+60+dy,600,300,'LONGSOR!',k(2,'@4+.6',.6)*(1-k(3,0,.3)),'#ff6b9d');hud(()=>pxText('JAGA HUTAN, TANAM POHON!',540,300,6,'#7bed9f','center',k(3,'@0',1.2)))}},
+  draw(k,t){const cut=k(1,'@2',.4),sl=k(2,'@4',2.8),wet=k(2,0,2.2),TR=[30,54,96,124,150];
+   g.save();if(sl>0&&sl<.8){const q=1-sl/.8,f=Math.floor(t*30);g.translate(snp((hash(f)-.5)*20*q),snp((hash(f+5)-.5)*12*q))}
+   if(sl<=0){blit(lsMap('dry'),0,180);if(wet>0){g.globalAlpha=wet;blit(lsMap('wet'),0,180);g.globalAlpha=1}
+     const cr=k(2,'@1',1.6);if(cr>0){const n=Math.round(cr*LD*.8);for(let j=0;j<n;j++){const x=LXA+1+((j>>1)&1)+(h2(j,3)<.3?1:0),y=Math.ceil(LG(x))+j;pr(lsX(x),lsY(y),Q,Q,'#24150c')}
+       for(let i=0;i<6;i++){const f=(t*.8+hash(i*7))%1;if(cr<.4)break;const x=LXA+3+f*(70+hash(i)*20);pr(lsX(x),lsY(LG(x)-1-Math.abs(Math.sin(f*20+i))*2),Q,Q,'#8f5a33')}}}
+   else{blit(lsMap('scar'),0,180);const L=lsParts();L.src.forEach(p=>{const[x,y]=lsPos(p,sl);g.fillStyle=p.c;g.fillRect(snp(lsX(x)),snp(lsY(y)),Q,Q)});
+     Object.entries(L.tr).forEach(([tx,p])=>{const[x,y,u]=lsPos(p,sl);if(u<.35)pr(lsX(x)-6,lsY(y)-24,12,24,'#5b3a22');else pr(lsX(x)-14,lsY(y)-10,28,10,'#5b3a22')});
+     if(sl<1){const fr=lerp(LXB-12,224,clamp(sl*1.15));for(let i=0;i<10;i++){const a2=(t*1.1+hash(i))%1,x=lsX(fr-hash(i*3)*40),y=lsY(LG(fr))-16-a2*110;pdisk(x-a2*60*hash(i*5),y,14+a2*34,`rgba(150,112,80,${(.5*(1-a2)*(1-sl)).toFixed(2)})`)}}}
+   const rc=cut>0?'#6b4a2a':(Math.sin(t*6)>0&&k(0,'@2',.1)>0?'#ffe066':'#e9c46a');
+   TR.forEach((tx,i)=>{const x=lsX(tx),y=lsY(Math.ceil(LG(tx)));if(cut<=0){roots(x,y+8,rc,k(0,0,1.2));ptree(x,y,i<2?.8:1,1)}else if(sl<=0||tx<LXA){if(k(1,0,1)<1&&cut<1)roots(x,y+8,rc,1);pr(x-6,y-24,12,24,'#5b3a22')}});
+   const rn=k(2,0,.4)*(1-k(3,'@2',1));if(rn>0)for(let i=0;i<80;i++){const x=(hash(i)*1180+t*160)%1180-50,y=180+((hash(i+7)*1100+t*1100)%1100);pr(x,y,Q,12,`rgba(165,216,255,${(.8*rn).toFixed(2)})`)}
+   g.restore();
+   const pl=k(3,'@4',1.2);if(pl>0){const gx=lerp(LXA,LXB,clamp(pl*1.3));for(let x=LXA+1;x<gx;x++){const y=Math.ceil(LB(x));if(x<150)pr(lsX(x),lsY(y),Q,Q,(x&1)?'#4caf50':'#7bd389')}
+     [86,110,134,40].forEach((tx,i)=>{const y=tx<LXA?Math.ceil(LG(tx)):Math.ceil(LB(tx));ptree(lsX(tx),lsY(y),.55,clamp(pl*1.6-i*.25))})}
+   callout(lsX(124),lsY(LG(124))+50,520,300,'AKAR POHON',k(0,'@2',.6)*(1-k(1,0,.3)),'#ffe066');callout(lsX(96),lsY(LG(96))-20,520,300,'DITEBANG',k(1,'@2',.6)*(1-k(2,0,.3)),'#ff6b9d');
+   callout(lsX(LXA+2),lsY(LG(LXA)+8),60,300,'RETAK',k(2,'@2',.6)*(1-k(2,'@4',.3)),'#ffd43b');
+   callout(lsX(200),lsY(LG(200))-30,560,300,'LONGSOR!',k(2,'@4+1',.6)*(1-k(3,0,.3)),'#ff6b9d');hud(()=>pxText('JAGA HUTAN, TANAM POHON!',540,300,6,'#7bed9f','center',k(3,'@0',1.2)))}},
  {label:'Ringkasan',beats:[
   {say:'Bumi berlapis: [kerak], [mantel], dan [inti].',uli:'baca',min:3.6,fx:[['blip','@2'],['blip','@3'],['blip','@5']]},
   {say:'Tenaga [endogen] dari dalam bumi, tenaga [eksogen] dari luar.',uli:'sorak',min:4,fx:[['blip','@1'],['blip','@6'],['tada','@8']]}],
