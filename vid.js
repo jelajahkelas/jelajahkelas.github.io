@@ -975,8 +975,8 @@ const ECX=540,ECY=820,ER=380;
 function diskEarth(t,a=1,sx=1){g.save();g.globalAlpha=a;g.imageSmoothingEnabled=false;g.translate(ECX,ECY);g.scale(sx,1);g.drawImage(cDisk(),-ER,-ER,ER*2,ER*2);g.restore();if(sx<.98)return;g.save();g.globalAlpha=a*.9;
  for(let i=0;i<40;i++){const ph=t*.35+i*1.7,a0=hash(i)*TAU,r=ER*(.75+.14*Math.sin(ph)),an=a0+.1*Math.cos(ph);pr(ECX+Math.cos(an)*r,ECY+Math.sin(an)*r,Q,Q,i%3?'#ff9f43':'#ffd166')}
  for(let i=0;i<16;i++){const an=hash(i+3)*TAU+t*.2,r=ER*(.24+hash(i+9)*.28)+Math.sin(t*3+i)*8;pr(ECX+Math.cos(an)*r,ECY+Math.sin(an)*r,Q,Q,'#fff3b0')}g.restore()}
-function splitEarth(k,t,b,w){/* bumi bulat → garis belah → separuh kanan terlempar, separuh kiri berputar memperlihatkan isinya */
- const G=cGlobe2(),D=cDisk(),cut=k(b,w,.5),o=easeIO(k(b,w+'+.5',2.4)),th=o*Math.PI/2,R2=ER*2,sc=pop(k(b,0,.6));g.imageSmoothingEnabled=false;
+function splitEarth(k,t,b,w,np){/* bumi bulat → garis belah → separuh kanan terlempar, separuh kiri berputar memperlihatkan isinya */
+ const G=cGlobe2(),D=cDisk(),cut=k(b,w,.5),o=easeIO(k(b,w+'+.5',2.4)),th=o*Math.PI/2,R2=ER*2,sc=np?1:pop(k(b,0,.6));g.imageSmoothingEnabled=false;
  if(o<=0){g.save();g.translate(ECX,ECY);g.scale(sc,sc);g.drawImage(G,-ER,-ER,R2,R2);g.restore()}
  else{g.save();g.beginPath();g.rect(ECX,0,W,H);g.clip();g.globalAlpha=1-o;g.translate(ECX+o*620,ECY+o*120);g.rotate(o*.5);g.drawImage(G,-ER,-ER,R2,R2);g.restore();
   g.save();g.beginPath();g.rect(0,0,ECX,H);g.clip();g.translate(ECX,ECY);g.scale(Math.cos(th),1);g.drawImage(G,-ER,-ER,R2,R2);g.restore();
@@ -1029,28 +1029,41 @@ function lsParts(){if(S.lsP)return S.lsP;const src=[];for(let x=LXA+1;x<LXB;x++)
  return S.lsP={src,tr}}
 function lsPos(p,sl){const l=clamp((sl-p.dl)/p.du),u=l<.5?2*l*l:1-2*(1-l)*(1-l),x=lerp(p.x0,p.x1,u);return[x,LB(x)-lerp(p.h0,p.h1,u)-Math.sin(Math.PI*u)*p.j*2.5,u]}
 const lsX=x=>x*Q,lsY=y=>180+y*Q;
+/* anak berjalan: tanpa wajah (kepala polos), seragam SD, tas punggung */
+function walker(fx,fy,ph,u=Q){const D=(x,y,w,h,c)=>pr(fx+x*u,fy+y*u,w*u,h*u,c),sk='#d9a066',l=Math.round(ph*2);
+ D(-2-l,-11,2,10,'#b03024');D(-2-l,-1,3,1,'#222');D(0+l,-11,2,10,'#c0392b');D(0+l,-1,3,1,'#2b2b2b');
+ D(-5,-20,2,8,'#2a6fd1');D(-3,-21,6,9,'#f4f4f4');D(-3,-12,6,1,'#2b2b2b');D(-1+l,-20,2,7,'#e6e6e6');D(-1+l,-13,2,2,sk);
+ D(-1,-22,2,1,sk);D(-3,-27,6,5,sk);D(-2,-28,4,1,sk);D(-3,-29,6,2,'#1a1a1a');D(-3,-27,2,2,'#1a1a1a');D(-2,-30,4,1,'#1a1a1a')}
 function roots(x,y,col,p){if(p<=0)return;[[-60,50],[-30,90],[0,110],[35,85],[65,45],[-45,20],[50,20]].forEach(([dx,dy],i)=>{const n=8;for(let j=0;j<=n*clamp(p*1.4-i*.06);j++){const f=j/n;pr(x+dx*f+Math.sin(f*6+i)*6,y+dy*f,Q*2,Q*2,col)}})}
 function ptree(x,y,s,p){if(p<=0)return;const yy=y-(1-ease(clamp(p)))*0;pr(x-4,yy-60*s,8,60*s,'#5b3a22');pdisk(x,yy-70*s-28*s,36*s*pop(clamp(p)),'#2f7d32');pdisk(x-8,yy-70*s-36*s,24*s*pop(clamp(p)),'#3f9b3f');pdisk(x-14,yy-70*s-44*s,10*s*pop(clamp(p)),'#57b84a')}
 VIDS.bumi5={title:'Berkenalan dengan Bumi',sub:'IPAS · Kelas 5',uli:'teropong',music:'chip',theme:'pixel',audio:'vid/bumi5/',unit:{c:'k5',s:'ipas',t:'Berkenalan dengan bumi'},scenes:[
- {label:'Tebak dulu',beats:[
+ {label:'Tebak dulu',nocam:1,beats:[
   {say:'Setiap hari kita berjalan di atas tanah. Apa yang ada jauh di bawahnya?',uli:'teropong',min:4.4,fx:[['blip','@6'],['hmm','@8']]},
   {say:'Ayo kita selami ke dalam bumi!',uli:'eksperimen',min:3,fx:[['whoosh','@2',1.4]]}],
-  draw(k,t){const land=pxc('land',270,280,(P)=>{pxSky(P,270,0,150);for(let y=0;y<150;y++)for(let x=0;x<270;x++){const hm=95+18*Math.sin(x*.04)+10*Math.sin(x*.11+1),hn=125+10*Math.sin(x*.07+2),vy=60+Math.max(0,Math.abs(x-70)-8)*1.4;
+  draw(k,t){const land=pxc('land2',270,280,(P)=>{for(let y=0;y<150;y++)for(let x=0;x<270;x++){const hm=95+18*Math.sin(x*.04)+10*Math.sin(x*.11+1),hn=125+10*Math.sin(x*.07+2),vy=60+Math.max(0,Math.abs(x-70)-8)*1.4;
      if(y>=vy&&y<150)P(x,y,x>72?'#5a4858':'#6d5a6b');if(Math.abs(x-70)<=8&&y>=60&&y<64)P(x,y,'#3b2b2b');if(y>=hm&&y<150&&y>=vy)P(x,y,'#4f6d93');if(y>=hn&&y<150)P(x,y,'#3d5f7a')}
      for(let y=150;y<280;y++)for(let x=0;x<270;x++){if(y<175)P(x,y,'#2e6b3a');else if(y<182)P(x,y,y===175?'#7bd389':'#4caf50');else if(y<240)pxSoil(P,x,y,y>215);else pxRock(P,x,y,1)}
-     [12,40,150,182,214,248].forEach((x,i)=>pxTree(P,x,176,1+(i%2)*.2));for(let x=0;x<270;x+=3)if(h2(x,5)<.5)P(x,174,'#7bd389')});
-   const z=easeIO(k(1,'@2',1.5)),s=1+z*3.2;g.save();g.beginPath();g.rect(0,180,W,1120);g.clip();g.translate(540,1020);g.scale(s,s);g.translate(-540,-1020);blit(land,0,180);
-   for(let i=0;i<5;i++){const a=(t*.5+i*.2)%1;pr(280+Math.sin(i*2+t)*10,420-a*160,12+a*16,12+a*16,'rgba(200,200,210,'+(.6*(1-a)).toFixed(2)+')')}g.restore();
-   if(z>.6){g.fillStyle=`rgba(11,15,30,${((z-.6)/.4).toFixed(2)})`;g.fillRect(0,180,W,1120)}
-   brackets(360,920,360,240,k(0,'@6',.4)*(1-z),t);hud(()=>{if(k(0,'@8',.3)>0&&z<.2&&Math.sin(t*5)>-.5)pxText('?',760,950,12,'#ffd43b')});
-   callout(540,1040,600,1210,'APA DI BAWAH SANA?',k(0,'@8',.6)*(1-k(1,0,.3)))}},
- {label:'Lapisan bumi',beats:[
+     [12,40,150,182,214,248].forEach((x,i)=>pxTree(P,x,176,1+(i%2)*.2));for(let x=0;x<270;x+=3)if(h2(x,5)<.5)P(x,174,'#7bd389')}),sky=pxc('sky1',270,280,P=>pxSky(P,270,0,280));
+   /* jalan kaki → kamera mundur sampai bumi bulat utuh (pusat & ukuran sama dengan awal adegan berikutnya) */
+   const z=easeIO(k(1,'@0',2.6)),s=Math.exp(Math.log(.05)*z),Ay=lerp(880,ECY-ER,z),Rg=ER/.05*s,la=1-clamp((z-.42)/.28),CX=540,CY=Ay+Rg;
+   pxStars(t);if(z<.7){g.save();g.globalAlpha=1-clamp(z/.7);blit(sky,0,180);g.restore()}
+   g.imageSmoothingEnabled=false;g.fillStyle='#2a6fd1';g.beginPath();g.arc(CX,CY,Rg,0,TAU);g.fill();
+   const ga=clamp((z-.42)/.22);if(ga>0){g.save();g.globalAlpha=ga;g.drawImage(cGlobe2(),CX-Rg,Ay,Rg*2,Rg*2);g.restore()}
+   const wk=k(0,0,3.4),fx=lerp(300,540,easeIO(wk)),ph=wk>0&&wk<1?Math.sin(t*9):0;
+   if(z<=0){blit(land,0,180);for(let i=0;i<5;i++){const a2=(t*.5+i*.2)%1;pr(280+Math.sin(i*2+t)*10,420-a2*160,12+a2*16,12+a2*16,'rgba(200,200,210,'+(.6*(1-a2)).toFixed(2)+')')}walker(fx,880,ph)}
+   else if(la>0){/* daratan ditekuk mengikuti lengkung bumi */g.save();g.globalAlpha=la;const cw=2,top=-Rg-700*s,hh=280*Q*s,ww=cw*Q*s+1.5,N=Math.ceil(Math.PI/2*Rg/(1080*s));
+     for(let n=-N;n<=N;n++)for(let i=0;i<270;i+=cw){const X=(i*Q+n*1080-540)*s,th=X/Rg;if(Math.abs(th)>Math.PI/2)continue;g.save();g.translate(CX,CY);g.rotate(th);g.drawImage(land,i,0,cw,280,-ww/2,top,ww,hh);g.restore()}
+     g.translate(540,Ay);g.scale(s,s);g.translate(-540,-880);walker(fx,880,ph);g.restore()}
+   if(z<.1){brackets(360,980,360,220,k(0,'@6',.4)*(1-z*10),t);hud(()=>{if(k(0,'@8',.3)>0&&z<.05&&Math.sin(t*5)>-.5)pxText('?',740,1020,12,'#ffd43b')});
+     callout(540,1060,600,1210,'APA DI BAWAH SANA?',k(0,'@8',.6)*(1-k(1,0,.3)))}
+   callout(540,ECY-ER,620,250,'BUMI',k(1,'@5',.6),'#7bed9f')}},
+ {label:'Lapisan bumi',cont:1,nocam:1,beats:[
   {say:'Bumi kita berlapis-lapis, seperti telur yang dibelah.',uli:'teropong',min:6.2,fx:[['blip','@0'],['whoosh','@5',.5],['boom','@5+.5']]},
   {say:'Lapisan paling luar adalah [kerak bumi], tempat kita tinggal.',uli:'baca',min:3.8,fx:[['blip','@3']]},
   {say:'Di bawahnya ada [mantel], batuan sangat panas yang bergerak pelan.',uli:'baca',min:4,fx:[['blip','@3']]},
   {say:'Paling dalam ada [inti bumi]. Inti luar cair, inti dalam padat.',uli:'eksperimen',min:4.6,fx:[['blip','@3'],['blip','@6'],['blip','@9']]},
   {say:'Suhu intinya sangat panas, lebih dari [lima ribu] derajat Celsius!',uli:'eksperimen',min:4,fx:[['heat','@6',1.2]]}],
-  draw(k,t){pxStars(t);splitEarth(k,t,0,'@5');
+  draw(k,t){pxStars(t);splitEarth(k,t,0,'@5',1);
    callout(276,556,60,300,'KERAK BUMI',k(1,'@3',.6),'#7bed9f');callout(752,608,760,300,'MANTEL',k(2,'@3',.6),'#ff9f43');const fi=1-k(4,'@5',.3);
    callout(661,890,700,1230,'INTI LUAR',k(3,'@6',.6)*fi,'#ffd43b');callout(520,850,80,1230,'INTI DALAM',k(3,'@9',.6)*fi,'#fff3b0');
    const h=k(4,'@6',.6);if(h>0){hud(()=>pxText('LEBIH DARI 5000°C',540,1230,6,Math.sin(t*8)>0?'#ff6b9d':'#ffd43b','center',h));callout(540,840,240,1230,'',h,'#ff6b9d')}}},
@@ -1209,7 +1222,7 @@ function tick(dt){if(!S||!S.play||S.ended)return;S.clock+=dt;S.sct=(S.sct||0)+dt
   if(S.lt<0)return;
   const b=curBeat();if(S.fake&&S.lt>=S.est)S.spoken=true;
   const lastB=S.bi===S.V.scenes[S.si].beats.length-1,done=S.spoken&&S.lt>=(b.min||1.2)+(lastB?1.1:.55)||(!S.fake&&S.lt>S.est*1.9+3);if(S.aud&&!S.spoken&&S.lt>S.est+4)S.spoken=true;
-  if(done){const sc=S.V.scenes[S.si];if(S.bi<sc.beats.length-1){S.bi++;S.lt=0;speakBeat()}else if(S.si<S.V.scenes.length-1){S.wipe={si:S.si,t:0,st:S.sct||0};S.sct=0;sfx(S.th==='chalk'?'erase':'whoosh');S.si++;S.bi=0;S.lt=-.75}else{finish();return}
+  if(done){const sc=S.V.scenes[S.si];if(S.bi<sc.beats.length-1){S.bi++;S.lt=0;speakBeat()}else if(S.si<S.V.scenes.length-1){{const nx=S.V.scenes[S.si+1];S.wipe=nx.cont?null:{si:S.si,t:0,st:S.sct||0};if(!nx.cont)sfx(S.th==='chalk'?'erase':'whoosh')}S.sct=0;S.si++;S.bi=0;S.lt=-.75}else{finish();return}
    const nb=curBeat();if(nb.uli!==S.uliPose){S.uliPose=nb.uli;S.uliT=0}}}
 function finish(){S.ended=true;S.play=false;stopSpeech();frame();if(S.rec)return;sfx('tada');musOn(false);try{S.onEnd&&S.onEnd()}catch(e){}
   cover(`<div class="vic" aria-hidden="true">🏆</div><h2>Hebat, videonya selesai!</h2><p>Sekarang coba jawab soalnya.</p><button data-go>Mulai belajar</button><button class="sec" data-re>↺ Putar lagi</button>`,c=>{
@@ -1223,7 +1236,7 @@ function drawScene(si,k){const L=S.lg,kk=S.k;L.setTransform(1,0,0,1,0,0);L.clear
   if(S.th!=='chalk')return;L.setTransform(1,0,0,1,0,0);L.globalCompositeOperation='destination-out';L.globalAlpha=.7;L.fillStyle=L.createPattern(S.gr,'repeat');L.fillRect(0,0,S.lay.width,S.lay.height);L.globalAlpha=1;L.globalCompositeOperation='source-over'}
 function frame(){if(!S)return;const x=S.ctx,k=S.k,V=S.V;x.setTransform(1,0,0,1,0,0);x.drawImage(S.bg,0,0);
   const kc=kFor(S.si,S.bi,S.lt);drawScene(S.si,kc);
-  {/* kamera hidup: masuk adegan sedikit membesar, lalu bergeser & mendekat sangat pelan */const st=S.sct||0,e=1-Math.pow(1-clamp(st/.9),3),dr=1-Math.exp(-st/14),sc=(.965+.035*e)*(1+.03*dr),px=(S.si%2?1:-1)*16*dr*k,cx=540*k,cy=800*k;x.save();x.translate(cx+px,cy);x.scale(sc,sc);x.translate(-cx,-cy);x.drawImage(S.lay,0,0);x.restore()}
+  {/* kamera hidup: masuk adegan sedikit membesar, lalu bergeser & mendekat sangat pelan */const nc=V.scenes[S.si].nocam,st=nc?99:S.sct||0,e=1-Math.pow(1-clamp(st/.9),3),dr=nc?0:1-Math.exp(-st/14),sc=(.965+.035*e)*(1+.03*dr),px=(S.si%2?1:-1)*16*dr*k,cx=540*k,cy=800*k;x.save();x.translate(cx+px,cy);x.scale(sc,sc);x.translate(-cx,-cy);x.drawImage(S.lay,0,0);x.restore()}
   if(S.wipe&&S.th!=='chalk'){const w=S.wipe,q=easeIO(clamp(w.t/.6)),cx=540*k,cy=800*k,d0=1-Math.exp(-(w.st||0)/14),sc=(1+.03*d0)*(1+.06*q);drawScene(w.si,()=>1);x.save();x.globalAlpha=1-q;x.drawImage(S.bg,0,0);x.translate(cx+(w.si%2?1:-1)*16*d0*k,cy);x.scale(sc,sc);x.translate(-cx,-cy);x.drawImage(S.lay,0,0);x.restore()}
   else if(S.wipe){const w=S.wipe,p=easeIO(w.t/.75),wx=p*(W+200)-100;drawScene(w.si,()=>1);x.save();x.beginPath();x.rect(wx*k,0,(W-wx)*k+2,S.cv.height);x.clip();x.drawImage(S.bg,0,0);x.drawImage(S.lay,0,0);x.restore();
    x.setTransform(k,0,0,k,0,0);x.fillStyle='#e8e2d4';x.save();x.translate(wx,960);x.rotate(.12);rr(x,-45,-130,90,260,18);x.fill();x.fillStyle='#5a3b22';rr(x,-45,-130,90,80,18);x.fill();x.restore()}
