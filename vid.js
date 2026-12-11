@@ -1029,6 +1029,22 @@ function lsParts(){if(S.lsP)return S.lsP;const src=[];for(let x=LXA+1;x<LXB;x++)
  return S.lsP={src,tr}}
 function lsPos(p,sl){const l=clamp((sl-p.dl)/p.du),u=l<.5?2*l*l:1-2*(1-l)*(1-l),x=lerp(p.x0,p.x1,u);return[x,LB(x)-lerp(p.h0,p.h1,u)-Math.sin(Math.PI*u)*p.j*2.5,u]}
 const lsX=x=>x*Q,lsY=y=>180+y*Q;
+/* pemandangan dari atas (bisa disambung ke segala arah) */
+function cTop(){return pxc('top1',270,280,(P)=>{const PX=y=>135+10*Math.sin(y*TAU/280);
+ for(let y=0;y<280;y++)for(let x=0;x<270;x++){const n=h2(x>>2,y>>2);let c=n<.33?'#4caf50':n<.66?'#45a64a':'#52b356';if(h2(x,y)<.05)c='#7bd389';
+  if(x>172&&x<262&&y>14&&y<124){const fx=(x-172)%30,fy=(y-14)%36;c=fx<2||fy<2?'#c5a46d':((y>>2)&1?'#9ccc65':'#8bc34a')}
+  if(x>14&&x<94&&y>190&&y<262){const fx=(x-14)%27,fy=(y-190)%24;c=fx<2||fy<2?'#c5a46d':((x>>2)&1?'#a5d46a':'#8bc34a')}
+  const d=Math.abs(x-PX(y));if(d<5)c=d>3.5?'#b08850':(h2(x,y)<.1?'#a8835a':'#c8a26b');P(x,y,c)}
+ [[52,52],[206,170],[226,206]].forEach(([hx,hy])=>{for(let y=-7;y<8;y++)for(let x=-10;x<11;x++)P(hx+x+2,hy+y+2,'#2e6b3a');for(let y=-7;y<8;y++)for(let x=-10;x<11;x++)P(hx+x,hy+y,y===0?'#7f1d1d':y<0?'#e04a3a':'#b03024')});
+ const T=[[20,20],[95,30],[112,96],[30,120],[70,150],[160,150],[105,200],[175,250],[240,140],[250,250],[160,40],[60,95],[120,255],[200,100],[15,175],[250,30],[110,150]];
+ T.forEach(([cx,cy],i)=>{const r=6+(i%3)*1.5;for(let y=-r-2;y<=r+2;y++)for(let x=-r-2;x<=r+2;x++){if((x-2)**2+(y-2)**2<=r*r)P(cx+x,cy+y,'#2a5e2f')}
+   for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const d=(x*x+y*y)/(r*r);if(d>1)continue;const l=-x-y;P(cx+x,cy+y,l>r*.5?'#69c45c':l>-r*.4?'#3f9b3f':'#2f7d32')}})})}
+/* anak dilihat dari atas (berjalan ke atas): rambut, bahu berseragam, tas punggung */
+function kidTop(x,y,ph,u=Q){const D=(a,b,w,h,c)=>pr(x+a*u,y+b*u,w*u,h*u,c),l=Math.round(ph*2);
+ g.save();g.globalAlpha*=.35;D(-4,-3,9,9,'#0b2a12');g.restore();
+ D(-2,1-l,2,4,'#b03024');D(0,1+l,2,4,'#c0392b');D(-2,4-l,2,1,'#222');D(0,4+l,2,1,'#222');
+ D(-5,-1+l,1,3,'#d9a066');D(4,-1-l,1,3,'#d9a066');D(-4,-1,8,3,'#f4f4f4');D(-2,1,4,3,'#2a6fd1');D(-2,1,4,1,'#1f5bb8');
+ D(-2,-4,4,4,'#1a1a1a');D(-1,-5,2,1,'#1a1a1a');D(-1,-3,1,1,'#3a3a3a')}
 /* anak berjalan: tanpa wajah (kepala polos), seragam SD, tas punggung */
 function walker(fx,fy,ph,u=Q){const D=(x,y,w,h,c)=>pr(fx+x*u,fy+y*u,w*u,h*u,c),sk='#d9a066',l=Math.round(ph*2);
  D(-2-l,-11,2,10,'#b03024');D(-2-l,-1,3,1,'#222');D(0+l,-11,2,10,'#c0392b');D(0+l,-1,3,1,'#2b2b2b');
@@ -1040,22 +1056,18 @@ VIDS.bumi5={title:'Berkenalan dengan Bumi',sub:'IPAS · Kelas 5',uli:'teropong',
  {label:'Tebak dulu',nocam:1,beats:[
   {say:'Setiap hari kita berjalan di atas tanah. Apa yang ada jauh di bawahnya?',uli:'teropong',min:4.4,fx:[['blip','@6'],['hmm','@8']]},
   {say:'Ayo kita selami ke dalam bumi!',uli:'eksperimen',min:3,fx:[['whoosh','@2',1.4]]}],
-  draw(k,t){const land=pxc('land2',270,280,(P)=>{for(let y=0;y<150;y++)for(let x=0;x<270;x++){const hm=95+18*Math.sin(x*.04)+10*Math.sin(x*.11+1),hn=125+10*Math.sin(x*.07+2),vy=60+Math.max(0,Math.abs(x-70)-8)*1.4;
-     if(y>=vy&&y<150)P(x,y,x>72?'#5a4858':'#6d5a6b');if(Math.abs(x-70)<=8&&y>=60&&y<64)P(x,y,'#3b2b2b');if(y>=hm&&y<150&&y>=vy)P(x,y,'#4f6d93');if(y>=hn&&y<150)P(x,y,'#3d5f7a')}
-     for(let y=150;y<280;y++)for(let x=0;x<270;x++){if(y<175)P(x,y,'#2e6b3a');else if(y<182)P(x,y,y===175?'#7bd389':'#4caf50');else if(y<240)pxSoil(P,x,y,y>215);else pxRock(P,x,y,1)}
-     [12,40,150,182,214,248].forEach((x,i)=>pxTree(P,x,176,1+(i%2)*.2));for(let x=0;x<270;x+=3)if(h2(x,5)<.5)P(x,174,'#7bd389')}),sky=pxc('sky1',270,280,P=>pxSky(P,270,0,280));
-   /* jalan kaki → kamera mundur sampai bumi bulat utuh (pusat & ukuran sama dengan awal adegan berikutnya) */
-   const z=easeIO(k(1,'@0',2.6)),s=Math.exp(Math.log(.05)*z),Ay=lerp(880,ECY-ER,z),Rg=ER/.05*s,la=1-clamp((z-.42)/.28),CX=540,CY=Ay+Rg;
-   pxStars(t);if(z<.7){g.save();g.globalAlpha=1-clamp(z/.7);blit(sky,0,180);g.restore()}
-   g.imageSmoothingEnabled=false;g.fillStyle='#2a6fd1';g.beginPath();g.arc(CX,CY,Rg,0,TAU);g.fill();
-   const ga=clamp((z-.42)/.22);if(ga>0){g.save();g.globalAlpha=ga;g.drawImage(cGlobe2(),CX-Rg,Ay,Rg*2,Rg*2);g.restore()}
-   const wk=k(0,0,3.4),fx=lerp(300,540,easeIO(wk)),ph=wk>0&&wk<1?Math.sin(t*9):0;
-   if(z<=0){blit(land,0,180);for(let i=0;i<5;i++){const a2=(t*.5+i*.2)%1;pr(280+Math.sin(i*2+t)*10,420-a2*160,12+a2*16,12+a2*16,'rgba(200,200,210,'+(.6*(1-a2)).toFixed(2)+')')}walker(fx,880,ph)}
-   else if(la>0){/* daratan ditekuk mengikuti lengkung bumi */g.save();g.globalAlpha=la;const cw=2,top=-Rg-700*s,hh=280*Q*s,ww=cw*Q*s+1.5,N=Math.ceil(Math.PI/2*Rg/(1080*s));
-     for(let n=-N;n<=N;n++)for(let i=0;i<270;i+=cw){const X=(i*Q+n*1080-540)*s,th=X/Rg;if(Math.abs(th)>Math.PI/2)continue;g.save();g.translate(CX,CY);g.rotate(th);g.drawImage(land,i,0,cw,280,-ww/2,top,ww,hh);g.restore()}
-     g.translate(540,Ay);g.scale(s,s);g.translate(-540,-880);walker(fx,880,ph);g.restore()}
-   if(z<.1){brackets(360,980,360,220,k(0,'@6',.4)*(1-z*10),t);hud(()=>{if(k(0,'@8',.3)>0&&z<.05&&Math.sin(t*5)>-.5)pxText('?',740,1020,12,'#ffd43b')});
-     callout(540,1060,600,1210,'APA DI BAWAH SANA?',k(0,'@8',.6)*(1-k(1,0,.3)))}
+  draw(k,t){/* kamera dari atas: anak berjalan di jalan setapak → kamera naik menembus awan → bumi bulat (pusat & ukuran = awal adegan berikutnya) */
+   const top=cTop(),z=easeIO(k(1,'@0',3.4)),s=2*Math.exp(Math.log(.025)*z),CY=lerp(740,ECY,z),Rg=ER*s/.05,la=1-clamp((z-.3)/.22),CX=540;
+   pxStars(t);g.imageSmoothingEnabled=false;
+   if(z>0){g.fillStyle='#2a6fd1';g.beginPath();g.arc(CX,CY,Rg,0,TAU);g.fill();const ga=clamp((z-.3)/.25);if(ga>0){g.save();g.globalAlpha=ga;g.drawImage(cGlobe2(),CX-Rg,CY-Rg,Rg*2,Rg*2);g.restore()}}
+   const wk=k(0,0,3.6),wy=lerp(830,740,easeIO(wk)),ph=wk>0&&wk<1?Math.sin(t*9):0;
+   if(la>0){g.save();g.globalAlpha=la;if(z>0){g.beginPath();g.arc(CX,CY,Rg,0,TAU);g.clip()}g.translate(CX,CY);g.scale(s,s);g.translate(-540,-740);
+     for(let ty=-1;ty<=1;ty++)for(let tx=-1;tx<=1;tx++)if(z>0||(tx===0&&ty===0))blit(top,tx*1080,180+ty*1120);
+     kidTop(540,wy,ph);const q=k(0,'@6',.4)*(1-k(1,0,.3));if(q>0)for(let r=0;r<3;r++){const f=(t*.7+r/3)%1;g.save();g.globalAlpha=la*q*(1-f);pring(540,wy,14+f*60,'#ffe066',36);g.restore()}
+     g.restore()}
+   const cz=z>.12&&z<.62;if(cz)for(let i=0;i<16;i++){const zc=.24+hash(i*5)*.3,f=Math.exp(Math.log(.025)*(z-zc)),a2=1-Math.abs(z-zc)/.14;if(a2<=0)continue;
+     const x=CX+(hash(i)*1400-700)*f,y=CY+(hash(i*3)*1300-650)*f,r=(150+hash(i*7)*120)*f;g.save();g.globalAlpha=clamp(a2*1.6)*.95;pdisk(x,y,r,'#ffffff');pdisk(x+r*.7,y+r*.2,r*.7,'#f1f5f9');pdisk(x-r*.7,y+r*.25,r*.6,'#e8eef6');g.restore()}
+   if(z<.05){hud(()=>{if(k(0,'@8',.3)>0&&Math.sin(t*5)>-.5)pxText('?',640,620,12,'#ffd43b')});callout(560,760,560,1210,'APA DI BAWAH SANA?',k(0,'@8',.6)*(1-k(1,0,.3)))}
    callout(540,ECY-ER,620,250,'BUMI',k(1,'@5',.6),'#7bed9f')}},
  {label:'Lapisan bumi',cont:1,nocam:1,beats:[
   {say:'Bumi kita berlapis-lapis, seperti telur yang dibelah.',uli:'teropong',min:6.2,fx:[['blip','@0'],['whoosh','@5',.5],['boom','@5+.5']]},
