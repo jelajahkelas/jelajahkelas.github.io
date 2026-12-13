@@ -161,6 +161,17 @@ VIDS.pecahan4={title:'Pecahan',sub:'Matematika · Kelas 4',uli:'hitung',music:'c
 /* ---------- alat gambar tambahan ---------- */
 function dot(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
 function popAt(p,x,y,fn){if(p<=0)return;const s=pop(p),fl=S&&(S.th==='vector'||S.th==='cinema')?Math.sin(S.clock*1.7+x*.013+y*.007)*4*ease(clamp(p)):0;g.save();g.translate(x,y+fl);g.scale(s,s);fn();g.restore()}
+/* ---------- kehalusan sinematik: bayangan lembut, latar kabur, kabur gerak ---------- */
+function softShadow(x,y,rx,ry=rx*.28,a=.28){/* bayangan lembut di bawah benda (gradasi, tanpa tepi keras) */
+ if(S&&S.th==='pixel'){for(let yy=-ry;yy<ry;yy+=Q)for(let xx=-rx;xx<rx;xx+=Q){const d=(xx/rx)**2+(yy/ry)**2;if(d<1&&h2((x+xx)/Q|0,(y+yy)/Q|0)<(1-d)*a*2.2)pr(x+xx,y+yy,Q,Q,'rgba(0,0,0,.45)')}return}
+ g.save();g.translate(x,y);g.scale(1,ry/rx);const gr=g.createRadialGradient(0,0,0,0,0,rx);gr.addColorStop(0,`rgba(0,0,0,${a})`);gr.addColorStop(.5,`rgba(0,0,0,${(a*.45).toFixed(3)})`);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,rx,0,TAU);g.fill();g.restore()}
+const BLURC={};
+function blurBg(key,amt,fn){/* latar kabur (seperti fokus kamera ke depan): digambar kecil lalu diperbesar halus. key=null bila latar bergerak */
+ let c=key&&BLURC[key];if(!c){const sc=1/amt;c=document.createElement('canvas');c.width=Math.ceil(1080*sc);c.height=Math.ceil(1920*sc);const x2=c.getContext('2d');x2.scale(sc,sc);const og=g;g=x2;try{fn()}finally{g=og}if(key)BLURC[key]=c}
+ g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(c,0,0,1080,1920);g.restore()}
+function mblur(vx,vy,fn,n=5){/* kabur gerak: jejak samar di belakang benda yang bergerak cepat (vx,vy = pergeseran ±1/15 detik, px) */
+ const sp=Math.hypot(vx,vy);if(sp<6){fn();return}const m=Math.min(n,1+Math.round(sp/14));for(let i=m;i>=1;i--){g.save();g.globalAlpha*=.42*(1-i/(m+1));g.translate(-vx*i/m,-vy*i/m);fn();g.restore()}fn()}
+function mblurAt(pos,t,fn){/* pos(t)→[x,y]; menggambar fn(x,y) dengan kabur gerak otomatis sesuai kecepatan */const[x1,y1]=pos(t),[x0,y0]=pos(t-1/15);g.save();g.translate(x1,y1);mblur(x1-x0,y1-y0,()=>fn(0,0));g.restore()}
 function reveal(p,x,y,w,h,fn){if(p<=0)return;g.save();g.beginPath();g.rect(x-20,y-20,(w+40)*clamp(p),h+40);g.clip();fn();g.restore()}
 function rbox(x,y,w,h,r,p,col=C.w,lw=8){if(p<=0)return;reveal(p,x,y,w,h,()=>{stroke(col,lw);rr(g,x,y,w,h,r);g.stroke()})}
 function marble(x,y,r,col,p){popAt(p,x,y,()=>{g.globalAlpha=.32;dot(0,0,r-3,col);g.globalAlpha=1;circ(0,0,r,1,col,6);dot(-r*.35,-r*.35,r*.18,'rgba(255,255,255,.85)')})}
@@ -1041,7 +1052,7 @@ function cTop(){return pxc('top1',270,280,(P)=>{const PX=y=>135+10*Math.sin(y*TA
    for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const d=(x*x+y*y)/(r*r);if(d>1)continue;const l=-x-y;P(cx+x,cy+y,l>r*.5?'#69c45c':l>-r*.4?'#3f9b3f':'#2f7d32')}})})}
 /* anak dilihat dari atas (berjalan ke atas): rambut, bahu berseragam, tas punggung */
 function kidTop(x,y,ph,u=Q){const D=(a,b,w,h,c)=>pr(x+a*u,y+b*u,w*u,h*u,c),l=Math.round(ph*2);
- g.save();g.globalAlpha*=.35;D(-4,-3,9,9,'#0b2a12');g.restore();
+ softShadow(x+u,y+2*u,6*u,4*u,.5);
  D(-2,1-l,2,4,'#b03024');D(0,1+l,2,4,'#c0392b');D(-2,4-l,2,1,'#222');D(0,4+l,2,1,'#222');
  D(-5,-1+l,1,3,'#d9a066');D(4,-1-l,1,3,'#d9a066');D(-4,-1,8,3,'#f4f4f4');D(-2,1,4,3,'#2a6fd1');D(-2,1,4,1,'#1f5bb8');
  D(-2,-4,4,4,'#1a1a1a');D(-1,-5,2,1,'#1a1a1a');D(-1,-3,1,1,'#3a3a3a')}
@@ -1114,7 +1125,8 @@ VIDS.bumi5={title:'Berkenalan dengan Bumi',sub:'IPAS · Kelas 5',uli:'teropong',
    if(sl<=0){blit(lsMap('dry'),0,180);if(wet>0){g.globalAlpha=wet;blit(lsMap('wet'),0,180);g.globalAlpha=1}
      const cr=k(2,'@1',1.6);if(cr>0){const n=Math.round(cr*LD*.8);for(let j=0;j<n;j++){const x=LXA+1+((j>>1)&1)+(h2(j,3)<.3?1:0),y=Math.ceil(LG(x))+j;pr(lsX(x),lsY(y),Q,Q,'#24150c')}
        for(let i=0;i<6;i++){const f=(t*.8+hash(i*7))%1;if(cr<.4)break;const x=LXA+3+f*(70+hash(i)*20);pr(lsX(x),lsY(LG(x)-1-Math.abs(Math.sin(f*20+i))*2),Q,Q,'#8f5a33')}}}
-   else{blit(lsMap('scar'),0,180);const L=lsParts();L.src.forEach(p=>{const[x,y]=lsPos(p,sl);g.fillStyle=p.c;g.fillRect(snp(lsX(x)),snp(lsY(y)),Q,Q)});
+   else{blit(lsMap('scar'),0,180);const L=lsParts();const sl0=Math.max(0,sl-.035);g.globalAlpha=.4;L.src.forEach(p=>{const[x0,y0,u0]=lsPos(p,sl0),[x,y,u]=lsPos(p,sl);if(u>0&&u<1&&Math.abs(x-x0)+Math.abs(y-y0)>.8){g.fillStyle=p.c;g.fillRect(snp(lsX((x+x0)/2)),snp(lsY((y+y0)/2)),Q,Q)}});g.globalAlpha=1;
+     L.src.forEach(p=>{const[x,y]=lsPos(p,sl);g.fillStyle=p.c;g.fillRect(snp(lsX(x)),snp(lsY(y)),Q,Q)});
      Object.entries(L.tr).forEach(([tx,p])=>{const[x,y,u]=lsPos(p,sl);if(u<.35)pr(lsX(x)-6,lsY(y)-24,12,24,'#5b3a22');else pr(lsX(x)-14,lsY(y)-10,28,10,'#5b3a22')});
      if(sl<1){const fr=lerp(LXB-12,224,clamp(sl*1.15));for(let i=0;i<10;i++){const a2=(t*1.1+hash(i))%1,x=lsX(fr-hash(i*3)*40),y=lsY(LG(fr))-16-a2*110;pdisk(x-a2*60*hash(i*5),y,14+a2*34,`rgba(150,112,80,${(.5*(1-a2)*(1-sl)).toFixed(2)})`)}}}
    const rc=cut>0?'#6b4a2a':(Math.sin(t*6)>0&&k(0,'@2',.1)>0?'#ffe066':'#e9c46a');

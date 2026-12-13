@@ -192,3 +192,9 @@ Saat membuat adegan baru, wajib:
 Daftar video per bagian (`VID_UNIT`) dan versi mesin (`VID_V`) ada di `vid-unit.js`. Untuk video baru atau perbaikan video:
 ubah `vid.js` + `vid-unit.js` (naikkan `VID_V`) saja. **Jangan** menaikkan `?v=` di index.html atau sw.js, supaya HP pengguna tidak mengunduh ulang seluruh aplikasi (±900 KB).
 Service worker: berkas berversi diambil dari HP; halaman dan berkas lain tampil dari salinan seketika lalu diperbarui diam-diam (versi baru terlihat saat dibuka berikutnya); folder `vid/` selalu dari internet.
+
+## Kehalusan sinematik (permintaan pemilik, 13 Des 2026)
+Wajib dipakai di video baru dan saat memperbaiki video lama:
+- **Bayangan lembut**: setiap benda yang berdiri/melayang di atas permukaan diberi `softShadow(x,y,rx,ry,a)` (gradasi tanpa tepi keras). Di gaya pixel otomatis jadi bayangan dither.
+- **Latar kabur**: latar yang bukan fokus digambar lewat `blurBg(key,amt,fn)` (amt 4–8; `key=null` bila latar bergerak), supaya mata langsung ke benda utama di depan. Untuk gaya pixel jangan dikaburkan halus; pakai kabut/warna pudar dan kontras rendah di lapisan jauh.
+- **Kabur gerak**: benda yang bergerak cepat (jatuh, meluncur, dilempar, transisi cepat) digambar dengan `mblur(vx,vy,fn)` atau `mblurAt(pos,t,fn)` sehingga ada jejak samar di belakangnya. Benda lambat tidak diberi kabur.
