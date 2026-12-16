@@ -204,3 +204,6 @@ Isi bidang seperti cat air (bercak terang-gelap, tepi sedikit menggelap), garis 
 
 ## Aturan variasi gaya (permintaan pemilik, 16 Des 2026)
 Dua video berturut-turut TIDAK boleh memakai gaya yang sama. Rencana gaya berikutnya: kertas guntingan (papercraft) untuk cerita Bahasa/PKn, isometrik 3D untuk PJOK/IPS/proses, infografis dinamis untuk SMP/SMA.
+
+## Gaya ke-6: isometrik 3D (`theme:'iso'`, 16 Des 2026)
+Benda 3D dilihat miring 30°, tiga sisi berbayang otomatis dari arah cahaya, lantai berpetak, latar gradasi lembut dengan kisi isometrik samar. Alat: `setIso(ox,oy,u)`, `isoP`, `isoBox`, `isoCubes` (kubus jatuh + kabur gerak), `isoExtrude` (prisma/tabung dari alas), `isoCone` (limas/kerucut, juga terbalik), `isoGrid`, `isoFloor`, `isoShadow`, `isoLabel`, `circPts`, opsi `{back:1}` untuk wadah kaca. Cocok: bangun ruang, volume, denah, kota/peta (IPS), lapangan (PJOK). Contoh: volume6.
