@@ -232,3 +232,6 @@ Versi pertama gaya lab dinilai tidak natural dan membuat mata sakit. Tujuan vide
 - Teks narasi tetap kalimat utuh (karaoke), bukan satu kata berkedip.
 - Latar cukup terang dan kontras supaya bagan, label, dan rumus mudah dibaca.
 - Teknik dari video referensi dipakai hanya bila membantu memahami, bukan agar tampak keren.
+
+### Koreksi kedua (16 Des 2026): "silau sekali"
+Latar gelap + benda bercahaya = silau di HP. Gaya `lab` sekarang memakai **lab terang**: latar abu-biru muda, meja terang, bola muatan matte dengan bayangan lembut, garis tegas tanpa pendar, teks gelap, tanpa bloom dan bokeh. Hindari latar gelap dengan banyak cahaya terang untuk video belajar; pakai latar gelap hanya bila materinya memang gelap (antariksa) dan tetap tanpa cahaya yang menyilaukan.
