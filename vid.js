@@ -1375,6 +1375,91 @@ VIDS.seni1={title:'Garis, Bentuk, dan Warna',sub:'Seni Rupa · Kelas 1',uli:'tul
    const p=k(0,'@1',.5);if(p>0){blob(300,720,100,PR.b,t,1,p);txt('+',540,750,110,NV,p,'center',700);blob(780,720,100,PR.y,t,2,p);txt('= ?',540,1020,120,'#e8590c',k(0,'@6',.4),'center',700)}
    txt('Jawab di soal berikutnya!',540,1220,58,NV,k(1,.6,1),'center',700);stars(540,330,250,k(1,.2,.5),t)}}]};
 VIDS.seni1.note=(si,k)=>{const L=['merah + kuning = jingga','merah + biru = ungu','biru + kuning = hijau'];if(si===4){const n=[0,1,2].filter(i=>k(i,'@4',.1)>0).length;return n?{a:1,lines:L.slice(0,n)}:null}if(si===5)return{a:1,lines:L};return null};
+/* ===== PJOK Kelas 3: Makanan bergizi (vektor; anak tanpa wajah, ikan tanpa mata) ===== */
+function food(n,x,y,s=1,p=1){popAt(p,x,y,()=>{g.scale(s,s);softShadow(0,62,80,14,.2);
+ if(n==='nasi'){g.beginPath();g.moveTo(-80,-10);g.quadraticCurveTo(-70,70,0,70);g.quadraticCurveTo(70,70,80,-10);g.closePath();g.fillStyle='#74c0fc';g.fill();stroke(NV,6);g.stroke();g.beginPath();g.ellipse(0,-10,80,16,0,0,TAU);g.fillStyle='#fff';g.fill();stroke(NV,5);g.stroke();
+  g.beginPath();g.arc(0,-14,62,Math.PI,TAU);g.fillStyle='#fff';g.fill();stroke(NV,5);g.stroke();for(let i=0;i<9;i++)g.fillStyle='#e9ecef',g.fillRect(-40+h2(i,1)*80,-60+h2(i,2)*40,10,5)}
+ if(n==='jagung'){g.beginPath();g.ellipse(0,-6,34,70,0,0,TAU);g.fillStyle='#fcc419';g.fill();stroke(NV,5);g.stroke();for(let r=-50;r<50;r+=16)for(let c=-20;c<=20;c+=14)fcirc(c,r,6,'#f59f00',null);g.beginPath();g.moveTo(-34,30);g.quadraticCurveTo(-60,-30,-20,-70);g.quadraticCurveTo(-26,0,0,64);g.closePath();g.fillStyle='#51cf66';g.fill();stroke(NV,4);g.stroke()}
+ if(n==='ubi'){g.beginPath();g.ellipse(0,0,84,46,.3,0,TAU);g.fillStyle='#9c36b5';g.fill();stroke(NV,6);g.stroke();line(-80,-20,-104,-36,1,'#5f3dc4',5);[[-20,-10],[24,14],[40,-16]].forEach(([a,b])=>line(a,b,a+10,b+4,1,'#d0bfff',4))}
+ if(n==='roti'){frect(-80,-30,160,90,20,'#e8a15c',NV,6);g.beginPath();g.ellipse(0,-30,80,40,0,Math.PI,TAU);g.fillStyle='#d9822b';g.fill();stroke(NV,6);g.stroke();[-30,0,30].forEach(a=>line(a-10,-46,a+10,-30,1,'#fff3e0',5))}
+ if(n==='telur'){g.beginPath();g.ellipse(0,4,52,66,0,0,TAU);g.fillStyle='#fff8ee';g.fill();stroke(NV,6);g.stroke();g.beginPath();g.ellipse(-16,-20,10,18,-.4,0,TAU);g.fillStyle='rgba(255,255,255,.9)';g.fill()}
+ if(n==='ikan'){g.beginPath();g.ellipse(-10,0,80,42,0,0,TAU);g.fillStyle='#ff922b';g.fill();stroke(NV,6);g.stroke();g.beginPath();g.moveTo(66,0);g.lineTo(110,-38);g.lineTo(110,38);g.closePath();g.fillStyle='#ff922b';g.fill();stroke(NV,6);g.stroke();
+  g.beginPath();g.moveTo(-10,-40);g.quadraticCurveTo(10,-70,30,-38);g.fillStyle='#fd7e14';g.fill();stroke(NV,4);g.stroke();for(let i=0;i<3;i++){g.beginPath();g.arc(-10+i*24,0,18,-1,1);stroke('#e8590c',4);g.stroke()}}
+ if(n==='brokoli'){frect(-14,0,28,64,8,'#8ce99a',NV,5);[[-34,-10,32],[0,-34,36],[34,-10,32],[0,0,30]].forEach(([a,b,r])=>fcirc(a,b,r,'#2f9e44',NV,5))}
+ if(n==='wortel'){g.beginPath();g.moveTo(-20,-50);g.lineTo(20,-50);g.lineTo(0,70);g.closePath();g.fillStyle='#fd7e14';g.fill();stroke(NV,6);g.stroke();[-1,0,1].forEach(j=>{g.beginPath();g.ellipse(j*14,-70,9,24,j*.4,0,TAU);g.fillStyle='#51cf66';g.fill();stroke(NV,4);g.stroke()});[-20,0,20].forEach(b=>line(-8,b,6,b,1,'#e8590c',4))}
+ if(n==='pisang'){g.beginPath();g.moveTo(-80,-30);g.quadraticCurveTo(0,70,80,-30);g.quadraticCurveTo(0,30,-80,-30);g.closePath();g.fillStyle='#ffd43b';g.fill();stroke(NV,6);g.stroke();frect(-92,-40,18,16,4,'#5c3a1a',null)}
+ if(n==='apel'){fcirc(-18,6,46,'#fa5252',null);fcirc(18,6,46,'#fa5252',null);g.beginPath();g.arc(-18,6,46,Math.PI*.6,Math.PI*1.6);g.arc(18,6,46,Math.PI*1.4,Math.PI*.4);stroke(NV,6);g.stroke();line(0,-40,6,-64,1,'#5c3a1a',6);g.beginPath();g.ellipse(24,-56,20,10,-.4,0,TAU);g.fillStyle='#51cf66';g.fill();stroke(NV,4);g.stroke()}
+ if(n==='jeruk'){fcirc(0,0,54,'#ff922b',NV,6);for(let i=0;i<6;i++)dot(Math.cos(i)*26,Math.sin(i*1.7)*26,4,'#e8590c');g.beginPath();g.ellipse(12,-56,18,9,-.3,0,TAU);g.fillStyle='#51cf66';g.fill()}
+ if(n==='air'){g.beginPath();g.moveTo(-46,-70);g.lineTo(46,-70);g.lineTo(36,70);g.lineTo(-36,70);g.closePath();g.fillStyle='rgba(208,235,255,.7)';g.fill();g.save();g.clip();g.fillStyle='#74c0fc';g.fillRect(-60,-30+Math.sin(S.clock*3)*4,120,110);g.restore();g.beginPath();g.moveTo(-46,-70);g.lineTo(46,-70);g.lineTo(36,70);g.lineTo(-36,70);g.closePath();stroke(NV,6);g.stroke()}})}
+function battery(x,y,s,lv,p,t){popAt(p,x,y,()=>{g.scale(s,s);softShadow(0,96,120,16,.2);frect(-110,-70,220,140,24,'#fff',NV,7);frect(110,-28,22,56,8,NV,null);const L=clamp(lv),c=L<.3?'#fa5252':L<.7?'#fcc419':'#40c057';
+ for(let i=0;i<4;i++){const on=L>i/4+.01;frect(-94+i*50,-54,42,108,8,on?c:'#f1f3f5',null)}if(L<.3&&Math.sin(t*8)>0){g.save();g.globalAlpha=.6;frect(-110,-70,220,140,24,null,'#fa5252',9);g.restore()}
+ g.beginPath();g.moveTo(10,-46);g.lineTo(-26,6);g.lineTo(2,6);g.lineTo(-10,46);g.lineTo(28,-8);g.lineTo(0,-8);g.closePath();g.fillStyle='#fff';g.fill();stroke(NV,5);g.stroke()})}
+function bolt(x,y,s,a=1){g.save();g.globalAlpha*=a;g.translate(x,y);g.scale(s,s);g.beginPath();g.moveTo(10,-46);g.lineTo(-26,6);g.lineTo(2,6);g.lineTo(-10,46);g.lineTo(28,-8);g.lineTo(0,-8);g.closePath();g.fillStyle='#ffd43b';g.fill();stroke(NV,5);g.stroke();g.restore()}
+function shield(x,y,s,p){popAt(p,x,y,()=>{g.scale(s,s);g.beginPath();g.moveTo(0,-150);g.quadraticCurveTo(110,-120,130,-110);g.quadraticCurveTo(130,60,0,150);g.quadraticCurveTo(-130,60,-130,-110);g.quadraticCurveTo(-110,-120,0,-150);g.closePath();g.fillStyle='rgba(81,207,102,.35)';g.fill();stroke('#2f9e44',10);g.stroke();check(0,-6,50,1,'#2f9e44')})}
+function giziPlate(x,y,R,P,t){/* piring gizi seimbang: pokok, lauk, sayur, buah */softShadow(x,y+R+20,R*1.05,30,.25);fcirc(x,y,R+30,'#fff',NV,7);const Q=[['pokok','#f1f3f5',Math.PI,Math.PI*1.5],['sayur','#d3f9d8',Math.PI*1.5,TAU],['buah','#ffe8cc',0,Math.PI*.5],['lauk','#fff3bf',Math.PI*.5,Math.PI]];
+ Q.forEach(([n,c,a0,a1],i)=>{const p=P[i];if(p<=0)return;g.save();g.globalAlpha=clamp(p*2);g.beginPath();g.moveTo(x,y);g.arc(x,y,R*ease(clamp(p)),a0,a1);g.closePath();g.fillStyle=c;g.fill();g.restore();
+  const am=(a0+a1)/2,cx=x+Math.cos(am)*R*.52,cy=y+Math.sin(am)*R*.52,IC={pokok:['nasi'],sayur:['brokoli','wortel'],buah:['pisang','apel'],lauk:['telur','ikan']}[n];IC.forEach((ic,j)=>food(ic,cx+(j-(IC.length-1)/2)*80,cy-10,.55,clamp(p*1.5-j*.2)))});
+ line(x-R-20,y,x+R+20,y,1,NV,5);line(x,y-R-20,x,y+R+20,1,NV,5);fcirc(x,y,R+30,null,NV,7)}
+function bed(x,y,p,t){popAt(p,x,y,()=>{softShadow(0,110,330,26,.25);frect(-320,-40,640,120,20,'#c08552',NV,6);frect(-330,-170,50,260,14,'#a9713e',NV,6);frect(280,-110,50,200,14,'#a9713e',NV,6);
+ frect(-270,-90,150,60,26,'#fff',NV,5);fcirc(-200,-110,44,SKIN,NV,5);g.beginPath();g.arc(-200,-118,46,Math.PI*1.05,Math.PI*1.95);g.lineTo(-170,-110);g.quadraticCurveTo(-200,-130,-232,-110);g.closePath();g.fillStyle='#212529';g.fill();
+ g.beginPath();g.moveTo(-160,-40);g.quadraticCurveTo(-140,-130+Math.sin(t*1.6)*6,40,-110+Math.sin(t*1.6)*6);g.quadraticCurveTo(240,-100,270,-40);g.closePath();g.fillStyle='#4dabf7';g.fill();stroke(NV,6);g.stroke();
+ [0,1,2].forEach(i=>{const a=(t*.5+i/3)%1;g.save();g.globalAlpha=(1-a);txt('z',-120+a*120+i*10,-200-a*160,40+i*14,NV,1,'center',700);g.restore()})})}
+VIDS.gizi3={title:'Makanan Bergizi',sub:'PJOK · Kelas 3',uli:'eksperimen',music:'ceria',theme:'vector',audio:'vid/gizi3/',unit:{c:'k3',s:'pjok',t:'Makanan bergizi'},scenes:[
+ {label:'Tebak dulu',beats:[
+  {say:'Mau berlari dan bermain? Tubuh butuh [tenaga].',uli:'lambai',min:3.4,fx:[['pop','@0'],['hmm','@6']]},
+  {say:'Dari mana tenaga itu? Dari [makanan]!',uli:'ide',min:3,fx:[['pop','@5'],['ding','@5+.6']]}],
+  draw(k,t){kmRoom('makan');const lv=lerp(.15,1,easeIO(k(1,'@5',1.4)));const bz=k(0,0,1);kidFront(320,840,.95,bz);ball(470+Math.abs(Math.sin(t*4))*0,1190-Math.abs(Math.sin(t*4))*90,48,'#ff6b6b');
+   battery(780,560,1.2,lv,k(0,'@6',.5),t);qmark(780,800,110,k(0,'@6',.4)*(1-k(1,'@5',.3)),t,'#e8590c');plateFood(760,1040,.7,k(1,'@5',.5));
+   const fb=k(1,'@5+.3',1.2);if(fb>0&&fb<1)for(let i=0;i<3;i++){const u=easeIO(clamp(fb*1.4-i*.2)),pos=tt=>[lerp(760,780,u),lerp(960,600,u)];mblurAt(pos,0,()=>bolt(0,0,.7,1-u*.3))}
+   chip(780,380,'tenaga',C.o,k(0,'@6',.5),52)}},
+ {label:'Sumber tenaga',beats:[
+  {say:'[Nasi] adalah makanan pokok, sumber [tenaga].',uli:'baca',min:3.6,fx:[['pop','@0'],['ding','@5']]},
+  {say:'Selain nasi, ada [jagung], [ubi], dan [roti].',uli:'hitung',min:3.6,fx:[['pop','@3'],['pop','@4'],['pop','@6']]}],
+  draw(k,t){kmRoom('makan');const up=easeIO(k(1,0,.6));food('nasi',540,lerp(720,520,up),lerp(1.8,1.3,up),k(0,'@0',.5));chip(540,lerp(950,700,up),'makanan pokok',C.b,k(0,'@2',.5),46);
+   const en=k(0,'@5',1.2);battery(850,620,.6,lerp(.3,1,en),k(0,'@5',.4)*(1-up),t);if(en>0&&en<1)for(let i=0;i<4;i++){const u=easeIO(clamp(en*1.5-i*.15));mblurAt(()=>[lerp(600,850,u),lerp(640,620,u)-Math.sin(u*Math.PI)*160],0,()=>bolt(0,0,.45))}
+   [['jagung',270,'@3'],['ubi',540,'@4'],['roti',810,'@6']].forEach(([n,x,w])=>{food(n,x,1010,1,k(1,w,.5));txt(n,x,1180,46,NV,k(1,w,.5),'center',700)})}},
+ {label:'Lauk: protein',beats:[
+  {say:'[Telur] dan [ikan] adalah lauk, sumber [protein].',uli:'baca',min:3.6,fx:[['pop','@0'],['pop','@2'],['ding','@6']]},
+  {say:'Protein membantu tubuh [tumbuh] tinggi dan kuat.',uli:'sorak',min:3.6,fx:[['slide','@3',1.2],['sparkle','@5']]}],
+  draw(k,t){kmRoom('makan');const sh=easeIO(k(1,0,.6));food('telur',lerp(330,250,sh),lerp(620,470,sh),lerp(1.6,1,sh),k(0,'@0',.5));food('ikan',lerp(740,250,sh),lerp(620,700,sh),lerp(1.5,.9,sh),k(0,'@2',.5));
+   chip(540,lerp(880,920,sh),'protein',C.p,k(0,'@6',.5)*(1-sh),56);
+   if(sh>0){const gr=easeIO(k(1,'@3',1.6));g.save();g.globalAlpha=sh;frect(860,300,70,900,12,'#fff3bf',NV,5);for(let i=0;i<=9;i++)line(860,1200-i*90,890,1200-i*90,1,NV,4);g.restore();
+    const s2=lerp(.7,1.05,gr);softShadow(640,1240,140*s2,24,.25);kidFront(640,1240-330*s2,s2,sh);line(700,1240-470*s2-14,930,1240-470*s2-14,sh,'#e8590c',5,[14,10]);chip(420,330,'tumbuh',C.g,k(1,'@3',.5),52)}}},
+ {label:'Sayur dan buah',beats:[
+  {say:'[Sayur] dan [buah] mengandung [vitamin] dan [mineral].',uli:'eksperimen',min:4,fx:[['pop','@0'],['pop','@2'],['sparkle','@4']]},
+  {say:'Tubuh jadi sehat dan tidak mudah [sakit].',uli:'sorak',min:3.4,fx:[['pop','@2'],['whoosh','@4'],['tada','@6']]}],
+  draw(k,t){kmRoom('makan');const mv=easeIO(k(1,0,.6));
+   [['brokoli',210,560,'@0'],['wortel',400,520,'@0+.2'],['pisang',640,520,'@2'],['apel',830,560,'@2+.2'],['jeruk',540,700,'@2+.4']].forEach(([n,x,y,w],i)=>food(n,lerp(x,130+i*145,mv),lerp(y,500,mv),lerp(1.3,.8,mv),k(0,w,.5)));
+   chip(540,lerp(900,450,mv),'vitamin & mineral',C.g,k(0,'@4',.5)*(1-mv),48);
+   if(mv>0){kidFront(540,890,.9,mv);shield(540,900,1.6,k(1,'@2',.5));const hit=k(1,'@4',1.6);for(let i=0;i<4;i++){const sd=i%2?1:-1,pos=tt=>{const u=clamp(tt*1.3-i*.15);const x=u<.5?lerp(540+sd*560,540+sd*220,u*2):lerp(540+sd*220,540+sd*620,(u-.5)*2),y=u<.5?lerp(700+i*90,780+i*60,u*2):lerp(780+i*60,500+i*120,(u-.5)*2);return[x,y]};
+     if(hit>0&&hit<1)mblurAt(pos,hit,()=>germ(0,0,30,t,i,GCOL[i%4]))}chip(540,1250,'sehat',C.g,k(1,'@2',.5),52)}}},
+ {label:'Gizi seimbang',beats:[
+  {say:'Makanan [gizi seimbang] berisi empat kelompok.',uli:'hitung',min:3.4,fx:[['pop','@1'],['ding','@4']]},
+  {say:'Makanan pokok, lauk, sayur, dan buah. Jangan lupa [air putih]!',uli:'baca',min:4.8,fx:[['pop','@1'],['pop','@2'],['pop','@3'],['pop','@5'],['drip','@8']]}],
+  draw(k,t){kmRoom('makan');giziPlate(500,760,320,[k(1,'@1',.6),k(1,'@3',.6),k(1,'@5',.6),k(1,'@2',.6)],t);
+   txt('4',500,800,180,'#e8590c',k(0,'@4',.4)*(1-k(1,0,.3)),'center',700);
+   [['pokok',230,400,'@1'],['sayur',770,400,'@3'],['buah',770,1150,'@5'],['lauk',230,1150,'@2']].forEach(([l,x,y,w])=>chip(x,y,l,C.b,k(1,w,.5),44));
+   food('air',935,760,1,k(1,'@8',.5));chip(540,290,'gizi seimbang',C.o,k(0,'@1',.5),52)}},
+ {label:'Waktu luang',beats:[
+  {say:'Isi waktu luang dengan [bergerak] dan bermain.',uli:'sorak',min:3.4,fx:[['hop','@3',1.4]]},
+  {say:'Lalu [istirahat] yang cukup.',uli:'baca',min:3,fx:[['pop','@1']]}],
+  draw(k,t){const n=k(1,0,.6);g.save();rr(g,60,190,960,1110,40);g.clip();const gr=g.createLinearGradient(0,190,0,1300);gr.addColorStop(0,mixHex('#a5d8ff','#10173a',n));gr.addColorStop(1,mixHex('#e7f5ff','#364fc7',n));g.fillStyle=gr;g.fillRect(60,190,960,1110);
+   if(n<1){g.save();g.globalAlpha=1-n;frect(60,1050,960,250,0,'#69db7c',null);sun(860,340,70,t);const j=Math.abs(Math.sin(t*5)),jy=-j*120;softShadow(420,1180,120*(1-j*.4),20,.3*(1-j*.5));const pos=tt=>[420,1180-330*.9-Math.abs(Math.sin(tt*5))*120];mblurAt(pos,t,()=>kidFront(0,0,.9,1));
+    const bj=Math.abs(Math.sin(t*5+1.5));softShadow(700,1190,50,12,.25);mblurAt(tt=>[700,1150-Math.abs(Math.sin(tt*5+1.5))*200],t,()=>ball(0,0,46,'#ff6b6b'));void jy;void bj;g.restore()}
+   if(n>0){g.save();g.globalAlpha=n;fcirc(840,360,60,'#fff3bf',null);fcirc(866,340,54,mixHex('#a5d8ff','#10173a',n),null);for(let i=0;i<14;i++)fcirc(100+h2(i,3)*880,230+h2(i,5)*400,3+h2(i,7)*3,'#fff',null);frect(60,1100,960,200,0,'#5c3a1a',null);bed(540,960,1,t);g.restore()}
+   g.restore();frect(60,190,960,1110,40,null,NV,6);chip(540,300,'bergerak',C.o,k(0,'@3',.5)*(1-n),52);chip(540,300,'istirahat',C.b,k(1,'@1',.5),52)}},
+ {label:'Ringkasan',beats:[
+  {say:'Nasi memberi tenaga. Telur dan ikan membantu tumbuh.',uli:'baca',min:4.2,fx:[['pop','@0'],['pop','@3']]},
+  {say:'Sayur dan buah membuat sehat. Makanlah [gizi seimbang]!',uli:'sorak',min:4.2,fx:[['pop','@0'],['sparkle','@7']]}],
+  draw(k,t){txt('Ingat!',540,300,96,'#e8590c',k(0,0,.5),'center',700);
+   const R=[[540,500,k(0,'@0',.5),'Nasi → tenaga',()=>food('nasi',-330,10,.55,1)],[540,720,k(0,'@3',.5),'Telur, ikan → tumbuh',()=>{food('telur',-360,0,.45,1);food('ikan',-280,10,.38,1)}],[540,940,k(1,'@0',.5),'Sayur, buah → sehat',()=>{food('brokoli',-360,0,.45,1);food('apel',-280,10,.45,1)}],[540,1160,k(1,'@7',.5),'Gizi seimbang',()=>{fcirc(-320,0,56,'#fff',NV,5);line(-376,0,-264,0,1,NV,3);line(-320,-56,-320,56,1,NV,3)}]];
+   R.forEach(([x,y,p,s,ic])=>popAt(p,x,y,()=>{softShadow(0,96,420,22,.18);frect(-420,-80,840,160,40,'#fff',NV,6);ic();txt(s,-230,18,48,NV,1,'left',700)}))}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Makanan sumber [tenaga] adalah apa?',uli:'ide',min:3.6,fx:[['pop',0],['pop','@3'],['hmm','@5']]},
+  {say:'Pikirkan dulu, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,'#e8590c',1,'center',700);g.restore()}
+   battery(540,700,1.6,.2+.1*Math.sin(t*2),k(0,'@3',.5),t);qmark(540,1010,150,k(0,'@5',.4),t,'#e8590c');txt('Jawab di soal berikutnya!',540,1220,58,NV,k(1,.6,1),'center',700);stars(540,330,250,k(1,.2,.5),t)}}]};
+VIDS.gizi3.note=(si,k)=>{const L=['pokok → tenaga','lauk → tumbuh','sayur, buah → sehat'];if(si===1)return k(0,'@5',1)>0?{a:1,lines:L.slice(0,1)}:null;if(si===2)return{a:1,lines:k(0,'@6',1)>0?L.slice(0,2):L.slice(0,1)};if(si===3)return{a:1,lines:k(0,'@4',1)>0?L:L.slice(0,2)};return null};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
