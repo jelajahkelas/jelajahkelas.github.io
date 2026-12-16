@@ -214,3 +214,13 @@ Tiap bidang jadi potongan kertas bertumpuk dengan bayangan jatuh, serat kertas d
 ## Gaya ke-8: lab neon (`theme:'lab'`, 16 Des 2026) — dari video referensi pemilik (sains 3D sinematik, lab gelap)
 Teknik yang dipelajari: lab gelap dengan jendela dan lampu kota yang kabur di belakang (ruang tajam dangkal), bokeh besar jingga/biru di depan dan belakang, satu benda utama yang diterangi, garis neon bercahaya (biru/jingga) dengan bloom, partikel bercahaya, label kecil putih dengan garis penunjuk tipis yang muncul saat katanya disebut, angka/rumus besar bercahaya, panah gaya yang tumbuh, gerak cepat dengan garis laju, kamera pelan, dan teks narasi SATU KATA besar berwarna sian (`cap:'word'` di VIDS).
 Alat: `labBokeh`, `labTable`, `neon`, `orb` (bola bermuatan bercahaya), `labLabel`, `forceArrow`, `spark`, `glowNum`, `labCyl` (tabung kaca bercincin cahaya). Bloom otomatis dari mesin. Jangan memakai foto tokoh nyata (referensi memakai foto ilmuwan; kita tidak, sesuai aturan wajah). Cocok: Fisika/Kimia/IPA SMP–SMA, eksperimen, atom, listrik, gaya. Contoh: statis12.
+
+### Pergerakan kamera (dipelajari dari video referensi lab, 16 Des 2026)
+Hasil analisis gerak per bingkai (aliran citra antarbingkai, 10 fps):
+1. **Hampir tanpa potong (one-take).** Pindah bagian dilakukan dengan gerak kamera, bukan potongan: *whip pan* (geser sangat cepat 0,5–1 dtk berbayang, `tr:'whip'`) atau *zoom-tembus* (maju terus ke satu benda sampai memenuhi layar lalu adegan baru muncul sambil kamera masih maju, `tr:'zoom', tf:[x,y]`).
+2. **Ikuti benda.** Saat benda bergerak/menjauh, kamera ikut mundur atau bergeser bersama (contoh: dua muatan menjauh → kamera tarik mundur).
+3. **Push-in ke detail** (2–10%/detik) saat konsep penting disebut, **tarik mundur untuk menyingkap** saat konteks dibutuhkan (mulai dekat di pelat, mundur memperlihatkan seluruh kapasitor).
+4. **Tahan diam saat menjelaskan.** Saat narasi padat, kamera nyaris diam 10–20 dtk dengan getar tangan sangat halus (±3 px, otomatis di gaya lab).
+5. Semua gerak memakai ease masuk-keluar; gerak utama 1,2–2,6 dtk; tanpa memiringkan kamera.
+6. Ruang tajam dangkal: benda depan/belakang kabur (`dof(px,fn)`, bokeh), fokus pada benda yang sedang dibahas.
+Alat: `camMix([pose0,[p,pose1],...])` (pose `{x,y,z}` = titik dunia di tengah layar & zoom), `camOn/camOff`, `camPt`, `dof`. Teks/rumus layar digambar sesudah `camOff()`. Gunakan `nocam:1` di adegan yang punya gerak kamera sendiri.
