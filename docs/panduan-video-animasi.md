@@ -198,3 +198,9 @@ Wajib dipakai di video baru dan saat memperbaiki video lama:
 - **Bayangan lembut**: setiap benda yang berdiri/melayang di atas permukaan diberi `softShadow(x,y,rx,ry,a)` (gradasi tanpa tepi keras). Di gaya pixel otomatis jadi bayangan dither.
 - **Latar kabur**: latar yang bukan fokus digambar lewat `blurBg(key,amt,fn)` (amt 4–8; `key=null` bila latar bergerak), supaya mata langsung ke benda utama di depan. Untuk gaya pixel jangan dikaburkan halus; pakai kabut/warna pudar dan kontras rendah di lapisan jauh.
 - **Kabur gerak**: benda yang bergerak cepat (jatuh, meluncur, dilempar, transisi cepat) digambar dengan `mblur(vx,vy,fn)` atau `mblurAt(pos,t,fn)` sehingga ada jejak samar di belakangnya. Benda lambat tidak diberi kabur.
+
+## Gaya ke-5: krayon / cat air (`theme:'krayon'`, 16 Des 2026)
+Isi bidang seperti cat air (bercak terang-gelap, tepi sedikit menggelap), garis seperti goresan krayon (berpori, bergerigi, dobel tipis), tekstur kertas di atas semua gambar, latar kertas krem dengan noda cat air. Otomatis dari mesin (fill/stroke ditambal saat tema krayon), jadi alat gambar vektor biasa tetap dipakai. Palet sama dengan vektor. Cocok: Seni, Bahasa kelas rendah, cerita. Contoh: seni1.
+
+## Aturan variasi gaya (permintaan pemilik, 16 Des 2026)
+Dua video berturut-turut TIDAK boleh memakai gaya yang sama. Rencana gaya berikutnya: kertas guntingan (papercraft) untuk cerita Bahasa/PKn, isometrik 3D untuk PJOK/IPS/proses, infografis dinamis untuk SMP/SMA.
