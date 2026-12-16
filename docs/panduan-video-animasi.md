@@ -207,3 +207,6 @@ Dua video berturut-turut TIDAK boleh memakai gaya yang sama. Rencana gaya beriku
 
 ## Gaya ke-6: isometrik 3D (`theme:'iso'`, 16 Des 2026)
 Benda 3D dilihat miring 30°, tiga sisi berbayang otomatis dari arah cahaya, lantai berpetak, latar gradasi lembut dengan kisi isometrik samar. Alat: `setIso(ox,oy,u)`, `isoP`, `isoBox`, `isoCubes` (kubus jatuh + kabur gerak), `isoExtrude` (prisma/tabung dari alas), `isoCone` (limas/kerucut, juga terbalik), `isoGrid`, `isoFloor`, `isoShadow`, `isoLabel`, `circPts`, opsi `{back:1}` untuk wadah kaca. Cocok: bangun ruang, volume, denah, kota/peta (IPS), lapangan (PJOK). Contoh: volume6.
+
+## Gaya ke-7: kertas guntingan (`theme:'kertas'`, 16 Des 2026)
+Tiap bidang jadi potongan kertas bertumpuk dengan bayangan jatuh, serat kertas di atas gambar, garis gelap ditipiskan, benda bergoyang pelan seperti boneka kertas dan masuk sambil berputar sedikit. Latar `ktRoom(kind)` ('rumah','luar','malam'). Tokoh: `ibu` (berkerudung, tanpa wajah), `kidFront`. Cocok: cerita sehari-hari, PKn, Bahasa. Contoh: aturan1. Jangan menaruh hiasan (hati, bintang) melintas di kepala tokoh supaya tidak terlihat seperti wajah.
