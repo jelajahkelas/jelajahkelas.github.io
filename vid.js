@@ -1636,10 +1636,10 @@ function camOff(){g.restore()}
 function camPt(P,x,y){return[540+(x-P.x)*P.z,800+(y-P.y)*P.z]}
 function dof(px,fn){/* ruang tajam dangkal: benda di luar fokus dikaburkan */if(px<.5){fn();return}g.save();try{g.filter=`blur(${(px*(S.k||1)).toFixed(1)}px)`}catch(e){}fn();g.restore()}
 /* ---------- gaya ke-8: LAB NEON (theme:'lab') — lab gelap sinematik: bokeh, ruang tajam dangkal, garis neon bercahaya (bloom), label garis penunjuk tipis, teks satu kata ---------- */
-function labBokeh(t,n,seed,a=1,big=1){g.save();for(let i=0;i<n;i++){const x=(hash(i*3+seed)*1300-110+Math.sin(t*.15+i)*30),y=180+hash(i*7+seed)*1200+Math.cos(t*.12+i)*20,r=(40+hash(i*11+seed)*110)*big,c=hash(i*5+seed)>.5?'255,180,80':'120,190,255',al=(.05+hash(i*13+seed)*.09)*a;
+function labBokeh(t,n,seed,a=1,big=1){g.save();for(let i=0;i<n;i++){const x=(hash(i*3+seed)*1300-110+Math.sin(t*.15+i)*30),y=180+hash(i*7+seed)*1200+Math.cos(t*.12+i)*20,r=(40+hash(i*11+seed)*110)*big,c=hash(i*5+seed)>.5?'255,180,80':'120,190,255',al=(.025+hash(i*13+seed)*.04)*a;
  const rg=g.createRadialGradient(x,y,r*.55,x,y,r);rg.addColorStop(0,`rgba(${c},${al})`);rg.addColorStop(.85,`rgba(${c},${al*1.25})`);rg.addColorStop(1,`rgba(${c},0)`);g.fillStyle=rg;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}g.restore()}
 function labTable(y,a=1){g.save();g.globalAlpha*=a;const gr=g.createLinearGradient(0,y,0,y+400);gr.addColorStop(0,'#1b2436');gr.addColorStop(1,'#05070c');g.fillStyle=gr;g.fillRect(0,y,1080,420);const hl=g.createLinearGradient(0,y,0,y+10);hl.addColorStop(0,'rgba(160,200,255,.35)');hl.addColorStop(1,'rgba(160,200,255,0)');g.fillStyle=hl;g.fillRect(0,y,1080,10);g.restore()}
-function neon(pts,p,col,w=8){if(p<=0)return;g.save();g.shadowColor=col;g.shadowBlur=w*4;poly(pts,p,col,w*1.6);g.shadowBlur=w*2;poly(pts,p,'#ffffff',w*.55);g.restore()}
+function neon(pts,p,col,w=8){if(p<=0)return;g.save();g.shadowColor=col;g.shadowBlur=w*1.6;poly(pts,p,col,w*1.3);g.shadowBlur=0;poly(pts,p,'#ffffff',w*.4);g.restore()}
 function orb(x,y,r,col,glow=1,sign){g.save();const rg=g.createRadialGradient(x,y,0,x,y,r*3);rg.addColorStop(0,col.replace('rgb','rgba').replace(')',`,${.5*glow})`));rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.beginPath();g.arc(x,y,r*3,0,TAU);g.fill();
  const b=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);b.addColorStop(0,'#ffffff');b.addColorStop(.35,col);b.addColorStop(1,shadeHex(rgbHex(col),.45));g.fillStyle=b;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();
  if(sign){g.font=`800 ${r*1.1}px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgba(255,255,255,.95)';g.fillText(sign,x,y+r*.05)}g.restore()}
@@ -1648,61 +1648,61 @@ function labLabel(x,y,tx,ty,s,p,col='#e9f2ff'){if(p<=0)return;const q=ease(clamp
  g.font=`700 38px ${FONT}`;g.textAlign=tx<x?'right':'left';g.textBaseline='bottom';g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=8;g.fillStyle=col;const n=Math.ceil(s.length*clamp(p*1.6));g.fillText(s.slice(0,n),tx+(tx<x?-8:8),ty-4);g.restore()}
 function forceArrow(x,y,dx,dy,p,col='#ffd43b'){if(p<=0)return;const L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,e=ease(clamp(p)),ex=x+dx*e,ey=y+dy*e;neon([[x,y],[ex,ey]],1,col,6);neon([[ex,ey],[ex-ux*26-uy*16,ey-uy*26+ux*16]],1,col,6);neon([[ex,ey],[ex-ux*26+uy*16,ey-uy*26-ux*16]],1,col,6)}
 function spark(x1,y1,x2,y2,t,a=1,col='#9fe8ff'){if(a<=0)return;const n=9,P=[];for(let i=0;i<=n;i++){const u=i/n,j=(i&&i<n)?(hash(i+Math.floor(t*24)*7)-.5)*60:0;P.push([lerp(x1,x2,u)+j,lerp(y1,y2,u)+j*.4])}g.save();g.globalAlpha*=a;neon(P,1,col,5);g.restore()}
-function glowNum(s,x,y,size,p,col='#e9f2ff'){if(p<=0)return;g.save();g.globalAlpha*=clamp(p*1.5);g.font=`700 ${size}px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.shadowColor=col;g.shadowBlur=size*.22;g.fillStyle=col;g.fillText(s,x,y);g.shadowBlur=0;g.fillStyle=col;g.fillText(s,x,y);g.restore()}
+function glowNum(s,x,y,size,p,col='#e9f2ff'){if(p<=0)return;g.save();g.globalAlpha*=clamp(p*1.5);g.font=`700 ${size}px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.shadowColor=col;g.shadowBlur=size*.08;g.fillStyle=col;g.fillText(s,x,y);g.shadowBlur=0;g.fillStyle=col;g.fillText(s,x,y);g.restore()}
 function labCyl(x,y,w,h,p,t){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);const glass=g.createLinearGradient(x-w/2,0,x+w/2,0);glass.addColorStop(0,'rgba(140,190,255,.16)');glass.addColorStop(.2,'rgba(140,190,255,.04)');glass.addColorStop(.8,'rgba(140,190,255,.04)');glass.addColorStop(1,'rgba(140,190,255,.18)');g.fillStyle=glass;g.fillRect(x-w/2,y-h,w,h);
  [y-h,y].forEach((yy,i)=>{g.save();g.shadowColor='#4dc4ff';g.shadowBlur=26;g.beginPath();g.ellipse(x,yy,w/2,w*.12,0,0,TAU);g.strokeStyle=i?'#8fd8ff':'#bfe9ff';g.lineWidth=7;g.stroke();g.restore()});
  [x-w/2+10,x+w/2-10].forEach(xx=>{g.save();g.shadowColor='#ff9f43';g.shadowBlur=18;line(xx,y-h+12,xx,y-12,1,'#ffb366',5);g.restore()});g.restore()}
 function hand2(x,y,s,a=1){/* jari menunjuk (tanpa wajah, bagian tubuh) */g.save();g.globalAlpha*=a;g.translate(x,y);g.scale(s,s);frect(-260,-46,240,92,44,'#5b3b29',null);frect(-60,-24,150,46,23,'#6e4a33',null);frect(-230,-92,170,62,30,'#4e3223',null);g.save();g.globalAlpha*=.55;line(-40,-22,80,-22,1,'#ffcf9a',4);line(-250,-44,-60,-44,1,'#ffcf9a',3);g.restore();g.restore()}
-VIDS.statis12={title:'Listrik Statis',sub:'Fisika · Kelas 12',uli:'eksperimen',music:'sains',theme:'lab',cap:'word',audio:'vid/statis12/',unit:{c:'k12',s:'fisika',t:'Listrik statis'},scenes:[
+VIDS.statis12={title:'Listrik Statis',sub:'Fisika · Kelas 12',uli:'eksperimen',music:'sains',theme:'lab',audio:'vid/statis12/',unit:{c:'k12',s:'fisika',t:'Listrik statis'},scenes:[
  {label:'Kesetrum kecil',nocam:1,tr:'zoom',tf:[540,800],beats:[
   {say:'Pernah kesetrum kecil saat menyentuh [gagang pintu]?',uli:'lambai',min:3.4,fx:[['whoosh','@2'],['click','@4']]},
   {say:'Itu ulah [listrik statis]: muatan yang diam dan menumpuk.',uli:'ide',min:4,fx:[['sparkle','@1']]}],
-  draw(k,t){labBokeh(t,10,1,.8,1.3);const P=camMix([{x:540,y:820,z:.82},[k(0,'@1',2.4),{x:690,y:770,z:1.3}],[k(1,'@3',2.2),{x:760,y:760,z:1.75}]]);camOn(P);const ap=easeIO(k(0,'@2',1.2)),fx=lerp(180,560,ap);g.save();const gr=g.createLinearGradient(600,0,1080,0);gr.addColorStop(0,'#2a1c14');gr.addColorStop(1,'#120c08');g.fillStyle=gr;g.fillRect(640,180,440,1140);g.restore();
+  draw(k,t){labBokeh(t,5,1,.7,1);const P=camMix([{x:560,y:800,z:.95},[k(0,'@1',3.2),{x:640,y:780,z:1.1}],[k(1,'@3',3),{x:680,y:770,z:1.18}]]);camOn(P);const ap=easeIO(k(0,'@2',1.2)),fx=lerp(180,560,ap);g.save();const gr=g.createLinearGradient(600,0,1080,0);gr.addColorStop(0,'#2a1c14');gr.addColorStop(1,'#120c08');g.fillStyle=gr;g.fillRect(640,180,440,1140);g.restore();
    g.save();g.shadowColor='rgba(255,190,110,.6)';g.shadowBlur=40;const kb=g.createRadialGradient(700,720,10,740,760,130);kb.addColorStop(0,'#fff2cc');kb.addColorStop(.3,'#e0a84a');kb.addColorStop(1,'#6b4a1a');g.fillStyle=kb;g.beginPath();g.arc(760,760,120,0,TAU);g.fill();g.restore();frect(740,620,40,40,8,'#8a6326',null);
-   hand2(fx,770,1.2);const sp=k(0,'@4',.5);if(sp>0&&sp<1)spark(fx+100,770,650,760,t,1-sp*.6);if(sp>0&&sp<1){g.save();g.globalAlpha=(1-sp)*.6;const fl=g.createRadialGradient(650,765,0,650,765,260);fl.addColorStop(0,'rgba(170,230,255,.9)');fl.addColorStop(1,'rgba(170,230,255,0)');g.fillStyle=fl;g.fillRect(380,500,540,540);g.restore()}
+   hand2(fx,770,1.2);const sp=k(0,'@4',.5);if(sp>0&&sp<1)spark(fx+100,770,650,760,t,1-sp*.6);if(sp>0&&sp<1){g.save();g.globalAlpha=(1-sp)*.2;const fl=g.createRadialGradient(650,765,0,650,765,260);fl.addColorStop(0,'rgba(170,230,255,.9)');fl.addColorStop(1,'rgba(170,230,255,0)');g.fillStyle=fl;g.fillRect(380,500,540,540);g.restore()}
 const ch=k(1,'@4',1);if(ch>0)for(let i=0;i<14;i++){const a=i*TAU/14+t*.6,r=150+Math.sin(t*2+i)*14;orb(760+Math.cos(a)*r*ch,760+Math.sin(a)*r*ch,12,'rgb(120,200,255)',.8,'−')}
-   camOff();{const[kx,ky]=camPt(P,760,640);labLabel(kx,ky,Math.max(330,kx-200),Math.max(330,ky-230),'gagang logam',k(0,'@2',.6))}labBokeh(t,3,40,.45,2);glowNum('listrik statis',540,1180,70,k(1,'@1',.5),'#8fe3ff')}},
- {label:'Dua jenis muatan',nocam:1,tr:'whip',beats:[
+   camOff();{const[kx,ky]=camPt(P,760,640);labLabel(kx,ky,Math.max(330,kx-200),Math.max(330,ky-230),'gagang logam',k(0,'@2',.6))}glowNum('listrik statis',540,1180,70,k(1,'@1',.5),'#8fe3ff')}},
+ {label:'Dua jenis muatan',nocam:1,beats:[
   {say:'Ada dua jenis muatan: [positif] dan [negatif].',uli:'baca',min:3.4,fx:[['pop','@4'],['pop','@6']]},
   {say:'Muatan sejenis [tolak-menolak]. Yang berbeda [tarik-menarik].',uli:'ide',min:4.6,fx:[['whoosh','@2'],['whoosh','@4+.4']]}],
-  draw(k,t){labBokeh(t,9,7,.8,1.2);const P=camMix([{x:540,y:720,z:1.3},[k(0,'@4',1.6),{x:540,y:780,z:1.05}],[k(1,'@2',1),{x:540,y:760,z:.92}],[k(1,'@4',1.2),{x:540,y:760,z:1.12}]]);camOn(P);labTable(1080,.9);const b1=k(1,'@2',1),b2=k(1,'@4+.3',1.2),sw=k(1,'@4',.4);
+  draw(k,t){labBokeh(t,5,7,.7,1);const P=camMix([{x:540,y:780,z:1.08},[k(0,'@4',3),{x:540,y:780,z:1}]]);camOn(P);labTable(1080,.9);const b1=k(1,'@2',1),b2=k(1,'@4+.3',1.2),sw=k(1,'@4',.4);
    if(sw<1){g.save();g.globalAlpha=1-sw;const d=lerp(120,260,easeIO(b1));orb(540-d,600,70,'rgb(255,120,80)',1,'+');orb(540+d,600,70,'rgb(255,120,80)',1,'+');
     if(b1>0){forceArrow(540-d-80,600,-160,0,b1,'#ffb366');forceArrow(540+d+80,600,160,0,b1,'#ffb366')}labLabel(540-d,520,300,380,'positif',k(0,'@4',.6),'#ffc9a8');g.restore()}
    orb(330,960,60,'rgb(255,120,80)',k(0,'@4',.5),'+');orb(750,960,60,'rgb(90,170,255)',k(0,'@6',.5),'−');labLabel(750,890,900,800,'negatif',k(0,'@6',.6),'#bfe3ff');
-   if(sw>0){g.save();g.globalAlpha=sw;const d=lerp(260,90,easeIO(b2));orb(540-d,720,70,'rgb(255,120,80)',1,'+');orb(540+d,720,70,'rgb(90,170,255)',1,'−');if(b2>0&&b2<1){forceArrow(540-d-150,720,110,0,1,'#8fe3ff');forceArrow(540+d+150,720,-110,0,1,'#8fe3ff')}if(b2>=1){g.save();g.globalAlpha=.5+.5*Math.sin(t*8);orb(540,720,30,'rgb(255,255,255)',1);g.restore()}g.restore()}
-   camOff();glowNum(sw<1?'sejenis: tolak':'beda: tarik',540,1230,64,k(1,'@2',.5),sw<1?'#ffb366':'#8fe3ff');labBokeh(t,3,90,.4,2)}},
- {label:'Hukum Coulomb',nocam:1,tr:'whip',beats:[
+   if(sw>0){g.save();g.globalAlpha=sw;const d=lerp(260,90,easeIO(b2));orb(540-d,720,70,'rgb(255,120,80)',1,'+');orb(540+d,720,70,'rgb(90,170,255)',1,'−');if(b2>0&&b2<1){forceArrow(540-d-150,720,110,0,1,'#8fe3ff');forceArrow(540+d+150,720,-110,0,1,'#8fe3ff')}g.restore()}
+   camOff();glowNum(sw<1?'sejenis: tolak':'beda: tarik',540,1230,64,k(1,'@2',.5),sw<1?'#ffb366':'#8fe3ff');}},
+ {label:'Hukum Coulomb',nocam:1,beats:[
   {say:'Besar gayanya dihitung dengan [hukum Coulomb].',uli:'tulis',min:3.4,fx:[['pop','@3']]},
   {say:'Gaya sebanding hasil kali muatan, dan berbanding terbalik dengan [kuadrat jarak].',uli:'ide',min:5,fx:[['pop','@2'],['ding','@9']]}],
-  draw(k,t){labBokeh(t,9,13,.8,1.2);const P=camMix([{x:540,y:850,z:1.2},[k(0,'@3',1.6),{x:560,y:640,z:1}],[k(1,'@2',2.4),{x:600,y:620,z:1.08}],[k(1,'@9',1.4),{x:560,y:760,z:.95}]]);camOn(P);labTable(1080,.9);orb(330,850,60,'rgb(255,120,80)',1,'q₁');orb(750,850,60,'rgb(255,120,80)',1,'q₂');
+  draw(k,t){labBokeh(t,5,13,.7,1);const P=camMix([{x:540,y:760,z:1.04},[k(0,'@3',3),{x:540,y:730,z:1}]]);camOn(P);labTable(1080,.9);orb(330,850,60,'rgb(255,120,80)',1,'q₁');orb(750,850,60,'rgb(255,120,80)',1,'q₂');
    const rl=k(1,'@9',.6);if(rl>0){neon([[330,960],[750,960]],rl,'#8fe3ff',4);glowNum('r',540,1010,56,rl,'#8fe3ff')}
    glowNum('F = k · q₁ · q₂ / r²',540,520,86,k(0,'@3',.6),'#fff1d6');const h1=k(1,'@2',.4),h2v=k(1,'@9',.4);
-   if(h1>0){g.save();g.globalAlpha=h1*(.6+.4*Math.sin(t*6));g.strokeStyle='#ffb366';g.lineWidth=4;rr(g,505,450,300,140,20);g.stroke();g.restore()}if(h2v>0){g.save();g.globalAlpha=h2v*(.6+.4*Math.sin(t*6));g.strokeStyle='#8fe3ff';g.lineWidth=4;rr(g,800,450,140,140,20);g.stroke();g.restore()}
-   labLabel(650,450,760,330,'hasil kali muatan',h1,'#ffc9a8');labLabel(870,590,930,700,'kuadrat jarak',h2v,'#bfe3ff');camOff();labBokeh(t,3,77,.4,2)}},
- {label:'Jarak dua kali',nocam:1,tr:'zoom',tf:[540,800],beats:[
+   if(h1>0){g.save();g.globalAlpha=h1*.85;g.strokeStyle='#ffb366';g.lineWidth=4;rr(g,505,450,300,140,20);g.stroke();g.restore()}if(h2v>0){g.save();g.globalAlpha=h2v*.85;g.strokeStyle='#8fe3ff';g.lineWidth=4;rr(g,800,450,140,140,20);g.stroke();g.restore()}
+   labLabel(650,450,760,330,'hasil kali muatan',h1,'#ffc9a8');labLabel(870,590,930,700,'kuadrat jarak',h2v,'#bfe3ff');camOff();}},
+ {label:'Jarak dua kali',nocam:1,beats:[
   {say:'Kalau jaraknya dijadikan [dua kali]...',uli:'hitung',min:3,fx:[['slide','@3',1.2]]},
   {say:'gayanya jadi [seperempat]. Karena dua kuadrat sama dengan empat.',uli:'hitung',min:4.4,fx:[['tada','@2'],['pop','@5']]}],
-  draw(k,t){labBokeh(t,9,21,.8,1.2);const P=camMix([{x:540,y:820,z:1.25},[k(0,'@3',1.4),{x:540,y:800,z:.92}],[k(1,'@1',1.6),{x:540,y:560,z:1.12}]]);camOn(P);labTable(1080,.9);const m=easeIO(k(0,'@3',1.4)),d=lerp(150,300,m),fA=lerp(220,55,m);
+  draw(k,t){labBokeh(t,5,21,.7,1);const P=camMix([{x:540,y:780,z:1.06},[k(0,'@3',1.4),{x:540,y:780,z:.96}]]);camOn(P);labTable(1080,.9);const m=easeIO(k(0,'@3',1.4)),d=lerp(150,300,m),fA=lerp(220,55,m);
    orb(540-d,800,56,'rgb(255,120,80)',1,'+');orb(540+d,800,56,'rgb(255,120,80)',1,'+');forceArrow(540-d-70,800,-fA,0,1,'#ffb366');forceArrow(540+d+70,800,fA,0,1,'#ffb366');
    neon([[540-d,920],[540+d,920]],1,'#8fe3ff',4);glowNum(m<.5?'r':'2r',540,975,56,1,'#8fe3ff');labLabel(540+d+70+fA,800,980,640,'gaya',1);
-   glowNum('F → ¼ F',540,470,110,k(1,'@2',.6),'#fff1d6');glowNum('2² = 4',540,600,70,k(1,'@5',.6),'#8fe3ff');camOff();labBokeh(t,3,61,.4,2)}},
- {label:'Kapasitor',nocam:1,tr:'whip',beats:[
+   glowNum('F → ¼ F',540,470,110,k(1,'@2',.6),'#fff1d6');glowNum('2² = 4',540,600,70,k(1,'@5',.6),'#8fe3ff');camOff();}},
+ {label:'Kapasitor',nocam:1,beats:[
   {say:'Muatan juga bisa disimpan di [kapasitor].',uli:'eksperimen',min:3.2,fx:[['pop','@5']]},
   {say:'Dua pelat logam dipisah penyekat, menyimpan [energi listrik].',uli:'baca',min:4.2,fx:[['sparkle','@6']]}],
-  draw(k,t){labBokeh(t,9,33,.8,1.2);const P=camMix([{x:470,y:620,z:1.7},[k(0,0,2.6),{x:540,y:800,z:.95}],[k(1,0,5),{x:600,y:780,z:1.05}]]);camOn(P);labTable(1120,.9);labCyl(540,1100,560,640,k(0,0,.6),t);const ch=k(0,'@5',2.4);
+  draw(k,t){labBokeh(t,5,33,.7,1);const P=camMix([{x:540,y:780,z:1.1},[k(0,0,3.2),{x:540,y:800,z:1}]]);camOn(P);labTable(1120,.9);labCyl(540,1100,560,640,k(0,0,.6),t);const ch=k(0,'@5',2.4);
    g.save();g.shadowColor='#ff9f43';g.shadowBlur=24;frect(310,600,440,22,6,'#d9a35b',null);frect(310,960,440,22,6,'#d9a35b',null);g.restore();
    const n=Math.floor(clamp(ch)*12);for(let i=0;i<12;i++){if(i>=n)break;orb(340+i*35,575,14,'rgb(255,120,80)',.7,'+');orb(340+i*35,1005,14,'rgb(90,170,255)',.7,'−')}
    if(ch>.3)for(let i=0;i<7;i++){const x=350+i*60,ph=(t*.8+i*.13)%1;g.save();g.globalAlpha=.5*clamp((ch-.3)*2);neon([[x,630],[x,950]],1,'#8fe3ff',2);g.restore();orb(x,lerp(640,940,ph),6,'rgb(190,235,255)',.6)}
-   labLabel(750,610,900,460,'pelat logam',k(1,'@1',.6));labLabel(540,790,880,820,'penyekat',k(1,'@3',.6));camOff();glowNum('energi listrik',540,1240,62,k(1,'@6',.6),'#8fe3ff');labBokeh(t,3,52,.4,2)}},
- {label:'Ringkasan',tr:'zoom',tf:[540,800],beats:[
+   labLabel(750,610,900,460,'pelat logam',k(1,'@1',.6));labLabel(540,790,880,820,'penyekat',k(1,'@3',.6));camOff();glowNum('energi listrik',540,1240,62,k(1,'@6',.6),'#8fe3ff');}},
+ {label:'Ringkasan',beats:[
   {say:'Sejenis tolak-menolak, berbeda tarik-menarik.',uli:'baca',min:3.4,fx:[['pop','@0'],['pop','@2']]},
   {say:'Gaya Coulomb berbanding terbalik dengan kuadrat jarak. Kapasitor menyimpan muatan.',uli:'sorak',min:5,fx:[['pop','@0'],['pop','@8']]}],
-  draw(k,t){labBokeh(t,12,71,.9,1.3);const L=[['sejenis → tolak-menolak','#ffb366',k(0,'@0',.6)],['beda → tarik-menarik','#8fe3ff',k(0,'@2',.6)],['F ∝ 1 / r²','#fff1d6',k(1,'@0',.6)],['kapasitor → simpan muatan','#ffd43b',k(1,'@8',.6)]];
+  draw(k,t){labBokeh(t,5,71,.7,1);const L=[['sejenis → tolak-menolak','#ffb366',k(0,'@0',.6)],['beda → tarik-menarik','#8fe3ff',k(0,'@2',.6)],['F ∝ 1 / r²','#fff1d6',k(1,'@0',.6)],['kapasitor → simpan muatan','#ffd43b',k(1,'@8',.6)]];
    L.forEach(([s,c,p],i)=>{const y=470+i*200;neon([[150,y+50],[930,y+50]],p,c,3);glowNum(s,540,y,60,p,c)})}},
  {label:'Tantangan',beats:[
   {say:'Tantangan! Jika jarak dua muatan dijadikan dua kali, gayanya menjadi [berapa]?',uli:'ide',min:4.6,fx:[['pop',0],['hmm','@10']]},
   {say:'Pikirkan dulu, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
-  draw(k,t){labBokeh(t,10,91,.9,1.3);glowNum('TANTANGAN',540,380,110,k(0,0,.5),'#ffd43b');orb(330,800,56,'rgb(255,120,80)',k(0,'@4',.5),'+');orb(750,800,56,'rgb(255,120,80)',k(0,'@4',.5),'+');neon([[330,910],[750,910]],k(0,'@6',.6),'#8fe3ff',4);glowNum('2r',540,970,56,k(0,'@6',.5),'#8fe3ff');
+  draw(k,t){labBokeh(t,5,91,.7,1);glowNum('TANTANGAN',540,380,110,k(0,0,.5),'#ffd43b');orb(330,800,56,'rgb(255,120,80)',k(0,'@4',.5),'+');orb(750,800,56,'rgb(255,120,80)',k(0,'@4',.5),'+');neon([[330,910],[750,910]],k(0,'@6',.6),'#8fe3ff',4);glowNum('2r',540,970,56,k(0,'@6',.5),'#8fe3ff');
    glowNum('F = ?',540,620,100,k(0,'@10',.5),'#fff1d6');glowNum('Jawab di soal berikutnya!',540,1220,52,k(1,.6,1),'#e9f2ff')}}]};
 VIDS.statis12.note=(si,k)=>si>=3&&si<5?{a:1,lines:['F = k·q₁·q₂ / r²']}:null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
@@ -1769,7 +1769,7 @@ function drawBoard(){const x=S.bg.getContext('2d'),k=S.k;x.setTransform(k,0,0,k,
   if(S.th==='pixel'){x.fillStyle='#0b0f1e';x.fillRect(0,0,W,H);x.fillStyle='#141a33';for(let yy=0;yy<H;yy+=16)x.fillRect(0,yy,W,4);return}
   if(S.th==='cinema'){const gr=x.createRadialGradient(540,800,60,540,900,1300);gr.addColorStop(0,'#0d1b3d');gr.addColorStop(.55,'#060b1c');gr.addColorStop(1,'#020308');x.fillStyle=gr;x.fillRect(0,0,W,H);
    [[220,420,'120,80,200'],[880,1300,'40,110,200'],[700,300,'200,60,120']].forEach(([cx,cy,c])=>{const rg=x.createRadialGradient(cx,cy,0,cx,cy,520);rg.addColorStop(0,`rgba(${c},.16)`);rg.addColorStop(1,`rgba(${c},0)`);x.fillStyle=rg;x.fillRect(0,0,W,H)});return}
-  if(S.th==='lab'){/* lab gelap: jendela & lampu kota kabur di belakang */const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0b1322');gr.addColorStop(.6,'#0a0f1a');gr.addColorStop(1,'#04060b');x.fillStyle=gr;x.fillRect(0,0,W,H);x.save();x.filter='blur(28px)';
+  if(S.th==='lab'){/* lab gelap: jendela & lampu kota kabur di belakang */const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#172238');gr.addColorStop(.6,'#121b2d');gr.addColorStop(1,'#0b111d');x.fillStyle=gr;x.fillRect(0,0,W,H);x.save();x.filter='blur(28px)';
    [[560,170,320,420,'rgba(110,150,210,.35)'],[620,240,90,120,'rgba(180,210,255,.35)'],[760,240,90,120,'rgba(180,210,255,.3)'],[100,400,160,620,'rgba(60,90,140,.22)']].forEach(([a,b,w,h,c])=>{x.fillStyle=c;x.fillRect(a,b,w,h)});x.restore();
    for(let i=0;i<9;i++){const cx=hash(i+71)*W,cy=200+hash(i+93)*1100,r=50+hash(i+17)*120,c=hash(i+3)>.5?'255,170,80':'110,170,255',rg=x.createRadialGradient(cx,cy,r*.5,cx,cy,r);rg.addColorStop(0,`rgba(${c},.10)`);rg.addColorStop(.85,`rgba(${c},.14)`);rg.addColorStop(1,`rgba(${c},0)`);x.fillStyle=rg;x.beginPath();x.arc(cx,cy,r,0,TAU);x.fill()}return}
   if(S.th==='kertas'){/* kertas warna bertumpuk */x.fillStyle='#ffe3c2';x.fillRect(0,0,W,H);[['#ffd0a1',0],['#ffc38a',1]].forEach(([c,i])=>{x.fillStyle=c;x.shadowColor='rgba(80,40,10,.25)';x.shadowBlur=18;x.shadowOffsetY=8;x.beginPath();x.moveTo(0,H*(.62+i*.14));for(let xx=0;xx<=W;xx+=40)x.lineTo(xx,H*(.62+i*.14)+Math.sin(xx*.012+i*2)*30);x.lineTo(W,H);x.lineTo(0,H);x.closePath();x.fill()});x.shadowColor='transparent';
@@ -1829,18 +1829,18 @@ function drawScene(si,k){const L=S.lg,kk=S.k;L.setTransform(1,0,0,1,0,0);L.clear
   if(S.th==='cinema')starfield(S.clock);
   if(S.th==='krayon')krOn(L);if(S.th==='kertas')ktOn(L);try{S.V.scenes[si].draw(k,S.clock,S)}catch(e){console.warn(e)}
   if(S.th==='lab'){/* bloom: salinan kecil yang dikaburkan ditambahkan (lighter) */const lw=S.lay.width,lh=S.lay.height;if(!S.blm){S.blm=document.createElement('canvas');S.blm2=document.createElement('canvas')}const b1=S.blm,b2=S.blm2;b1.width=Math.ceil(lw/8);b1.height=Math.ceil(lh/8);b2.width=Math.ceil(lw/20);b2.height=Math.ceil(lh/20);
-   const x1=b1.getContext('2d'),x2=b2.getContext('2d');x1.drawImage(S.lay,0,0,b1.width,b1.height);x2.drawImage(S.lay,0,0,b2.width,b2.height);L.setTransform(1,0,0,1,0,0);L.globalCompositeOperation='lighter';L.imageSmoothingEnabled=true;L.globalAlpha=.22;L.drawImage(b1,0,0,lw,lh);L.globalAlpha=.16;L.drawImage(b2,0,0,lw,lh);L.globalAlpha=1;L.globalCompositeOperation='source-over';return}
+   const x1=b1.getContext('2d'),x2=b2.getContext('2d');x1.drawImage(S.lay,0,0,b1.width,b1.height);x2.drawImage(S.lay,0,0,b2.width,b2.height);L.setTransform(1,0,0,1,0,0);L.globalCompositeOperation='lighter';L.imageSmoothingEnabled=true;L.globalAlpha=.1;L.drawImage(b1,0,0,lw,lh);L.globalAlpha=.06;L.drawImage(b2,0,0,lw,lh);L.globalAlpha=1;L.globalCompositeOperation='source-over';return}
   if(S.th==='kertas'){ktOff(L);L.setTransform(1,0,0,1,0,0);L.globalCompositeOperation='source-atop';L.fillStyle=L.createPattern(ktGrain(),'repeat');L.fillRect(0,0,S.lay.width,S.lay.height);L.globalCompositeOperation='source-over';return}
   if(S.th==='krayon'){krOff(L);L.setTransform(1,0,0,1,0,0);L.globalCompositeOperation='source-atop';L.globalAlpha=1;L.fillStyle=L.createPattern(krGrain(),'repeat');L.fillRect(0,0,S.lay.width,S.lay.height);L.globalCompositeOperation='source-over';return}
   if(S.th!=='chalk')return;L.setTransform(1,0,0,1,0,0);L.globalCompositeOperation='destination-out';L.globalAlpha=.7;L.fillStyle=L.createPattern(S.gr,'repeat');L.fillRect(0,0,S.lay.width,S.lay.height);L.globalAlpha=1;L.globalCompositeOperation='source-over'}
 function frame(){if(!S)return;const x=S.ctx,k=S.k,V=S.V;x.setTransform(1,0,0,1,0,0);x.drawImage(S.bg,0,0);
   const kc=kFor(S.si,S.bi,S.lt);drawScene(S.si,kc);
   {/* kamera hidup: masuk adegan sedikit membesar, lalu bergeser & mendekat sangat pelan */const nc=V.scenes[S.si].nocam,st=nc?99:S.sct||0,e=1-Math.pow(1-clamp(st/.9),3),dr=nc?0:1-Math.exp(-st/14),W0=S.wipe&&S.th!=='chalk'?S.wipe:null,TT=W0?(V.scenes[W0.si].tr||''):'',qq=W0?easeIO(clamp(W0.t/.6)):1;let sc=(.965+.035*e)*(1+.03*dr),px=(S.si%2?1:-1)*16*dr*k,py=0;const cx=540*k,cy=800*k;
-   if(S.th==='lab'){px+=Math.sin(S.clock*.7)*3*k+Math.sin(S.clock*1.9)*1.2*k;py+=Math.cos(S.clock*.53)*3*k}if(TT==='whip')px+=(1-qq)*1250*k*(W0.si%2?-1:1);if(TT==='zoom')sc*=lerp(.82,1,qq);
+   if(TT==='whip')px+=(1-qq)*1250*k*(W0.si%2?-1:1);if(TT==='zoom')sc*=lerp(.94,1,qq);
    x.save();x.translate(cx+px,cy+py);x.scale(sc,sc);x.translate(-cx,-cy);x.drawImage(S.lay,0,0);x.restore()}
   if(S.wipe&&S.th!=='chalk'&&(V.scenes[S.wipe.si].tr==='whip'||V.scenes[S.wipe.si].tr==='zoom')){/* transisi gerak kamera: whip pan (geser cepat berbayang) atau zoom-tembus ke titik fokus */const w=S.wipe,q=easeIO(clamp(w.t/.6)),sv=V.scenes[w.si],cx=540*k,cy=800*k;drawScene(w.si,()=>1);x.save();
    if(sv.tr==='whip'){const d=(w.si%2?1:-1)*1250*k*q;for(let i=4;i>=0;i--){x.globalAlpha=(i?.16:.9)*(1-q);x.drawImage(S.lay,-d+(w.si%2?1:-1)*i*70*k*q,0)}}
-   else{const f=sv.tf||[540,800],fx=f[0]*k,fy=f[1]*k;for(let i=3;i>=0;i--){const s=1+(5.5-i*.9)*q*q;x.globalAlpha=(i?.18:1)*(1-q);x.setTransform(s,0,0,s,fx-fx*s,fy-fy*s);x.drawImage(S.lay,0,0)}}
+   else{const f=sv.tf||[540,800],fx=f[0]*k,fy=f[1]*k;for(let i=0;i>=0;i--){const s=1+.6*q*q;x.globalAlpha=1-q;x.setTransform(s,0,0,s,fx-fx*s,fy-fy*s);x.drawImage(S.lay,0,0)}}
    x.restore()}
   else if(S.wipe&&S.th!=='chalk'){const w=S.wipe,q=easeIO(clamp(w.t/.6)),cx=540*k,cy=800*k,d0=1-Math.exp(-(w.st||0)/14),sc=(1+.03*d0)*(1+.06*q);drawScene(w.si,()=>1);x.save();x.globalAlpha=1-q;x.drawImage(S.bg,0,0);x.translate(cx+(w.si%2?1:-1)*16*d0*k,cy);x.scale(sc,sc);x.translate(-cx,-cy);x.drawImage(S.lay,0,0);x.restore()}
   else if(S.wipe){const w=S.wipe,p=easeIO(w.t/.75),wx=p*(W+200)-100;drawScene(w.si,()=>1);x.save();x.beginPath();x.rect(wx*k,0,(W-wx)*k+2,S.cv.height);x.clip();x.drawImage(S.bg,0,0);x.drawImage(S.lay,0,0);x.restore();

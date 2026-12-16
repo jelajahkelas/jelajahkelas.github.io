@@ -224,3 +224,11 @@ Hasil analisis gerak per bingkai (aliran citra antarbingkai, 10 fps):
 5. Semua gerak memakai ease masuk-keluar; gerak utama 1,2–2,6 dtk; tanpa memiringkan kamera.
 6. Ruang tajam dangkal: benda depan/belakang kabur (`dof(px,fn)`, bokeh), fokus pada benda yang sedang dibahas.
 Alat: `camMix([pose0,[p,pose1],...])` (pose `{x,y,z}` = titik dunia di tengah layar & zoom), `camOn/camOff`, `camPt`, `dof`. Teks/rumus layar digambar sesudah `camOff()`. Gunakan `nocam:1` di adegan yang punya gerak kamera sendiri.
+
+### Koreksi pemilik (16 Des 2026): KEJELASAN DI ATAS EFEK
+Versi pertama gaya lab dinilai tidak natural dan membuat mata sakit. Tujuan video adalah murid memahami materi. Aturan tetap:
+- Efek harus halus dan tidak mengganggu: tanpa bokeh besar di depan benda, bloom tipis saja, tanpa kedip/denyut cahaya, tanpa getar kamera.
+- Kamera tenang: gerak kecil (zoom 0,95–1,2) dan pelan (≥3 dtk). Pindah adegan cukup memudar lembut; zoom-tembus hanya bila benar-benar membantu cerita, itu pun pelan. Tidak memakai whip pan.
+- Teks narasi tetap kalimat utuh (karaoke), bukan satu kata berkedip.
+- Latar cukup terang dan kontras supaya bagan, label, dan rumus mudah dibaca.
+- Teknik dari video referensi dipakai hanya bila membantu memahami, bukan agar tampak keren.
