@@ -1284,6 +1284,97 @@ VIDS.kuman1={title:'Awas Kuman!',sub:'Bahasa Indonesia · Kelas 1',uli:'baca',mu
    popAt(k(0,'@5',.5),540,720,()=>{softShadow(0,200,200,30,.22);frect(-220,-200,440,400,40,'#fff',NV,6);kIcon('kaki',0,-40,1.5);g.font=`700 90px ${FONT}`;g.textAlign='center';g.fillStyle=NV;g.fillText('_ _ ki',0,150)});
    qmark(880,520,130,k(0,'@7',.4),t,'#e8590c');txt('Jawab di soal berikutnya!',540,1200,58,NV,k(1,.6,1),'center',700);stars(540,330,250,k(1,.2,.5),t)}}]};
 VIDS.kuman1.note=(si,k)=>{if(si===2){const a=k(2,'@2',1);return a>0?{a,lines:['Cuci tangan + sabun','sebelum makan']}:null}if(si===3)return{a:1,lines:['Cuci tangan + sabun','sebelum makan']};if(si===5){const a=k(0,'@9',1);return a>0?{a,lines:['k + a = ka','ka ki ku ke ko']}:null}return null};
+/* ===== Seni Rupa Kelas 1: Garis, bentuk, dan warna (vektor) ===== */
+const PR={r:'#e03131',y:'#fcc419',b:'#1c7ed6',o:'#fd7e14',u:'#7048e8',h:'#2f9e44'};
+function artRoom(){g.save();rr(g,60,190,960,1110,40);g.clip();
+ blurBg('artroom',7,()=>{const gr=g.createLinearGradient(0,190,0,1300);gr.addColorStop(0,'#fff7e0');gr.addColorStop(1,'#ffe8b8');g.fillStyle=gr;g.fillRect(60,190,960,1110);
+  [[130,260,200,150,'#ffc9c9'],[380,240,170,210,'#d0ebff'],[760,270,200,160,'#d3f9d8']].forEach(([x,y,w,h,c],i)=>{frect(x,y,w,h,10,'#fff','#c9a26b',10);frect(x+20,y+20,w-40,h-40,6,c,null);if(i===0)fcirc(x+w/2,y+h/2,40,'#ff6b6b',null);if(i===1){g.beginPath();g.moveTo(x+w/2,y+40);g.lineTo(x+w-40,y+h-40);g.lineTo(x+40,y+h-40);g.closePath();g.fillStyle='#4dabf7';g.fill()}if(i===2)frect(x+60,y+40,80,80,4,'#51cf66',null)});
+  frect(60,1060,960,240,0,'#e9c48f',null);frect(60,1060,960,20,0,'#c9a26b',null)});
+ g.restore();frect(60,190,960,1110,40,null,NV,6)}
+function ptAt(pts,p){let L=0;const S2=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);S2.push(d);L+=d}let r=clamp(p)*L;for(let i=0;i<S2.length;i++){if(r<=S2[i]||i===S2.length-1){const f=S2[i]?clamp(r/S2[i]):0;return[lerp(pts[i][0],pts[i+1][0],f),lerp(pts[i][1],pts[i+1][1],f),Math.atan2(pts[i+1][1]-pts[i][1],pts[i+1][0]-pts[i][0])]}r-=S2[i]}return pts[pts.length-1]}
+function pencil(x,y,a=-.9){g.save();g.translate(x,y);g.rotate(a+Math.PI);softShadow(80,40,90,16,.18);g.beginPath();g.moveTo(0,0);g.lineTo(46,-17);g.lineTo(46,17);g.closePath();g.fillStyle='#f3c98b';g.fill();stroke(NV,5);g.stroke();
+ g.beginPath();g.moveTo(0,0);g.lineTo(16,-6);g.lineTo(16,6);g.closePath();g.fillStyle=NV;g.fill();frect(46,-17,170,34,4,'#fcc419',NV,5);line(46,-6,216,-6,1,'#f59f00',4);frect(216,-17,26,34,4,'#adb5bd',NV,5);frect(242,-17,34,34,10,'#ff8fb8',NV,5);g.restore()}
+function drawPath(pts,p,col,w,pen=1){if(p<=0)return;poly(pts,p,col,w);if(p<1&&pen){const[x,y]=ptAt(pts,p);pencil(x,y)}}
+const arcPts=(cx,cy,r,a0,a1,n=48)=>Array.from({length:n+1},(_,i)=>{const a=lerp(a0,a1,i/n);return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]});
+function blob(x,y,r,col,t,i=0,a=1){if(a<=0||r<=0)return;g.save();g.globalAlpha*=clamp(a);softShadow(x,y+r*.9,r*1.05,r*.22,.22);g.beginPath();for(let j=0;j<=28;j++){const an=j*TAU/28,rr2=r*(1+.07*Math.sin(an*4+t*2+i)+.04*Math.sin(an*7-t*3));g.lineTo(x+Math.cos(an)*rr2,y+Math.sin(an)*rr2)}g.closePath();g.fillStyle=col;g.fill();stroke(NV,5);g.stroke();
+ g.beginPath();g.ellipse(x-r*.35,y-r*.38,r*.24,r*.13,-.6,0,TAU);g.fillStyle='rgba(255,255,255,.55)';g.fill();g.restore()}
+function brushStick(x,y,a,col){g.save();g.translate(x,y);g.rotate(a);frect(-9,-260,18,200,9,'#c08552',NV,5);frect(-13,-70,26,40,4,'#adb5bd',NV,5);g.beginPath();g.moveTo(-13,-30);g.quadraticCurveTo(-16,10,0,24);g.quadraticCurveTo(16,10,13,-30);g.closePath();g.fillStyle=col||'#495057';g.fill();stroke(NV,5);g.stroke();g.restore()}
+function mixPaint(cx,cy,A,B,R,m,t){/* dua warna mendekat, diaduk kuas berputar, lalu jadi warna baru */const e=easeIO(clamp(m/.55)),d=lerp(250,0,e),sw=clamp((m-.4)/.5);
+ if(sw<1){const v=m<.55?(easeIO(clamp(m/.55))-easeIO(clamp((m-.04)/.55)))*250:0;g.save();g.globalAlpha=1-clamp((sw-.6)/.4);mblur(v,0,()=>blob(cx-d,cy,R,A,t,1));mblur(-v,0,()=>blob(cx+d,cy,R,B,t,2));g.restore()}
+ if(sw>0){blob(cx,cy,R*1.25,mixHex(A,B,.5),t,3,1);const res=clamp((sw-.35)/.65);g.save();g.beginPath();g.arc(cx,cy,R*1.2,0,TAU);g.clip();for(let j=0;j<14;j++){const a=j*.55+t*5,r=R*.15+j*R*.07;stroke(j%2?A:B,14);g.globalAlpha=(1-res)*.9;g.beginPath();g.arc(cx,cy,r,a,a+1.6);g.stroke()}g.restore();
+  const RC=mixRes(A,B);if(res>0)blob(cx,cy,R*1.25,RC,t,3,res);if(sw<1)brushStick(cx+Math.cos(t*7)*R*.45,cy+Math.sin(t*7)*R*.3,.35,RC)}}
+const mixRes=(A,B)=>{const s=[A,B].sort().join();return s===[PR.r,PR.y].sort().join()?PR.o:s===[PR.r,PR.b].sort().join()?PR.u:PR.h};
+function eqRow(x,y,A,B,Rr,p){popAt(p,x,y,()=>{fcirc(-230,0,40,A,NV,5);txt('+',-150,22,70,NV,1,'center',700);fcirc(-70,0,40,B,NV,5);txt('=',10,22,70,NV,1,'center',700);fcirc(90,0,44,Rr,NV,5);txt(Rr===PR.o?'jingga':Rr===PR.u?'ungu':'hijau',150,20,52,NV,1,'left',700)})}
+function picHouse(o){/* gambar rumah, matahari, pelangi. o.fill 0..1 warna, o.shape 0..1 bentuk abu, o.glow garis */const F=o.fill,SH=o.shape||0,GL=o.glow||0,lw=7;
+ const MH=(a2,b2,u)=>'#'+[1,3,5].map(i=>Math.round(lerp(parseInt(a2.slice(i,i+2),16),parseInt(b2.slice(i,i+2),16),clamp(u))).toString(16).padStart(2,'0')).join(''),col=c=>MH(MH('#ffffff','#dee2e6',SH),c,F),ln=GL>0?MH(NV,'#f76707',GL):NV;
+ [PR.r,PR.o,PR.y,PR.h,PR.b,PR.u].forEach((c,i)=>{g.beginPath();g.arc(365,760,250-i*22,Math.PI,TAU);stroke(MH('#dee2e6',c,F),24);if(F>0||SH>0)g.stroke()});g.beginPath();g.arc(365,760,262,Math.PI,TAU);stroke(ln,GL>0?6+GL*4:5);g.stroke();
+ fcirc(820,420,80,col('#ffd43b'),ln,lw);for(let i=0;i<8;i++){const a=i*TAU/8;line(820+Math.cos(a)*100,420+Math.sin(a)*100,820+Math.cos(a)*140,420+Math.sin(a)*140,1,GL>0?ln:'#f59f00',8)}
+ frect(380,820,320,240,6,col('#ff8787'),ln,lw);g.beginPath();g.moveTo(350,824);g.lineTo(540,650);g.lineTo(730,824);g.closePath();g.fillStyle=col('#4dabf7');g.fill();stroke(ln,lw);g.stroke();
+ frect(420,870,90,90,4,col('#fff3bf'),ln,lw);frect(580,920,80,140,4,col('#8d5a2b'),ln,lw);line(110,1060,970,1060,1,ln,lw)}
+VIDS.seni1={title:'Garis, Bentuk, dan Warna',sub:'Seni Rupa · Kelas 1',uli:'tulis',music:'ceria',theme:'vector',audio:'vid/seni1/',unit:{c:'k1',s:'seni',t:'Garis, bentuk, dan warna'},scenes:[
+ {label:'Tebak dulu',beats:[
+  {say:'Lihat gambar ini. Ada pelangi, matahari, dan rumah.',uli:'lambai',min:3.6,fx:[['pop','@3'],['pop','@4'],['pop','@7']]},
+  {say:'Gambar dibuat dari tiga unsur: [garis], [bentuk], dan [warna]!',uli:'ide',min:4.4,fx:[['chalk','@5',.6],['pop','@6'],['sparkle','@8']]}],
+  draw(k,t){artRoom();frect(90,240,900,880,24,'#fff',NV,5);const gl=k(1,'@5',.4),sh=k(1,'@6',.4),wa=k(1,'@8',.5),F=k(0,0,.8)*(1-gl)+wa;
+   picHouse({fill:clamp(F),shape:sh*(1-wa),glow:gl*(1-wa*.7)});
+   chip(250,1210,'garis',PR.o,k(1,'@5',.5),50);chip(540,1210,'bentuk',PR.b,k(1,'@6',.5),50);chip(830,1210,'warna',PR.r,k(1,'@8',.5),50)}},
+ {label:'Garis',beats:[
+  {say:'Garis [lurus] seperti tepi meja.',uli:'tulis',min:3,fx:[['chalk','@0',1],['pop','@3']]},
+  {say:'Garis [lengkung] seperti pelangi.',uli:'tulis',min:3,fx:[['chalk','@0',1.2],['sparkle','@3']]},
+  {say:'Ada juga garis [zigzag] dan garis [bergelombang].',uli:'tulis',min:3.6,fx:[['chalk','@3',.8],['chalk','@6',.8]]}],
+  draw(k,t){artRoom();const t1=k(0,'@0',1),tb=k(0,'@3',.6);
+   if(tb>0){g.save();g.globalAlpha=tb;softShadow(540,620,330,26,.25);frect(240,400,600,40,10,'#c08552',NV,6);frect(280,440,40,170,8,'#a9713e',NV,6);frect(760,440,40,170,8,'#a9713e',NV,6);g.restore()}
+   drawPath([[200,400],[880,400]],t1,tb>0?'#f76707':NV,12);chip(540,320,'lurus',PR.o,k(0,'@1',.5),48);
+   const c1=k(1,'@0',1.2),rb=k(1,'@3',.6);[PR.r,PR.o,PR.y,PR.h,PR.b,PR.u].forEach((c,i)=>{if(rb<=0)return;g.beginPath();g.arc(540,1000,250-i*22,Math.PI,Math.PI+Math.PI*ease(rb));stroke(c,22);g.stroke()});
+   drawPath(arcPts(540,1000,262,Math.PI,TAU),c1,rb>0?'#f76707':NV,10);chip(540,1060,'lengkung',PR.b,k(1,'@1',.5),48);
+   const z=k(2,'@3',.8),w=k(2,'@6',.8);const ZP=[];for(let i=0;i<=8;i++)ZP.push([130+i*44,1190+(i%2?-40:40)]);const WP=[];for(let i=0;i<=40;i++)WP.push([590+i*9.5,1190+Math.sin(i*.45)*36]);
+   drawPath(ZP,z,NV,9);drawPath(WP,w,NV,9);txt('zigzag',306,1290,40,NV,k(2,'@3',.4),'center',700);txt('bergelombang',780,1290,40,NV,k(2,'@6',.4),'center',700)}},
+ {label:'Bentuk',beats:[
+  {say:'Ujung garis bertemu, jadilah [bentuk].',uli:'ide',min:3,fx:[['chalk','@0',1.2],['pop','@4']]},
+  {say:'Jam dinding berbentuk [lingkaran].',uli:'baca',min:2.8,fx:[['pop','@0'],['ding','@3']]},
+  {say:'Ada juga [segitiga] dan [persegi].',uli:'hitung',min:3.2,fx:[['chalk','@2',.8],['chalk','@4',.8]]}],
+  draw(k,t){artRoom();const dr=k(0,'@0',1.3),fl=k(0,'@4',.4),ck=k(1,'@0',.6),mv=easeIO(k(2,0,.7)),cx=540,cy=lerp(700,520,mv),R=lerp(230,150,mv);
+   if(fl>0&&ck<1){g.save();g.globalAlpha=1-ck;softShadow(cx,cy+R+30,R,22,.22);fcirc(cx,cy,R,mixHex('#ffffff','#ffd8a8',fl),null);g.restore()}
+   if(ck>0){g.save();g.globalAlpha=ck;softShadow(cx,cy+R+30,R,22,.22);vclock(cx,cy,R,1,(t*6)%360,(t*72)%360);g.restore()}
+   drawPath(arcPts(cx,cy,R,-Math.PI/2,Math.PI*1.5,60),dr,ck>0?'rgba(0,0,0,0)':NV,10);chip(540,lerp(1050,770,mv),'lingkaran',PR.o,k(1,'@3',.5),48);
+   const tr=k(2,'@2',.8),sq=k(2,'@4',.8);drawPath([[300,900],[440,1150],[160,1150],[300,900]],tr,NV,10);if(tr>=1){g.save();g.globalAlpha=k(2,'@3',.4);g.beginPath();g.moveTo(300,900);g.lineTo(440,1150);g.lineTo(160,1150);g.closePath();g.fillStyle='#4dabf7';g.fill();g.restore();poly([[300,900],[440,1150],[160,1150],[300,900]],1,NV,10)}
+   drawPath([[660,920],[900,920],[900,1160],[660,1160],[660,920]],sq,NV,10);if(sq>=1){g.save();g.globalAlpha=k(2,'@4+.6',.4);frect(660,920,240,240,0,'#51cf66',null);g.restore();poly([[660,920],[900,920],[900,1160],[660,1160],[660,920]],1,NV,10)}
+   chip(300,1230,'segitiga',PR.b,k(2,'@2',.5),44);chip(780,1230,'persegi',PR.h,k(2,'@4',.5),44)}},
+ {label:'Warna dasar',beats:[
+  {say:'Ini tiga warna dasar: [merah], [kuning], dan [biru].',uli:'baca',min:3.8,fx:[['pop','@4'],['pop','@5'],['pop','@7']]}],
+  draw(k,t){artRoom();popAt(k(0,0,.6),540,760,()=>{softShadow(0,330,380,40,.25);g.beginPath();g.ellipse(0,0,400,300,-.15,0,TAU);g.fillStyle='#e0b47a';g.fill();stroke(NV,6);g.stroke();fcirc(250,120,52,'#fff3d6',NV,5)});
+   [[330,640,PR.r,'@4','merah'],[560,560,PR.y,'@5','kuning'],[760,700,PR.b,'@7','biru']].forEach(([x,y,c,w,l],i)=>{const p=k(0,w,.5);if(p>0){blob(x,y,90*pop(p),c,t,i);chip(x,y+150,l,c,p,44)}});
+   brushStick(380+Math.sin(t*2)*10,1060,-.5,PR.r)}},
+ {label:'Campur warna',beats:[
+  {say:'Merah dicampur kuning menjadi [jingga].',uli:'eksperimen',min:3.6,fx:[['whoosh','@1'],['bubble','@2',1],['tada','@4']]},
+  {say:'Merah dicampur biru menjadi [ungu].',uli:'eksperimen',min:3.6,fx:[['whoosh','@1'],['bubble','@2',1],['tada','@4']]},
+  {say:'Biru dicampur kuning menjadi [hijau].',uli:'eksperimen',min:3.6,fx:[['whoosh','@1'],['bubble','@2',1],['tada','@4']]}],
+  draw(k,t){artRoom();const PAIR=[[PR.r,PR.y],[PR.r,PR.b],[PR.b,PR.y]];
+   PAIR.forEach(([A,B],i)=>{const on=k(i,0,.01)>0&&(i===2||k(i+1,0,.01)<=0);if(on){const m=k(i,'@1',2.2);mixPaint(540,560,A,B,120,m,t);txt(['jingga','ungu','hijau'][i],540,800,80,mixRes(A,B),k(i,'@4',.5),'center',700)}
+    eqRow(560,930+i*130,A,B,mixRes(A,B),k(i,'@4',.5))})}},
+ {label:'Di sekitar kita',beats:[
+  {say:'Lihat sekitarmu! Ada garis, bentuk, dan warna di mana-mana.',uli:'teropong',min:5,fx:[['pop','@3'],['pop','@4'],['sparkle','@6']]}],
+  draw(k,t){g.save();rr(g,60,190,960,1110,40);g.clip();g.fillStyle='#fff7e0';g.fillRect(60,190,960,1110);frect(60,1000,960,300,0,'#e9c48f',null);
+   frect(620,260,300,260,10,'#a5d8ff','#fff',14);line(770,260,770,520,1,'#fff',10);vclock(300,400,110,1,(t*6)%360,(t*72)%360);
+   softShadow(540,1180,360,30,.25);frect(200,860,680,40,10,'#c08552',NV,6);frect(240,900,40,200,8,'#a9713e',NV,6);frect(800,900,40,200,8,'#a9713e',NV,6);
+   ball(420,800,60,'#ff6b6b');frect(600,700,120,160,20,'#69db7c',NV,6);fcirc(660,680,50,'#ffd43b',NV,6);g.restore();frect(60,190,960,1110,40,null,NV,6);
+   const a=k(0,'@3',.5),b=k(0,'@4',.5),c=k(0,'@6',.5),pl=.5+.5*Math.sin(t*6);
+   if(a>0){line(200,860,880,860,a,'#f76707',10+pl*4);chip(540,960,'garis',PR.o,a,44)}
+   if(b>0){g.save();g.globalAlpha=b;stroke('#f76707',8+pl*4);g.beginPath();g.arc(300,400,128,0,TAU);g.stroke();rr(g,610,250,320,280,14);g.stroke();g.restore();chip(300,580,'bentuk',PR.b,b,44)}
+   if(c>0){stars(420,800,90,c,t);stars(660,720,100,c,t);chip(560,640,'warna',PR.r,c,44)}}},
+ {label:'Ringkasan',beats:[
+  {say:'Garis bisa lurus atau lengkung. Bentuk ada lingkaran, segitiga, persegi.',uli:'baca',min:5,fx:[['pop','@0'],['pop','@5']]},
+  {say:'Warna dasar dicampur jadi warna [baru]!',uli:'sorak',min:3,fx:[['pop','@0'],['sparkle','@5']]}],
+  draw(k,t){txt('Ingat!',540,310,96,'#e8590c',k(0,0,.5),'center',700);
+   const R=[[540,520,k(0,'@0',.5),'Garis',()=>{line(-340,-20,-220,-20,1,NV,8);g.beginPath();g.arc(-280,40,60,Math.PI,TAU);stroke(NV,8);g.stroke()}],[540,780,k(0,'@5',.5),'Bentuk',()=>{fcirc(-350,0,36,'#ffd8a8',NV,5);g.beginPath();g.moveTo(-270,-36);g.lineTo(-230,36);g.lineTo(-310,36);g.closePath();g.fillStyle='#4dabf7';g.fill();stroke(NV,5);g.stroke();frect(-210,-34,68,68,0,'#51cf66',NV,5)}],[540,1040,k(1,'@0',.5),'Warna',()=>{fcirc(-350,0,30,PR.r,NV,4);fcirc(-290,0,30,PR.y,NV,4);fcirc(-230,0,30,PR.b,NV,4)}]];
+   R.forEach(([x,y,p,s,ic])=>popAt(p,x,y,()=>{softShadow(0,110,420,22,.18);frect(-420,-90,840,180,40,'#fff',NV,6);ic();txt(s,-100,22,64,NV,1,'left',700)}))}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Biru dicampur kuning menjadi warna [apa]?',uli:'ide',min:3.8,fx:[['pop',0],['pop','@1'],['hmm','@6']]},
+  {say:'Pikirkan dulu, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,104,'#e8590c',1,'center',700);g.restore()}
+   const p=k(0,'@1',.5);if(p>0){blob(300,720,100,PR.b,t,1,p);txt('+',540,750,110,NV,p,'center',700);blob(780,720,100,PR.y,t,2,p);txt('= ?',540,1020,120,'#e8590c',k(0,'@6',.4),'center',700)}
+   txt('Jawab di soal berikutnya!',540,1220,58,NV,k(1,.6,1),'center',700);stars(540,330,250,k(1,.2,.5),t)}}]};
+VIDS.seni1.note=(si,k)=>{const L=['merah + kuning = jingga','merah + biru = ungu','biru + kuning = hijau'];if(si===4){const n=[0,1,2].filter(i=>k(i,'@4',.1)>0).length;return n?{a:1,lines:L.slice(0,n)}:null}if(si===5)return{a:1,lines:L};return null};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
