@@ -2052,6 +2052,56 @@ VIDS.lahir7={title:'Sejarah Kelahiran Pancasila',sub:'Pendidikan Pancasila · Ke
   {say:'Pikirkan dulu, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
   draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,100,'#e8590c',1,'center',700);g.restore()}setIso(540,820,46);isoGedung(k(0,'@3',.6));qmark(880,560,110,k(0,'@5',.4),t,'#e8590c');txt('Jawab di soal berikutnya!',540,1200,56,NV,k(1,.6,1),'center',700)}}]};
 VIDS.lahir7.note=(si,k)=>null;
+/* ===== PAI Kelas 7: Al-Qur'an dan sunah sebagai pedoman (vektor; tanpa gambar nabi/sahabat/malaikat) ===== */
+let ARF=0;function arFont(){if(ARF)return;ARF=1;try{if(!document.fonts.check('40px JNaskh')){const f=new FontFace('JNaskh',`url(${(window.JVID_BASE||'')}fonts/naskh.woff)`);f.load().then(x=>document.fonts.add(x)).catch(()=>{})}}catch(e){}}
+function arTxt(s,x,y,size,col,p=1){arFont();if(p<=0)return;g.save();g.globalAlpha*=clamp(p*1.5);g.font=`700 ${size}px "JNaskh","Noto Naskh Arabic","Amiri",serif`;g.textAlign='center';g.textBaseline='alphabetic';g.direction='rtl';g.fillStyle=col;g.fillText(s,x,y);g.restore()}
+function arParts(parts,x,y,size,p){/* parts: [[teks,warna,alpha]] dari kanan ke kiri, disambung */arFont();if(p<=0)return;g.save();g.globalAlpha*=clamp(p*1.5);g.font=`700 ${size}px "JNaskh","Noto Naskh Arabic","Amiri",serif`;g.textBaseline='alphabetic';g.direction='ltr';g.textAlign='left';const full=parts.map(q=>q[0]).join(''),W=g.measureText(full).width;
+ let acc='';parts.forEach(([s,c,a2])=>{const before=g.measureText(acc).width;acc+=s;const after=g.measureText(acc).width;g.save();g.beginPath();g.rect(x+W/2-after-4,y-size*1.3,after-before+8,size*1.8);g.clip();g.globalAlpha*=a2==null?1:a2;g.fillStyle=c;g.direction='rtl';g.textAlign='right';g.fillText(full,x+W/2,y);g.restore()});g.restore()}
+function mosqueBg(){g.save();rr(g,60,190,960,1110,40);g.clip();blurBg('mosq',7,()=>{const gr=g.createLinearGradient(0,190,0,1300);gr.addColorStop(0,'#e6fcf5');gr.addColorStop(1,'#fff9db');g.fillStyle=gr;g.fillRect(60,190,960,1110);
+  for(let i=0;i<5;i++){const x=150+i*190;g.beginPath();g.moveTo(x-60,620);g.lineTo(x-60,420);g.quadraticCurveTo(x,330,x+60,420);g.lineTo(x+60,620);g.closePath();g.fillStyle='#c3fae8';g.fill()}frect(60,1060,960,240,0,'#d8c9a8',null);for(let i=0;i<8;i++)frect(60+i*130,1060,10,240,0,'#c9b48c',null)});g.restore();frect(60,190,960,1110,40,null,NV,6)}
+function mushaf(x,y,s,p,col='#1b6e4f'){popAt(p,x,y,()=>{g.scale(s,s);softShadow(0,150,200,20,.22);g.beginPath();g.moveTo(-200,120);g.lineTo(0,60);g.lineTo(200,120);g.lineTo(170,150);g.lineTo(0,96);g.lineTo(-170,150);g.closePath();g.fillStyle='#a9713e';g.fill();stroke(NV,5);g.stroke();
+ frect(-150,-140,300,230,14,col,NV,6);frect(-120,-110,240,170,10,null,'#ffd43b',5);g.save();g.translate(0,-25);for(let i=0;i<2;i++){g.save();g.rotate(i*Math.PI/4);frect(-38,-38,76,76,4,'#ffd43b',null);g.restore()}fcirc(0,0,22,col,null);g.restore()})}
+function bookH(x,y,s,p,col,lab){popAt(p,x,y,()=>{g.scale(s,s);softShadow(0,110,150,18,.2);frect(-130,-100,260,200,14,col,NV,6);frect(-130,-100,30,200,8,shadeHex(col,.75),null);frect(-80,-40,180,70,10,'#fff8e1',null);txt(lab,10,8,34,NV,1,'center',700)})}
+VIDS.pedoman7={title:"Al-Qur'an dan Sunah",sub:'PAI · Kelas 7',uli:'baca',music:'none',theme:'vector',audio:'vid/pedoman7/',unit:{c:'k7',s:'pai',t:"Al-Qur'an dan sunah sebagai pedoman"},scenes:[
+ {label:'Pedoman hidup',beats:[
+  {say:'Saat tersesat di jalan, kita butuh [peta] dan [kompas].',uli:'teropong',min:3.6,fx:[['pop','@5'],['pop','@7']]},
+  {say:"Dalam hidup, pedoman umat Islam adalah [Al-Qur'an] dan [sunah].",uli:'baca',min:4,fx:[['pop','@6'],['pop','@8']]}],
+  draw(k,t){mosqueBg();const sw=easeIO(k(1,0,.7));if(sw<1){g.save();g.globalAlpha=1-sw;popAt(k(0,'@5',.5),360,720,()=>{softShadow(0,170,220,20,.2);frect(-220,-160,440,320,14,'#fff3bf',NV,6);g.beginPath();g.moveTo(-160,80);g.bezierCurveTo(-60,-120,40,140,160,-90);stroke('#e8590c',8);g.setLineDash([16,12]);g.stroke();g.setLineDash([]);fcirc(160,-90,16,'#e03131',null)});
+    popAt(k(0,'@7',.5),780,760,()=>{softShadow(0,130,120,18,.2);fcirc(0,0,120,'#fff',NV,7);const a=Math.sin(t*1.3)*.3;g.save();g.rotate(a);g.beginPath();g.moveTo(0,-90);g.lineTo(22,0);g.lineTo(-22,0);g.closePath();g.fillStyle='#e03131';g.fill();g.beginPath();g.moveTo(0,90);g.lineTo(22,0);g.lineTo(-22,0);g.closePath();g.fillStyle='#adb5bd';g.fill();g.restore();txt('U',0,-98,30,NV,1,'center',700)});g.restore()}
+   if(sw>0){g.save();g.globalAlpha=sw;mushaf(350,780,1.05,k(1,'@6',.5));bookH(780,820,1,k(1,'@8',.5),'#1c7ed6','Hadis');chip(350,1080,"Al-Qur'an",C.g,k(1,'@6',.5),48);chip(780,1080,'sunah',C.b,k(1,'@8',.5),48);g.restore()}}},
+ {label:'Sumber hukum Islam',beats:[
+  {say:"Sumber hukum Islam yang [pertama] adalah Al-Qur'an.",uli:'hitung',min:3.6,fx:[['pop','@4']]},
+  {say:'Yang [kedua] adalah hadis atau sunah.',uli:'hitung',min:3,fx:[['pop','@1']]},
+  {say:'Lalu [ijtihad], yaitu pendapat ulama yang sungguh-sungguh.',uli:'baca',min:4,fx:[['pop','@1']]}],
+  draw(k,t){const P=[[540,'1',"Al-Qur'an",'#2f9e44',k(0,'@4',.5),420],[250,'2','Hadis / sunah','#1c7ed6',k(1,'@1',.5),300],[830,'3','Ijtihad','#e8590c',k(2,'@1',.5),220]];
+   P.forEach(([x,n,s,c,p,h])=>{if(p<=0)return;const hh=h*ease(clamp(p));softShadow(x,1150,110,20,.2);frect(x-100,1140-hh,200,hh,16,c,NV,6);txt(n,x,1140-hh+90,80,'#fff',p,'center',700);txt(s,x,1140-hh-30,44,NV,p,'center',700)});
+   if(k(0,'@4',.1)>0)mushaf(540,560,.55,k(0,'@4',.5))}},
+ {label:'Apa itu sunah?',beats:[
+  {say:'Sunah adalah [perkataan], [perbuatan], dan [ketetapan] Nabi Muhammad.',uli:'baca',min:4.6,fx:[['pop','@2'],['pop','@3'],['pop','@5']]},
+  {say:'Sunah menjelaskan isi Al-Qur\'an, misalnya tata cara salat.',uli:'ide',min:4,fx:[['sparkle','@1']]}],
+  draw(k,t){mosqueBg();chip(540,300,'sunah',C.b,k(0,0,.5),58);[[230,'@2','perkataan','#1c7ed6',()=>{frect(-70,-50,140,90,30,'#d0ebff',NV,5);g.beginPath();g.moveTo(-30,38);g.lineTo(-50,70);g.lineTo(0,38);g.fillStyle='#d0ebff';g.fill();[-30,0,30].forEach(a=>fcirc(a,-5,9,NV,null))}],
+    [540,'@3','perbuatan','#2f9e44',()=>{[[-30,20],[30,-20]].forEach(([a,b])=>{g.beginPath();g.ellipse(a,b,24,40,.2,0,TAU);g.fillStyle='#b2f2bb';g.fill();stroke(NV,4);g.stroke()})}],
+    [850,'@5','ketetapan','#e8590c',()=>{fcirc(0,0,60,'#ffe8cc',NV,5);check(0,0,40,1,'#2f9e44')}]].forEach(([x,w,s,c,ic])=>popAt(k(0,w,.5),x,620,()=>{softShadow(0,150,130,18,.18);frect(-140,-130,280,260,30,'#fff',c,6);g.save();g.translate(0,-30);ic();g.restore();txt(s,0,92,38,NV,1,'center',700)}));
+   if(k(1,0,.1)>0){mushaf(330,1020,.5,k(1,0,.5));arrow(470,1020,620,1020,k(1,'@1',.6),'#868e96',8);chip(800,1020,'tata cara salat',C.g,k(1,'@6',.5),40)}}},
+ {label:'Alif lam qamariyah',beats:[
+  {say:"Saat membaca Al-Qur'an, perhatikan [alif lam].",uli:'baca',min:3.4,fx:[['pop','@4']]},
+  {say:'Bertemu huruf [qamariyah], lam dibaca jelas. Contohnya: al-qamar.',uli:'tulis',min:4.6,fx:[['pop','@1'],['ding','@7']]}],
+  draw(k,t){arTxt('ال',540,520,200,NV,k(0,'@4',.6));const q=k(1,'@1',.6);if(q>0){fcirc(870,360,60,'#fff3bf','#f59f00',5);fcirc(892,346,52,'#ffffff',null);chip(540,700,'qamariyah: jelas',C.g,q,48);
+    {const p2=k(1,'@7',.6);arTxt('الْقَمَر',540,1000,170,NV,p2);if(p2>0){g.save();g.font=`700 170px "JNaskh","Noto Naskh Arabic",serif`;const W=g.measureText('الْقَمَر').width,wa=g.measureText('ا').width,wl=g.measureText('ل').width;g.restore();g.save();g.globalAlpha=clamp(p2*1.5);g.beginPath();g.ellipse(540+W/2-wa-wl*.12,925,wl*.5,108,0,0,TAU);stroke('#2f9e44',7);g.stroke();g.restore()}}txt('al-qamar',540,1130,56,'#2f9e44',k(1,'@7',.6),'center',700)}}},
+ {label:'Alif lam syamsiyah',beats:[
+  {say:'Bertemu huruf [syamsiyah], lam lebur dan tidak terdengar.',uli:'tulis',min:4,fx:[['pop','@1']]},
+  {say:'Contohnya: asy-syams. Huruf syin dibaca [tasydid].',uli:'baca',min:4,fx:[['ding','@1'],['pop','@6']]}],
+  draw(k,t){sun(870,360,56,t);chip(540,420,'syamsiyah: lebur',C.o,k(0,'@1',.5),48);const f=k(0,'@6',1);arParts([['ا',NV],['ل',NV,1-f*.75],['شَّمْس','#e8590c']],540,800,180,k(1,'@1',.6)||k(0,'@1',.6));txt('asy-syams',540,940,56,'#e8590c',k(1,'@1',.6),'center',700);chip(540,1100,'ّ = tasydid',C.p,k(1,'@6',.5),48)}},
+ {label:'Ringkasan',beats:[
+  {say:"Sumber hukum Islam: Al-Qur'an, sunah, lalu ijtihad.",uli:'baca',min:4,fx:[['pop','@0']]},
+  {say:'Alif lam qamariyah dibaca jelas. Syamsiyah dibaca lebur.',uli:'sorak',min:4,fx:[['pop','@0'],['pop','@5']]}],
+  draw(k,t){txt('Ingat!',540,300,92,'#e8590c',k(0,0,.5),'center',700);const L=[[k(0,'@0',.5),"Al-Qur'an → sunah → ijtihad",'#2f9e44'],[k(0,'@4',.5),'sunah: perkataan, perbuatan, ketetapan','#1c7ed6'],[k(1,'@0',.5),'qamariyah → lam jelas','#2f9e44'],[k(1,'@5',.5),'syamsiyah → lam lebur','#e8590c']];
+   L.forEach(([p,s,c],i)=>popAt(p,540,480+i*190,()=>{softShadow(0,86,440,20,.16);frect(-460,-66,920,132,34,'#fff',c,6);txt(s,0,16,42,NV,1,'center',700)}))}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Lam pada an-nur dibaca jelas atau [lebur]?',uli:'ide',min:3.8,fx:[['pop',0],['pop','@3'],['hmm','@6']]},
+  {say:'Pikirkan dulu, lalu jawab di soal berikutnya.',uli:'baca',min:2.6,fx:[['tick',.1,2]]}],
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,100,'#e8590c',1,'center',700);g.restore()}arTxt('النُّور',540,820,200,NV,k(0,'@3',.6));txt('an-nur',540,960,56,NV,k(0,'@3',.6),'center',700);qmark(880,600,110,k(0,'@6',.4),t,'#e8590c');txt('Jawab di soal berikutnya!',540,1180,56,NV,k(1,.4,1),'center',700)}}]};
+VIDS.pedoman7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
