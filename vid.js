@@ -2102,6 +2102,71 @@ VIDS.pedoman7={title:"Al-Qur'an dan Sunah",sub:'PAI · Kelas 7',uli:'baca',music
   {say:'Pikirkan dulu, lalu jawab di soal berikutnya.',uli:'baca',min:2.6,fx:[['tick',.1,2]]}],
   draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,100,'#e8590c',1,'center',700);g.restore()}arTxt('النُّور',540,820,200,NV,k(0,'@3',.6));txt('an-nur',540,960,56,NV,k(0,'@3',.6),'center',700);qmark(880,600,110,k(0,'@6',.4),t,'#e8590c');txt('Jawab di soal berikutnya!',540,1180,56,NV,k(1,.4,1),'center',700)}}]};
 VIDS.pedoman7.note=(si,k)=>null;
+/* ===== Informatika Kelas 7: Berpikir komputasional (pixel terang) ===== */
+const PXD='#1a1c2c',PXS='rgba(0,0,0,0)';
+function pxBg(top='#d0ebff',bot='#fff3bf',fy=1050){pr(60,190,960,fy-190,top);pr(60,fy,960,1300-fy,bot);for(let x=60;x<1020;x+=48)pr(x,fy,24,8,'rgba(0,0,0,.06)')}
+function pT(s,x,y,u,col=PXD,al='center',p=1){pxText(s,x,y,u,col,al,p,PXS)}
+function pBox(x,y,w,h,col,edge=PXD){pr(x,y,w,h,edge);pr(x+8,y+8,w-16,h-16,col)}
+function pBook(x,y,col,rot=0){if(rot){pr(x,y,70,24,PXD);pr(x+4,y+4,62,16,col)}else{pr(x,y,24,70,PXD);pr(x+4,y+4,16,62,col);pr(x+4,y+12,16,4,'#fff')}}
+function pShirt(x,y,col){pr(x,y,80,16,col);pr(x+16,y+16,48,48,col);pr(x-8,y,16,28,col);pr(x+72,y,16,28,col);pr(x+36,y,8,8,PXD)}
+function pTrash(x,y){pdisk(x,y,20,'#f1f3f5');pr(x-8,y-4,16,4,'#adb5bd')}
+function pRobot(x,y,t,p=1){if(p<=0)return;const b=Math.round(Math.sin(t*4))*8;pr(x-60,y-160+b,120,100,'#868e96');pr(x-52,y-152+b,104,84,'#ced4da');pr(x-40,y-136+b,80,40,PXD);const sc=Math.floor(t*6)%10;pr(x-36+sc*7,y-124+b,8,16,'#7bed9f');pr(x-4,y-190+b,8,30,'#868e96');pdisk(x,y-196+b,12,'#ff6b6b');
+ pr(x-70,y-56,140,120,'#4dabf7');pr(x-62,y-48,124,104,'#74c0fc');pr(x-100,y-40,30,80,'#868e96');pr(x+70,y-40,30,80,'#868e96');pr(x-50,y+64,36,40,'#495057');pr(x+14,y+64,36,40,'#495057')}
+function pPlate(x,y,col='#fff'){pr(x-80,y,160,12,PXD);pr(x-72,y-8,144,16,col);pr(x-60,y-12,120,4,'#dee2e6')}
+VIDS.komputasi7={title:'Berpikir Komputasional',sub:'Informatika · Kelas 7',uli:'hitung',music:'chip',theme:'pixel',audio:'vid/komputasi7/',unit:{c:'k7',s:'informatika',t:'Berpikir komputasional'},scenes:[
+ {label:'Kamar berantakan',beats:[
+  {say:'Kamarmu berantakan! Bagaimana cara merapikannya dengan cepat?',uli:'ide',min:3.8,fx:[['blip','@0'],['blip','@6']]},
+  {say:'Pakai cara berpikir [komputasional], seperti cara kerja komputer.',uli:'hitung',min:4,fx:[['blip','@3']]}],
+  draw(k,t){pxBg();pBox(120,760,380,180,'#ffa8a8');pr(120,700,90,70,'#fff');[[600,980,'#4dabf7'],[700,1000,'#ff6b6b'],[300,1020,'#7bed9f']].forEach(([x,y,c],i)=>pBook(x,y,c,i%2));pShirt(820,980,'#ffd43b');pShirt(200,1040,'#cc5de8');pdisk(520,1010,30,'#ff922b');pTrash(940,1060);pTrash(420,1080);
+   if(k(1,'@3',.1)>0)pRobot(820,760,t,1);hud(()=>{pT('BERANTAKAN!',540,300,9,'#e03131','center',k(0,'@0',.6));pT('BERPIKIR KOMPUTASIONAL',540,420,6,'#1c7ed6','center',k(1,'@3',.8))})}},
+ {label:'Dekomposisi',beats:[
+  {say:'Langkah satu, [dekomposisi]: pecah masalah besar menjadi bagian kecil.',uli:'hitung',min:4.6,fx:[['blip','@2'],['boom','@5']]},
+  {say:'Baju, buku, mainan, dan sampah. Satu per satu jadi mudah.',uli:'tulis',min:4,fx:[['blip','@0'],['blip','@1'],['blip','@2'],['blip','@4']]}],
+  draw(k,t){pxBg();const sp=easeIO(k(0,'@5',1));pBox(lerp(340,140,sp),lerp(560,520,sp),lerp(400,180,sp),lerp(260,140,sp),'#ffa8a8');
+   const B=[['BAJU','#ffd43b',()=>0,'@0'],['BUKU','#4dabf7',0,'@1'],['MAINAN','#ff922b',0,'@2'],['SAMPAH','#adb5bd',0,'@4']];B.forEach(([s,c,_,w],i)=>{const p=k(1,w,.4);if(p<=0&&sp<1)return;const x=120+(i%2)*440,y=760+Math.floor(i/2)*220,q=Math.max(p,sp>0?clamp(sp*1.5-i*.2):0);if(q<=0)return;pBox(x,y,400,170,c);hud(()=>pT(s,x+200,y+68,6,PXD,'center',q))});
+   hud(()=>pT('DEKOMPOSISI',540,320,8,'#e8590c','center',k(0,'@2',.6)))}},
+ {label:'Pengenalan pola',beats:[
+  {say:'Langkah dua, [pengenalan pola]: cari kesamaan.',uli:'teropong',min:3.6,fx:[['blip','@3']]},
+  {say:'Semua buku sama-sama masuk [rak]. Tidak perlu dipikir satu per satu.',uli:'ide',min:4.2,fx:[['rumble','@0',1.2],['blip','@5']]}],
+  draw(k,t){pxBg();pr(660,420,300,520,'#a9713e');for(let i=0;i<4;i++)pr(676,540+i*110,268,12,'#8d5a2b');const mv=k(1,'@0',2);const C5=['#4dabf7','#ff6b6b','#7bed9f','#ffd43b','#cc5de8','#ff922b'];
+   C5.forEach((c,i)=>{const u=easeIO(clamp(mv*1.6-i*.12)),x0=140+(i%3)*150,y0=760+Math.floor(i/3)*170,x1=700+i*36,y1=560,pos=uu=>[lerp(x0,x1,uu),lerp(y0,y1,uu)-Math.sin(uu*Math.PI)*120],[px,py]=pos(u),[qx,qy]=pos(easeIO(clamp((mv-.05)*1.6-i*.12)));mblur(px-qx,py-qy,()=>pBook(px,py,c))});
+   hud(()=>{pT('POLA',540,320,9,'#2f9e44','center',k(0,'@3',.6));pT('SEMUA BUKU KE RAK',540,1180,6,PXD,'center',k(1,'@5',.6))})}},
+ {label:'Abstraksi',beats:[
+  {say:'Langkah tiga, [abstraksi]: fokus pada hal penting, abaikan yang tidak perlu.',uli:'teropong',min:4.6,fx:[['blip','@3']]},
+  {say:'Seperti peta jalur kereta. Hanya stasiun dan jalurnya yang [digambar].',uli:'baca',min:4.4,fx:[['rumble','@0',1]]}],
+  draw(k,t){pxBg('#e7f5ff','#e7f5ff');const ab=easeIO(k(1,'@0',1.6));pBox(120,420,840,640,'#f8f9fa');
+   if(ab<1){g.save();g.globalAlpha=1-ab;for(let i=0;i<40;i++)pr(140+h2(i,2)*760,440+h2(i,3)*580,30+h2(i,5)*50,30+h2(i,7)*40,['#ffc9c9','#d3f9d8','#d0ebff','#fff3bf'][i%4]);for(let i=0;i<10;i++){pr(140,460+i*60,800,8,'#ced4da');pr(160+i*80,440,8,600,'#ced4da')}g.restore()}
+   if(ab>0){g.save();g.globalAlpha=ab;pr(200,740,680,16,'#e03131');pr(520,480,16,520,'#1c7ed6');[[200,748],[360,748],[528,748],[700,748],[880,748],[528,520],[528,980]].forEach(([x,y])=>{pdisk(x,y,26,PXD);pdisk(x,y,16,'#fff')});g.restore()}
+   hud(()=>pT('ABSTRAKSI',540,320,8,'#7048e8','center',k(0,'@3',.6)))}},
+ {label:'Algoritma',beats:[
+  {say:'Langkah empat, [algoritma]: susun langkah yang urut dan logis.',uli:'tulis',min:4.2,fx:[['blip','@3']]},
+  {say:'Satu, pungut sampah. Dua, lipat baju. Tiga, rapikan buku. Empat, sapu lantai.',uli:'hitung',min:5.6,fx:[['blip','@0'],['blip','@4'],['blip','@7'],['blip','@10'],['boom','@12']]}],
+  draw(k,t){pxBg('#fff9db','#fff9db');const L=[['1 PUNGUT SAMPAH','@0'],['2 LIPAT BAJU','@4'],['3 RAPIKAN BUKU','@7'],['4 SAPU LANTAI','@10']];
+   L.forEach(([s,w],i)=>{const p=k(1,w,.4);if(p<=0)return;pBox(160,480+i*170,760,130,['#ffc9c9','#fff3bf','#d0ebff','#d3f9d8'][i]);hud(()=>pT(s,200,525+i*170,6,PXD,'left',p));if(i<3)pr(530,610+i*170,16,40,PXD)});
+   if(k(1,'@12',.1)>0)pRobot(860,1240,t,1);hud(()=>pT('ALGORITMA',540,320,8,'#1c7ed6','center',k(0,'@3',.6)))}},
+ {label:'Tumpukan (stack)',beats:[
+  {say:'Komputer juga menyimpan data. Ada [tumpukan], seperti tumpukan piring.',uli:'ide',min:4.4,fx:[['blip','@6']]},
+  {say:'Piring terakhir ditaruh, diambil [pertama]. Terakhir masuk, pertama keluar.',uli:'hitung',min:5,fx:[['blip','@0'],['blip','@4'],['boom','@6']]}],
+  draw(k,t){pxBg();const n=Math.floor(clamp(k(0,'@6',1.4))*5);const tk=k(1,'@4',1);for(let i=0;i<5;i++){if(i>=n&&k(1,0,.01)<=0)continue;const top=i===4;let x=540,y=1000-i*44;if(top&&tk>0){x=lerp(540,860,easeIO(tk));y=lerp(y,620,easeIO(tk))}pPlate(x,y,['#fff','#ffe3e3','#e7f5ff','#ebfbee','#fff9db'][i])}
+   if(k(0,'@6',.1)>0){pr(520,500,40,140,'#2f9e44');pr(500,620,80,20,'#2f9e44');hud(()=>pT('MASUK',540,450,5,'#2f9e44','center',k(0,'@6',.5)))}
+   hud(()=>{pT('STACK / TUMPUKAN',540,320,7,'#e8590c','center',k(0,'@6',.6));pT('TERAKHIR MASUK, PERTAMA KELUAR',540,1180,5,PXD,'center',k(1,'@6',.6))})}},
+ {label:'Antrean (queue)',beats:[
+  {say:'Ada juga [antrean], seperti antre di kantin.',uli:'teropong',min:3.6,fx:[['blip','@3']]},
+  {say:'Yang pertama datang, dilayani [pertama]. Pertama masuk, pertama keluar.',uli:'hitung',min:5,fx:[['blip','@0'],['boom','@5']]}],
+  draw(k,t){pxBg();pr(80,560,160,320,'#ffa94d');hud(()=>pT('KANTIN',160,600,4,PXD,'center',1));const mv=k(1,'@0',2.4);
+   for(let i=0;i<5;i++){const q=k(0,'@3',.3+i*.15);if(q<=0)continue;const s=Math.max(0,i-Math.floor(mv*2)),done=i<Math.floor(mv*2),x=done?-200:300+s*150+(mv>0&&mv<1?-((mv*2)%1)*150:0);if(x<0)continue;pBox(x,760,120,120,['#4dabf7','#ff6b6b','#7bed9f','#ffd43b','#cc5de8'][i]);hud(()=>pT(String(i+1),x+60,800,7,PXD,'center',q))}
+   hud(()=>{pT('QUEUE / ANTREAN',540,320,7,'#1c7ed6','center',k(0,'@3',.6));pT('PERTAMA MASUK, PERTAMA KELUAR',540,1180,5,PXD,'center',k(1,'@5',.6))})}},
+ {label:'Ringkasan',beats:[
+  {say:'Dekomposisi, pengenalan pola, abstraksi, dan algoritma.',uli:'baca',min:4,fx:[['blip','@0'],['blip','@1'],['blip','@3'],['blip','@5']]},
+  {say:'Tumpukan: terakhir masuk pertama keluar. Antrean: pertama masuk pertama keluar.',uli:'sorak',min:5,fx:[['blip','@0'],['blip','@5']]}],
+  draw(k,t){pxBg('#f8f9fa','#f8f9fa');const L=[['DEKOMPOSISI','#e8590c','@0',0],['POLA','#2f9e44','@1',0],['ABSTRAKSI','#7048e8','@3',0],['ALGORITMA','#1c7ed6','@5',0],['STACK (LIFO)','#e8590c','@0',1],['QUEUE (FIFO)','#1c7ed6','@5',1]];
+   L.forEach(([s,c,w,b],i)=>{const p=k(b,w,.4);if(p<=0)return;pBox(140,300+i*150,800,110,'#fff',c);hud(()=>pT(s,540,338+i*150,5,c,'center',p))})}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Menulis langkah urut membuat nasi goreng adalah contoh [apa]?',uli:'ide',min:4.2,fx:[['blip',0],['blip','@9']]},
+  {say:'Pikirkan dulu, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['blip',.2],['blip',1.2]]}],
+  draw(k,t){pxBg();pr(380,760,320,40,'#495057');pdisk(540,720,130,'#495057');pdisk(540,700,110,'#ffd43b');for(let i=0;i<10;i++)pr(470+h2(i,1)*140,640+h2(i,2)*100,16,16,['#e8590c','#7bed9f','#fff'][i%3]);
+   hud(()=>{pT('TANTANGAN!',540,330,9,'#e8590c','center',k(0,0,.5));pT('?',860,560,14,'#e8590c','center',k(0,'@9',.4));pT('JAWAB DI SOAL BERIKUTNYA!',540,1180,5,PXD,'center',k(1,.6,1))})}}]};
+VIDS.komputasi7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
