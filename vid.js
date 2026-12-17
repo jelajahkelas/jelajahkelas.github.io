@@ -1845,6 +1845,66 @@ VIDS.bulat7={title:'Bilangan Bulat',sub:'Matematika · Kelas 7',uli:'hitung',mus
   {say:'Pikirkan dulu, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
   draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,360);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,100,C.y,1,'center');g.restore()}txt('FPB (28, 20) = ?',540,760,96,C.w,k(0,'@3',.6),'center');qmark(870,600,110,k(0,'@9',.4),t,C.y);txt('Jawab di soal berikutnya!',540,1120,56,C.w,k(1,.6,1),'center')}}]};
 VIDS.bulat7.note=(si,k)=>null;
+/* ===== IPA Kelas 7: Hakikat sains dan metode ilmiah (vektor terang) ===== */
+function sciRoom(){g.save();rr(g,60,190,960,1110,40);g.clip();blurBg('sciroom',7,()=>{const gr=g.createLinearGradient(0,190,0,1300);gr.addColorStop(0,'#eef7ff');gr.addColorStop(1,'#dbeefe');g.fillStyle=gr;g.fillRect(60,190,960,1110);
+  frect(100,330,880,24,8,'#c08552',null);frect(100,600,880,24,8,'#c08552',null);[[150,'#74c0fc'],[260,'#b2f2bb'],[380,'#ffd8a8'],[700,'#d0bfff'],[820,'#ffc9c9']].forEach(([x,c],i)=>{frect(x,230+(i%2)*20,60,100-(i%2)*20,14,c,null);frect(x+10,500,70,100,30,c,null)});frect(60,1060,960,240,0,'#ced4da',null)});
+ g.restore();frect(60,190,960,1110,40,null,NV,6)}
+function potPlant(x,y,bend,p,t,o={}){popAt(p,x,y,()=>{softShadow(0,100,110,18,.22);g.beginPath();g.moveTo(-70,0);g.lineTo(70,0);g.lineTo(52,100);g.lineTo(-52,100);g.closePath();g.fillStyle='#e8590c';g.fill();stroke(NV,6);g.stroke();frect(-80,-14,160,28,10,'#fd7e14',NV,6);
+ const h=o.h||300,b=bend*h*.7,tx=b,ty=-h;g.beginPath();g.moveTo(0,-10);g.quadraticCurveTo(0,-h*.6,tx,ty);stroke('#2f9e44',12);g.stroke();
+ [[.35,1],[.6,-1],[.85,1]].forEach(([u,s])=>{const px=b*u*u,py=-10-(h-10)*u;g.save();g.translate(px,py);g.rotate(s*.6+bend*.5);g.beginPath();g.ellipse(s*36,0,40,18,0,0,TAU);g.fillStyle='#51cf66';g.fill();stroke(NV,4);g.stroke();g.restore()});
+ g.beginPath();g.ellipse(tx,ty,30,22,bend*.6,0,TAU);g.fillStyle='#69db7c';g.fill();stroke(NV,4);g.stroke()})}
+function stepCard(x,y,n,s,p,col,ic){popAt(p,x,y,()=>{softShadow(0,72,380,18,.18);frect(-400,-56,800,112,30,'#fff',col,6);fcirc(-340,0,40,col,null);txt(String(n),-340,20,52,'#fff',1,'center',700);ic&&ic();txt(s,-270,18,48,NV,1,'left',700)})}
+function rulerV(x,y,w,p,unit='mm'){popAt(p,x,y,()=>{softShadow(0,60,w/2,14,.2);frect(-w/2,-40,w,80,8,'#ffe066',NV,5);for(let i=0;i<=w/12;i++){const xx=-w/2+12+i*12;if(xx>w/2-10)break;line(xx,-40,xx,i%10===0?0:i%5===0?-14:-24,1,NV,i%10===0?4:2)}})}
+function caliper(x,y,s,p,open,t){popAt(p,x,y,()=>{g.scale(s,s);softShadow(0,120,300,20,.2);frect(-300,-30,600,60,8,'#ced4da',NV,5);for(let i=0;i<46;i++)line(-280+i*12,-30,-280+i*12,i%10===0?0:i%5===0?-10:-18,1,NV,2);
+ frect(-300,-30,40,200,6,'#adb5bd',NV,5);g.beginPath();g.moveTo(-300,-30);g.lineTo(-300,-150);g.lineTo(-270,-150);g.lineTo(-262,-30);g.closePath();g.fillStyle='#adb5bd';g.fill();stroke(NV,5);g.stroke();
+ const vx=-250+open;frect(vx,-46,180,92,10,'#74c0fc',NV,5);for(let i=0;i<=10;i++)line(vx+20+i*13,46,vx+20+i*13,i%5===0?20:30,1,NV,2);frect(vx,-30,40,200,6,'#4dabf7',NV,5);g.beginPath();g.moveTo(vx,-30);g.lineTo(vx+8,-150);g.lineTo(vx+30,-150);g.lineTo(vx+40,-30);g.closePath();g.fillStyle='#4dabf7';g.fill();stroke(NV,5);g.stroke()})}
+function micrometer(x,y,s,p,t){popAt(p,x,y,()=>{g.scale(s,s);softShadow(0,150,260,20,.2);g.beginPath();g.moveTo(-200,-60);g.quadraticCurveTo(-210,130,0,130);g.quadraticCurveTo(140,130,140,60);g.lineTo(100,60);g.quadraticCurveTo(100,90,0,90);g.quadraticCurveTo(-170,90,-160,-60);g.closePath();g.fillStyle='#868e96';g.fill();stroke(NV,5);g.stroke();
+ frect(-196,-70,30,40,4,'#ced4da',NV,4);frect(-150,-66,140,32,6,'#dee2e6',NV,4);frect(80,-40,60,80,6,'#ced4da',NV,4);frect(10,-60,120,80,10,'#4dabf7',NV,5);for(let i=0;i<8;i++)line(20+i*14,-60,20+i*14,20,1,'#1c7ed6',2);frect(130,-50,90,60,14,'#339af0',NV,5)})}
+function scaleKg(x,y,p){popAt(p,x,y,()=>{softShadow(0,80,130,18,.2);frect(-120,-20,240,90,20,'#e9ecef',NV,5);frect(-90,-50,180,30,10,'#adb5bd',NV,4);frect(-50,10,100,40,8,'#0b7285',null);txt('1,00',0,42,32,'#c3fae8',1,'center',700)})}
+function stopwatch(x,y,p,t){popAt(p,x,y,()=>{softShadow(0,110,90,16,.2);frect(-16,-120,32,30,6,'#868e96',NV,4);fcirc(0,0,90,'#fff',NV,6);for(let i=0;i<12;i++){const a=i*TAU/12;line(Math.cos(a)*70,Math.sin(a)*70,Math.cos(a)*80,Math.sin(a)*80,1,NV,3)}const a=t*TAU/4-Math.PI/2;line(0,0,Math.cos(a)*64,Math.sin(a)*64,1,'#e03131',5);fcirc(0,0,8,NV,null);txt('s',0,130,40,NV,1,'center',700)})}
+VIDS.ilmiah7={title:'Metode Ilmiah',sub:'IPA · Kelas 7',uli:'eksperimen',music:'sains',theme:'vector',audio:'vid/ilmiah7/',unit:{c:'k7',s:'ipa',t:'Hakikat sains dan metode ilmiah'},scenes:[
+ {label:'Tebak dulu',beats:[
+  {say:'Tanaman di dekat jendela tumbuh [miring]. Kenapa, ya?',uli:'teropong',min:3.6,fx:[['pop','@0'],['hmm','@6']]},
+  {say:'Ilmuwan menjawab pertanyaan seperti ini dengan [metode ilmiah].',uli:'ide',min:3.8,fx:[['ding','@6']]}],
+  draw(k,t){sciRoom();g.save();rr(g,60,190,960,1110,40);g.clip();const gr=g.createLinearGradient(100,0,600,0);gr.addColorStop(0,'rgba(255,224,102,.55)');gr.addColorStop(1,'rgba(255,224,102,0)');g.fillStyle=gr;g.beginPath();g.moveTo(60,300);g.lineTo(60,800);g.lineTo(640,1060);g.lineTo(640,700);g.closePath();g.fill();g.restore();
+   frect(70,300,60,520,10,'#a5d8ff',NV,6);sun(200,330,50,t);potPlant(600,960,-.55*ease(k(0,0,1.6)),k(0,0,.5),t);qmark(830,520,110,k(0,'@6',.4),t,'#e8590c');chip(540,1220,'metode ilmiah',C.b,k(1,'@6',.5),52)}},
+ {label:'Langkah metode ilmiah',beats:[
+  {say:'Pertama, [rumuskan masalah]: mengapa tanaman tumbuh miring?',uli:'tulis',min:4,fx:[['pop','@1']]},
+  {say:'Lalu [buat hipotesis]: tanaman tumbuh ke arah cahaya.',uli:'ide',min:3.6,fx:[['pop','@1']]},
+  {say:'Uji dengan [percobaan], lalu catat datanya.',uli:'eksperimen',min:3.6,fx:[['pop','@2']]},
+  {say:'Analisis datanya, lalu tarik [kesimpulan].',uli:'hitung',min:3.4,fx:[['pop','@0'],['tada','@4']]}],
+  draw(k,t){const S5=[['Rumuskan masalah',k(0,'@1',.5),'#e8590c'],['Buat hipotesis',k(1,'@1',.5),'#f59f00'],['Lakukan percobaan',k(2,'@2',.5),'#2f9e44'],['Analisis data',k(3,'@0',.5),'#1c7ed6'],['Tarik kesimpulan',k(3,'@4',.5),'#7048e8']];
+   S5.forEach(([s,p,c],i)=>stepCard(540,330+i*150,i+1,s,p,c));const ex=k(2,'@2',.6)*(1-k(3,0,.5));if(ex>0){g.save();g.globalAlpha=ex;potPlant(330,1130,0,1,t,{h:150});potPlant(760,1130,-.6*ease(k(2,'@3',2)),1,t,{h:150});txt('gelap',330,1260,36,NV,1,'center',700);txt('cahaya dari kiri',760,1260,36,NV,1,'center',700);g.restore()}
+   if(k(3,0,.1)>0)popAt(k(3,0,.5),540,1150,()=>{frect(-200,-90,400,180,20,'#fff',NV,5);[[0,40],[1,90],[2,150]].forEach(([i,h])=>frect(-140+i*100,70-h,60,h,6,'#4dabf7',null));line(-170,70,170,70,1,NV,4)})}},
+ {label:'Besaran dan satuan',beats:[
+  {say:'Dalam percobaan, kita [mengukur]. Hasil ukur punya satuan.',uli:'hitung',min:3.8,fx:[['pop','@3']]},
+  {say:'Satuan SI: panjang [meter], massa [kilogram], waktu [sekon].',uli:'baca',min:4.6,fx:[['pop','@3'],['pop','@5'],['pop','@7']]}],
+  draw(k,t){sciRoom();chip(540,300,'mengukur',C.o,k(0,'@3',.5),52);rulerV(540,560,700,k(1,'@2',.5));txt('meter (m)',540,680,52,NV,k(1,'@3',.5),'center',700);
+   scaleKg(300,900,k(1,'@4',.5));txt('kilogram (kg)',300,1060,44,NV,k(1,'@5',.5),'center',700);stopwatch(780,900,k(1,'@6',.5),t);txt('sekon (s)',780,1060,44,NV,k(1,'@7',.5),'center',700)}},
+ {label:'Mengubah satuan',beats:[
+  {say:'Dua koma lima kilometer sama dengan berapa meter?',uli:'hitung',min:3.6,fx:[['pop','@0'],['hmm','@6']]},
+  {say:'Satu kilometer sama dengan seribu meter. Jadi, [dua ribu lima ratus] meter.',uli:'hitung',min:5,fx:[['slide','@0',1.6],['tada','@9']]}],
+  draw(k,t){const U=['km','hm','dam','m'],st=k(1,'@0',1.8);U.forEach((u,i)=>{const x=200+i*230,y=420+i*150;popAt(k(0,0,.4+i*.1),x,y,()=>{frect(-90,-50,180,100,20,i===0||i===3?'#ffe8cc':'#fff',NV,5);txt(u,0,18,52,NV,1,'center',700)});
+    if(i<3){const q=clamp(st*3-i);if(q>0){arrow(x+60,y+60,x+170,y+100,q,'#e8590c',6);txt('×10',x+150,y+40,36,'#e8590c',q,'center',700)}}});
+   txt('2,5 km = ',420,1060,80,NV,k(0,'@0',.5),'center',700);txt('2.500 m',800,1060,84,'#e8590c',k(1,'@9',.5),'center',700);chip(540,1200,'1 km = 1.000 m',C.b,k(1,'@4',.5),46)}},
+ {label:'Alat ukur panjang',beats:[
+  {say:'Penggaris teliti sampai [satu milimeter].',uli:'baca',min:3,fx:[['pop','@0']]},
+  {say:'[Jangka sorong] lebih teliti: nol koma satu milimeter.',uli:'teropong',min:3.8,fx:[['slide','@0',1.2]]},
+  {say:'[Mikrometer sekrup] paling teliti: nol koma nol satu milimeter.',uli:'teropong',min:4.2,fx:[['pop','@0']]}],
+  draw(k,t){sciRoom();rulerV(540,360,760,k(0,0,.5));chip(540,460,'penggaris · 1 mm',C.o,k(0,'@4',.5),42);
+   caliper(560,720,1.1,k(1,'@0',.5),lerp(40,160,easeIO(k(1,'@0',1.4))),t);chip(540,880,'jangka sorong · 0,1 mm',C.b,k(1,'@0',.5),42);
+   micrometer(560,1110,.9,k(2,'@0',.5),t);chip(540,1250,'mikrometer sekrup · 0,01 mm',C.p,k(2,'@0',.5),42)}},
+ {label:'Ringkasan',beats:[
+  {say:'Metode ilmiah: masalah, hipotesis, percobaan, analisis, kesimpulan.',uli:'baca',min:4.6,fx:[['pop','@0']]},
+  {say:'Satuan SI: meter, kilogram, sekon. Jangka sorong teliti nol koma satu milimeter.',uli:'sorak',min:5.4,fx:[['pop','@0'],['pop','@6']]}],
+  draw(k,t){sciRoom();txt('Ingat!',540,300,92,'#e8590c',k(0,0,.5),'center',700);const L=[[k(0,'@0',.5),'masalah → hipotesis → percobaan','#e8590c'],[k(0,'@0+1',.5),'→ analisis → kesimpulan','#e8590c'],[k(1,'@0',.5),'SI: meter · kilogram · sekon','#1c7ed6'],[k(1,'@6',.5),'jangka sorong: 0,1 mm','#7048e8']];
+   L.forEach(([p,s,c],i)=>popAt(p,540,480+i*190,()=>{softShadow(0,86,440,20,.16);frect(-450,-66,900,132,34,'#fff',c,6);txt(s,0,18,46,NV,1,'center',700)}))}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Langkah metode ilmiah setelah merumuskan masalah adalah [apa]?',uli:'ide',min:4.2,fx:[['pop',0],['hmm','@8']]},
+  {say:'Pikirkan dulu, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,100,'#e8590c',1,'center',700);g.restore()}
+   stepCard(540,640,1,'Rumuskan masalah',k(0,'@4',.5),'#e8590c');stepCard(540,800,2,'?',k(0,'@6',.5),'#868e96');qmark(880,800,90,k(0,'@8',.4),t,'#e8590c');txt('Jawab di soal berikutnya!',540,1180,56,NV,k(1,.6,1),'center',700);stars(540,330,250,k(1,.2,.5),t)}}]};
+VIDS.ilmiah7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
