@@ -2206,6 +2206,66 @@ VIDS.tanda7={title:'Kenapa Negatif × Negatif = Positif?',sub:'Matematika · Kel
   {say:'Di soal berikutnya, kamu pasti bisa. Ayo, mulai!',uli:'sorak',min:3.5,fx:[['sparkle',.4]]}],
   draw(k,t){txt('(−4) × (−5) = ',470,700,96,C.w,k(0,'@0',.6),'center');const r=k(1,'@7',.5);if(r<=0)qmark(880,640,100,k(0,'@8',.4),t,C.y);else txt('20',880,700,110,C.g,r,'center');txt('tanda sama → +',540,900,64,C.b,k(1,'@0',.6),'center');txt('Jawab di soal berikutnya!',540,1150,56,C.w,k(2,0,.8),'center')}}]};
 VIDS.tanda7.note=(si,k)=>null;
+/* ===== PJOK Kelas 7: Lari jarak pendek — SATU konsep: start jongkok (cara baru: pelan, ada jeda) ===== */
+const RP={stand:{hx:0,hy:-180,ta:0,L:[0,0],R:[0,0],A:[8,-4],B:[-8,4]},
+ bersedia:{hx:-10,hy:-110,ta:70,L:[60,-35],R:[-15,-90],A:[0,0],B:[0,0]},
+ siap:{hx:0,hy:-160,ta:100,L:[45,-40],R:[-20,-60],A:[0,0],B:[0,0]},
+ dorong:{hx:40,hy:-150,ta:50,L:[80,-10],R:[-40,-40],A:[60,140],B:[-60,-20]},
+ lariA:{hx:0,hy:-172,ta:20,L:[60,-10],R:[-30,-70],A:[-45,15],B:[45,130]},
+ lariB:{hx:0,hy:-172,ta:20,L:[-30,-70],R:[60,-10],A:[45,130],B:[-45,15]}};
+function poseMix(a,b,u){const o={};for(const k in a)o[k]=Array.isArray(a[k])?a[k].map((v,i)=>lerp(v,b[k][i],u)):lerp(a[k],b[k],u);return o}
+function runnerJ(P){/* titik sendi (satuan dunia), arah hadap kanan */const d=a=>[Math.sin(a*Math.PI/180),Math.cos(a*Math.PI/180)],hip=[P.hx,P.hy],[tx,ty]=d(180-P.ta),sh=[hip[0]+tx*-120*-1*0+Math.sin(P.ta*Math.PI/180)*120,hip[1]-Math.cos(P.ta*Math.PI/180)*120],
+ leg=L=>{const k=[hip[0]+d(L[0])[0]*90,hip[1]+d(L[0])[1]*90];return[k,[k[0]+d(L[1])[0]*90,k[1]+d(L[1])[1]*90]]},arm=A=>{const e=[sh[0]+d(A[0])[0]*70,sh[1]+d(A[0])[1]*70];return[e,[e[0]+d(A[1])[0]*66,e[1]+d(A[1])[1]*66]]},
+ hd=[hip[0]+Math.sin(P.ta*Math.PI/180)*162,hip[1]-Math.cos(P.ta*Math.PI/180)*162];void tx;void ty;return{hip,sh,hd,L:leg(P.L),R:leg(P.R),A:arm(P.A),B:arm(P.B)}}
+function runner(x,y,s,P,a=1){/* pelari dilihat dari samping, tanpa wajah: kaus & celana olahraga, rambut, kepala polos */if(a<=0)return;const J=runnerJ(P),T=([px,py])=>[x+px*s,y+py*s];g.save();g.globalAlpha*=a;g.lineCap='round';g.lineJoin='round';
+ const seg=(pts,col,w)=>{g.beginPath();pts.map(T).forEach(([px,py],i)=>i?g.lineTo(px,py):g.moveTo(px,py));g.strokeStyle=NV;g.lineWidth=(w+8)*s;g.stroke();g.strokeStyle=col;g.lineWidth=w*s;g.stroke()};
+ seg([J.sh,...J.B],'#d9a066',22);seg([J.hip,...J.R],'#d9a066',28);seg([J.hip,J.R[0]],'#1c3f8c',34);seg([[J.R[1][0],J.R[1][1]],[J.R[1][0]+16,J.R[1][1]]],'#343a40',20);
+ seg([J.hip,J.sh],'#e03131',56);seg([J.hip,...J.L],'#d9a066',28);seg([J.hip,J.L[0]],'#1c3f8c',34);seg([[J.L[1][0],J.L[1][1]],[J.L[1][0]+16,J.L[1][1]]],'#343a40',20);seg([J.sh,...J.A],'#d9a066',22);seg([J.sh,J.A[0]],'#e03131',26);
+ const[hx,hy]=T(J.hd);fcirc(hx,hy,30*s,'#d9a066',NV,4*s);g.beginPath();g.arc(hx,hy,31*s,Math.PI*.95+P.ta*Math.PI/360,Math.PI*1.95+P.ta*Math.PI/360);g.fillStyle='#212529';g.fill();g.restore();return{T,J}}
+function trackBg(t,startX=420){g.save();rr(g,60,190,960,1110,40);g.clip();blurBg('stadion',7,()=>{const gr=g.createLinearGradient(0,190,0,800);gr.addColorStop(0,'#a5d8ff');gr.addColorStop(1,'#e7f5ff');g.fillStyle=gr;g.fillRect(60,190,960,700);
+  for(let r=0;r<4;r++){g.fillStyle=['#868e96','#adb5bd','#ced4da','#dee2e6'][r];g.fillRect(60,560+r*70,960,70);for(let i=0;i<40;i++)fcirc(80+i*26+(r%2)*13,590+r*70,9,['#ff8787','#74c0fc','#ffd43b','#69db7c'][(i+r)%4],null)}g.fillStyle='#51cf66';g.fillRect(60,840,960,60)});
+ g.fillStyle='#e8673c';g.fillRect(60,900,960,400);g.fillStyle='#f08060';g.fillRect(60,900,960,16);for(let i=0;i<3;i++)g.fillRect(60,1000+i*110,960,6);g.fillStyle='#fff';g.fillRect(60,1086,960,8);
+ if(startX){g.fillStyle='#fff';g.fillRect(startX,905,14,395)}g.restore();frect(60,190,960,1110,40,null,NV,6)}
+function lbl(x,y,tx,ty,s,p,col='#2b3550'){if(p<=0)return;line(x,y,tx,ty,p,col,4);fcirc(x,y,8,col,null);chip(tx,ty,s,col===NV?C.b:C.o,p,40)}
+VIDS.sprint7={title:'Start Jongkok Lari Jarak Pendek',sub:'PJOK · Kelas 7',uli:'sorak',music:'ceria',theme:'vector',audio:'vid/sprint7/',unit:{c:'k7',s:'pjok',t:'Lari jarak pendek'},scenes:[
+ {label:'Kunci di start',beats:[
+  {say:'Lari jarak pendek disebut juga [sprint]. Jaraknya pendek, jadi setiap detik sangat berarti.',uli:'lambai',min:6,fx:[['pop','@4']]},
+  {say:'Kuncinya ada di awal lari: [start] yang tepat.',uli:'ide',min:4.5,fx:[['ding','@6']]}],
+  draw(k,t){trackBg(t,900);const run=k(0,'@0',4.5),x=lerp(200,760,run),fr=(Math.sin(t*9)+1)/2;mblurAt(tt=>[lerp(200,760,clamp((tt-(t-run*4.5))/4.5)),0],t,()=>{});runner(x,1090,1.25,poseMix(RP.lariA,RP.lariB,fr));
+   chip(540,330,'sprint',C.o,k(0,'@4',.5),58);stopwatch(880,420,k(0,'@9',.5),t);chip(540,450,'start yang tepat',C.b,k(1,'@6',.5),50)}},
+ {label:'Kenapa jongkok?',beats:[
+  {say:'Sprinter memakai [start jongkok].',uli:'teropong',min:4,fx:[['pop','@2']]},
+  {say:'Badan rendah, kaki menekan tanah, lalu mendorong kuat [ke depan].',uli:'ide',min:6.5,fx:[['slide','@7',1.2]]}],
+  draw(k,t){trackBg(t,610);runner(420,1090,1.35,RP.siap);chip(540,330,'start jongkok',C.o,k(0,'@2',.5),58);const pu=k(1,'@4',.8),fw=k(1,'@7',1);
+   if(pu>0){arrow(300,980,300,1080,pu,'#e03131',10);txt('tekan',300,960,40,'#e03131',pu,'center',700)}if(fw>0)arrow(620,880,940,880,fw,'#2f9e44',14);txt('dorong',780,840,48,'#2f9e44',fw,'center',700)}},
+ {label:'1. Bersedia',beats:[
+  {say:'Aba-aba pertama: [bersedia].',uli:'baca',min:4,fx:[['pop','@2']]},
+  {say:'Lutut kaki belakang menempel di tanah. Kedua tangan di tanah, tepat di belakang garis.',uli:'tulis',min:8,fx:[['pop','@4'],['pop','@11']]},
+  {say:'Perhatikan: tangan [tidak menyentuh] garis start.',uli:'ide',min:5,fx:[['hmm','@3']]}],
+  draw(k,t){trackBg(t,610);const u=easeIO(k(0,'@2',2)),P=poseMix(RP.stand,RP.bersedia,u),{T,J}=runner(360,1090,1.35,P);chip(540,330,'1 · BERSEDIA',C.o,k(0,'@2',.5),60);
+   const[kx,ky]=T(J.R[0]);lbl(kx,ky,250,780,'lutut di tanah',k(1,'@4',.5));const[hx2,hy2]=T(J.A[1]);lbl(hx2,hy2+10,760,760,'tangan di belakang garis',k(1,'@11',.5),NV);
+   const w=k(2,'@3',.5);if(w>0){g.save();g.globalAlpha=w*(.6+.4*Math.sin(t*4));frect(598,880,40,420,8,null,'#e03131',6);g.restore()}}},
+ {label:'2. Siap',beats:[
+  {say:'Aba-aba kedua: [siap].',uli:'baca',min:4,fx:[['pop','@2']]},
+  {say:'Lutut belakang diangkat. Pinggul naik, sedikit lebih tinggi dari [bahu].',uli:'tulis',min:8,fx:[['slide','@0',1.6],['pop','@9']]},
+  {say:'Pandangan ke bawah, badan tenang, siap mendorong.',uli:'ide',min:5}],
+  draw(k,t){trackBg(t,610);const u=easeIO(k(1,'@0',2)),P=poseMix(RP.bersedia,RP.siap,u),{T,J}=runner(360,1090,1.35,P);chip(540,330,'2 · SIAP',C.o,k(0,'@2',.5),60);
+   const q=k(1,'@9',.6);if(q>0){const[hx,hy]=T(J.hip),[sx,sy]=T(J.sh);g.save();g.setLineDash([16,12]);line(140,hy,960,hy,q,'#e03131',5);line(140,sy,960,sy,q,'#1c7ed6',5);g.restore();chip(220,hy-40,'pinggul',C.p,q,38);chip(880,sy+44,'bahu',C.b,q,38)}}},
+ {label:'3. Ya!',beats:[
+  {say:'Aba-aba ketiga: [ya], atau bunyi pistol.',uli:'sorak',min:4,fx:[['boom','@2']]},
+  {say:'Dorong kuat ke depan. Langkah pertama [pendek dan cepat], badan masih condong.',uli:'tulis',min:8,fx:[['whoosh','@0'],['hop','@6',2]]},
+  {say:'Lalu badan tegak perlahan, dan lari secepatnya sampai garis finis.',uli:'sorak',min:5.5,fx:[['whoosh',0,2]]}],
+  draw(k,t){trackBg(t,610);const d=k(1,'@0',1),r=k(2,0,4.5);let P=d<1?poseMix(RP.siap,RP.dorong,easeIO(d)):poseMix(RP.lariA,RP.lariB,(Math.sin(t*9)+1)/2);if(d>=1&&r<=0)P=poseMix(RP.dorong,RP.lariA,clamp((t%1)));
+   const x=360+easeIO(d)*60+(d>=1?k(1,'@6',2.5)*120:0)+r*700,vx=r>0&&r<1?140:d>0&&d<1?60:0;mblur(vx,0,()=>runner(x,1090,1.35,P));chip(540,330,'3 · YA!',C.o,k(0,'@2',.5),60);if(k(1,'@6',.1)>0&&r<=0)chip(540,460,'langkah pendek & cepat',C.g,k(1,'@6',.5),46)}},
+ {label:'Coba ingat',beats:[
+  {say:'Coba ingat: urutan aba-abanya apa saja? [Pikirkan dulu].',uli:'ide',min:8,fx:[['hmm','@5'],['tick','@5+.4',3]]},
+  {say:'Bersedia, siap, ya!',uli:'sorak',min:5,fx:[['pop','@0'],['pop','@1'],['tada','@2']]}],
+  draw(k,t){trackBg(t,610);[['bersedia',RP.bersedia,'@0'],['siap',RP.siap,'@1'],['ya!',RP.dorong,'@2']].forEach(([s,P,w],i)=>{const p=k(1,w,.5);if(p<=0){if(k(0,'@5',.1)>0)qmark(240+i*300,700,90,1,t,'#e8590c');return}g.save();g.globalAlpha=p;runner(200+i*300,1090,.75,P);g.restore();chip(240+i*300,560,(i+1)+'. '+s,C.o,p,42)})}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Start yang dipakai untuk lari jarak pendek adalah start [apa]?',uli:'ide',min:6,fx:[['pop',0],['tick','@10',2]]},
+  {say:'Jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:3,fx:[['sparkle',.4]]}],
+  draw(k,t){trackBg(t,610);runner(360,1090,1.35,RP.siap,.35);const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,100,'#e8590c',1,'center',700);g.restore()}txt('start … ?',540,560,90,NV,k(0,'@3',.5),'center',700);qmark(860,520,100,k(0,'@10',.4),t,'#e8590c');txt('Jawab di soal berikutnya!',540,720,52,NV,k(1,0,.8),'center',700)}}]};
+VIDS.sprint7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
