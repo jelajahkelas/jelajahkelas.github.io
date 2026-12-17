@@ -1960,6 +1960,54 @@ VIDS.toba7={title:'Jelajah Nusantara: Teks Deskripsi',sub:'Bahasa Indonesia · K
   {say:'Pikirkan dulu, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
   draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,100,'#e8590c',1,'center',700);g.restore()}txt('meN- + sapu = ?',540,740,96,NV,k(0,'@3',.6),'center',700);qmark(880,580,110,k(0,'@8',.4),t,'#e8590c');txt('Jawab di soal berikutnya!',540,1180,56,NV,k(1,.6,1),'center',700);stars(540,330,250,k(1,.2,.5),t)}}]};
 VIDS.toba7.note=(si,k)=>null;
+/* ===== Bahasa Inggris Kelas 7: The Beginning — perkenalan (kertas guntingan) ===== */
+function teen(x,y,s,p,o={}){/* remaja SMP tanpa wajah: putih-biru; putri berkerudung */popAt(p,x,y,()=>{g.scale(s,s);const girl=o.girl;
+ if(girl){g.beginPath();g.moveTo(-80,60);g.lineTo(80,60);g.lineTo(110,300);g.lineTo(-110,300);g.closePath();g.fillStyle='#1c3f8c';g.fill()}else{frect(-60,120,50,170,20,'#1c3f8c',null);frect(10,120,50,170,20,'#1c3f8c',null)}
+ frect(-72,290,70,26,12,'#343a40',null);frect(2,290,70,26,12,'#343a40',null);frect(-90,-40,180,girl?120:180,40,'#ffffff',null);
+ const w=o.wave?Math.sin(S.clock*8)*.3:0;g.save();g.translate(90,-20);g.rotate(o.wave?-2.4+w:-.2);frect(-20,0,40,140,20,'#f1f3f5',null);fcirc(0,146,20,SKIN,null);g.restore();g.save();g.translate(-90,-20);g.rotate(.2);frect(-20,0,40,140,20,'#f1f3f5',null);fcirc(0,146,20,SKIN,null);g.restore();
+ if(girl){g.beginPath();g.moveTo(-100,20);g.quadraticCurveTo(-96,-190,0,-190);g.quadraticCurveTo(96,-190,100,20);g.closePath();g.fillStyle='#f8f9fa';g.fill();g.beginPath();g.ellipse(0,-112,48,58,0,0,TAU);g.fillStyle=SKIN;g.fill()}
+ else{frect(-16,-62,32,26,8,SKIN,null);fcirc(0,-120,62,SKIN,null);g.beginPath();g.arc(0,-130,64,Math.PI*1.02,Math.PI*1.98);g.lineTo(50,-112);g.quadraticCurveTo(0,-150,-50,-112);g.closePath();g.fillStyle='#212529';g.fill()}})}
+function bubbleL(x,y,s,p,col='#1c7ed6',size=52,left){popAt(p,x,y,()=>{g.font=`700 ${size}px ${FONT}`;const w=g.measureText(s).width+70;frect(-w/2,-56,w,112,36,'#fff',col,6);g.beginPath();const d=left?-1:1;g.moveTo(d*20,54);g.lineTo(d*50,104);g.lineTo(d*60,54);g.fillStyle='#fff';g.fill();txt(s,0,18,size,col,1,'center',700)})}
+function classRoom(t){ktRoom('rumah',t);g.save();rr(g,60,190,960,1110,40);g.clip();frect(200,240,680,260,16,'#2b8a3e',null);txt('Welcome!',540,400,80,'#fff',1,'center',700);frect(60,1060,960,240,0,'#c08552',null);g.restore()}
+VIDS.intro7={title:'Introducing Myself',sub:'Bahasa Inggris · Kelas 7',uli:'lambai',music:'ceria',theme:'kertas',audio:'vid/intro7/',unit:{c:'k7',s:'eng',t:'The Beginning dan perkenalan'},scenes:[
+ {label:'Hari pertama',beats:[
+  {say:'Hari pertama di SMP. Ayo berkenalan dalam bahasa Inggris!',uli:'lambai',min:3.6,fx:[['pop','@0']]},
+  {say:'Sapa dulu: [Hello, good morning]!',uli:'sorak',min:3,fx:[['pop','@2'],['pop','@2+1']]}],
+  draw(k,t){classRoom(t);teen(330,850,.85,k(0,0,.5),{wave:k(1,'@2',.1)>0});teen(760,850,.85,k(0,0,.5,.1),{girl:1,wave:k(1,'@2+1',.1)>0});bubbleL(380,560,'Hello! Good morning!',k(1,'@2',.5),'#1c7ed6',44);bubbleL(720,690,'Hi! Good morning!',k(1,'@2+1',.5),'#d6336c',44,1)}},
+ {label:'Memperkenalkan diri',beats:[
+  {say:'Sebutkan nama: [My name is Rina].',uli:'baca',min:3,fx:[['pop','@2']]},
+  {say:'Sebutkan umur: [I am thirteen years old].',uli:'hitung',min:3.4,fx:[['pop','@2']]},
+  {say:'Sebutkan asal: [I am from Bima].',uli:'teropong',min:3,fx:[['pop','@2']]}],
+  draw(k,t){classRoom(t);teen(760,880,.9,1,{girl:1});[['My name is Rina.','@2',0],['I am 13 years old.','@2',1],['I am from Bima.','@2',2]].forEach(([s,w,b],i)=>bubbleL(400,560+i*170,s,k(b,w,.5),['#d6336c','#e8590c','#2f9e44'][i],50))}},
+ {label:'am, is, are',beats:[
+  {say:'Perhatikan kata [am], [is], dan [are].',uli:'ide',min:3,fx:[['pop','@2'],['pop','@3'],['pop','@5']]},
+  {say:'I memakai [am]. He, she, dan it memakai [is].',uli:'tulis',min:4,fx:[['slide','@0'],['slide','@4']]},
+  {say:'You, we, dan they memakai [are].',uli:'tulis',min:3.4,fx:[['slide','@0']]}],
+  draw(k,t){const B=[['am',300,'#e8590c',k(0,'@2',.4)],['is',540,'#1c7ed6',k(0,'@3',.4)],['are',780,'#2f9e44',k(0,'@5',.4)]];B.forEach(([s,x,c,p])=>popAt(p,x,420,()=>{frect(-100,-70,200,140,30,c,null);txt(s,0,26,80,'#fff',1,'center',700)}));
+   const P=[['I',0,k(1,'@0',.5),300,620],['he',1,k(1,'@4',.5),390,720],['she',1,k(1,'@4+.3',.5),540,780],['it',1,k(1,'@4+.6',.5),690,720],['you',2,k(2,'@0',.5),620,950],['we',2,k(2,'@1',.5),780,1010],['they',2,k(2,'@3',.5),940,950]];
+   P.forEach(([s,bi,p,x,y])=>{if(p<=0)return;line(x,y-50,B[bi][1],490,p,B[bi][2],5,[12,10]);popAt(p,x,y,()=>{fcirc(0,0,62,'#fff',B[bi][2],6);txt(s,0,20,48,NV,1,'center',700)})});
+   txt('She is from Kalimantan.',540,1200,58,NV,k(1,'@6',.6),'center',700)}},
+ {label:'Jawaban singkat',beats:[
+  {say:'Ditanya: Are you a student? Jawab dengan [Yes, I am].',uli:'baca',min:4,fx:[['pop','@1'],['pop','@7']]}],
+  draw(k,t){classRoom(t);teen(320,880,.85,1);teen(760,880,.85,1,{girl:1});bubbleL(380,600,'Are you a student?',k(0,'@1',.5),'#1c7ed6',46);bubbleL(720,720,'Yes, I am.',k(0,'@7',.5),'#2f9e44',56,1)}},
+ {label:'Nama bulan',beats:[
+  {say:'Kapan ulang tahunmu? Sebutkan bulannya dalam bahasa Inggris.',uli:'ide',min:3.6,fx:[['pop','@0']]},
+  {say:'January, February, March, [April], May, June.',uli:'baca',min:4.6,fx:[['tick',0,3.6]]},
+  {say:'July, August, September, October, November, December.',uli:'baca',min:4.6,fx:[['tick',0,3.6],['tada','@5']]}],
+  draw(k,t){const M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+   M.forEach((m,i)=>{const p=i<6?k(1,'@'+i,.35):k(2,'@'+(i-6),.35);const x=290+(i%2)*500,y=380+Math.floor(i/2)*150;paperNote(x,y,440,110,(i%3-1)*.02,p,()=>{fcirc(-170,0,30,i===3?'#e8590c':'#4dabf7',null);txt(String(i+1),-170,14,36,'#fff',1,'center',700);txt(m,30,16,46,NV,1,'center',700)})});
+   if(k(1,'@3',.1)>0){g.save();g.globalAlpha=k(1,'@3',.4);g.beginPath();g.arc(790,530,240,0,TAU);g.restore()}}},
+ {label:'Ringkasan',beats:[
+  {say:'My name is, I am years old, I am from.',uli:'baca',min:4,fx:[['pop','@0']]},
+  {say:'I am, he she it is, you we they are.',uli:'sorak',min:4,fx:[['pop','@0'],['pop','@2'],['pop','@6']]}],
+  draw(k,t){txt('Remember!',540,330,92,'#e8590c',k(0,0,.5),'center',700);const L=[[k(0,'@0',.5),'My name is … / I am … years old','#d6336c'],[k(0,'@4',.5),'I am from …','#2f9e44'],[k(1,'@0',.5),'I → am · he, she, it → is','#e8590c'],[k(1,'@6',.5),'you, we, they → are','#1c7ed6']];
+   L.forEach(([p,s,c],i)=>paperNote(540,540+i*180,880,130,(i%2?-.01:.01),p,()=>txt(s,0,16,44,c,1,'center',700)))}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! He blank from Bima. Isi dengan am, is, atau are?',uli:'ide',min:4.4,fx:[['pop',0],['pop','@1'],['hmm','@10']]},
+  {say:'Pikirkan dulu, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
+  draw(k,t){const s=k(0,0,.4);paperNote(540,760,820,220,-.02,k(0,'@1',.5),()=>txt('He ___ from Bima.',0,24,72,NV,1,'center',700));['am','is','are'].forEach((w,i)=>popAt(k(0,'@6',.4+i*.1),300+i*240,1000,()=>{frect(-90,-50,180,100,26,'#fff',['#e8590c','#1c7ed6','#2f9e44'][i],6);txt(w,0,18,56,NV,1,'center',700)}));
+   if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('CHALLENGE!',0,0,100,'#e8590c',1,'center',700);g.restore()}qmark(900,620,90,k(0,'@10',.4),t,'#e8590c');txt('Jawab di soal berikutnya!',540,1200,52,NV,k(1,.6,1),'center',700)}}]};
+VIDS.intro7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
