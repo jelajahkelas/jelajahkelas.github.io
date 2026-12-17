@@ -2008,6 +2008,50 @@ VIDS.intro7={title:'Introducing Myself',sub:'Bahasa Inggris · Kelas 7',uli:'lam
   draw(k,t){const s=k(0,0,.4);paperNote(540,760,820,220,-.02,k(0,'@1',.5),()=>txt('He ___ from Bima.',0,24,72,NV,1,'center',700));['am','is','are'].forEach((w,i)=>popAt(k(0,'@6',.4+i*.1),300+i*240,1000,()=>{frect(-90,-50,180,100,26,'#fff',['#e8590c','#1c7ed6','#2f9e44'][i],6);txt(w,0,18,56,NV,1,'center',700)}));
    if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('CHALLENGE!',0,0,100,'#e8590c',1,'center',700);g.restore()}qmark(900,620,90,k(0,'@10',.4),t,'#e8590c');txt('Jawab di soal berikutnya!',540,1200,52,NV,k(1,.6,1),'center',700)}}]};
 VIDS.intro7.note=(si,k)=>null;
+/* ===== Pendidikan Pancasila Kelas 7: Sejarah kelahiran Pancasila (isometrik terang, tanpa tokoh digambar) ===== */
+function isoGedung(p){if(p<=0)return;g.save();g.globalAlpha*=clamp(p*1.5);isoShadow(-3,-1.5,6,3,.2);isoBox(-3,-1.5,0,6,3,.25,'#dee2e6',1,{lw:2});isoBox(-2.6,-1.2,.25,5.2,2.2,1.9,'#fff9db',1,{lw:2});
+ for(let i=0;i<6;i++)isoExtrude(circPts(-2.3+i*.92,1.35,.12,10),.25,2.15,'#ffffff',1,{sideEdge:0,lw:1.5});isoBox(-2.8,-1.4,2.15,5.6,2.95,.25,'#e9ecef',1,{lw:2});isoCone([[-2.8,-1.4],[2.8,-1.4],[2.8,1.55],[-2.8,1.55]],2.4,[0,.07,3.1],'#c92a2a',1,{lw:2});
+ for(let i=0;i<3;i++)isoFace([[-1.6+i*1.3,1.0,.6],[-1.0+i*1.3,1.0,.6],[-1.0+i*1.3,1.0,1.6],[-1.6+i*1.3,1.0,1.6]],'#74c0fc',1,{n:[0,1,0],lw:1.5});g.restore()}
+function docCard(x,y,w,h,title,lines,p,col='#8d5a2b',rot=0){popAt(p,x,y,()=>{g.rotate(rot);softShadow(0,h/2+20,w*.45,18,.2);frect(-w/2,-h/2,w,h,10,'#fff8e1',col,5);txt(title,0,-h/2+70,46,col,1,'center',700);lines.forEach((s,i)=>txt(s,-w/2+40,-h/2+140+i*56,34,NV,1,'left',700))})}
+function calPage(x,y,d,m,p){popAt(p,x,y,()=>{softShadow(0,170,150,20,.2);frect(-150,-150,300,300,24,'#fff',NV,5);frect(-150,-150,300,80,24,'#e03131',null);frect(-150,-90,300,20,0,'#e03131',null);txt(m,0,-95,44,'#fff',1,'center',700);txt(d,0,90,150,NV,1,'center',700)})}
+function roundTable(n,p){if(p<=0)return;g.save();g.globalAlpha*=clamp(p*1.5);isoShadow(-1.8,-1.8,3.6,3.6,.18);for(let i=0;i<n;i++){const a=i*TAU/n,cx=Math.cos(a)*2.3,cy=Math.sin(a)*2.3;if(cx+cy<0)isoBox(cx-.3,cy-.3,0,.6,.6,.5,'#c08552',clamp(p*3-i*.15),{lw:1.5})}
+ isoExtrude(circPts(0,0,1.7,32),0,.7,'#8d5a2b',1,{sideEdge:0,lw:2});for(let i=0;i<n;i++){const a=i*TAU/n,cx=Math.cos(a)*2.3,cy=Math.sin(a)*2.3;if(cx+cy>=0)isoBox(cx-.3,cy-.3,0,.6,.6,.5,'#c08552',clamp(p*3-i*.15),{lw:1.5})}g.restore()}
+function chainLinks(x,y,n,p,t){for(let i=0;i<n;i++){const q=clamp(p*n*1.2-i);if(q<=0)continue;g.save();g.translate(x+(i-(n-1)/2)*110,y);g.globalAlpha=q;g.beginPath();g.ellipse(0,0,70,40,0,0,TAU);stroke(i%2?'#e03131':'#868e96',16);g.stroke();g.restore()}}
+VIDS.lahir7={title:'Sejarah Kelahiran Pancasila',sub:'Pendidikan Pancasila · Kelas 7',uli:'baca',music:'ceria',theme:'iso',audio:'vid/lahir7/',unit:{c:'k7',s:'pancasila',t:'Sejarah kelahiran Pancasila'},scenes:[
+ {label:'1 Juni',beats:[
+  {say:'Setiap tanggal satu Juni, kita memperingati [Hari Lahir Pancasila].',uli:'lambai',min:3.8,fx:[['pop','@1'],['ding','@5']]},
+  {say:'Bagaimana Pancasila lahir? Ayo telusuri [sejarahnya].',uli:'teropong',min:3.2,fx:[['whoosh','@4']]}],
+  draw(k,t){calPage(540,620,'1','JUNI',k(0,'@1',.5));chip(540,900,'Hari Lahir Pancasila',C.o,k(0,'@5',.5),52);const tl=k(1,'@4',1.2);if(tl>0){line(140,1120,940,1120,tl,'#868e96',6);[[200,'Mei'],[420,'Juni'],[660,'Agustus'],[880,'1945']].forEach(([x,s],i)=>{const q=clamp(tl*4-i);fcirc(x,1120,12*q,'#e8590c',null);txt(s,x,1180,36,NV,q,'center',700)})}}},
+ {label:'BPUPK',beats:[
+  {say:'Tahun seribu sembilan ratus empat puluh lima, dibentuk [BPUPK].',uli:'baca',min:3.8,fx:[['pop','@7']]},
+  {say:'Sidang pertamanya, dua puluh sembilan Mei sampai satu Juni, membahas [dasar negara].',uli:'tulis',min:5,fx:[['ding','@10']]},
+  {say:'Pada satu Juni, Soekarno berpidato dan mengusulkan nama [Pancasila].',uli:'ide',min:4.2,fx:[['tada','@8']]}],
+  draw(k,t){setIso(540,700,70);isoFloor(-5,-4,5,5,1);isoGedung(k(0,0,.8));chip(540,300,'BPUPK',C.b,k(0,'@7',.5),56);chip(540,1080,'29 Mei – 1 Juni 1945',C.o,k(1,'@1',.5),44);chip(540,1180,'membahas dasar negara',C.g,k(1,'@10',.5),48);
+   if(k(2,0,.1)>0)popAt(k(2,'@8',.5),540,1180,()=>{frect(-300,-60,600,120,30,'#fff','#e8590c',6);txt('1 Juni: “Pancasila”',0,18,52,'#e8590c',1,'center',700)})}},
+ {label:'Panitia Sembilan',beats:[
+  {say:'Lalu dibentuk [Panitia Sembilan], beranggotakan sembilan tokoh.',uli:'hitung',min:4,fx:[['pop','@2'],['pop','@5']]},
+  {say:'Pada dua puluh dua Juni seribu sembilan ratus empat puluh lima, mereka menghasilkan [Piagam Jakarta].',uli:'tulis',min:5.4,fx:[['pop','@12']]}],
+  draw(k,t){const sw=easeIO(k(1,'@11',.7));setIso(540,lerp(720,560,sw),70);isoFloor(-4,-4,4,4,1);roundTable(9,k(0,'@2',1.2));chip(540,300,'Panitia Sembilan',C.p,k(0,'@2',.5),52);txt('9',540,1100,110,'#7048e8',k(0,'@5',.4)*(1-sw),'center',700);
+   docCard(540,1010,640,360,'Piagam Jakarta',['22 Juni 1945','rumusan dasar negara'],k(1,'@12',.5),'#8d5a2b',-.02)}},
+ {label:'Demi persatuan',beats:[
+  {say:'Sila pertama Piagam Jakarta kemudian [diubah].',uli:'ide',min:3.4,fx:[['erase','@5',.8]]},
+  {say:'Perubahan ini disepakati demi [persatuan bangsa].',uli:'sorak',min:3.6,fx:[['pop','@4'],['tada','@5']]}],
+  draw(k,t){docCard(540,560,720,420,'Piagam Jakarta',['1. sila pertama','2. …','3. …'],1,'#8d5a2b');const ch=k(0,'@5',.8);if(ch>0){g.save();g.globalAlpha=ch;frect(206,452,330*ch,52,12,'rgba(255,212,59,.6)',null);g.restore();txt('diubah',700,492,40,'#e03131',ch,'center',700)}
+   chainLinks(540,1000,5,k(1,'@4',1),t);chip(540,1170,'persatuan bangsa',C.p,k(1,'@4',.5),54)}},
+ {label:'PPKI',beats:[
+  {say:'Pada [delapan belas Agustus seribu sembilan ratus empat puluh lima], PPKI menetapkan UUD 1945.',uli:'tulis',min:5.4,fx:[['pop','@1'],['pop','@9']]},
+  {say:'Di dalamnya, Pancasila resmi menjadi [dasar negara].',uli:'sorak',min:3.6,fx:[['tada','@5']]}],
+  draw(k,t){calPage(320,560,'18','AGUSTUS',k(0,'@1',.5));docCard(760,620,420,480,'UUD 1945',['Pembukaan:','Pancasila','dasar negara'],k(0,'@9',.5),'#c92a2a',.02);chip(540,1000,'PPKI',C.b,k(0,'@8',.5),54);chip(540,1160,'Pancasila = dasar negara',C.o,k(1,'@5',.5),50)}},
+ {label:'Ringkasan',beats:[
+  {say:'BPUPK membahas dasar negara. Panitia Sembilan menghasilkan Piagam Jakarta.',uli:'baca',min:5,fx:[['pop','@0'],['pop','@4']]},
+  {say:'Sila pertama diubah demi persatuan. PPKI menetapkan Pancasila pada delapan belas Agustus.',uli:'sorak',min:5.4,fx:[['pop','@0'],['pop','@6']]}],
+  draw(k,t){txt('Ingat!',540,300,92,'#e8590c',k(0,0,.5),'center',700);const L=[[k(0,'@0',.5),'BPUPK → dasar negara (29 Mei–1 Juni)','#1c7ed6'],[k(0,'@4',.5),'Panitia Sembilan → Piagam Jakarta','#7048e8'],[k(1,'@0',.5),'sila pertama diubah → persatuan','#e03131'],[k(1,'@6',.5),'PPKI → 18 Agustus 1945','#e8590c']];
+   L.forEach(([p,s,c],i)=>popAt(p,540,480+i*190,()=>{softShadow(0,86,440,20,.16);frect(-460,-66,920,132,34,'#fff',c,6);txt(s,0,16,40,NV,1,'center',700)}))}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Sidang pertama BPUPK membahas [apa]?',uli:'ide',min:3.6,fx:[['pop',0],['hmm','@5']]},
+  {say:'Pikirkan dulu, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,100,'#e8590c',1,'center',700);g.restore()}setIso(540,820,46);isoGedung(k(0,'@3',.6));qmark(880,560,110,k(0,'@5',.4),t,'#e8590c');txt('Jawab di soal berikutnya!',540,1200,56,NV,k(1,.6,1),'center',700)}}]};
+VIDS.lahir7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
