@@ -1905,6 +1905,61 @@ VIDS.ilmiah7={title:'Metode Ilmiah',sub:'IPA · Kelas 7',uli:'eksperimen',music:
   draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,100,'#e8590c',1,'center',700);g.restore()}
    stepCard(540,640,1,'Rumuskan masalah',k(0,'@4',.5),'#e8590c');stepCard(540,800,2,'?',k(0,'@6',.5),'#868e96');qmark(880,800,90,k(0,'@8',.4),t,'#e8590c');txt('Jawab di soal berikutnya!',540,1180,56,NV,k(1,.6,1),'center',700);stars(540,330,250,k(1,.2,.5),t)}}]};
 VIDS.ilmiah7.note=(si,k)=>null;
+/* ===== Bahasa Indonesia Kelas 7: Jelajah Nusantara — teks deskripsi (krayon/cat air) ===== */
+function tobaScene(t,a=1,y0=190,h=1110){if(a<=0)return;g.save();g.globalAlpha*=a;rr(g,60,y0,960,h,40);g.clip();const gr=g.createLinearGradient(0,y0,0,y0+h);gr.addColorStop(0,'#bfe3ff');gr.addColorStop(.5,'#eaf6ff');gr.addColorStop(1,'#d3f0ff');g.fillStyle=gr;g.fillRect(60,y0,960,h);
+ fcirc(820,y0+170,60,'#ffe066',null);[[260,y0+150,60],[600,y0+120,46]].forEach(([x,y,r])=>{fcirc(x,y,r,'#fff',null);fcirc(x+r,y+10,r*.8,'#fff',null);fcirc(x-r*.8,y+12,r*.7,'#fff',null)});
+ const L=(yb,amp,col,ph)=>{g.beginPath();g.moveTo(60,y0+h);for(let x=60;x<=1020;x+=30)g.lineTo(x,y0+yb+Math.sin(x*.008+ph)*amp+Math.sin(x*.021+ph*2)*amp*.4);g.lineTo(1020,y0+h);g.closePath();g.fillStyle=col;g.fill()};
+ L(330,50,'#a5c8e4',1);L(400,40,'#7fb08a',2.2);const ly=y0+520;g.fillStyle='#4dabf7';g.fillRect(60,ly,960,330);for(let i=0;i<14;i++){const x=100+h2(i,3)*880,y=ly+30+h2(i,5)*280,w=40+h2(i,7)*80;line(x+Math.sin(t+i)*10,y,x+w+Math.sin(t+i)*10,y,1,'rgba(255,255,255,.55)',4)}
+ g.beginPath();g.ellipse(560,ly+150,230,70,0,Math.PI,TAU);g.fillStyle='#69db7c';g.fill();g.beginPath();g.ellipse(560,ly+150,230,18,0,0,Math.PI);g.fillStyle='#40c057';g.fill();
+ const bx=880,by=ly-30;frect(bx-40,by,80,50,4,'#c08552',null);g.beginPath();g.moveTo(bx-70,by);g.quadraticCurveTo(bx,by-40,bx+70,by);g.lineTo(bx+80,by-80);g.quadraticCurveTo(bx,by-40,bx-80,by-80);g.closePath();g.fillStyle='#8d5a2b';g.fill();
+ const sx=300+Math.sin(t*.4)*40;g.beginPath();g.moveTo(sx-60,ly+250);g.lineTo(sx+60,ly+250);g.lineTo(sx+40,ly+275);g.lineTo(sx-40,ly+275);g.closePath();g.fillStyle='#e8590c';g.fill();
+ g.fillStyle='#8ce99a';g.fillRect(60,ly+330,960,400);g.restore()}
+function strip(x,y,w,lab,s,p,col,hi=0){popAt(p,x,y,()=>{softShadow(0,80,w/2,18,.16);frect(-w/2,-70,w,140,22,mixHex('#ffffff','#fff3bf',hi),col,5);chip(-w/2+110,-70,lab,col,1,32);txt(s,-w/2+40,30,38,NV,1,'left',700)})}
+function morphWord(a,b,x,y,size,p,col=NV,hcol='#e8590c'){/* huruf berubah: a → b */g.save();g.font=`700 ${size}px ${FONT}`;g.textAlign='center';g.textBaseline='alphabetic';const e=easeIO(clamp(p));g.globalAlpha=1-e;g.fillStyle=col;g.fillText(a,x,y+e*20);g.globalAlpha=e;g.fillStyle=hcol;g.fillText(b,x,y-(1-e)*20);g.restore()}
+VIDS.toba7={title:'Jelajah Nusantara: Teks Deskripsi',sub:'Bahasa Indonesia · Kelas 7',uli:'baca',music:'ceria',theme:'krayon',audio:'vid/toba7/',unit:{c:'k7',s:'bindo',t:'Jelajah Nusantara'},scenes:[
+ {label:'Bayangkan',beats:[
+  {say:'Bayangkan kamu berdiri di tepi [Danau Toba].',uli:'lambai',min:3.4,fx:[['whoosh','@5']]},
+  {say:'Bagaimana menceritakannya agar pembaca seolah [melihatnya sendiri]?',uli:'ide',min:4,fx:[['hmm','@6']]}],
+  draw(k,t){tobaScene(t,k(0,0,.8));chip(540,1200,'Danau Toba',C.b,k(0,'@5',.5),52);qmark(840,1050,100,k(1,'@6',.4),t,'#e8590c')}},
+ {label:'Teks deskripsi',beats:[
+  {say:'Teks yang menggambarkan objek secara rinci disebut teks [deskripsi].',uli:'baca',min:4,fx:[['ding','@8']]},
+  {say:'Pembaca seakan [melihat], [mendengar], dan [merasakan] sendiri.',uli:'ide',min:4,fx:[['pop','@2'],['pop','@3'],['pop','@5']]}],
+  draw(k,t){tobaScene(t,1,190,520);txt('teks deskripsi',540,830,86,'#e8590c',k(0,'@8',.5),'center',700);
+   [[250,'@2','melihat',()=>{fcirc(0,0,46,'#ffe066',null);for(let i=0;i<8;i++){const a=i*TAU/8;line(Math.cos(a)*56,Math.sin(a)*56,Math.cos(a)*74,Math.sin(a)*74,1,'#f59f00',6)}}],[540,'@3','mendengar',()=>{for(let i=0;i<3;i++){g.beginPath();g.arc(-30,0,30+i*22,-.8,.8);stroke('#1c7ed6',8);g.stroke()}fcirc(-40,0,18,'#1c7ed6',null)}],[830,'@5','merasakan',()=>{for(let i=0;i<3;i++){g.beginPath();g.moveTo(-60,-30+i*30);g.quadraticCurveTo(0,-50+i*30,60,-30+i*30);stroke('#63e6be',8);g.stroke()}}]].forEach(([x,w,s,ic])=>{popAt(k(1,w,.5),x,1030,()=>{softShadow(0,90,110,16,.18);frect(-120,-90,240,180,30,'#fff',NV,5);g.save();g.translate(0,-20);ic();g.restore();txt(s,0,70,34,NV,1,'center',700)})})}},
+ {label:'Struktur',beats:[
+  {say:'Strukturnya: [identifikasi], [deskripsi bagian], dan [simpulan atau kesan].',uli:'tulis',min:5,fx:[['pop','@1'],['pop','@2'],['pop','@4']]},
+  {say:'Identifikasi: Danau Toba adalah danau vulkanik terbesar di Indonesia.',uli:'baca',min:4.6,fx:[['sparkle',0]]},
+  {say:'Deskripsi bagian: di tengahnya ada Pulau Samosir, airnya biru jernih.',uli:'baca',min:4.6,fx:[['sparkle',0]]},
+  {say:'Kesan: pemandangan Danau Toba sungguh [menakjubkan].',uli:'sorak',min:3.6,fx:[['tada','@4']]}],
+  draw(k,t){const H=[k(1,0,.4)*(1-k(2,0,.3)),k(2,0,.4)*(1-k(3,0,.3)),k(3,0,.4)];
+   strip(540,420,900,'identifikasi','Danau Toba: danau vulkanik terbesar.',k(0,'@1',.5),'#e8590c',H[0]);strip(540,680,900,'deskripsi bagian','Ada Pulau Samosir, air biru jernih.',k(0,'@2',.5),'#1c7ed6',H[1]);strip(540,940,900,'simpulan / kesan','Sungguh menakjubkan!',k(0,'@4',.5),'#2f9e44',H[2]);
+   for(let i=0;i<2;i++)arrow(540,510+i*260,540,580+i*260,k(0,'@'+(2+i*2),.4),'#868e96',6)}},
+ {label:'Kata konkret',beats:[
+  {say:'Pakai kata [konkret]: kata yang dapat ditangkap pancaindra.',uli:'ide',min:4,fx:[['pop','@1']]},
+  {say:'Contohnya: air biru jernih, angin sejuk, ombak berdebur.',uli:'baca',min:4,fx:[['pop','@1'],['pop','@4'],['pop','@6']]}],
+  draw(k,t){tobaScene(t,1,190,560);chip(540,820,'kata konkret',C.o,k(0,'@1',.5),56);[[540,980,'air biru jernih','@1','#1c7ed6'],[300,1120,'angin sejuk','@4','#0ca678'],[780,1120,'ombak berdebur','@6','#7048e8']].forEach(([x,y,s,w,c])=>popAt(k(1,w,.5),x,y,()=>{softShadow(0,60,200,14,.16);frect(-210,-50,420,100,30,'#fff',c,5);txt(s,0,16,44,c,1,'center',700)}))}},
+ {label:'Huruf kapital',beats:[
+  {say:'Nama geografi ditulis dengan [huruf kapital] di awal setiap kata.',uli:'tulis',min:4.2,fx:[['chalk','@4',1]]},
+  {say:'Danau Toba, Pulau Samosir, dan Sumatra Utara.',uli:'baca',min:3.8,fx:[['pop','@0'],['pop','@2'],['pop','@5']]}],
+  draw(k,t){const m=k(0,'@4',1.2);morphWord('danau toba','Danau Toba',540,480,110,m);if(m>0){g.save();g.font=`700 110px ${FONT}`;const W=g.measureText('Danau Toba').width,x0=540-W/2,xT=x0+g.measureText('Danau ').width,wD=g.measureText('D').width,wT=g.measureText('T').width;g.globalAlpha=m;[[x0+wD/2],[xT+wT/2]].forEach(([cx])=>{g.beginPath();g.arc(cx,442,64,0,TAU);stroke('#e8590c',6);g.stroke()});g.restore()}
+   chip(540,620,'huruf kapital',C.o,k(0,'@4',.5),52);[['Danau Toba','@0',820],['Pulau Samosir','@2',960],['Sumatra Utara','@5',1100]].forEach(([s,w,y])=>wordHi(s,1,540,y,76,k(1,w,.5)))}},
+ {label:'Awalan meN-',beats:[
+  {say:'Teks deskripsi sering memakai kata berawalan [meN-].',uli:'baca',min:3.6,fx:[['pop','@5']]},
+  {say:'Pukul menjadi [memukul]. Tulis menjadi [menulis].',uli:'tulis',min:4,fx:[['slide','@0'],['slide','@3']]},
+  {say:'Huruf p, t, k, dan s di awal kata dasar [luluh].',uli:'ide',min:3.8,fx:[['sparkle','@8']]}],
+  draw(k,t){chip(540,320,'meN-',C.o,k(0,'@5',.5),64);const a=k(1,'@1',1.2),b=k(1,'@4',1.2);txt('pukul',290,560,84,NV,k(1,0,.5),'center',700);arrow(420,540,560,540,k(1,'@1',.5),'#868e96',6);morphWord('pukul','memukul',780,560,84,a);
+   txt('tulis',290,760,84,NV,k(1,'@3',.5),'center',700);arrow(420,740,560,740,k(1,'@4',.5),'#868e96',6);morphWord('tulis','menulis',780,760,84,b);
+   if(k(2,0,.1)>0){['p','t','k','s'].forEach((c,i)=>popAt(k(2,'@'+(1+i),.4),240+i*200,1020,()=>{fcirc(0,0,64,'#fff3bf','#e8590c',6);txt(c,0,24,72,'#e8590c',1,'center',700);if(k(2,'@8',.3)>0){g.save();g.globalAlpha=k(2,'@8',.5);line(-50,50,50,-50,1,'#e03131',8);g.restore()}}));chip(540,1180,'luluh',C.p,k(2,'@8',.5),52)}}},
+ {label:'Ringkasan',beats:[
+  {say:'Teks deskripsi: identifikasi, deskripsi bagian, dan kesan.',uli:'baca',min:4.2,fx:[['pop','@0']]},
+  {say:'Pakai kata konkret, kapital untuk nama geografi, dan awalan meN- dengan tepat.',uli:'sorak',min:5,fx:[['pop','@1'],['pop','@4'],['pop','@9']]}],
+  draw(k,t){txt('Ingat!',540,300,92,'#e8590c',k(0,0,.5),'center',700);const L=[[k(0,'@0',.5),'identifikasi → bagian → kesan','#e8590c'],[k(1,'@1',.5),'kata konkret: tertangkap pancaindra','#1c7ed6'],[k(1,'@4',.5),'Nama Geografi: Kapital','#2f9e44'],[k(1,'@9',.5),'meN- + p,t,k,s → luluh','#7048e8']];
+   L.forEach(([p,s,c],i)=>popAt(p,540,480+i*190,()=>{softShadow(0,86,440,20,.16);frect(-450,-66,900,132,34,'#fff',c,6);txt(s,0,16,44,NV,1,'center',700)}))}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Kata dasar sapu diberi awalan meN- menjadi [apa]?',uli:'ide',min:4,fx:[['pop',0],['pop','@3'],['hmm','@8']]},
+  {say:'Pikirkan dulu, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,100,'#e8590c',1,'center',700);g.restore()}txt('meN- + sapu = ?',540,740,96,NV,k(0,'@3',.6),'center',700);qmark(880,580,110,k(0,'@8',.4),t,'#e8590c');txt('Jawab di soal berikutnya!',540,1180,56,NV,k(1,.6,1),'center',700);stars(540,330,250,k(1,.2,.5),t)}}]};
+VIDS.toba7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
