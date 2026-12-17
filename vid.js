@@ -1706,6 +1706,89 @@ const ch=k(1,'@4',1);if(ch>0)for(let i=0;i<14;i++){const a=i*TAU/14+t*.6,r=150+M
   draw(k,t){labBokeh(t,5,91,.7,1);glowNum('TANTANGAN',540,380,110,k(0,0,.5),'#ffd43b');orb(330,800,56,'rgb(255,120,80)',k(0,'@4',.5),'+');orb(750,800,56,'rgb(255,120,80)',k(0,'@4',.5),'+');neon([[330,910],[750,910]],k(0,'@6',.6),'#8fe3ff',4);glowNum('2r',540,970,56,k(0,'@6',.5),'#8fe3ff');
    glowNum('F = ?',540,620,100,k(0,'@10',.5),'#fff1d6');glowNum('Jawab di soal berikutnya!',540,1220,52,k(1,.6,1),'#e9f2ff')}}]};
 VIDS.statis12.note=(si,k)=>si>=3&&si<5?{a:1,lines:['F = k·q₁·q₂ / r²']}:null;
+/* ===== IPS Kelas 7: Lokasi dan konektivitas (isometrik terang + peta datar) ===== */
+function isoTree(x,y,s=1){isoExtrude(circPts(x,y,.12*s,8),0,.5*s,'#8d5a2b',1,{sideEdge:0,lw:2});isoCone(circPts(x,y,.45*s,10),.45*s,[x,y,1.5*s],'#40c057',1,{sideEdge:0,lw:2})}
+function isoHouse(x,y,col='#ffd8a8',roof='#e8590c',s=1){isoBox(x,y,0,1*s,1*s,.8*s,col,1,{lw:2});isoCone([[x,y],[x+s,y],[x+s,y+s],[x,y+s]],.8*s,[x+s/2,y+s/2,1.4*s],roof,1,{lw:2})}
+function isoTower(x,y,w,d,h,col){isoBox(x,y,0,w,d,h,col,1,{lw:2});g.save();g.globalAlpha=.55;for(let z=.5;z<h-.2;z+=.6)for(let i=.2;i<w;i+=.45){const A=isoP(x+i,y+d,z),B=isoP(x+i+.25,y+d,z),C2=isoP(x+i+.25,y+d,z+.3),D=isoP(x+i,y+d,z+.3);g.beginPath();g.moveTo(...A);g.lineTo(...B);g.lineTo(...C2);g.lineTo(...D);g.closePath();g.fillStyle='#e7f5ff';g.fill()}
+ for(let z=.5;z<h-.2;z+=.6)for(let j=.2;j<d;j+=.45){const A=isoP(x+w,y+j,z),B=isoP(x+w,y+j+.25,z),C2=isoP(x+w,y+j+.25,z+.3),D=isoP(x+w,y+j,z+.3);g.beginPath();g.moveTo(...A);g.lineTo(...B);g.lineTo(...C2);g.lineTo(...D);g.closePath();g.fillStyle='#d0ebff';g.fill()}g.restore()}
+function isoFlat(x,y,w,d,col,a=1){isoFace([[x,y,0],[x+w,y,0],[x+w,y+d,0],[x,y+d,0]],col,a,{n:[0,0,1],edge:0})}
+function isoTruck(x,y,col,cargo){isoBox(x,y,0,1.4,.7,.6,col,1,{lw:2});isoBox(x+1.4,y,0,.5,.7,.45,'#495057',1,{lw:2});if(cargo){isoBox(x+.1,y+.1,.6,1.2,.5,.3,cargo,1,{lw:2})}}
+function isoPin(x,y,z,p,col='#e03131'){if(p<=0)return;const[X,Y]=isoP(x,y,0),dz=(1-ease(clamp(p)))*300;softShadow(X,Y,22,8,.3*clamp(p));mblur(0,p<1?(1-ease(clamp(p)))*40:0,()=>{g.save();g.translate(X,Y-dz-z);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-34,-50,-34,-96,0,-96);g.bezierCurveTo(34,-96,34,-50,0,0);g.fillStyle=col;g.fill();stroke('#2b3550',4);g.stroke();fcirc(0,-66,13,'#fff',null);g.restore()})}
+function globeLines(cx,cy,R,p1,p2,t,hiLat,hiLon){/* bumi dengan garis lintang (mendatar) dan bujur (utara–selatan) */softShadow(cx,cy+R+30,R*.8,26,.18);const gr=g.createRadialGradient(cx-R*.3,cy-R*.35,R*.1,cx,cy,R);gr.addColorStop(0,'#a5d8ff');gr.addColorStop(1,'#4dabf7');fcirc(cx,cy,R,gr,'#2b3550',5);
+ g.save();g.beginPath();g.arc(cx,cy,R,0,TAU);g.clip();[[-.25,-.35,.32,.22],[.2,.05,.25,.35],[-.3,.35,.2,.15]].forEach(([a,b,w,h])=>{g.beginPath();g.ellipse(cx+a*R,cy+b*R,w*R,h*R,.4,0,TAU);g.fillStyle='#69db7c';g.fill()});
+ if(p1>0){for(let i=-3;i<=3;i++){const la=i*Math.PI/8,yy=cy-Math.sin(la)*R,rx=Math.cos(la)*R;g.save();g.globalAlpha=clamp(p1*2-Math.abs(i)*.15);g.beginPath();g.ellipse(cx,yy,rx,rx*.12,0,0,TAU);stroke(i===0?'#e8590c':(hiLat&&i===hiLat?'#e03131':'#ffffff'),i===0?7:4);g.stroke();g.restore()}}
+ if(p2>0){for(let i=0;i<6;i++){const ph=(i/6*Math.PI+t*.15)%Math.PI,rx=Math.abs(Math.cos(ph))*R;g.save();g.globalAlpha=clamp(p2*2-i*.15);g.beginPath();g.ellipse(cx,cy,rx,R,0,0,TAU);stroke(hiLon&&i===0?'#e03131':'#ffffff',4);g.stroke();g.restore()}}
+ g.restore();fcirc(cx,cy,R,null,'#2b3550',5)}
+const IDN={sum:[[95.3,5.5],[98,4],[100.5,1],[103.5,-1.5],[106,-5.8],[104.5,-5.9],[101,-3],[98.5,0],[96,3.5]],jaw:[[105.2,-6],[108,-6.2],[111,-6.5],[114.5,-7.7],[114.4,-8.6],[110,-8.1],[106,-7.3],[105.2,-6.8]],
+ kal:[[109,1.5],[110,3],[115,4.5],[118.5,5],[119,1],[116.5,-3.8],[114,-3.5],[110,-2.9],[109,-1]],sul:[[119.4,-5.5],[120.4,-5.6],[120.6,-2.5],[122.4,-4.8],[123.2,-4.2],[121.5,-1.3],[123.3,-.9],[125,1.5],[124.3,.4],[120.3,.9],[120,-1],[118.8,-3]],
+ pap:[[131,-1],[134,-.8],[136,-1.8],[141,-2.6],[141,-9.1],[139,-8.1],[137.8,-5.2],[135,-4.3],[132.5,-3.5],[132,-2.5]]};
+const IDS=[[115.1,-8.4,.5,.25],[116.3,-8.6,.45,.25],[117.8,-8.7,1.1,.3],[121,-8.6,1.6,.3],[120,-9.7,.8,.3],[124.5,-9.6,1.5,.35],[128,1,.7,1.1],[129.5,-3.1,1.4,.35],[126.5,-3.4,.5,.4]];
+function idMap(x0,y0,w,p,zone,t){/* peta Indonesia disederhanakan; zone: 0..1 tampilkan 3 zona waktu */const X=lo=>x0+(lo-94)*w/48,Y=la=>y0-(la-6)*w/48;
+ const draw=(col,clipFn)=>{g.save();if(clipFn)clipFn();g.fillStyle=col;Object.values(IDN).forEach(P=>{g.beginPath();P.forEach(([lo,la],i)=>i?g.lineTo(X(lo),Y(la)):g.moveTo(X(lo),Y(la)));g.closePath();g.fill();g.strokeStyle='#2b3550';g.lineWidth=3;g.stroke()});
+  IDS.forEach(([lo,la,a,b])=>{g.beginPath();g.ellipse(X(lo),Y(la),a*w/48,b*w/48*1.3,0,0,TAU);g.fill();g.stroke()});g.restore()};
+ g.save();g.globalAlpha*=clamp(p*1.5);draw('#8ce99a');
+ if(zone>0){const Z=[[94,115,'#74c0fc'],[115,126,'#ffd43b'],[126,142,'#ff8787']];Z.forEach(([a,b,c],i)=>{const q=clamp(zone*3-i);if(q<=0)return;g.save();g.globalAlpha*=q;draw(c,()=>{g.beginPath();g.rect(X(a),y0-60,X(b)-X(a),w*.5);g.clip()});g.restore()});
+  [[115,'#2b3550'],[126,'#2b3550']].forEach(([lo])=>{g.save();g.setLineDash([12,10]);line(X(lo),Y(6.5),X(lo),Y(-11),clamp(zone*1.5),'#495057',4);g.restore()})}
+ g.restore();return{X,Y}}
+function isoTown(t,lab){/* kota kecil isometrik: sekolah, pasar, masjid, sungai, jalan */isoFloor(-4,-4,6,6,1);isoFlat(-4,1.2,10,1,'#adb5bd');for(let i=-4;i<6;i+=1)isoFace([[i+.3,1.65,0],[i+.7,1.65,0],[i+.7,1.75,0],[i+.3,1.75,0]],'#ffffff',1,{n:[0,0,1],edge:0});
+ isoFlat(2.6,-4,1.2,5.2,'#74c0fc');isoFlat(2.6,2.2,1.2,3.8,'#74c0fc');
+ isoBox(-2.2,-2.2,0,2.2,1.6,1.4,'#ffe066',1,{lw:2});isoCone([[-2.2,-2.2],[0,-2.2],[0,-.6],[-2.2,-.6]],1.4,[-1.1,-1.4,2.1],'#e8590c',1,{lw:2});
+ isoBox(-3.6,2.6,0,1.6,1.2,.9,'#ffc9c9',1,{lw:2});isoBox(-3.6,2.6,.9,1.6,1.2,.12,'#fa5252',1,{lw:2});
+ isoBox(4.3,-2.6,0,1.4,1.4,1.1,'#e9fac8',1,{lw:2});isoCone(circPts(5,-1.9,.65,16),1.1,[5,-1.9,1.9],'#37b24d',1,{sideEdge:0,lw:2});
+ [[-3.5,-3.5],[.6,-3.4],[1.5,3.5],[5,3],[-1,4.3]].forEach(([a,b])=>isoTree(a,b,.9))}
+VIDS.lokasi7={title:'Lokasi dan Konektivitas',sub:'IPS · Kelas 7',uli:'teropong',music:'sains',theme:'iso',audio:'vid/lokasi7/',unit:{c:'k7',s:'ips',t:'Lokasi dan konektivitas'},scenes:[
+ {label:'Di mana sekolahmu?',beats:[
+  {say:'Kalau ada yang bertanya, di mana [sekolahmu]?',uli:'lambai',min:3.2,fx:[['whoosh','@5'],['pop','@5+.5']]},
+  {say:'Ada dua cara menjawab: lokasi [relatif] dan lokasi [absolut].',uli:'ide',min:4,fx:[['pop','@4'],['pop','@7']]}],
+  draw(k,t){setIso(540,700,62);isoTown(t);isoPin(-1.1,-1.4,150,k(0,'@5',.8));chip(330,1160,'relatif',C.o,k(1,'@4',.5),50);chip(750,1160,'absolut',C.b,k(1,'@7',.5),50);qmark(860,380,100,k(0,'@5',.4)*(1-k(1,0,.3)),t,'#e8590c')}},
+ {label:'Lokasi relatif',beats:[
+  {say:'Lokasi relatif: dekat [pasar], di seberang [sungai].',uli:'teropong',min:3.8,fx:[['pop','@3'],['pop','@6']]},
+  {say:'Lokasinya dilihat dari [tempat lain] di sekitarnya.',uli:'baca',min:3.4,fx:[['sparkle','@3']]}],
+  draw(k,t){setIso(540,700,62);isoTown(t);isoPin(-1.1,-1.4,150,1);const pa=k(0,'@3',.6),su=k(0,'@6',.6);
+   if(pa>0){const[a1,b1]=isoP(-1.1,-1.4,1.6),[a2,b2]=isoP(-2.8,3.2,1);line(a1,b1,a2,b2,pa,'#e8590c',6,[14,10]);chip(a2,b2+60,'pasar',C.o,pa,44)}
+   if(su>0){const[a1,b1]=isoP(-.2,-1.4,1),[a2,b2]=isoP(3.2,-1.4,0);line(a1,b1,a2,b2,su,'#1c7ed6',6,[14,10]);chip(a2+40,b2-50,'sungai',C.b,su,44)}
+   chip(540,1200,'dilihat dari tempat lain',C.g,k(1,'@3',.5),46)}},
+ {label:'Lintang dan bujur',beats:[
+  {say:'Bumi diberi garis khayal. Garis [lintang] mendatar, sejajar khatulistiwa.',uli:'tulis',min:4.6,fx:[['chalk','@5',1.2],['ding','@8']]},
+  {say:'Garis [bujur] membentang dari utara ke selatan.',uli:'tulis',min:3.4,fx:[['chalk','@1',1.2]]}],
+  draw(k,t){globeLines(540,720,340,k(0,'@5',1.2),k(1,'@1',1.2),t);chip(540,300,'lintang: mendatar',C.o,k(0,'@5',.5)*(1-k(1,0,.3)),48);chip(540,300,'bujur: utara–selatan',C.b,k(1,'@1',.5),48);
+   chip(980,720,'khatulistiwa',C.o,k(0,'@8',.5),36);txt('U',540,360,52,'#2b3550',k(1,'@4',.4),'center',700);txt('S',540,1120,52,'#2b3550',k(1,'@6',.4),'center',700)}},
+ {label:'Lokasi absolut',beats:[
+  {say:'Titik pertemuan lintang dan bujur adalah lokasi [absolut].',uli:'ide',min:4,fx:[['pop','@6']]},
+  {say:'Indonesia terletak antara enam derajat lintang utara dan sebelas derajat lintang selatan.',uli:'baca',min:5,fx:[['pop','@1'],['slide','@3'],['slide','@8']]}],
+  draw(k,t){const sw=easeIO(k(1,0,.8));if(sw<1){g.save();g.globalAlpha=1-sw;g.save();rr(g,140,320,800,800,30);g.clip();g.fillStyle='#e7f5ff';g.fillRect(140,320,800,800);for(let i=0;i<=8;i++){line(140,320+i*100,940,320+i*100,1,'#a5d8ff',3);line(140+i*100,320,140+i*100,1120,1,'#a5d8ff',3)}g.restore();frect(140,320,800,800,30,null,'#2b3550',5);
+    const q=k(0,'@6',.8);line(140,720,940,720,q,'#e8590c',8);line(540,320,540,1120,q,'#1c7ed6',8);if(q>=1){fcirc(540,720,18,'#e03131','#fff',5)}chip(540,1200,'lokasi absolut',C.p,k(0,'@6',.5),50);g.restore()}
+   if(sw>0){g.save();g.globalAlpha=sw;const m=idMap(80,500,920,1,0,t);const y6=m.Y(6),y11=m.Y(-11);line(60,y6,1020,y6,k(1,'@3',.7),'#e8590c',5,[16,10]);line(60,y11,1020,y11,k(1,'@8',.7),'#e8590c',5,[16,10]);
+    chip(860,y6-40,'6° LU',C.o,k(1,'@3',.5),40);chip(860,y11+44,'11° LS',C.o,k(1,'@8',.5),40);g.restore()}}},
+ {label:'Zona waktu',beats:[
+  {say:'Indonesia sangat luas, sehingga terbagi menjadi [tiga zona waktu].',uli:'hitung',min:4,fx:[['pop','@5'],['pop','@6'],['pop','@7']]},
+  {say:'WIB, WITA, dan WIT. Selisihnya masing-masing [satu jam].',uli:'hitung',min:4.6,fx:[['tick','@0',2.4],['ding','@6']]}],
+  draw(k,t){const m=idMap(80,520,920,1,k(0,'@5',1.4),t);const cl=k(1,'@0',.6);[[104,'WIB','07.00','#1c7ed6',0],[120,'WITA','08.00','#e67700',2],[133,'WIT','09.00','#e03131',3]].forEach(([lo,n,h,c,w],i)=>{const q=k(1,'@'+(i?w:0),.5);if(q<=0)return;popAt(q,m.X(lo),1000,()=>{frect(-110,-80,220,170,30,'#fff',c,5);txt(n,0,-24,46,c,1,'center',700);txt(h,0,50,56,'#2b3550',1,'center',700)})});
+   chip(540,1200,'selisih 1 jam',C.p,k(1,'@6',.5),50);chip(540,320,'3 zona waktu',C.b,k(0,'@5',.5),50);void cl}},
+ {label:'Interaksi antarruang',beats:[
+  {say:'Desa mengirim [hasil bumi] ke kota.',uli:'teropong',min:3.4,fx:[['slide','@0',2]]},
+  {say:'Kota mengirim [barang] dan [jasa] ke desa.',uli:'teropong',min:3.4,fx:[['slide','@0',2]]},
+  {say:'Hubungan timbal balik ini disebut [interaksi antarruang].',uli:'ide',min:4,fx:[['tada','@4']]}],
+  draw(k,t){setIso(540,720,54);isoFloor(-6,-5,7,6,1);isoFlat(-6,-.3,13,1,'#adb5bd');
+   for(let i=0;i<3;i++)for(let j=0;j<3;j++)isoFlat(-5.6+i*1.2,-4.6+j*1.2,1,1,j%2?'#94d82d':'#a9e34b');isoHouse(-5.5,2,'#ffd8a8','#e8590c');isoHouse(-4,2.8,'#ffe066','#c92a2a');isoTree(-2.6,-4,1);isoTree(-2.2,3.6,1);
+   isoTower(3.2,-4,1.4,1.4,3.2,'#a5d8ff');isoTower(5,-3.6,1.2,1.2,2.4,'#d0bfff');isoTower(3.6,2,1.6,1.2,2,'#ffc9c9');
+   const p1=k(0,'@0',3),p2=k(1,'@0',3);const tr=(p,dir,col,cg)=>{if(p<=0||p>=1)return;const u=easeIO(p),x=dir>0?lerp(-5,3.6,u):lerp(3.6,-5,u),x0=dir>0?lerp(-5,3.6,easeIO(Math.max(0,p-.04))):lerp(3.6,-5,easeIO(Math.max(0,p-.04)));const[X1,Y1]=isoP(x,0,0),[X0,Y0]=isoP(x0,0,0);mblur(X1-X0,Y1-Y0,()=>isoTruck(x,dir>0?-.2:.35,col,cg))};
+   tr(p1,1,'#2f9e44','#ffd43b');tr(p2,-1,'#1c7ed6','#ff8787');const lb=[[-4,-5.2,'desa',C.g,k(0,0,.5)],[4,-5,'kota',C.b,k(0,0,.5)]];lb.forEach(([a,b,s,c,p])=>isoLabel(s,[a,b,1.5],p,c,44));
+   chip(330,1160,'hasil bumi →',C.g,k(0,'@1',.5),40);chip(750,1160,'← barang & jasa',C.b,k(1,'@2',.5),40);
+   if(k(2,0,.1)>0){const[a1,b1]=isoP(-3,-1,2.5),[a2,b2]=isoP(3,-1,3.5);g.save();g.globalAlpha=k(2,0,.6);g.beginPath();g.moveTo(a1,b1);g.quadraticCurveTo((a1+a2)/2,Math.min(b1,b2)-160,a2,b2);stroke('#e8590c',7);g.stroke();g.beginPath();g.moveTo(a2,b2+60);g.quadraticCurveTo((a1+a2)/2,Math.min(b1,b2)-60,a1,b1+60);stroke('#1c7ed6',7);g.stroke();g.restore()}
+   chip(540,300,'interaksi antarruang',C.o,k(2,'@4',.5),52)}},
+ {label:'Ringkasan',beats:[
+  {say:'Lokasi relatif dilihat dari sekitarnya. Lokasi absolut memakai lintang dan bujur.',uli:'baca',min:5,fx:[['pop','@0'],['pop','@6']]},
+  {say:'Indonesia punya tiga zona waktu. Desa dan kota saling berinteraksi.',uli:'sorak',min:4.4,fx:[['pop','@0'],['pop','@6']]}],
+  draw(k,t){txt('Ingat!',540,300,92,'#e8590c',k(0,0,.5),'center',700);const L=[[k(0,'@0',.5),'relatif → dilihat dari sekitar','#e8590c'],[k(0,'@6',.5),'absolut → lintang & bujur','#1c7ed6'],[k(1,'@0',.5),'3 zona: WIB, WITA, WIT','#7048e8'],[k(1,'@6',.5),'desa ⇄ kota: interaksi antarruang','#2f9e44']];
+   L.forEach(([p,s,c],i)=>popAt(p,540,500+i*200,()=>{softShadow(0,90,440,20,.16);frect(-450,-70,900,140,36,'#fff',c,6);txt(s,0,18,46,'#2b3550',1,'center',700)}))}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Perbedaan waktu WIB dan WITA adalah [berapa] jam?',uli:'ide',min:4,fx:[['pop',0],['pop','@3'],['hmm','@7']]},
+  {say:'Pikirkan dulu, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,100,'#e8590c',1,'center',700);g.restore()}
+   const q=k(0,'@3',.5);popAt(q,320,720,()=>{frect(-150,-110,300,220,30,'#fff','#1c7ed6',6);txt('WIB',0,-30,56,'#1c7ed6',1,'center',700);txt('07.00',0,60,70,'#2b3550',1,'center',700)});popAt(q,760,720,()=>{frect(-150,-110,300,220,30,'#fff','#e67700',6);txt('WITA',0,-30,56,'#e67700',1,'center',700);txt('?',0,60,80,'#2b3550',1,'center',700)});
+   qmark(540,1000,110,k(0,'@7',.4),t,'#e8590c');txt('Jawab di soal berikutnya!',540,1200,56,'#2b3550',k(1,.6,1),'center',700);stars(540,330,250,k(1,.2,.5),t)}}]};
+VIDS.lokasi7.note=(si,k)=>si===3?{a:1,lines:['lintang: mendatar','bujur: utara–selatan']}:null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
