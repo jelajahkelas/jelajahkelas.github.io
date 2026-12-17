@@ -2167,6 +2167,45 @@ VIDS.komputasi7={title:'Berpikir Komputasional',sub:'Informatika · Kelas 7',uli
   draw(k,t){pxBg();pr(380,760,320,40,'#495057');pdisk(540,720,130,'#495057');pdisk(540,700,110,'#ffd43b');for(let i=0;i<10;i++)pr(470+h2(i,1)*140,640+h2(i,2)*100,16,16,['#e8590c','#7bed9f','#fff'][i%3]);
    hud(()=>{pT('TANTANGAN!',540,330,9,'#e8590c','center',k(0,0,.5));pT('?',860,560,14,'#e8590c','center',k(0,'@9',.4));pT('JAWAB DI SOAL BERIKUTNYA!',540,1180,5,PXD,'center',k(1,.6,1))})}}]};
 VIDS.komputasi7.note=(si,k)=>null;
+/* ===== Contoh cara baru (17 Des 2026): SATU konsep, pelan, tunjukkan alasannya. Matematika 7: aturan tanda perkalian ===== */
+function hopLine(X,y,start,step,n,p,col,lab){/* loncatan di garis bilangan: n kali, tiap loncat 'step' */let pos=start;for(let i=0;i<n;i++){const q=clamp(p*n-i);if(q<=0)break;const a=X(pos),b=X(pos+step),m=(a+b)/2,hh=90;g.save();g.beginPath();const N=24,e=easeIO(q);for(let j=0;j<=N*e;j++){const u=j/N,xx=lerp(a,b,u),yy=y-Math.sin(u*Math.PI)*hh;j?g.lineTo(xx,yy):g.moveTo(xx,yy)}stroke(col,6);g.stroke();g.restore();if(q>=1)txt(lab,m,y-hh-24,42,col,1,'center');pos+=step}
+ const u=clamp(p*n),i=Math.min(n-1,Math.floor(u)),f=u>=n?1:u-i,a=X(start+step*i),b=X(start+step*(i+1)),e=easeIO(f);const bx=p<=0?X(start):lerp(a,b,e),by=y-Math.sin(e*Math.PI)*90*(p>0&&u<n?1:0);fcirc(bx,by-26,22,col,null);return start+step*Math.min(n,Math.floor(u+1e-6))}
+VIDS.tanda7={title:'Kenapa Negatif × Negatif = Positif?',sub:'Matematika · Kelas 7',uli:'hitung',music:'ceria',theme:'chalk',audio:'vid/tanda7/',unit:{c:'k7',s:'mtk',t:'Bilangan bulat'},scenes:[
+ {label:'Pertanyaan',beats:[
+  {say:'Kenapa negatif kali negatif hasilnya [positif]?',uli:'ide',min:4.5,fx:[['hmm','@5']]},
+  {say:'Jangan dihafal dulu. Ayo kita buktikan, pelan-pelan.',uli:'lambai',min:4.5}],
+  draw(k,t){txt('(−3) × (−2) = ?',540,760,110,C.w,k(0,0,.8),'center');qmark(540,1020,140,k(0,'@5',.5),t,C.y)}},
+ {label:'Kali artinya loncat',beats:[
+  {say:'Tiga kali dua, artinya loncat [tiga kali].',uli:'hitung',min:4.5,fx:[['pop','@5']]},
+  {say:'Setiap loncat, dua langkah ke kanan.',uli:'tulis',min:6,fx:[['hop','@0',3]]},
+  {say:'Kita sampai di [enam].',uli:'sorak',min:4,fx:[['ding','@3']]}],
+  draw(k,t){const X=nLine(110,970,860,-8,8,k(0,0,1),2);txt('3 × 2',540,420,110,C.w,k(0,0,.6),'center');hopLine(X,860,0,2,3,k(1,'@0',4.2),C.b,'+2');txt('= 6',540,560,100,C.y,k(2,'@3',.6),'center')}},
+ {label:'Kali negatif',beats:[
+  {say:'Sekarang tiga kali [negatif dua].',uli:'hitung',min:4},
+  {say:'Tetap loncat tiga kali, tapi dua langkah ke kiri.',uli:'tulis',min:6.5,fx:[['hop','@0',3]]},
+  {say:'Kita sampai di [negatif enam].',uli:'ide',min:4,fx:[['ding','@3']]},
+  {say:'Jadi, positif kali negatif hasilnya [negatif].',uli:'baca',min:4.5}],
+  draw(k,t){const X=nLine(110,970,860,-8,8,1,2);txt('3 × (−2)',540,420,110,C.w,k(0,0,.6),'center');hopLine(X,860,0,-2,3,k(1,'@0',4.6),C.p,'−2');txt('= −6',540,560,100,C.y,k(2,'@3',.6),'center');txt('+ × − = −',540,1120,84,C.p,k(3,'@5',.6),'center')}},
+ {label:'Lihat polanya',beats:[
+  {say:'Sekarang perhatikan pola ini. Bilangan kiri berkurang satu.',uli:'teropong',min:6,fx:[['chalk',0,2]]},
+  {say:'Lihat hasilnya: negatif enam, negatif empat, negatif dua, nol. Setiap baris [naik dua].',uli:'hitung',min:8,fx:[['pop','@5'],['pop','@7'],['pop','@9'],['pop','@10'],['ding','@14']]},
+  {say:'Kalau polanya diteruskan, negatif satu kali negatif dua hasilnya berapa? [Coba tebak dulu].',uli:'ide',min:8,fx:[['hmm','@12'],['tick','@12+.5',2.5]]},
+  {say:'Naik dua lagi: [dua]! Lalu empat, lalu enam.',uli:'sorak',min:6.5,fx:[['tada','@3'],['pop','@6'],['pop','@8']]}],
+  draw(k,t){const R=[['3','−6'],['2','−4'],['1','−2'],['0','0'],['−1','2'],['−2','4'],['−3','6']];
+   R.forEach(([a,r],i)=>{const y=300+i*125;const show=i<4?k(0,0,.5+i*.15):i===4?k(2,'@0',.5):k(3,i===5?'@6':'@8',.5);if(show<=0)return;const neg=a.startsWith('−');txt(a,260,y,78,neg?C.p:C.b,show,'right');txt('× (−2) =',540,y,64,C.w,show,'center');
+    const rv=i<4?k(1,'@'+[5,7,9,10][i],.5):i===4?k(3,'@3',.5):show;if(i===4&&rv<=0)txt('?',820,y,86,C.y,show*(.6+.4*Math.sin(t*4)),'left');else txt(r,820,y,86,i>=4?C.g:C.y,rv,'left');
+    if(i>0&&rv>0&&(i<4||i>=4)){const pa=i<4?k(1,'@14',.5):rv;txt('+2',990,y-62,40,C.g,pa,'center')}})}},
+ {label:'Kesimpulan',beats:[
+  {say:'Jadi, negatif kali negatif hasilnya [positif]. Bukan hafalan, tapi kelanjutan pola.',uli:'ide',min:7,fx:[['tada','@4']]},
+  {say:'Ingat: tanda [sama], hasilnya positif. Tanda [beda], hasilnya negatif.',uli:'tulis',min:7,fx:[['chalk','@2',1],['chalk','@7',1]]}],
+  draw(k,t){txt('(−3) × (−2) = 6',540,450,96,C.g,k(0,'@4',.6),'center');const p=k(1,'@2',.6),q=k(1,'@7',.6);txt('tanda sama',300,720,58,C.w,p,'center');txt('→  +',740,720,80,C.b,p,'center');txt('+ × +    − × −',540,820,52,C.w,p,'center');
+   txt('tanda beda',300,1000,58,C.w,q,'center');txt('→  −',740,1000,80,C.p,q,'center');txt('+ × −    − × +',540,1100,52,C.w,q,'center')}},
+ {label:'Coba sendiri',beats:[
+  {say:'Sekarang coba sendiri: negatif empat kali negatif lima. [Berapa]?',uli:'ide',min:8,fx:[['pop','@0'],['tick','@8+.4',3]]},
+  {say:'Tanda sama, jadi positif. Empat kali lima, [dua puluh]!',uli:'sorak',min:6,fx:[['tada','@7']]},
+  {say:'Di soal berikutnya, kamu pasti bisa. Ayo, mulai!',uli:'sorak',min:3.5,fx:[['sparkle',.4]]}],
+  draw(k,t){txt('(−4) × (−5) = ',470,700,96,C.w,k(0,'@0',.6),'center');const r=k(1,'@7',.5);if(r<=0)qmark(880,640,100,k(0,'@8',.4),t,C.y);else txt('20',880,700,110,C.g,r,'center');txt('tanda sama → +',540,900,64,C.b,k(1,'@0',.6),'center');txt('Jawab di soal berikutnya!',540,1150,56,C.w,k(2,0,.8),'center')}}]};
+VIDS.tanda7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
