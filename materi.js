@@ -29,7 +29,18 @@ Object.assign(MATERI,{
  {h:'Nama-nama warna',tb:[['Warna','Contoh benda'],['Merah','tomat, cabai'],['Kuning','pisang, matahari'],['Hijau','daun, rumput'],['Biru','langit, laut'],['Putih','awan, susu'],['Hitam','rambut, aspal'],['Jingga (oranye)','jeruk, wortel'],['Ungu','terong, anggur'],['Cokelat','tanah, cokelat'],['Merah muda','bunga mawar pink']]},
  {h:'Mencampur warna',li:['Merah + kuning = <b>jingga</b>','Biru + kuning = <b>hijau</b>','Merah + biru = <b>ungu</b>']}],
  sum:['Cari benda di sekitarmu yang warnanya sama.','Campuran warna menghasilkan warna baru.']},
-'tk/warna/1':{intro:'Benda-benda punya bentuk yang berbeda-beda. Kita bisa mengenalinya dari sudut dan sisinya.',s:[
+'tk/warna/1':{intro:'Ayo mewarnai! Pilih warna yang diminta, lalu warnai gambarnya.',s:[
+ {h:'Cara mewarnai',li:['Dengarkan warna yang diminta.','Ketuk warnanya, lalu ketuk bagian gambar.','Warnai rapi, jangan keluar garis.']}],
+ sum:['Dengar dulu, lalu warnai.','Warnai dengan rapi.']},
+'tk/bentuk/1':{intro:'Sebelum menggambar bentuk, kita latihan menggambar garis dulu.',s:[
+ {h:'Macam-macam garis',tb:[['Garis','Seperti'],['Mendatar','tepi meja'],['Tegak','tiang bendera'],['Miring','perosotan'],['Lengkung','pelangi'],['Zigzag','petir'],['Bergelombang','ombak']]},
+ {h:'Cara menggambar',p:'Mulai dari titik hijau. Ikuti panah oranye pelan-pelan sampai ujung.'}],
+ sum:['Garis bisa lurus, miring, lengkung, zigzag, atau bergelombang.']},
+'tk/bentuk/2':{intro:'Garis-garis yang bertemu membentuk bentuk. Ayo menggambar bentuk!',s:[
+ {h:'Bentuk yang digambar',tb:[['Bentuk','Cara menggambar'],['Lingkaran','satu garis melengkung kembali ke awal'],['Segitiga','3 garis lurus, 3 sudut'],['Persegi','4 garis sama panjang'],['Persegi panjang','2 garis panjang, 2 garis pendek'],['Belah ketupat','4 garis miring']]},
+ {h:'Hitung sambil menggambar',p:'Setiap kali garis berbelok, hitung sudutnya: satu, dua, tiga…'}],
+ sum:['Bentuk tersusun dari garis.','Hitung sudutnya saat menggambar.']},
+'tk/bentuk/0':{intro:'Benda-benda punya bentuk yang berbeda-beda. Kita bisa mengenalinya dari sudut dan sisinya.',s:[
  {h:'Bentuk-bentuk dasar',tb:[['Bentuk','Ciri','Contoh benda'],['Lingkaran','bulat, tidak punya sudut','roda, jam dinding'],['Segitiga','3 sisi, 3 sudut','potongan semangka, atap'],['Persegi','4 sisi sama panjang','ubin, papan catur'],['Persegi panjang','4 sisi, 2 panjang 2 pendek','pintu, buku'],['Bintang','5 ujung lancip','hiasan bintang']]},
  {h:'Hitung sudutnya',p:'Sudut adalah bagian yang lancip. Segitiga punya 3 sudut, persegi punya 4 sudut, lingkaran tidak punya sudut.'}],
  sum:['Lingkaran tidak punya sudut.','Segitiga: 3 sudut. Persegi: 4 sudut.']},

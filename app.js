@@ -563,7 +563,8 @@ const LEVELS=[
    {id:'hitung',name:'Berhitung',glyph:'1 2 3',make:g(tkCount)},
    {id:'tambah',name:'Tambah Pertama',glyph:'1+1',make:g(tkAdd)},
    {id:'huruf',name:'Mengenal Huruf',glyph:'A B C',make:g(tkFirst,tkSeq)},
-   {id:'warna',name:'Warna & Bentuk',glyph:'● ▲ ■',make:g(tkColor,tkShape)},
+   {id:'warna',name:'Warna',glyph:'● ● ●',make:g(tkColor)},
+   {id:'bentuk',name:'Bentuk',glyph:'● ▲ ■',make:g(tkShape)},
    {id:'banyak',name:'Banyak atau Sedikit',glyph:'> <',make:g(tkMore)}]},
  {id:'sd',name:'SD',age:'Kelas 1–6',full:'Sekolah Dasar',color:'--sd',time:30,subjects:[
    {id:'tambahkurang',name:'Tambah & Kurang',glyph:'+ −',make:g(addSub,addSub,story)},
@@ -612,10 +613,13 @@ const COURSE=[
     U('Membaca kata','Membaca kata pendek dengan suara dan memilih gambarnya',[tkBaca,tkBacaMic],{fit:'picture',tip:'Baca per suku kata: BO-LA, lalu gabungkan: BOLA. Tekan mic lalu bacakan dengan keras.'}),
     U('Mengenal huruf A–M','Dengar nama hurufnya, lalu ketuk hurufnya',[tkKenal(0,13)],{fit:'picture',tip:'Tunjuk hurufnya sambil menyebut namanya: A, B, C…'}),
     U('Mengenal huruf N–Z','Dengar nama hurufnya, lalu ketuk hurufnya',[tkKenal(13,26)],{fit:'picture',tip:'Hati-hati huruf yang mirip: M dan N, O dan Q, P dan R.'})]},
-  {id:'warna',name:'Warna & Bentuk',glyph:'●▲',color:'#FF5C9E',fit:'kidSlow',units:[
-    U('Mengenal warna','Memilih warna yang disebut',[tkColorPick],{tip:'Cari benda di sekitarmu yang warnanya sama.'}),
-    U('Mengenal bentuk','Lingkaran, segitiga, persegi, dan lainnya',[tkShapePick],{tip:'Hitung sudutnya: segitiga punya 3, persegi punya 4, lingkaran tidak punya sudut.'}),
-    U('Mewarnai','Mewarnai gambar sesuai perintah',[tkWarnai],{fit:'picture',tip:'Ketuk warna lalu ketuk gambarnya, atau seret warnanya langsung ke gambar.'})]},
+  {id:'warna',name:'Warna',glyph:'●●●',color:'#FF5C9E',fit:'kidSlow',units:[
+    U('Mengenal warna','Memilih warna yang disebut',[tkColorPick],{tip:'Cari benda di sekitarmu yang warnanya sama.',_k:'tk/warna/0'}),
+    U('Mewarnai','Mewarnai gambar sesuai perintah',[tkWarnai],{fit:'picture',tip:'Ketuk warna lalu ketuk gambarnya, atau seret warnanya langsung ke gambar.',_k:'tk/warna/2'})]},
+  {id:'bentuk',name:'Bentuk',glyph:'●▲■',color:'#F59F00',fit:'kidSlow',units:[
+    U('Mengenal bentuk','Lingkaran, segitiga, persegi, dan lainnya',[tkShapePick],{tip:'Hitung sudutnya: segitiga punya 3, persegi punya 4, lingkaran tidak punya sudut.',_k:'tk/warna/1'}),
+    U('Menggambar garis','Garis lurus, miring, lengkung, zigzag, dan bergelombang',[()=>tkGaris()],{fit:'picture',tip:'Mulai dari titik hijau, ikuti panah oranye pelan-pelan.'}),
+    U('Menggambar bentuk','Lingkaran, segitiga, persegi, dan lainnya',[()=>tkGambarBentuk()],{fit:'picture',tip:'Gambar sisinya satu per satu. Hitung sudutnya sambil menggambar.'})]},
   {id:'diri',name:'Aku & Sekitarku',glyph:'☺',color:'#7C4DFF',fit:'picture',units:[
     U('Perasaanku','Senang, sedih, marah, takut',[tkPB(TK_RASA)],{tip:'Semua perasaan boleh. Kalau sedih atau marah, ceritakan pada orang tua.'}),
     U('Tubuhku','Anggota tubuh dan gunanya',[tkPB(TK_TUBUH)],{tip:'Mata melihat, telinga mendengar, hidung mencium, lidah merasa.'}),
@@ -6512,16 +6516,27 @@ const TRC_STROKES=(()=>{const P=TRC_P,A=TRC_ARC,C=TRC_CAT;return {
 const TRC_WR={A:.8,B:.62,C:.74,D:.7,E:.56,F:.54,G:.78,H:.68,I:.1,J:.54,K:.64,L:.54,M:.84,N:.7,O:.86,P:.6,Q:.86,R:.64,S:.6,T:.7,U:.68,V:.78,W:1,X:.74,Y:.74,Z:.66,
  '0':.6,'1':.38,'2':.6,'3':.56,'4':.64,'5':.56,'6':.58,'7':.6,'8':.58,'9':.58,
  a:.52,b:.54,c:.5,d:.54,e:.54,f:.38,g:.52,h:.52,i:.1,j:.32,k:.5,l:.22,m:.84,n:.52,o:.56,p:.54,q:.54,r:.4,s:.48,t:.4,u:.52,v:.56,w:.82,x:.52,y:.56,z:.5};
+
+/* TK Bentuk: menggambar garis & bentuk memakai papan menebalkan yang sama (jalur goresan 0–100) */
+Object.assign(TRC_STROKES,{'garis mendatar':[TRC_P('0,50 100,50')],'garis tegak':[TRC_P('50,0 50,100')],'garis miring':[TRC_P('0,100 100,0')],
+ 'garis lengkung':[TRC_ARC(50,100,50,100,180,360)],'garis zigzag':[TRC_P('0,75 20,25 40,75 60,25 80,75 100,25')],'garis bergelombang':[TRC_P('0,50 12,25 25,50 37,75 50,50 62,25 75,50 87,75 100,50')],
+ 'lingkaran':[TRC_ARC(50,50,50,50,-90,270)],'segitiga':[TRC_P('50,0 100,100 0,100 50,0')],'persegi':[TRC_P('0,0 100,0 100,100 0,100 0,0')],
+ 'persegi panjang':[TRC_P('0,0 100,0 100,100 0,100 0,0')],'belah ketupat':[TRC_P('50,0 100,50 50,100 0,50 50,0')]});
+Object.assign(TRC_WR,{'garis mendatar':1.3,'garis tegak':.1,'garis miring':.9,'garis lengkung':1.3,'garis zigzag':1.3,'garis bergelombang':1.3,'lingkaran':1,'segitiga':1,'persegi':1,'persegi panjang':1.55,'belah ketupat':.8});
+const TK_GARIS=[['garis mendatar','➖ seperti tepi meja'],['garis tegak','🧍 seperti tiang bendera'],['garis miring','🛝 seperti perosotan'],['garis lengkung','🌈 seperti pelangi'],['garis zigzag','⚡ seperti petir'],['garis bergelombang','🌊 seperti ombak']];
+const TK_GBENTUK=[['lingkaran','🕐 seperti jam dinding · tidak punya sudut'],['segitiga','🍉 seperti potongan semangka · 3 sudut'],['persegi','🔲 seperti ubin · 4 sisi sama panjang'],['persegi panjang','🚪 seperti pintu · 4 sudut'],['belah ketupat','🪁 seperti layang-layang · 4 sisi']];
+const tkGambar=(L,tag)=>()=>{const[k,cap]=pick(L);return Q(`<span class="qtag">${tag}</span>🔊 Gambar <b>${k}</b> dengan jarimu!`,{opts:['Selesai','Belum'],ans:'Selesai'},`Hebat! Kamu menggambar ${k}.`,{trace:k,cap,html:true,say:`Gambar ${k} dengan jarimu. Mulai dari titik hijau, ikuti garisnya.`})};
+const tkGaris=tkGambar(TK_GARIS,'Menggambar garis'),tkGambarBentuk=tkGambar(TK_GBENTUK,'Menggambar bentuk');
 function tkTraceStrokeUI(q,box){$('#checkBar').hidden=true;
   const ch=q.trace,SD=TRC_STROKES[ch],W=Math.max(220,Math.min(320,(box.clientWidth||320)-4)),dpr=Math.min(3,window.devicePixelRatio||1);
   box.insertAdjacentHTML('beforeend',`<div class="trc"><div class="trcwrap"><canvas id="trcC" width="${W*dpr}" height="${W*dpr}" style="width:${W}px;height:${W}px" aria-label="Papan menebalkan ${esc(ch)}"></canvas><div class="trcbar" aria-hidden="true"><i id="trcFill"></i></div></div><button class="ghost press trcclr" id="trcClr">↺ Ulangi</button></div>`);
   const cv=$('#trcC'),c=cv.getContext('2d');c.scale(dpr,dpr);
   {const U=ch.toUpperCase();let cap='';if(/[0-9]/.test(ch)){const n=+ch;cap=n?`${ch} = ${'🍎'.repeat(n)}`:'0 = nol, tidak ada'}
     else{const ex={Q:['📖','QURAN'],X:['🎶','XILOFON'],V:['🏺','VAS'],F:['📷','FOTO']};const w=ex[U]||(WORDS.find(([,x])=>x[0]===U));if(w){const wd=ch===U?w[1][0]+w[1].slice(1).toLowerCase():w[1].toLowerCase();cap=`<b>${esc(ch)}</b> untuk ${w[0]} ${esc(wd)}`}}
-    if(cap)box.querySelector('.trc').insertAdjacentHTML('afterbegin',`<div class="trccap">${cap}</div>`)}
+    if(q.cap)cap=esc(q.cap);if(cap)box.querySelector('.trc').insertAdjacentHTML('afterbegin',`<div class="trccap">${cap}</div>`)}
   /* garis bantu menulis 4 garis: atas, tengah (putus-putus), dasar, bawah */
   const TOP=W*.13,BASE=W*.66,CH=BASE-TOP,XT=BASE-CH*.56,DESC=BASE+CH*.34;
-  let y0=TOP,y1=BASE;if(/[a-z]/.test(ch)){if('gpqy'.includes(ch)){y0=XT;y1=DESC}else if(ch==='j'){y1=DESC;y0=XT-.3/.7*(DESC-XT)}else if(ch==='i'){y0=XT-.3/.7*(BASE-XT)}else if(ch==='t'){y0=TOP+CH*.12}else if(!'bdfhkl'.includes(ch)){y0=XT}}
+  let y0=TOP,y1=BASE;if(ch.length===1&&/[a-z]/.test(ch)){if('gpqy'.includes(ch)){y0=XT;y1=DESC}else if(ch==='j'){y1=DESC;y0=XT-.3/.7*(DESC-XT)}else if(ch==='i'){y0=XT-.3/.7*(BASE-XT)}else if(ch==='t'){y0=TOP+CH*.12}else if(!'bdfhkl'.includes(ch)){y0=XT}}
   const bw=CH*(TRC_WR[ch]||.6),bx=W/2-bw/2,map=([u,v])=>[bx+u/100*bw,y0+v/100*(y1-y0)];
   const SP=s0=>{if(s0.length<3)return s0;const ang=i=>{const a=s0[i-1],b=s0[i],d=s0[i+1];let t=Math.abs(Math.atan2(d[1]-b[1],d[0]-b[0])-Math.atan2(b[1]-a[1],b[0]-a[0]));if(t>Math.PI)t=2*Math.PI-t;return t};
     const out=[s0[0]];for(let i=0;i<s0.length-1;i++){const p1=s0[i],p2=s0[i+1],p0=(i===0||ang(i)>1.13)?p1:s0[i-1],p3=(i+1===s0.length-1||ang(i+1)>1.13)?p2:s0[i+2],n=Math.max(2,Math.ceil(Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/1.5));
@@ -6534,7 +6549,7 @@ function tkTraceStrokeUI(q,box){$('#checkBar').hidden=true;
   const wide=mk(),wg=wide.getContext('2d');letter(wg,SW+W*.11,'#000');const wd=wg.getImageData(0,0,W,W).data;
   const user=mk(),ug=user.getContext('2d');
   const base=()=>{c.clearRect(0,0,W,W);c.fillStyle='#fff';c.fillRect(0,0,W,W);c.lineWidth=2;
-    [[TOP,'#E9E2FA',[]],[XT,'#D9CEF7',[6,6]],[BASE,'#C9B9F3',[]],[DESC,'#F1ECFC',[]]].forEach(([y,col,d])=>{c.strokeStyle=col;c.setLineDash(d);c.beginPath();c.moveTo(10,y);c.lineTo(W-10,y);c.stroke()});c.setLineDash([]);
+    (ch.length>1?[]:[[TOP,'#E9E2FA',[]],[XT,'#D9CEF7',[6,6]],[BASE,'#C9B9F3',[]],[DESC,'#F1ECFC',[]]]).forEach(([y,col,d])=>{c.strokeStyle=col;c.setLineDash(d);c.beginPath();c.moveTo(10,y);c.lineTo(W-10,y);c.stroke()});c.setLineDash([]);
     letter(c,SW+6,'#5B3FD1');letter(c,SW,'#F6F2FF');c.drawImage(user,0,0,W,W)};
   base();let last=null,done=false,warned=0;
   const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*W/r.height]};
@@ -8902,6 +8917,10 @@ function gradeGridHTML(cur){const grp=[['TK',['tk']],['SD',['k1','k2','k3','k4',
   return `<div class="gradepick">${grp.map(([lab,ids])=>`<div class="gpg"><b class="gpl">${lab}</b><div class="gpr">${ids.map(id=>{const c=COURSE.find(x=>x.id===id);return `<button class="gpb" data-c="${id}" aria-pressed="${cur===id}" style="--gc:${LEVEL_COL[c.lv]}">${id==='tk'?'TK':c.grade}</button>`}).join('')}</div></div>`).join('')}</div>`}
 function clsPop(){openPop($('#clsBtn'),`<h4>Pilih kelas</h4>`+gradeGridHTML(P.cls));
   $('#pop').querySelectorAll('.gpb').forEach(b=>b.onclick=()=>{P.cls=b.dataset.c;save();closePop();renderTop();go(curTab==='team'?'team':'learn')})}
+
+/* TK: "Warna & Bentuk" dipisah jadi "Warna" dan "Bentuk" (17 Des 2026); kemajuan lama dipindahkan sekali */
+function tkSplitMigrate(){try{if(!P||!P.prog||P._tkSplit)return;const o=P.prog['tk/warna'],NL=NODES.length;if(o&&o.done&&!P.prog['tk/bentuk']){const u=Math.floor(o.done/NL),r=o.done%NL;
+  if(u>=1){P.prog['tk/bentuk']={done:u>=2?NL:r};P.prog['tk/warna']={done:u>=3?2*NL:u===2?NL+r:NL}}}P._tkSplit=1;save()}catch(e){}}
 /* murid lama yang masih di kelompok kelas (mis. "Kelas 4–6") memilih kelas tunggal; kemajuan dipindahkan */
 function gradeMigrate(){if(!P||document.body.classList.contains('teacher'))return;const c=COURSE.find(x=>x.id===P.cls);if(!c||!c.hidden)return;
   const ids=COURSE.filter(x=>x.grp===c.id).map(x=>x.id);
@@ -9716,7 +9735,8 @@ const TK_CARDS=[
  {id:'tulis',name:'Menulis',emo:'✏️',color:'#FF8A3D',d:'Menebalkan angka dan huruf besar-kecil',it:[['hitung','Menebalkan angka'],['huruf','Menebalkan huruf']]},
  {id:'baca',name:'Membaca',emo:'📖',color:'#3D8BFF',d:'Mengenal huruf, suku kata, dan kata',it:[['huruf','Mengenal huruf A–M'],['huruf','Mengenal huruf N–Z'],['huruf','Huruf kecil'],['huruf','Huruf awal'],['huruf','Urutan huruf'],['huruf','Suku kata'],['huruf','Membaca kata']],sub:'huruf'},
  {id:'hitung',name:'Berhitung',emo:'🔢',color:'#22B85C',d:'Angka, banyak-sedikit, pola',it:[],sub:'hitung'},
- {id:'warna',name:'Warna & Bentuk',emo:'🎨',color:'#FF5C9E',d:'Warna, bentuk, mewarnai',it:[],sub:'warna'},
+ {id:'warna',name:'Warna',emo:'🎨',color:'#FF5C9E',d:'Mengenal warna dan mewarnai',it:[],sub:'warna'},
+ {id:'bentuk',name:'Bentuk',emo:'🔺',color:'#F59F00',d:'Mengenal dan menggambar bentuk',it:[],sub:'bentuk'},
  {id:'diri',name:'Aku & Sekitarku',emo:'😊',color:'#7C4DFF',d:'Perasaan, tubuh, keluarga',it:[],sub:'diri'},
  {id:'alam',name:'Alam Sekitar',emo:'🌱',color:'#14B8A6',d:'Hewan, tumbuhan, cuaca',it:[],sub:'sains'},
  {id:'hjy',name:'Mengenal Huruf Hijaiyah',emo:'',glyph:'ا ب ت',ar:1,color:'#0E9F6E',d:'Huruf, titik, dan tanda baca',it:[['pai','Hijaiyah: Alif sampai Kho'],['pai','Hijaiyah: Dal sampai Shod'],['pai','Hijaiyah: Dhod sampai Fa'],['pai','Hijaiyah: Qof sampai Ya'],['pai','Tanda baca hijaiyah']]},
@@ -10302,7 +10322,7 @@ function renderRail(){if(!P)return;ensureQuests();const t=tierOf(P);const list=[
 
 /* ---------- onboarding (guided first steps) ---------- */
 /* ---------- boot ---------- */
-function afterLogin(){ensureDay();tickHearts();ensureQuests();save();rerenderMascots();renderTop();go('learn');TABSTK=[];bukaShortcut();setTimeout(()=>{const c=COURSE.find(x=>x.id===P.cls);if(c&&c.hidden)gradeMigrate();else askGender()},900);setTimeout(()=>window.tourAsk&&tourAsk(),2600)}
+function afterLogin(){ensureDay();tkSplitMigrate();tickHearts();ensureQuests();save();rerenderMascots();renderTop();go('learn');TABSTK=[];bukaShortcut();setTimeout(()=>{const c=COURSE.find(x=>x.id===P.cls);if(c&&c.hidden)gradeMigrate();else askGender()},900);setTimeout(()=>window.tourAsk&&tourAsk(),2600)}
 function askGender(){if(!P||P.gender||document.body.classList.contains('teacher'))return;const o={gender:null};
   openModal(`<div style="text-align:center"><h3>Kamu laki-laki atau perempuan?</h3><p class="note" style="margin:0 0 6px"></p></div><div class="onbg">${[['L','Laki-laki'],['P','Perempuan']].map(([g,n])=>`<button class="onbgb" data-gd="${g}" aria-pressed="false"><span>${avatarSVG(gdAv(g))}</span><b>${n}</b></button>`).join('')}</div>`);
   $('#mbox').querySelectorAll('[data-gd]').forEach(b=>b.onclick=()=>{P.gender=b.dataset.gd;const a=avNorm(P.avatar);const bad=Object.keys(AV_G).some(c=>!avFor(c,a[c],P.gender));if(bad){const d=avDefaultFor(P.gender);['hair','hc','brow','eyes','acc','adat','dunia'].forEach(c=>{if(!avFor(c,a[c],P.gender)||c==='hair'||c==='hc')a[c]=d[c]});P.avatar=a;P.color=avBgColor(a)}save();closeModal();renderTop();if(curTab==='profile')renderProfile();toast('check','Tersimpan. Terima kasih!')})}
