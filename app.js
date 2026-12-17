@@ -6550,7 +6550,7 @@ function tkTraceStrokeUI(q,box){$('#checkBar').hidden=true;
   const user=mk(),ug=user.getContext('2d');
   const base=()=>{c.clearRect(0,0,W,W);c.fillStyle='#fff';c.fillRect(0,0,W,W);c.lineWidth=2;
     (ch.length>1?[]:[[TOP,'#E9E2FA',[]],[XT,'#D9CEF7',[6,6]],[BASE,'#C9B9F3',[]],[DESC,'#F1ECFC',[]]]).forEach(([y,col,d])=>{c.strokeStyle=col;c.setLineDash(d);c.beginPath();c.moveTo(10,y);c.lineTo(W-10,y);c.stroke()});c.setLineDash([]);
-    letter(c,SW+6,'#5B3FD1');letter(c,SW,'#F6F2FF');c.drawImage(user,0,0,W,W)};
+    if(ch.length>1){/* garis & bentuk TK: tebalkan titik-titik, bukan pipa berongga */c.fillStyle='#8C75E6';G.forEach(s=>{let nx=0;for(let i=0;i<s.p.length;i++){if(s.len[i]>=nx){c.beginPath();c.arc(s.p[i][0],s.p[i][1],W*.017,0,7);c.fill();nx=s.len[i]+W*.055}}const e=s.p[s.p.length-1];c.beginPath();c.arc(e[0],e[1],W*.017,0,7);c.fill()})}else{letter(c,SW+6,'#5B3FD1');letter(c,SW,'#F6F2FF')}c.drawImage(user,0,0,W,W)};
   base();let last=null,done=false,warned=0;
   const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*W/r.height]};
   const line=(a,b2)=>{[ug,c].forEach(g=>{g.strokeStyle='#7C4DFF';g.lineWidth=LW;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b2[0],b2[1]);g.stroke()})};
@@ -6582,7 +6582,7 @@ function tkTraceStrokeUI(q,box){$('#checkBar').hidden=true;
   const t0=performance.now();
   const draw=now=>{if(!document.body.contains(gc))return;gx.clearRect(0,0,W,W);
     if(!done){const ci=G.findIndex(g=>!g.ok),NV='#27306B';
-      G.forEach((g,i)=>{if(g.ok||g.dot)return;const cur=i===ci;gx.globalAlpha=cur?1:.5;gx.strokeStyle=cur?'#FF8A00':NV;gx.lineWidth=cur?3.2:2.4;gx.setLineDash([5,6]);gx.lineCap='round';gx.lineJoin='round';gx.beginPath();g.p.forEach(([x,y],k)=>k?gx.lineTo(x,y):gx.moveTo(x,y));gx.stroke();gx.setLineDash([]);
+      G.forEach((g,i)=>{if(g.ok||g.dot)return;const cur=i===ci;gx.globalAlpha=cur?1:.5;gx.strokeStyle=cur?'#FF8A00':NV;gx.lineWidth=cur?3.2:2.4;gx.setLineDash([5,6]);gx.lineCap='round';gx.lineJoin='round';if(ch.length===1){gx.beginPath();g.p.forEach(([x,y],k)=>k?gx.lineTo(x,y):gx.moveTo(x,y));gx.stroke()}gx.setLineDash([]);
         gx.fillStyle=cur?'#FF8A00':NV;const e=at(g,g.L);arrow(e[0],e[1],e[2],cur?15:12);if(cur&&g.L>90){const [mx,my,ma]=at(g,g.L*.5);arrow(mx,my,ma,11)}gx.globalAlpha=1});
       if(ci>=0){const g=G[ci];if(!g.dot){const cyc=Math.max(1400,g.L*9),ph=((now-t0)%(cyc+700))/cyc;if(ph<=1){const [mx,my]=at(g,g.L*(1-Math.pow(1-ph,2)));gx.fillStyle='#fff';gx.strokeStyle='#FF8A00';gx.lineWidth=4;gx.beginPath();gx.arc(mx,my,8,0,7);gx.fill();gx.stroke()}}
         else{const s0=g.p[0],r=SW*.6+Math.sin(now/220)*3;gx.strokeStyle='#FF8A00';gx.lineWidth=3;gx.beginPath();gx.arc(s0[0],s0[1],r+6,0,7);gx.stroke()}}
