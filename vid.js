@@ -1789,6 +1789,62 @@ VIDS.lokasi7={title:'Lokasi dan Konektivitas',sub:'IPS · Kelas 7',uli:'teropong
    const q=k(0,'@3',.5);popAt(q,320,720,()=>{frect(-150,-110,300,220,30,'#fff','#1c7ed6',6);txt('WIB',0,-30,56,'#1c7ed6',1,'center',700);txt('07.00',0,60,70,'#2b3550',1,'center',700)});popAt(q,760,720,()=>{frect(-150,-110,300,220,30,'#fff','#e67700',6);txt('WITA',0,-30,56,'#e67700',1,'center',700);txt('?',0,60,80,'#2b3550',1,'center',700)});
    qmark(540,1000,110,k(0,'@7',.4),t,'#e8590c');txt('Jawab di soal berikutnya!',540,1200,56,'#2b3550',k(1,.6,1),'center',700);stars(540,330,250,k(1,.2,.5),t)}}]};
 VIDS.lokasi7.note=(si,k)=>si===3?{a:1,lines:['lintang: mendatar','bujur: utara–selatan']}:null;
+/* ===== Matematika Kelas 7: Bilangan bulat (kapur) ===== */
+function nLine(x0,x1,y,mn,mx,p,lab=1,col=C.w){const X=v=>lerp(x0,x1,(v-mn)/(mx-mn));arrow(x0-30,y,x1+40,y,p,col,6);arrow(x1+30,y,x0-40,y,p,col,6);for(let v=mn;v<=mx;v++){const q=clamp(p*1.4-(v-mn)/(mx-mn)*.4);if(q<=0)continue;const big=v%lab===0;line(X(v),y-(big?18:10),X(v),y+(big?18:10),q,v===0?C.y:col,v===0?6:4);if(big)txt(v<0?'−'+(-v):String(v),X(v),y+66,v===0?46:38,v<0?C.p:v>0?C.b:C.y,q,'center')}return X}
+function thermo(x,y,h,val,p,lab){popAt(p,x,y,()=>{frect(-26,-h,52,h+20,26,null,C.w,5);fcirc(0,40,44,C.p,C.w,5);const lv=clamp((val+10)/45);frect(-14,-lv*h,28,lv*h+30,14,C.p,null);for(let v=-10;v<=35;v+=5){const yy=-((v+10)/45)*h;line(30,yy,52,yy,1,C.w,3);if(v%10===0)txt(String(v),92,yy+12,32,C.w,1,'center')}txt(lab,0,130,40,C.y,1,'center')})}
+VIDS.bulat7={title:'Bilangan Bulat',sub:'Matematika · Kelas 7',uli:'hitung',music:'ceria',theme:'chalk',audio:'vid/bulat7/',unit:{c:'k7',s:'mtk',t:'Bilangan bulat'},scenes:[
+ {label:'Tebak dulu',beats:[
+  {say:'Siang di Jakarta, suhunya tiga puluh derajat.',uli:'lambai',min:3.2,fx:[['pop','@3']]},
+  {say:'Di puncak Jayawijaya, suhunya bisa [negatif lima] derajat!',uli:'ide',min:3.6,fx:[['pop','@4'],['hmm','@6']]},
+  {say:'Bilangan positif, nol, dan negatif disebut [bilangan bulat].',uli:'baca',min:3.6,fx:[['ding','@6']]}],
+  draw(k,t){thermo(330,880,520,30,k(0,'@3',.6),'Jakarta');thermo(750,880,520,-5,k(1,'@4',.6),'Jayawijaya');txt('30°',330,300,70,C.y,k(0,'@4',.5),'center');txt('−5°',750,300,70,C.b,k(1,'@5',.5),'center');chip(540,1180,'bilangan bulat',C.y,k(2,'@6',.5),54)}},
+ {label:'Garis bilangan',beats:[
+  {say:'Nol di tengah. Ke kanan [positif], ke kiri [negatif].',uli:'tulis',min:4,fx:[['chalk',0,1.2],['pop','@5'],['pop','@8']]},
+  {say:'Makin ke kiri, bilangannya makin [kecil].',uli:'ide',min:3,fx:[['slide','@0',1.2]]},
+  {say:'Negatif sepuluh ada di kiri negatif delapan, jadi [lebih kecil].',uli:'hitung',min:4.4,fx:[['pop','@1'],['pop','@6'],['ding','@8']]}],
+  draw(k,t){const X=nLine(110,970,700,-12,12,k(0,0,1.2),4);chip(860,560,'positif →',C.b,k(0,'@5',.5),44);chip(220,560,'← negatif',C.p,k(0,'@8',.5),44);
+   const m=k(1,'@0',1.4);if(m>0&&m<1.2){const x=lerp(X(10),X(-11),easeIO(clamp(m)));arrow(lerp(X(10),x,.2),860,x,860,1,C.y,6);txt('makin kecil',540,940,44,C.y,k(1,'@3',.5),'center')}
+   const a=k(2,'@1',.5),b=k(2,'@6',.5);if(a>0)popAt(a,X(-10),620,()=>{fcirc(0,0,30,C.p,null)});if(b>0)popAt(b,X(-8),620,()=>{fcirc(0,0,24,C.o,null)});
+   txt('−10 < −8',540,1100,90,C.y,k(2,'@8',.5),'center')}},
+ {label:'Mengurutkan',beats:[
+  {say:'Urutkan: dua, negatif tiga belas, negatif enam, dan sepuluh.',uli:'hitung',min:4.4,fx:[['pop','@1'],['pop','@3'],['pop','@6'],['pop','@8']]},
+  {say:'Letakkan di garis bilangan, lalu baca [dari kiri ke kanan].',uli:'tulis',min:4,fx:[['whoosh','@0',1.4],['ding','@6']]}],
+  draw(k,t){const X=nLine(110,970,820,-15,15,k(0,0,1),5);const N=[[2,'@1'],[-13,'@3'],[-6,'@6'],[10,'@8']],dr=k(1,'@0',1.6);
+   N.forEach(([v,w],i)=>{const p=k(0,w,.5);if(p<=0)return;const u=easeIO(clamp(dr*1.4-i*.12)),x0=180+i*240,y0=420,x1=X(v),y1=740,u0=easeIO(clamp((dr-.04)*1.4-i*.12)),pos=uu=>[lerp(x0,x1,uu),lerp(y0,y1,uu)-Math.sin(uu*Math.PI)*120];const[px,py]=pos(u),[qx,qy]=pos(u0);
+    mblur(px-qx,py-qy,()=>popAt(p,px,py,()=>{frect(-62,-46,124,92,18,null,v<0?C.p:C.b,5);txt(v<0?'−'+(-v):String(v),0,18,54,C.w,1,'center')}))});
+   txt('−13,  −6,  2,  10',540,1140,76,C.y,k(1,'@6',.6),'center')}},
+ {label:'Tanda kali dan bagi',beats:[
+  {say:'Saat mengali atau membagi, perhatikan [tandanya].',uli:'ide',min:3.4,fx:[['pop','@4']]},
+  {say:'Tanda sama, hasilnya [positif]. Tanda berbeda, hasilnya [negatif].',uli:'tulis',min:4.6,fx:[['chalk','@0',1],['chalk','@5',1]]},
+  {say:'Jadi, negatif dua belas dibagi tiga sama dengan [negatif empat].',uli:'hitung',min:4.4,fx:[['chalk','@0',1.4],['tada','@8']]}],
+  draw(k,t){const R=[['+','+','+',k(1,'@0',.5)],['−','−','+',k(1,'@2',.5)],['+','−','−',k(1,'@5',.5)],['−','+','−',k(1,'@6',.5)]];
+   txt('tanda',540,330,56,C.y,k(0,'@4',.5),'center');R.forEach(([a,b,c,p],i)=>{const y=440+i*110;txt(a,330,y,70,a==='+'?C.b:C.p,p,'center');txt('×',430,y,60,C.w,p,'center');txt(b,530,y,70,b==='+'?C.b:C.p,p,'center');txt('=',630,y,60,C.w,p,'center');txt(c,740,y,80,c==='+'?C.b:C.p,p,'center')});
+   txt('−12 : 3 = ',470,1060,88,C.w,k(2,'@0',.6),'center');txt('−4',790,1060,96,C.y,k(2,'@8',.5),'center')}},
+ {label:'FPB',beats:[
+  {say:'FPB artinya [faktor persekutuan terbesar].',uli:'baca',min:3.4,fx:[['pop','@2']]},
+  {say:'Faktor dua puluh empat dan delapan belas yang sama: satu, dua, tiga, dan [enam].',uli:'hitung',min:5.4,fx:[['chalk','@1',1.2],['pop','@9'],['pop','@10'],['pop','@11'],['tada','@13']]}],
+  draw(k,t){txt('FPB',540,350,100,C.y,k(0,0,.5),'center');txt('Faktor Persekutuan Terbesar',540,450,48,C.w,k(0,'@2',.6),'center');
+   const F1=[1,2,3,4,6,8,12,24],F2=[1,2,3,6,9,18],cm=[1,2,3,6],hw=[k(1,'@9',.4),k(1,'@10',.4),k(1,'@11',.4),k(1,'@13',.4)];txt('24:',130,640,56,C.b,k(1,'@1',.4),'left');txt('18:',130,820,56,C.o,k(1,'@3',.4),'left');
+   F1.forEach((v,i)=>{const x=280+i*95,p=k(1,'@1',.2+i*.12);txt(String(v),x,640,50,C.w,p,'center');const ci=cm.indexOf(v);if(ci>=0&&hw[ci]>0)circ(x,622,38,hw[ci],ci===3?C.y:C.g,5)});
+   F2.forEach((v,i)=>{const x=280+[0,1,2,4,5,7][i]*95,p=k(1,'@3',.2+i*.12);txt(String(v),x,820,50,C.w,p,'center');const ci=cm.indexOf(v);if(ci>=0&&hw[ci]>0)circ(x,802,38,hw[ci],ci===3?C.y:C.g,5)});
+   txt('FPB = 6',540,1080,96,C.y,k(1,'@13',.5),'center')}},
+ {label:'KPK',beats:[
+  {say:'KPK artinya [kelipatan persekutuan terkecil].',uli:'baca',min:3.4,fx:[['pop','@2']]},
+  {say:'Kelipatan empat dan tiga. Yang sama pertama kali adalah [dua belas].',uli:'hitung',min:5,fx:[['chalk','@0',1.6],['tada','@9']]}],
+  draw(k,t){txt('KPK',540,350,100,C.y,k(0,0,.5),'center');txt('Kelipatan Persekutuan Terkecil',540,450,46,C.w,k(0,'@2',.6),'center');const s=k(1,'@0',2);
+   txt('4:',110,640,56,C.b,k(1,'@0',.4),'left');txt('3:',110,820,56,C.o,k(1,'@3',.4),'left');const XV=v=>250+(v-3)*31;[4,8,12,16,20,24].forEach((v,i)=>{const x=XV(v);txt(String(v),x,640,52,C.w,clamp(s*2-i*.25),'center');if(v===12)circ(x,622,42,k(1,'@9',.5),C.y,6)});
+   [3,6,9,12,15,18,21,24].forEach((v,i)=>{const x=XV(v);txt(String(v),x,820,48,C.w,clamp(s*2-i*.2),'center');if(v===12)circ(x,802,42,k(1,'@9',.5),C.y,6)});if(k(1,'@9',.1)>0)line(XV(12),670,XV(12),770,k(1,'@9',.5),C.y,5,[10,8]);
+   txt('KPK = 12',540,1080,96,C.y,k(1,'@9',.5),'center')}},
+ {label:'Ringkasan',beats:[
+  {say:'Di garis bilangan, makin kiri makin kecil. Tanda sama positif, tanda beda negatif.',uli:'baca',min:5.6,fx:[['pop','@0'],['pop','@7']]},
+  {say:'FPB faktor sama terbesar. KPK kelipatan sama terkecil.',uli:'sorak',min:4,fx:[['pop','@0'],['pop','@4']]}],
+  draw(k,t){txt('Ingat!',540,320,96,C.y,k(0,0,.5),'center');const L=[[k(0,'@0',.5),'makin kiri, makin kecil',C.b],[k(0,'@7',.5),'tanda sama +, tanda beda −',C.p],[k(1,'@0',.5),'FPB: faktor sama terbesar',C.g],[k(1,'@4',.5),'KPK: kelipatan sama terkecil',C.o]];
+   L.forEach(([p,s,c],i)=>{txt(s,540,520+i*170,54,C.w,p,'center');line(170,545+i*170,910,545+i*170,p,c,4)})}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! FPB dari dua puluh delapan dan dua puluh adalah [berapa]?',uli:'ide',min:4.2,fx:[['pop',0],['pop','@3'],['hmm','@9']]},
+  {say:'Pikirkan dulu, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:2.8,fx:[['tick',.1,2],['sparkle',2.2]]}],
+  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,360);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,100,C.y,1,'center');g.restore()}txt('FPB (28, 20) = ?',540,760,96,C.w,k(0,'@3',.6),'center');qmark(870,600,110,k(0,'@9',.4),t,C.y);txt('Jawab di soal berikutnya!',540,1120,56,C.w,k(1,.6,1),'center')}}]};
+VIDS.bulat7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
