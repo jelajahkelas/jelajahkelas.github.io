@@ -11357,13 +11357,15 @@ const uPass=pin=>`jk-${pin}-murid`;
 const PRO_TABS=['tatt','teval','trun','trapor','tbank'];
 const FV=()=>firebase.firestore.FieldValue;
 const TRIAL_DAYS=+(FB.cfg.trialDays||14);
+/* Mode Pro dimatikan sementara (keputusan pemilik 18 Des 2026): semua fitur gratis untuk semua guru. Ubah ke true untuk menyalakan lagi. */
+const PRO_ON=false;
 const isPaid=()=>!!(FBX.me&&FBX.me.plan==='pro'&&(+FBX.me.proUntil||0)>Date.now());
 const trialUntil=()=>FBX.me&&FBX.me.role==='teacher'&&+FBX.me.created?+FBX.me.created+TRIAL_DAYS*864e5:0;
-const inTrial=()=>!isPaid()&&trialUntil()>Date.now();
+const inTrial=()=>PRO_ON&&!isPaid()&&trialUntil()>Date.now();
 const trialLeft=()=>Math.max(0,Math.ceil((trialUntil()-Date.now())/864e5));
-const isPro=()=>isPaid()||inTrial();
+const isPro=()=>!PRO_ON||isPaid()||inTrial();
 window.proInfo=()=>({paid:isPaid(),trial:inTrial(),left:trialLeft(),until:(FBX.me&&FBX.me.proUntil)?fmtTs(+FBX.me.proUntil):''});
-window.fbPlanLabel=()=>isPaid()?'Pro':inTrial()?`Coba Pro ${trialLeft()} hari`:'Gratis';
+window.fbPlanLabel=()=>!PRO_ON?'Gratis':isPaid()?'Pro':inTrial()?`Coba Pro ${trialLeft()} hari`:'Gratis';
 const isT=()=>!!(SESSION&&SESSION.role==='teacher');window.isT=isT;window.FBX=FBX;
 const fbErr=e=>{const c=String((e&&e.code)||'');return /wrong-password|user-not-found|invalid-credential|invalid-login|invalid-email/.test(c)?'Nama pengguna atau sandi salah.':/too-many/.test(c)?'Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi.':/network|unavailable/.test(c)?'Tidak tersambung ke internet. Periksa koneksi, lalu coba lagi.':/email-already/.test(c)?'Email ini sudah terdaftar. Silakan masuk.':/weak-password/.test(c)?'Sandi minimal 6 karakter.':/requires-recent-login/.test(c)?'Demi keamanan, keluar lalu masuk lagi sebelum mengganti sandi.':/permission/.test(c)?'Akses ditolak.':(e&&e.message)||String(e)};
 window.fbErr=fbErr;
@@ -11768,17 +11770,18 @@ const _fETpay=fbEnterTeacher;
 fbEnterTeacher=async function(u,me){const r=await _fETpay(u,me);if(PAYRET)setTimeout(payReturn,600);return r};
 const _go=go;
 go=function(tab){if(isT()&&PRO_TABS.includes(tab)&&!isPro()){proAsk();return}_go(tab);const n=document.querySelector('.nav[aria-current="page"]');if(n&&innerWidth<1000)try{n.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}};
-licCard=function(){const p=isPro(),tr=inTrial();return `<div class="tcard" id="licCard"><h3>Paket</h3><div class="plist"><div class="pl"><span class="grow"><b>Paket sekarang</b></span>${tr?'<span class="pill ok">Coba gratis Pro</span>':p?'<span class="pill ok">Pro</span>':'<span class="pill mute">Gratis</span>'}</div>
+licCard=function(){if(!PRO_ON)return '';const p=isPro(),tr=inTrial();return `<div class="tcard" id="licCard"><h3>Paket</h3><div class="plist"><div class="pl"><span class="grow"><b>Paket sekarang</b></span>${tr?'<span class="pill ok">Coba gratis Pro</span>':p?'<span class="pill ok">Pro</span>':'<span class="pill mute">Gratis</span>'}</div>
   ${p?`<div class="pl"><span class="grow"><b>${tr?'Masa coba berakhir':'Berlaku sampai'}</b></span><span class="pill mute">${fmtTs(tr?trialUntil():FBX.me.proUntil)}${tr?` (${trialLeft()} hari lagi)`:''}</span></div>`:`<div class="pl"><span class="grow"><b>Batas murid</b></span><span class="pill mute">${FREE_MAX} murid</span></div>`}</div>
   ${p&&!tr?(payOn()?'<button class="ghost" id="licGo" style="align-self:flex-start">Perpanjang Pro</button>':''):'<button class="primary" id="licGo" style="align-self:flex-start">Lihat paket Pro</button>'}</div>`};
 bindLicCard=function(){const b=$('#licGo');if(b)b.onclick=proAsk};
+if(!PRO_ON)proAsk=function(){};
 
 /* ---------- kartu kode kelas ---------- */
 function fbCodeCard(compact){const code=(FBX.classDoc&&FBX.classDoc.code)||'······';const n=Object.keys(FBX.members||{}).length;
   return `<div class="tcard fbcode"><div class="fbcode-row"><div class="grow"><h3>Kode kelas</h3><p class="sub" style="margin:0">Bagikan ke muridmu.</p></div><div class="fbcode-big" aria-label="Kode kelas">${esc(code)}</div></div>
    <div class="jrbtns jric"><button class="primary" data-fb="invite">+ Undang murid</button><button class="ghost icb icwa" data-fb="wa" title="Kirim tautan lewat WhatsApp" aria-label="Kirim tautan lewat WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5 5 16.1A8.4 8.4 0 1 1 20.5 11.6Z"/><path d="M9 9.2c.3 2.6 2.3 4.6 5.4 5.6l1.2-1.4-2-1-1 .8c-1-.5-1.9-1.4-2.4-2.4l.8-1-1-2Z" fill="currentColor" stroke-width="1"/></svg></button><button class="ghost icb" data-fb="link" title="Salin tautan" aria-label="Salin tautan"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></button>${compact?'':'<button class="ghost icb" data-fb="new" title="Buat kode baru" aria-label="Buat kode baru"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>'}</div>
    <div class="jrbox" data-jr></div>
-   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="pill mute">${n} murid bergabung${isPro()?'':` dari ${FREE_MAX}`}</span>${isPaid()?'<span class="pill ok">PRO</span>':inTrial()?`<span class="pill ok">Coba Pro · ${trialLeft()} hari lagi</span>`:'<button class="smallbtn" data-fb="pro">Lihat paket Pro</button>'}</div></div>`}
+   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="pill mute">${n} murid bergabung${isPro()?'':` dari ${FREE_MAX}`}</span>${!PRO_ON?'':isPaid()?'<span class="pill ok">PRO</span>':inTrial()?`<span class="pill ok">Coba Pro · ${trialLeft()} hari lagi</span>`:'<button class="smallbtn" data-fb="pro">Lihat paket Pro</button>'}</div></div>`}
 function fbBindCode(root){if(!root)return;setTimeout(jrPaint,0);root.querySelectorAll('[data-fb]').forEach(b=>b.onclick=()=>{const k=b.dataset.fb,code=FBX.classDoc&&FBX.classDoc.code;
     if(k==='copy'||k==='link')copyText(jrMsg(code));
     if(k==='wa'){const t=encodeURIComponent(jrMsg(code));window.open('https://wa.me/?text='+t,'_blank','noopener')}
@@ -11790,7 +11793,7 @@ function fbBindCode(root){if(!root)return;setTimeout(jrPaint,0);root.querySelect
 licBanner=function(){const out=[];if(FBX.cfg.announce)out.push(`<div class="tcard annc"><b>Pengumuman</b><span>${esc(FBX.cfg.announce)}</span></div>`);
   const u=FBX.user;if(u&&u.email&&!u.emailVerified)out.push(`<div class="tcard annc warn"><b>Verifikasi emailmu</b><span>Kami mengirim tautan ke ${esc(u.email)}. Klik tautan itu supaya kamu bisa membuat sandi baru jika lupa. <button class="smallbtn" id="fbVerify">Kirim ulang</button></span></div>`);
   if(inTrial())out.push(`<div class="tcard annc"><b>Selamat mencoba semua fitur Pro, gratis ${TRIAL_DAYS} hari!</b><span>Perangkat ajar, cetak soal, absensi, evaluasi di TV, rapor, tugas, dan murid tanpa batas bisa kamu pakai sampai ${fmtTs(trialUntil())} (${trialLeft()} hari lagi). Setelah itu akunmu kembali ke paket Gratis, dan semua data tetap aman. <button class="smallbtn" data-fb="pro">Lihat paket Pro</button></span></div>`);
-  else if(!isPaid()&&trialUntil())out.push(`<div class="tcard annc warn"><b>Masa coba gratis sudah berakhir</b><span>Menu Absensi, Evaluasi, Soal, dan Rapor kini terkunci. Datamu tetap tersimpan dan langsung terbuka lagi setelah berlangganan Pro. <button class="smallbtn" data-fb="pro">Lihat paket Pro</button></span></div>`);
+  else if(PRO_ON&&!isPaid()&&trialUntil())out.push(`<div class="tcard annc warn"><b>Masa coba gratis sudah berakhir</b><span>Menu Absensi, Evaluasi, Soal, dan Rapor kini terkunci. Datamu tetap tersimpan dan langsung terbuka lagi setelah berlangganan Pro. <button class="smallbtn" data-fb="pro">Lihat paket Pro</button></span></div>`);
   out.push(fbCodeCard(true));return out.join('')};
 /* ---------- dasbor guru: yang penting di atas, pengumuman ringkas ---------- */
 var DISMISS=(()=>{let d={};try{d=JSON.parse(localStorage.getItem('jk_dismiss')||'{}')}catch(e){}return {is:k=>(d[k]||0)>Date.now(),set:(k,ms)=>{d[k]=Date.now()+ms;try{localStorage.setItem('jk_dismiss',JSON.stringify(d))}catch(e){}}}})();
@@ -11828,7 +11831,7 @@ function tdPhotoPick(){const f=document.createElement('input');f.type='file';f.a
 function openTProfile(){const t=T()||{},u=window.FBX&&FBX.user,pl=window.fbPlanLabel?fbPlanLabel():'Guru',own=!!tdPhoto(t);
   const row=(k,ic,l,cls)=>`<button class="tpdb ${cls||''}" data-tp="${k}"><i>${TPI[ic]}</i><span>${l}</span></button>`;
   openModal(`<div class="tpd"><div class="tpdh">${tdAv(t,'tpdav')}<div class="grow"><b>${esc(t.name||'Guru')}</b><small>${esc(u&&u.email?u.email:(t.school||''))} · ${esc(pl)}</small></div></div>
-   <div class="tpdl">${window.FBX&&FBX.admin?row('admin','key','Buka Mode Admin'):''}${row('photo','cam',own?'Ganti foto profil':'Pasang foto profil')}${own?row('rmphoto','trash','Hapus foto profil'):''}${row('pw','key','Ganti sandi')}${row('tset','gear','Pengaturan')}${row('pro','crown','Paket Pro')}${row('keys','kbd','Pintasan keyboard')}${row('out','out','Keluar','tpout')}</div>
+   <div class="tpdl">${window.FBX&&FBX.admin?row('admin','key','Buka Mode Admin'):''}${row('photo','cam',own?'Ganti foto profil':'Pasang foto profil')}${own?row('rmphoto','trash','Hapus foto profil'):''}${row('pw','key','Ganti sandi')}${row('tset','gear','Pengaturan')}${PRO_ON?row('pro','crown','Paket Pro'):''}${row('keys','kbd','Pintasan keyboard')}${row('out','out','Keluar','tpout')}</div>
    <div class="tpdf"><button class="ghost" id="tpClose">Tutup</button></div></div>`);
   $('#tpClose').onclick=closeModal;
   document.querySelectorAll('#mbox [data-tp]').forEach(b=>b.onclick=()=>{const k=b.dataset.tp;if(k==='admin'){toAdminMode();return}
@@ -11840,7 +11843,7 @@ function openTProfile(){const t=T()||{},u=window.FBX&&FBX.user,pl=window.fbPlanL
     else if(k==='out'){const n=document.querySelector('#sideNav [data-tab=texit]');n?n.click():logout()}})}
 function tdProf(cls){const t=T()||{},pl=window.fbPlanLabel?fbPlanLabel():'Guru';
   return `<div class="tdprof ${cls}"><button class="tdpbtn" aria-haspopup="menu" aria-expanded="false">${tdAv(t)}<span class="tdpn"><b>${esc(t.name||'Guru')}</b><small>${esc(pl)}</small></span><svg class="tdpc" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-   <div class="tdpmenu" role="menu" hidden><button data-pm="tset" role="menuitem">⚙️ Pengaturan</button><button data-pm="pro" role="menuitem">👑 Paket Pro</button><button data-pm="keys" role="menuitem">⌨️ Pintasan keyboard</button><button data-pm="out" role="menuitem" class="pmout">↪ Keluar</button></div></div>`}
+   <div class="tdpmenu" role="menu" hidden><button data-pm="tset" role="menuitem">⚙️ Pengaturan</button>${PRO_ON?'<button data-pm="pro" role="menuitem">👑 Paket Pro</button>':''}<button data-pm="keys" role="menuitem">⌨️ Pintasan keyboard</button><button data-pm="out" role="menuitem" class="pmout">↪ Keluar</button></div></div>`}
 document.addEventListener('click',e=>{const pb=e.target.closest('.tdpbtn');document.querySelectorAll('.tdprof .tdpmenu').forEach(m=>{if(!pb||!pb.parentElement.contains(m)){m.hidden=true;m.parentElement.querySelector('.tdpbtn').setAttribute('aria-expanded','false')}});
   if(pb){openTProfile();return}
   const it=e.target.closest('[data-pm]');if(!it)return;it.closest('.tdpmenu').hidden=true;const k=it.dataset.pm;
@@ -11881,7 +11884,7 @@ if(window.IS_PLAY){proAsk=function(){openModal(`<div style="text-align:center"><
    <div class="plist">${PRO_LIST.map(x=>`<div class="pl"><span style="width:30px;flex:none">${ICONS[x[0]]||''}</span><span class="grow"><b>${x[1]}</b></span></div>`).join('')}</div>
    <p class="note">Paket Pro belum bisa diaktifkan dari aplikasi ini.</p>
    <div class="acts"><button class="primary" id="mNo">Mengerti</button></div>`);$('#mNo').onclick=closeModal};window.proAsk=proAsk}
-window.proNavTag=()=>{const t=$('#navProTag'),n=$('#navPro');if(!t)return;t.textContent=isPaid()?'AKTIF':inTrial()?trialLeft()+' hari':'';n.classList.toggle('on',isPaid())};
+window.proNavTag=()=>{const t=$('#navProTag'),n=$('#navPro');if(n&&!PRO_ON)n.hidden=true;if(!t)return;t.textContent=isPaid()?'AKTIF':inTrial()?trialLeft()+' hari':'';n.classList.toggle('on',isPaid())};
 /* ---------- menu Murid versi online ---------- */
 renderTStud=function(){const list=students(),c=tCls();const online=list.filter(p=>p._remote).length;
   $('#vTStud').innerHTML=thead(['Murid','team'],`${list.length}${licMax()?' dari '+licMax():''} murid di ${c.full}. ${online} murid memakai akun sendiri.`)+fbCodeCard(false)+addStudentBlock()+
@@ -14323,7 +14326,7 @@ const navLabel=n=>((n.querySelector('span')||n).textContent||'').trim();
 function navItems(){return [...document.querySelectorAll('#sideNav .nav')].filter(n=>n.offsetParent!==null&&n.dataset.tab!=='texit')}
 function renderSideFoot(){try{window.tclsMount&&tclsMount()}catch(e){}try{window.proNavTag&&proNavTag()}catch(e){}const el=$('#sideFoot');if(!el)return;const t=document.body.classList.contains('teacher');
   if(t&&T()){const pi=window.proInfo?proInfo():{paid:false,trial:false};
-    el.innerHTML=`<div class="sfpro ${pi.paid?'on':''}"><div class="sfph"><span class="sfcrown">👑</span><b>${pi.paid?'JELAS Pro aktif':pi.trial?`Coba Pro · ${pi.left} hari lagi`:'Tingkatkan ke Pro'}</b></div><p>${pi.paid?`Semua fitur guru terbuka sampai ${pi.until}.`:'Perangkat ajar, cetak soal, absensi, evaluasi di TV, rapor, dan murid tanpa batas.'}</p><button class="sfprobtn" data-sf="pro">${pi.paid?'Lihat paket':'Lihat paket Pro'} <span aria-hidden="true">→</span></button></div>`}
+    if(!PRO_ON){el.innerHTML='';}else el.innerHTML=`<div class="sfpro ${pi.paid?'on':''}"><div class="sfph"><span class="sfcrown">👑</span><b>${pi.paid?'JELAS Pro aktif':pi.trial?`Coba Pro · ${pi.left} hari lagi`:'Tingkatkan ke Pro'}</b></div><p>${pi.paid?`Semua fitur guru terbuka sampai ${pi.until}.`:'Perangkat ajar, cetak soal, absensi, evaluasi di TV, rapor, dan murid tanpa batas.'}</p><button class="sfprobtn" data-sf="pro">${pi.paid?'Lihat paket':'Lihat paket Pro'} <span aria-hidden="true">→</span></button></div>`}
   else if(P){el.innerHTML=`<div class="who">${avSpan(P)}<span><b>${esc(P.name)}</b><small>${esc(CLS().full)}${P.user?' · '+esc(P.user):''}</small></span><button class="sfout" data-sf="out" title="Keluar" aria-label="Keluar">${ICONS.exit}</button></div><button class="keys" data-sf="keys">Pintasan keyboard: tekan <kbd>?</kbd></button>`}
   else{el.innerHTML='';return}
   el.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{const k=b.dataset.sf;if(k==='out')openModal(`<h3>Keluar dari akun?</h3><p>Datamu sudah tersimpan. Masuk lagi kapan saja dengan akun yang sama.</p><div class="acts"><button class="ghost" id="mNo">Batal</button><button class="primary" id="mYes" style="background:var(--bad)">Keluar</button></div>`)||($('#mNo').onclick=closeModal,$('#mYes').onclick=()=>{closeModal();logout()});else if(k==='keys')keysHelp();else if(k==='pro'){window.proAsk?proAsk():go('tset')}else go(k)});
