@@ -15957,3 +15957,23 @@ function advStudio(m){const sc=JVID.script(m.id);if(!sc)return;const items=[];sc
   ov.querySelectorAll('.vrcard').forEach(c=>{c.querySelector('.ssrec').onclick=()=>start(c.dataset.id);c.querySelector('.ssplay').onclick=()=>play(c.dataset.id)});
   ov.querySelector('.advbar .advsend').onclick=async e=>{e.target.disabled=true;try{const now=Date.now();await FB.db.doc('vrek/'+m.id).set({kirim:now},{merge:true});ADV.st[m.id]=Object.assign({},ADV.st[m.id]||{},{kirim:now});FB.db.doc('vrek/_antre').set({at:Date.now()}).catch(()=>{});advPing();toast('check','Terkirim. Video segera diproses, biasanya terbit dalam 2–4 menit.');close()}catch(err){e.target.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}};
   draw();const nx=items.find(i=>!have[i.id]);if(nx&&nx!==items[0])setTimeout(()=>ov.querySelector(`[data-id="${nx.id}"]`).scrollIntoView({block:'center'}),50)}
+
+/* ---------- Ajakan memberi ulasan di Google Play (18 Des 2026)
+   Jujur & aman anak: hanya untuk guru dan orang tua (bukan murid), tanpa hadiah/imbalan, tanpa menyaring yang puas saja,
+   paling cepat setelah 5 kali buka & 3 hari, maksimal 3 kali, jeda 30 hari, tidak muncul saat ada jendela lain terbuka. ---------- */
+(function(){const K='jl_rate',PKG='io.github.jelajahkelas.twa';let R={};try{R=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify(R))}catch(e){}};R.first=R.first||Date.now();R.opens=(R.opens||0)+1;save();
+ const android=/Android/i.test(navigator.userAgent)&&(document.referrer.startsWith('android-app://')||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches);/* hanya di aplikasi terpasang, bukan di browser */
+ const adult=()=>{try{const pa=document.getElementById('parentApp');if(pa&&!pa.hidden&&pa.offsetParent!==null)return true;return typeof SESSION!=='undefined'&&SESSION&&SESSION.role==='teacher'}catch(e){return false}};
+ const due=()=>!R.off&&(R.n||0)<3&&R.opens>=5&&Date.now()-R.first>3*864e5&&Date.now()-(R.last||0)>30*864e5;
+ function show(){if(!android||!due()||!adult()||document.visibilityState!=='visible')return;const m=document.getElementById('modal');if(!m||!m.hidden||document.querySelector('.sstudio,.vidov,#jvid:not([hidden])'))return;
+  R.n=(R.n||0)+1;R.last=Date.now();save();
+  openModal(`<button class="xbtn" id="rtX" aria-label="Tutup" style="position:absolute;top:10px;right:10px">✕</button><div style="text-align:center;font-size:46px;line-height:1">⭐</div><h3 style="text-align:center;margin:6px 0">Bantu JELAS dikenal lebih banyak guru</h3>
+   <p style="text-align:center;margin:0 0 12px">Kalau JELAS bermanfaat, maukah Bapak/Ibu memberi <b>ulasan jujur</b> di Google Play? Ulasan membantu guru dan orang tua lain menemukan JELAS, dan masukan Bapak/Ibu kami baca untuk perbaikan.</p>
+   <div class="acts"><button class="ghost" id="rtLater">Nanti saja</button><button class="primary" id="rtGo">Beri ulasan</button></div><p style="text-align:center;margin:10px 0 0"><button class="linkbtn" id="rtOff" style="background:none;border:0;color:var(--muted,#777);text-decoration:underline;font:inherit;font-size:13px">Jangan tampilkan lagi</button></p>`);
+  const mb=document.getElementById('mbox');if(mb)mb.style.position='relative';const close=()=>{m.onclick=null;closeModal()};
+  m.onclick=e=>{if(e.target===m)close()};$('#rtX').onclick=close;$('#rtLater').onclick=close;$('#rtOff').onclick=()=>{R.off=1;save();close()};
+  $('#rtGo').onclick=()=>{R.off=1;save();close();const web='https://play.google.com/store/apps/details?id='+PKG;let gone=false;const t=setTimeout(()=>{if(!gone)location.href=web},900);
+   document.addEventListener('visibilitychange',()=>{if(document.hidden){gone=true;clearTimeout(t)}},{once:true});location.href='market://details?id='+PKG}}
+ window.addEventListener('load',()=>setTimeout(show,25000));
+})();
