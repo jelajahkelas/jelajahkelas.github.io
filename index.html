@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=545">
+<link rel="preload" as="script" href="app.js?v=546">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4431,6 +4431,23 @@ body.uhon{overflow:hidden}
 html[data-theme=malam] .uhopt.ok{background:rgba(88,204,2,.18);color:#8EE04F}html[data-theme=malam] .uhopt.no{background:rgba(255,75,75,.18);color:#FF8A8A}html[data-theme=malam] .uhok{color:#8EE04F}html[data-theme=malam] .uhno{color:#FF8A8A}html[data-theme=malam] .uhlv b{color:#6CC3FF}
 </style>
 <script>/* layar tidak bisa dicubit-zoom, seperti aplikasi asli */['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});</script>
+<style>
+.tbot{display:none}
+@media (max-width:999px){
+ body.teacher .tbot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:44;background:var(--card);border-top:2px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));gap:2px;justify-content:space-around}
+ body.teacher .tbot button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;border:2px solid transparent;border-radius:12px;background:transparent;color:var(--muted);font:800 12px var(--display);cursor:pointer;-webkit-tap-highlight-color:transparent}
+ body.teacher .tbot button i{width:28px;height:28px;display:grid;place-items:center}
+ body.teacher .tbot button i svg,body.teacher .tbot button i img{width:100%;height:100%}
+ body.teacher .tbot button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ body.teacher .tbot button[aria-current="page"]{background:var(--tb);border-color:#84D8FF;color:#1899D6}
+ body.teacher .tbot button:active{transform:translateY(1px)}
+ body.teacher #tMenu{display:none}
+ body.teacher .main.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+ body.playing .tbot,body.evtv .tbot,body.teacher.tnav-open .tbot{display:none!important}
+}
+html[data-theme=malam] .tbot{background:rgba(10,15,30,.96)!important;border-color:#1f2a44!important}
+html[data-theme=malam] body.teacher .tbot button[aria-current="page"]{background:#12304a;border-color:#2b6a92;color:#7cd0ff}
+</style>
 </head>
 <body>
 <div class="onb" id="boot" aria-live="polite"><div class="onbin" style="justify-content:center;align-items:center;text-align:center"><div class="mascot" style="width:150px"><img id="bootPet" src="pets/uli.webp?v=2" alt="" style="width:100%;height:auto;display:block"></div><h2 id="bootH" style="color:var(--ink);font-size:34px;font-variant-numeric:tabular-nums">Memuat… 0%</h2><div class="ldbar"><i id="bootBar"></i></div><p style="font-weight:700">Menyambungkan akunmu</p></div></div>
@@ -4452,6 +4469,7 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 
 <div class="app" id="app">
   <div class="tnbar" id="tBar"><button class="tnbar-menu press" id="tMenu" aria-label="Buka menu" aria-controls="sideNav" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></button><b id="tBarTitle">Dasbor</b><span class="tnbar-tag">GURU</span></div>
+  <nav class="tbot" id="tBot" aria-label="Menu guru"></nav>
   <div class="tscrim" id="tScrim"></div>
   <nav class="side" id="sideNav" aria-label="Menu utama">
     <div class="sbrand"><span class="logo mascot" data-mascot></span><b class="sbname">JELAS<small>Jelajah Kelas</small></b></div>
@@ -4659,7 +4677,7 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="config.js"></script>
 <script src="av.js?v=544"></script>
 <script src="vid-unit.js"></script>
-<script src="app.js?v=545"></script>
+<script src="app.js?v=546"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>

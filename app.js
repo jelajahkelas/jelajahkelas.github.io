@@ -14728,6 +14728,19 @@ function stackTables(root){(root||document).querySelectorAll('table.ttable:not(.
   side.addEventListener('click',e=>{if(e.target.closest('.nav'))set(false)});
   const title=()=>{const c=side.querySelector('.nav.tnav[aria-current="page"] span');const t=$('#tBarTitle');if(t)t.textContent=c?c.textContent:'Mode Guru'};
   new MutationObserver(()=>{title();set(false)}).observe(side,{attributes:true,subtree:true,attributeFilter:['aria-current']});title();
+  /* navigasi bawah guru di HP */
+  const bot=$('#tBot');const MAIN=['tdash','tatt','teval','tstud'];
+  const navOf=t=>side.querySelector('.nav.tnav[data-tab="'+t+'"]');
+  const shown=n=>n&&getComputedStyle(n).display!=='none'&&!n.hidden;
+  const MORE_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>';
+  const botBuild=()=>{if(!bot)return;const tabs=MAIN.filter(t=>shown(navOf(t)));const key=tabs.join(',');
+    if(bot.dataset.k!==key){bot.dataset.k=key;bot.innerHTML=tabs.map(t=>{const n=navOf(t),ic=n.querySelector('i');return `<button type="button" data-bt="${t}">${ic?ic.outerHTML:''}<span>${esc((n.querySelector('span')||n).textContent.trim())}</span></button>`}).join('')+`<button type="button" data-bt="more" aria-label="Menu lainnya"><i>${MORE_IC}</i><span>Lainnya</span></button>`}
+    const cur=(side.querySelector('.nav.tnav[aria-current="page"]')||{}).dataset;const ct=cur&&cur.tab;let hit=false;
+    bot.querySelectorAll('[data-bt]').forEach(x=>{const on=x.dataset.bt===ct;if(on)hit=true;x.toggleAttribute('aria-current',false);if(on)x.setAttribute('aria-current','page')});
+    if(!hit&&ct){const m=bot.querySelector('[data-bt=more]');m&&m.setAttribute('aria-current','page')}};
+  if(bot){bot.onclick=e=>{const x=e.target.closest('[data-bt]');if(!x)return;try{haptic(10)}catch(_){}const t=x.dataset.bt;if(t==='more'){set(true);return}const n=navOf(t);n&&n.click()};
+    new MutationObserver(()=>botBuild()).observe(side,{attributes:true,subtree:true,attributeFilter:['aria-current','style','hidden','class']});
+    new MutationObserver(()=>botBuild()).observe(b,{attributes:true,attributeFilter:['class']});botBuild()}
   addEventListener('resize',()=>{if(!mob())b.classList.remove('tnav-open')});
   let sx=null;
   document.addEventListener('touchstart',e=>{if(!mob()||b.classList.contains('playing'))return;const t=e.touches[0],open=b.classList.contains('tnav-open');sx=(open||t.clientX<24)?[t.clientX,t.clientY,open]:null},{passive:true});
