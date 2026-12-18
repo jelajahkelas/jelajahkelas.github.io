@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=546">
+<link rel="preload" as="script" href="app.js?v=547">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3653,6 +3653,25 @@ html[data-theme=malam] .adme{color:var(--ink)}
 .aduprof .aduacts .adbad{grid-column:auto}
 .aduprof .adusum{margin:12px 0 6px}.aduprof .adumini{margin:0 0 10px}
 @media(max-width:560px){.aduprof .adukvs{grid-template-columns:repeat(2,1fr)}.aduprof .aduacts{display:grid;grid-template-columns:1fr 1fr}.aduprof .aduacts .adbad{grid-column:1/-1}.aduprof .aduacts button:nth-last-child(2):nth-child(odd){grid-column:1/-1}}
+/* profil pengguna admin di HP: muat satu layar tanpa terpotong */
+#mbox:has(.aduprof){max-height:94vh;max-height:94dvh}
+.aduprof .adukv b{white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+.aduprof .adukv .pill{white-space:normal;max-width:100%;font-size:11px;padding:2px 8px;line-height:1.3}
+.aduprof .aduacts button{white-space:normal;line-height:1.15}
+@media(max-width:560px){
+ .aduban{height:50px}
+ .aduprof .aduhd{gap:10px;align-items:flex-end}
+ .aduprof .aduhd>.avatar,.aduprof .aduhd>.aduini{width:60px!important;height:60px!important;border-width:3px;font-size:24px}
+ .aduid{padding-top:24px}.aduid h3{font-size:17px}.aduid p{font-size:12px;margin:0 0 4px}
+ .aduchipz{gap:4px}.adurole,.aduon{font-size:11px;padding:2px 8px}
+ .aduprof .adusum{margin:10px 0 6px;gap:5px}
+ .adut{padding:5px 2px 4px;border-radius:12px}.adui{width:22px!important;height:22px!important}.adui svg{width:14px!important;height:14px!important}
+ .adut b{font-size:14px}.adut small{font-size:9.5px}
+ .aduprof .adumini{gap:4px;margin:0 0 8px}.adumini span{font-size:10.5px;padding:3px 7px;white-space:nowrap}
+ .aduprof .adukvs{padding:2px 4px}.aduprof .adukv{padding:5px 6px;font-size:12.5px}.aduprof .adukv span{font-size:10.5px}
+ .aduprof .aduacts{gap:6px;margin-top:10px}.aduprof .aduacts button{min-height:36px;font-size:11.5px;padding:4px 6px}
+ .aduprof .aduidn{margin:10px 0 0!important;padding-top:6px;font-size:9.5px}
+}
 
 .adurole.off,.adoff{background:#FEE2E2;color:#DC2626;font-style:normal;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800}
 .adcsv{min-height:44px;padding:0 14px;white-space:nowrap}.adrowh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -4677,7 +4696,7 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="config.js"></script>
 <script src="av.js?v=544"></script>
 <script src="vid-unit.js"></script>
-<script src="app.js?v=546"></script>
+<script src="app.js?v=547"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
