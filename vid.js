@@ -2689,6 +2689,46 @@ VIDS.sujud7={title:'Tiga Sujud, Tiga Alasan',sub:'PAI · Kelas 7',uli:'baca',mus
   draw(k,t){if(k(2,0,.1)>0){txt('TANTANGAN!',540,620,90,'#e8590c',k(2,0,.5),'center',700);txt('dapat nikmat = sujud … ?',540,770,50,NV,k(2,'@3',.5),'center',700);return}
    const a=k(1,'@2',.5);[0,1,2].forEach(i=>sjdCard(i,200+i*340,720,1,a>0&&i===1));if(a<=0)qmark(540,1050,90,k(0,'@13',.4),t,'#e8590c');else chip(540,1050,'lupa → sahwi',C.o,a,52)}}]};
 VIDS.sujud7.note=(si,k)=>null;
+/* ===== biner7: kok bisa komputer cuma pakai 0 dan 1? (pixel terang, analogi saklar lampu & nilai uang) ===== */
+function pLamp(x,y,on,lbl,val,p=1){if(p<=0)return;const c=on?'#ffd43b':'#adb5bd';if(on){pdisk(x,y,92,'#fff3bf')}pdisk(x,y,70,PXD);pdisk(x,y,62,c);if(on)pr(x-28,y-36,16,16,'#fff');pr(x-30,y+66,60,40,'#868e96');pr(x-30,y+76,60,6,PXD);pr(x-30,y+92,60,6,PXD);
+ pBox(x-50,y+140,100,120,'#f1f3f5');pr(x-14,y+(on?156:200),28,44,on?'#40c057':'#fa5252');
+ hud(()=>{if(lbl!==undefined&&lbl!==null)pT(String(lbl),x,y+290,8,on?'#2b8a3e':'#868e96','center',1);if(val)pT(val,x,y-150,6,'#1c7ed6','center',1)})}
+VIDS.biner7={title:'Kok Bisa Komputer Cuma Pakai 0 dan 1?',sub:'Informatika · Kelas 7',uli:'hitung',music:'chip',theme:'pixel',audio:'vid/biner7/',unit:{c:'k7',s:'informatika',t:'Sistem komputer'},scenes:[
+ {label:'Cuma 0 dan 1',beats:[
+  {say:'Komputer bisa menampilkan foto, lagu, dan game.',uli:'lambai',min:6,fx:[['blip','@2'],['blip','@3'],['blip','@5']]},
+  {say:'Tapi di dalamnya, semua disimpan hanya dengan dua angka: [nol] dan [satu]. Kok bisa? [Coba tebak dulu].',uli:'ide',min:11,fx:[['blip','@9'],['tick','@14',2.5]]}],
+  draw(k,t){pxBg('#e7f5ff','#f1f3f5',1100);pBox(240,340,600,420,'#343a40');pr(270,370,540,360,'#74c0fc');pr(500,760,80,60,'#868e96');pr(400,820,280,30,'#868e96');
+   const a=k(0,'@2',.4),b=k(0,'@3',.4),c=k(0,'@5',.4);if(a>0){pr(300,420,160,120,'#ffd43b');pdisk(340,460,18,'#fff')}if(b>0){pr(500,420,40,120,'#cc5de8');pr(540,400,16,140,PXD);pdisk(500,540,20,PXD)}if(c>0){pr(620,560,140,40,'#40c057');pr(660,540,60,20,'#40c057')}
+   const d=k(1,'@9',1);hud(()=>{if(d>0){let s2='';for(let i=0;i<14;i++)s2+=(hash(i+Math.floor(t*4))>.5?'1':'0');pT(s2,540,940,9,'#1c7ed6','center',d)}pT('?',540,1180,12,'#e8590c','center',k(1,'@14',.4))})}},
+ {label:'Saklar',beats:[
+  {say:'Di dalam komputer ada jutaan [saklar] super kecil.',uli:'eksperimen',min:6,fx:[['blip','@4']]},
+  {say:'Saklar hanya punya dua keadaan, seperti lampu di rumahmu: [nyala] atau [mati].',uli:'ide',min:8,fx:[['click','@8'],['click','@10']]},
+  {say:'Nyala ditulis [satu]. Mati ditulis [nol]. Itulah [bilangan biner].',uli:'hitung',min:8,fx:[['ding','@8']]}],
+  draw(k,t){pxBg('#e7f5ff','#f1f3f5',1100);const on=k(1,'@8',.1)>0&&k(1,'@10',.1)<=0?1:(k(2,0,.1)>0?Math.floor(t*.8)%2===0:0);pLamp(540,560,!!on,k(2,0,.1)>0?(on?1:0):null);
+   hud(()=>{pT('SAKLAR',540,300,8,PXD,'center',k(0,'@4',.5));if(k(1,'@8',.1)>0)pT(on?'NYALA':'MATI',540,1000,9,on?'#2b8a3e':'#e03131','center',1);pT('BILANGAN BINER',540,1150,7,'#1c7ed6','center',k(2,'@8',.6))})}},
+ {label:'Banyak lampu',beats:[
+  {say:'Satu lampu hanya bisa memberi dua pilihan. Tapi kalau lampunya [tiga], polanya jadi banyak!',uli:'ide',min:10,fx:[['blip','@11']]},
+  {say:'Mati-mati-nyala, mati-nyala-mati, dan seterusnya. Ada [delapan] pola berbeda.',uli:'hitung',min:9,fx:[['ding','@10']]}],
+  draw(k,t){pxBg('#e7f5ff','#f1f3f5',1100);const n=k(0,'@11',.1)>0?Math.floor(t*1.2)%8:1;const bits=[(n>>2)&1,(n>>1)&1,n&1];[260,540,820].forEach((x,i)=>pLamp(x,560,!!bits[i],bits[i]));
+   hud(()=>pT('8 POLA',540,1150,9,'#1c7ed6','center',k(1,'@10',.5)))}},
+ {label:'Nilai setiap lampu',beats:[
+  {say:'Rahasianya: setiap lampu punya [nilai], seperti uang yang nilainya berbeda-beda.',uli:'ide',min:9,fx:[['blip','@6']]},
+  {say:'Lampu kanan bernilai [satu], lampu tengah [dua], lampu kiri [empat].',uli:'hitung',min:8,fx:[['pop','@3'],['pop','@5'],['pop','@7']]},
+  {say:'Untuk membaca biner, [jumlahkan] nilai lampu yang menyala. Nol satu satu: dua tambah satu, sama dengan [tiga].',uli:'hitung',min:12,fx:[['ding','@15']]}],
+  draw(k,t){pxBg('#e7f5ff','#f1f3f5',1100);const ex=k(2,'@6',.1)>0;const bits=ex?[0,1,1]:[0,0,0];const vals=['4','2','1'],dl=['@7','@5','@3'];
+   [260,540,820].forEach((x,i)=>pLamp(x,560,!!bits[i],ex?bits[i]:null,k(1,dl[i],.3)>0?vals[i]:null));hud(()=>{if(ex)pT('2 + 1 = 3',540,1150,10,'#2b8a3e','center',k(2,'@12',.6))})}},
+ {label:'Tebak 101',beats:[
+  {say:'Sekarang coba: satu nol satu. Berapa nilainya? [Tebak dulu].',uli:'ide',min:9,fx:[['tick','@6',3]]},
+  {say:'Lampu empat dan lampu satu menyala. Empat tambah satu sama dengan [lima]. Jadi seratus satu dalam biner adalah lima.',uli:'sorak',min:12,fx:[['tada','@7']]}],
+  draw(k,t){pxBg('#e7f5ff','#f1f3f5',1100);const bits=[1,0,1];[260,540,820].forEach((x,i)=>pLamp(x,560,!!bits[i],bits[i],['4','2','1'][i]));
+   hud(()=>{const a=k(1,'@7',.6);if(a>0)pT('4 + 1 = 5',540,1150,11,'#2b8a3e','center',a);else pT('101 = ?',540,1150,11,'#e8590c','center',k(0,0,.5))})}},
+ {label:'Coba sendiri',beats:[
+  {say:'Kalau semua lampu menyala, satu satu satu, berapa nilainya? Pikirkan dulu.',uli:'ide',min:9,fx:[['tick','@7',3]]},
+  {say:'Empat tambah dua tambah satu, sama dengan [tujuh]. Dengan pola nyala-mati seperti ini, komputer menyimpan angka, huruf, bahkan gambar!',uli:'sorak',min:12,fx:[['tada','@7']]},
+  {say:'Tantangan! Bilangan biner hanya terdiri atas angka apa saja? Jawab di soal berikutnya.',uli:'sorak',min:7,fx:[['pop',0]]}],
+  draw(k,t){pxBg('#e7f5ff','#f1f3f5',1100);if(k(2,0,.1)>0){hud(()=>{pT('TANTANGAN!',540,560,12,'#e8590c','center',k(2,0,.5));pT('BINER = ANGKA ... ?',540,760,7,PXD,'center',k(2,'@3',.5))});return}
+   [260,540,820].forEach((x,i)=>pLamp(x,560,true,1,['4','2','1'][i]));hud(()=>{const a=k(1,'@7',.6);if(a>0)pT('4 + 2 + 1 = 7',540,1150,10,'#2b8a3e','center',a);else pT('111 = ?',540,1150,11,'#e8590c','center',k(0,0,.5))})}}]};
+VIDS.biner7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
