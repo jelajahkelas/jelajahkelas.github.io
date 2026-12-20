@@ -2849,6 +2849,56 @@ VIDS.rasio7={title:'Cara Gampang Membagi dengan Perbandingan',sub:'Matematika ·
    txt('Ani : Budi = 7 : 9',540,420,62,NV,1,'center',700);txt('jumlah 48',540,530,52,NV,1,'center',700);const a=k(1,0,.1)>0;
    if(!a)qmark(540,850,100,k(0,'@14',.4),t,'#e8590c');else{[['satu putaran = 7 + 9 = 16',k(1,'@2',.5)],['putaran = 48 : 16 = 3',k(1,'@9',.5)],['Ani = 7 × 3 = 21',k(1,'@15',.5)]].forEach(([s2,p],i)=>txt(s2,540,720+i*150,52,i===2?'#2b8a3e':NV,p,'center',700))}}}]};
 VIDS.rasio7.note=(si,k)=>null;
+/* ===== alat gaya cepat (referensi kloset): kata bunyi, label panggil, jalur putus-putus ===== */
+function bunyi(w,x,y,p,col='#ffd43b',sz=110,rot=-.06){if(p<=0)return;const s=p<.25?ease(p/.25)*1.15:p>.85?lerp(1,0,(p-.85)/.15):1;if(s<=0)return;g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);g.font=`900 ${sz}px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+ g.lineWidth=sz*.2;g.strokeStyle='#1b1b1b';g.strokeText(w,0,0);g.fillStyle=col;g.fillText(w,0,0);g.restore()}
+function callout(x,y,lx,ly,lbl,p,col='#495057'){if(p<=0)return;g.save();g.globalAlpha*=clamp(p*2);line(lx,ly,x,y,clamp(p*1.5),'#343a40',4);fcirc(x,y,8,'#343a40',null);g.font=`800 36px ${FONT}`;const w=g.measureText(lbl).width+36;frect(lx-w/2,ly-30,w,60,12,col,'#fff',4);txt(lbl,lx,ly+12,36,'#fff',1,'center',800);g.restore()}
+function dashFlow(pts,t,col='#ff922b',p=1,w=16){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);g.lineCap='round';g.setLineDash([34,30]);g.lineDashOffset=-t*120;g.beginPath();pts.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.strokeStyle='#1b1b1b';g.lineWidth=w+8;g.stroke();g.strokeStyle=col;g.lineWidth=w;g.stroke();g.restore()}
+/* ===== apung7: kok bisa kapal besi mengapung? (vector, gaya cepat referensi kloset) ===== */
+function tankA(t,wl=720){frect(90,wl-40,900,620,24,'rgba(208,235,255,.35)','#868e96',6);g.save();g.beginPath();g.moveTo(96,wl);for(let x=96;x<=984;x+=24)g.lineTo(x,wl+Math.sin(x*.02+t*2)*6);g.lineTo(984,1214);g.lineTo(96,1214);g.closePath();g.fillStyle='rgba(116,192,252,.55)';g.fill();g.restore()}
+function nail(x,y,rot=0){g.save();g.translate(x,y);g.rotate(rot);frect(-9,-70,18,130,4,'#868e96',NV,4);frect(-26,-80,52,16,4,'#868e96',NV,4);g.beginPath();g.moveTo(-9,60);g.lineTo(0,82);g.lineTo(9,60);g.fillStyle='#868e96';g.fill();g.restore()}
+function shipA(x,y,s,cut,o={}){g.save();g.translate(x,y);g.scale(s,s);const hull=()=>{g.beginPath();g.moveTo(-260,-60);g.lineTo(260,-60);g.lineTo(200,80);g.lineTo(-200,80);g.closePath()};
+ if(!cut){hull();g.fillStyle='#495057';g.fill();stroke(NV,6);g.stroke();frect(-140,-150,200,90,10,'#f1f3f5',NV,5);frect(-110,-130,40,30,4,'#74c0fc',null);frect(-50,-130,40,30,4,'#74c0fc',null);frect(80,-200,40,140,6,'#fa5252',NV,5)}
+ else{hull();g.fillStyle=o.water?'#74c0fc':'#f8f9fa';g.fill();g.lineWidth=22;g.strokeStyle='#495057';g.stroke();line(-235,10,235,10,1,'#adb5bd',6,[14,12]);frect(-140,-150,200,90,10,'#f1f3f5',NV,5);frect(80,-200,40,140,6,'#fa5252',NV,5)}g.restore()}
+function foilBall(x,y,r){fcirc(x,y,r,'#ced4da',NV,4);for(let i=0;i<5;i++)line(x-r*.6+hash(i)*r,y-r*.5+hash(i+9)*r,x-r*.3+hash(i+3)*r,y-r*.2+hash(i+5)*r,1,'#868e96',3)}
+function foilBoat(x,y){g.beginPath();g.moveTo(x-110,y-30);g.lineTo(x+110,y-30);g.lineTo(x+80,y+30);g.lineTo(x-80,y+30);g.closePath();g.fillStyle='#dee2e6';g.fill();stroke(NV,4);g.stroke()}
+function denseBox(x,y,n,col,lbl,p){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);frect(x-140,y-140,280,280,20,'#fff',NV,6);for(let i=0;i<n;i++){const a=hash(i*3+1),b=hash(i*7+2);ball(x-110+a*220,y-110+b*220,16,col)}txt(lbl,x,y+200,44,NV,1,'center',800);g.restore()}
+VIDS.apung7={title:'Kok Bisa Kapal Besi Mengapung?',sub:'IPA · Kelas 7',uli:'eksperimen',music:'sains',theme:'vector',cap:'chunk',audio:'vid/apung7/',unit:{c:'k7',s:'ipa',t:'Zat dan perubahannya'},scenes:[
+ {label:'Paku vs kapal',beats:[
+  {say:'Paku besi masuk air... [tenggelam]!',uli:'teropong',min:3.5,fx:[['drip','@3']]},
+  {say:'Tapi kapal besi seberat ribuan ton... [mengapung]! Kok bisa?',uli:'ide',min:5,fx:[['pop','@6']]}],
+  draw(k,t){tankA(t);const d=k(0,'@2',1.6);nail(330,lerp(560,1150,ease(d)),lerp(0,.3,d));bunyi('BLUP!',330,600,k(0,'@3',1.6),'#74c0fc',100);
+   if(k(1,0,.1)>0){shipA(700,700+Math.sin(t*2)*6,.8,0);bunyi('KOK BISA?!',540,420,k(1,'@8',2.5),'#ffd43b',100)}}},
+ {label:'Karena ringan?',beats:[
+  {say:'Karena kapalnya ringan? [Bukan]!',uli:'hitung',min:3.5,fx:[['erase','@3']]},
+  {say:'Kapal jauh [lebih berat] dari paku.',uli:'hitung',min:3.5,fx:[['pop','@3']]}],
+  draw(k,t){line(140,1000,940,1000,1,NV,8);frect(500,1000,80,120,6,'#868e96',NV,5);const tl=k(1,'@3',1);g.save();g.translate(540,1000);g.rotate(lerp(0,.18,ease(tl)));line(-380,0,380,0,1,NV,10);g.restore();
+   const yl=1000-Math.sin(lerp(0,.18,ease(tl)))*380,yr=1000+Math.sin(lerp(0,.18,ease(tl)))*380;nail(160,yl-85,0);shipA(830,yr-45,.5,0);cross(540,500,80,k(0,'@3',.5));txt('ringan?',540,380,60,NV,k(0,0,.5),'center',800);bunyi('BERAT!',800,620,k(1,'@3',2),'#fa5252',90,.08)}},
+ {label:'Percobaan kertas timah',beats:[
+  {say:'Coba pakai [kertas timah]. Dikepal jadi bola...',uli:'eksperimen',min:4},
+  {say:'[Tenggelam]!',uli:'teropong',min:2.5,fx:[['drip','@0']]},
+  {say:'Kertas timah yang [sama], dibentuk jadi perahu...',uli:'eksperimen',min:4},
+  {say:'[Mengapung]!',uli:'sorak',min:2.5,fx:[['tada','@0']]}],
+  draw(k,t){tankA(t);const a=k(1,0,1.2),b=k(3,0,.8);foilBall(330,k(1,0,.1)>0?lerp(640,1170,ease(a)):560,40);if(k(1,0,.1)>0)bunyi('BLUP!',330,600,k(1,0,1.6),'#74c0fc',90);
+   if(k(2,0,.1)>0)foilBoat(730,k(3,0,.1)>0?lerp(560,705,ease(b))+Math.sin(t*2)*5:560);if(k(3,0,.1)>0)bunyi('MENGAPUNG!',730,480,k(3,0,2),'#69db7c',90,.05);chip(540,300,'bahan sama, bentuk beda',C.o,k(2,'@3',.5),44)}},
+ {label:'Kita belah kapalnya',beats:[
+  {say:'Sekarang kita [belah] kapalnya.',uli:'teropong',min:3,fx:[['whoosh','@2']]},
+  {say:'Isinya bukan besi semua. Sebagian besar [udara]!',uli:'ide',min:4.5,fx:[['pop','@7']]}],
+  draw(k,t){tankA(t,760);const c=k(0,'@2',.6);shipA(540,770+Math.sin(t*2)*5,1.5,c>.5);if(c>0&&c<1)line(540,330,540,lerp(330,1000,c),1,'#fa5252',8,[20,14]);bunyi('SRET!',820,420,k(0,'@2',1.5),'#fa5252',90,.1);
+   callout(540,700,540,460,'UDARA',k(1,'@7',.6),'#1c7ed6');callout(230,740,200,980,'BESI',k(1,'@4',.6),'#495057')}},
+ {label:'Massa jenis',beats:[
+  {say:'Yang penting bukan beratnya, tapi [massa jenis]: berat dibagi ukurannya.',uli:'hitung',min:5.5,fx:[['ding','@6']]},
+  {say:'Paku itu padat. Massa jenisnya [lebih besar] dari air. Tenggelam.',uli:'hitung',min:5,fx:[['pop','@5']]},
+  {say:'Kapal berisi udara. Massa jenis rata-ratanya [lebih kecil] dari air. Mengapung!',uli:'sorak',min:5.5,fx:[['tada','@7']]}],
+  draw(k,t){txt('massa jenis = massa : volume',540,330,50,NV,k(0,'@6',.5),'center',800);if(k(2,0,.1)<=0)denseBox(270,720,k(1,0,.1)>0?40:0,'#868e96','paku',k(1,0,.5));denseBox(810,720,18,'#74c0fc','air',k(0,'@6',.5));
+   if(k(2,0,.1)>0){denseBox(270,720,8,'#868e96','kapal',1)}const a=k(1,'@5',.5),b=k(2,'@7',.5);if(a>0&&b<=0)txt('>',540,730,120,'#fa5252',a,'center',900);if(b>0)txt('<',540,730,120,'#2b8a3e',b,'center',900);
+   bunyi(k(2,0,.1)>0?'MENGAPUNG!':'TENGGELAM!',540,1100,k(2,0,.1)>0?k(2,'@7',2):k(1,'@6',2),k(2,0,.1)>0?'#69db7c':'#74c0fc',84)}},
+ {label:'Bonus & tantangan',beats:[
+  {say:'Makanya kapal bocor bisa tenggelam: udaranya [diganti air]!',uli:'teropong',min:5,fx:[['drip','@6',2]]},
+  {say:'Tantangan! Benda terapung jika massa jenisnya, apa dibanding massa jenis air? Jawab di soal berikutnya.',uli:'sorak',min:6,fx:[['pop',0]]}],
+  draw(k,t){if(k(1,0,.1)>0){txt('TANTANGAN!',540,600,90,'#e8590c',k(1,0,.5),'center',800);txt('terapung jika massa jenisnya … ?',540,750,46,NV,k(1,'@4',.5),'center',700);return}
+   const f=k(0,'@6',2.5);tankA(t,760);shipA(540,lerp(770,1060,ease(f)),1.5,1,{water:f>.3});bunyi('BYUUUR!',540,440,k(0,'@6',2.2),'#74c0fc',100)}}]};
+VIDS.apung7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
@@ -3011,6 +3061,10 @@ function drawNote(x,ns){const a=ease(ns.a),L=ns.lines||[],X=ns.extra||[],gw=X.le
   x.restore()}
 function caption(x){if(S.lt<0&&S.bi===0)return;const b=curBeat(),ws=words(b.say),txt=clean(b.say);
   let ci=S.bnd>=0&&!S.fake?S.bnd:txt.length*clamp(S.lt/Math.max(.5,S.est-.2));if(S.wt&&S.wt.w.length===ws.length){const at=S.aud?S.aud.currentTime:S.lt;let k=-1;S.wt.w.forEach((v,i)=>{if(v<=at+.04)k=i});ci=k<0?0:ws[k].at+.5}if(S.spoken)ci=txt.length;
+  if(S.V.cap==='chunk'){/* potongan 2–3 kata besar bergaris tepi, seperti video referensi */const ch=[];let cur=[];ws.forEach((o,i)=>{cur.push(o);if(cur.length>=3||/[.,!?:;]$/.test(o.w)||i===ws.length-1){ch.push(cur);cur=[]}});
+   let c=null;ch.forEach(cc=>{if(ci>cc[0].at)c=cc});if(!c)return;x.save();x.font=`900 74px ${CAPF}`;x.textBaseline='middle';x.textAlign='left';x.lineJoin='round';const sp=x.measureText(' ').width;const wd=c.map(o=>x.measureText(o.w.toUpperCase()).width);
+   let tw=wd.reduce((a2,b2)=>a2+b2,0)+sp*(c.length-1);const sc=Math.min(1,940/tw);x.translate(540,1665);x.scale(sc,sc);let cx=-tw/2;
+   c.forEach((o,i)=>{const w=o.w.toUpperCase();x.lineWidth=16;x.strokeStyle='#1b1b1b';x.strokeText(w,cx,0);x.fillStyle=o.kw?'#ffd43b':'#fff';x.fillText(w,cx,0);cx+=wd[i]+sp});x.restore();return}
   if(S.V.cap==='word'){/* satu kata besar seperti video referensi lab */let cur=null;ws.forEach(o=>{if(ci>o.at)cur=o});if(!cur)return;x.save();x.font=`800 92px ${CAPF}`;x.textAlign='center';x.textBaseline='middle';x.shadowColor='rgba(0,0,0,.85)';x.shadowBlur=18;x.fillStyle=cur.kw?'#ffd84d':'#5ee0ff';x.fillText(cur.w.replace(/[.,!?:;]+$/,''),540,1660);x.restore();return}
   x.font=`800 50px ${CAPF}`;x.textBaseline='alphabetic';x.textAlign='left';const maxW=860,lines=[[]];let lw=0;const sp=x.measureText(' ').width;
   ws.forEach(o=>{const w=x.measureText(o.w).width;if(lw+w>maxW&&lines[lines.length-1].length){lines.push([]);lw=0}o.wd=w;lines[lines.length-1].push(o);lw+=w+sp});
