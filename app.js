@@ -15993,3 +15993,6 @@ function advStudio(m){const sc=JVID.script(m.id);if(!sc)return;const items=[];sc
    document.addEventListener('visibilitychange',()=>{if(document.hidden){gone=true;clearTimeout(t)}},{once:true});location.href='market://details?id='+PKG}}
  window.addEventListener('load',()=>setTimeout(show,25000));
 })();
+/* Tautan langsung ke video: ?video=<id> (untuk meninjau & mengoreksi) */
+(function(){try{const v=(new URLSearchParams(location.search).get('video')||'').replace(/[^a-z0-9_]/gi,'');if(!v)return;
+ const go=()=>{try{openVideo(v)}catch(e){console.warn(e)}};if(document.readyState==='complete')setTimeout(go,1200);else addEventListener('load',()=>setTimeout(go,1200))}catch(e){}})();
