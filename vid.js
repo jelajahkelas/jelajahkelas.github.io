@@ -2644,6 +2644,51 @@ VIDS.norma7={title:'Kenapa Kita Butuh Norma?',sub:'Pendidikan Pancasila · Kelas
   draw(k,t){if(k(2,0,.1)>0){txt('TANTANGAN!',540,600,90,'#e8590c',k(2,0,.5),'center',700);txt('dibuat negara, memaksa = norma … ?',540,750,44,NV,k(2,'@3',.5),'center',700);return}
    const a=k(1,'@2',.5);[[300,560],[780,560],[300,960],[780,960]].forEach(([x,y],i)=>normCard(i,x,y,1,a>0&&i===1));if(a<=0)qmark(540,760,90,k(0,'@14',.4),t,'#e8590c')}}]};
 VIDS.norma7.note=(si,k)=>null;
+/* ===== sujud7: tiga sujud, tiga alasan (vector, analogi terima kasih, penghapus, dipanggil) ===== */
+function sujudSil(x,y,s,p,col='#364fc7'){popAt(p,x,y,()=>{g.scale(s,s);sajadahS(0,58,380,26,1,'#2b8a3e');g.save();g.lineCap='round';g.lineJoin='round';g.strokeStyle=col;
+ g.lineWidth=44;g.beginPath();g.moveTo(-165,30);g.lineTo(-60,30);g.lineTo(-75,-60);g.quadraticCurveTo(0,-70,60,-5);g.stroke();g.lineWidth=30;g.beginPath();g.moveTo(55,-10);g.lineTo(80,36);g.stroke();g.restore();fcirc(108,14,32,col,null)})}
+function giftBox(x,y,s,p){popAt(p,x,y,()=>{g.scale(s,s);frect(-80,-40,160,120,10,'#ff8787',NV,5);frect(-90,-70,180,40,10,'#fa5252',NV,5);frect(-14,-70,28,150,4,'#ffd43b',null);g.beginPath();g.ellipse(-30,-85,30,16,.4,0,TAU);g.ellipse(30,-85,30,16,-.4,0,TAU);stroke('#fab005',8);g.stroke()})}
+function eraser(x,y,p,rot){popAt(p,x,y,()=>{g.rotate(rot||0);frect(-70,-30,140,60,10,'#ffc9c9',NV,5);frect(10,-30,60,60,10,'#4dabf7',NV,5)})}
+function mushaf(x,y,p,mark){popAt(p,x,y,()=>{frect(-240,-160,240,320,14,'#fff9db',NV,5);frect(0,-160,240,320,14,'#fff9db',NV,5);for(let i=0;i<6;i++){line(-210,-110+i*45,-30,-110+i*45,1,'#adb5bd',6);line(30,-110+i*45,210,-110+i*45,1,'#adb5bd',6)}
+ if(mark>0){g.save();g.globalAlpha=clamp(mark);fcirc(180,-20,26,'#2b8a3e',NV,4);g.beginPath();g.moveTo(180,-36);g.lineTo(190,-14);g.lineTo(170,-14);g.closePath();g.fillStyle='#fff';g.fill();line(30,-20,150,-20,1,'#ffd43b',14);g.restore()}})}
+const SJD=[['syukur','dapat nikmat','#2b8a3e'],['sahwi','lupa dalam salat','#e8590c'],['tilawah','ayat sajdah','#1c7ed6']];
+function sjdCard(i,x,y,p,hi,hide){const[n,c,col]=SJD[i];popAt(p,x,y,()=>{frect(-150,-140,300,280,22,hi?'#fff9db':'#fff',hi?col:'#ced4da',hi?8:4);txt('sujud',0,-60,36,'#868e96',1,'center',700);txt(n,0,0,54,col,1,'center',700);if(!hide)txt(c,0,70,32,NV,1,'center',600);else txt('?',0,80,60,'#e8590c',1,'center',700)})}
+VIDS.sujud7={title:'Tiga Sujud, Tiga Alasan',sub:'PAI · Kelas 7',uli:'baca',music:'none',theme:'vector',audio:'vid/sujud7/',unit:{c:'k7',s:'pai',t:'Sujud syukur, sahwi, dan tilawah'},scenes:[
+ {label:'Tiga sujud',beats:[
+  {say:'Selain sujud dalam salat, ada tiga sujud khusus: sujud [syukur], sujud [sahwi], dan sujud [tilawah].',uli:'baca',min:10,fx:[['pop','@5'],['pop','@8'],['pop','@11']]},
+  {say:'Bagaimana cara membedakannya supaya tidak tertukar? [Coba tebak dulu].',uli:'ide',min:8,fx:[['hmm','@5'],['tick','@7',2.5]]}],
+  draw(k,t){[0,1,2].forEach(i=>sjdCard(i,200+i*340,640,k(0,['@5','@8','@11'][i],.5),0,1));sujudSil(540,1050,.9,k(0,0,.6));qmark(540,360,90,k(1,'@5',.4),t,'#e8590c')}},
+ {label:'Lihat sebabnya',beats:[
+  {say:'Rahasianya: lihat [sebabnya]. Setiap sujud punya alasan yang berbeda.',uli:'ide',min:7,fx:[['ding','@2']]},
+  {say:'Kita pakai tiga contoh dari kehidupan sehari-hari.',uli:'baca',min:5}],
+  draw(k,t){chip(540,420,'lihat sebabnya',C.p,k(0,'@2',.5),60);giftBox(220,800,1,k(1,0,.5));eraser(540,800,k(1,0,.5,.3),-.2);bubbleL(860,780,'Dika!',k(1,0,.5,.6),'#1c7ed6',52)}},
+ {label:'Syukur',beats:[
+  {say:'Kalau temanmu memberi hadiah, kamu bilang [terima kasih], kan?',uli:'lambai',min:7,fx:[['pop','@1']]},
+  {say:'Saat kita mendapat nikmat atau selamat dari bahaya, kita berterima kasih kepada Allah dengan sujud [syukur].',uli:'baca',min:10,fx:[['ding','@14']]},
+  {say:'Sujud syukur dilakukan [sekali], di luar salat.',uli:'hitung',min:6,fx:[['pop','@4']]}],
+  draw(k,t){if(k(1,0,.1)<=0){giftBox(540,640,1.6,k(0,'@1',.5));chip(540,1000,'terima kasih!',C.g,k(0,'@4',.5),56);return}
+   frect(200,380,280,330,14,'#fff',NV,5);txt('RAPOR',340,440,40,NV,1,'center',700);txt('A',340,600,120,'#2b8a3e',1,'center',800);txt('nikmat',340,760,40,'#2b8a3e',1,'center',700);sujudSil(720,620,.75,k(1,'@14',.6));
+   sjdCard(0,540,1040,k(1,'@14',.5),1);chip(540,1250,'sekali, di luar salat',C.g,k(2,'@4',.5),40)}},
+ {label:'Sahwi',beats:[
+  {say:'Kalau kamu salah menulis, kamu pakai [penghapus] untuk memperbaikinya.',uli:'tulis',min:7,fx:[['erase','@5',1.5]]},
+  {say:'Kalau kita [lupa] dalam salat, misalnya ragu jumlah rakaat, kita memperbaikinya dengan sujud [sahwi]. Sahwi artinya lupa.',uli:'ide',min:12,fx:[['ding','@14']]},
+  {say:'Caranya: [dua kali] sujud di akhir salat, sebelum salam.',uli:'hitung',min:7,fx:[['pop','@1']]}],
+  draw(k,t){if(k(1,0,.1)<=0){frect(220,420,640,360,16,'#fff',NV,5);const e=k(0,'@5',1.5);txt('Saya',420,620,64,NV,1,'center',600);g.save();g.globalAlpha=1-clamp(e*1.5);txt('belajr',640,620,64,'#e03131',1,'center',600);g.restore();txt('belajar',640,620,64,'#2b8a3e',clamp(e*2-1),'center',600);eraser(lerp(860,700,clamp(e*1.3)),lerp(900,600,clamp(e*1.3)),1,-.3);return}
+   const r=k(1,'@6',.5);txt('rakaat ke-3 atau ke-4?',540,420,50,NV,r,'center',700);qmark(540,560,70,r,t,'#e8590c');sjdCard(1,540,860,k(1,'@14',.5),1);
+   const d=k(2,'@1',.6);if(d>0){sujudSil(380,1120,.5,d);sujudSil(700,1120,.5,clamp(d*2-1));txt('× 2, sebelum salam',540,1250,44,NV,d,'center',700)}}},
+ {label:'Tilawah',beats:[
+  {say:'Kalau namamu [dipanggil], kamu menjawab, kan?',uli:'lambai',min:6,fx:[['pop','@2']]},
+  {say:'Di dalam Al-Qur\'an ada ayat yang mengajak kita sujud, namanya [ayat sajdah]. Biasanya ada tandanya di pinggir halaman.',uli:'baca',min:11,fx:[['sparkle','@9']]},
+  {say:'Saat membaca atau mendengarnya, kita sujud [tilawah] satu kali. Tilawah artinya membaca.',uli:'baca',min:9,fx:[['ding','@6']]}],
+  draw(k,t){if(k(1,0,.1)<=0){bubbleL(540,520,'Dika!',k(0,'@2',.5),'#1c7ed6',70);kidFront(540,900,.6,1);return}
+   mushaf(540,560,1,k(1,'@9',1));if(k(1,'@9',.1)>0)chip(820,800,'tanda ayat sajdah',C.g,k(1,'@9',.5),38);sjdCard(2,540,1020,k(2,'@6',.5),1)}},
+ {label:'Coba sendiri',beats:[
+  {say:'Sekarang kamu jawab. Dika lupa duduk tasyahud awal dalam salatnya. Sujud apa yang dilakukan? Pikirkan dulu.',uli:'ide',min:12,fx:[['tick','@13',3]]},
+  {say:'Sujud [sahwi], karena sebabnya adalah lupa dalam salat.',uli:'sorak',min:7,fx:[['tada','@2']]},
+  {say:'Tantangan! Sujud karena mendapat nikmat disebut sujud apa? Jawab di soal berikutnya.',uli:'sorak',min:7,fx:[['pop',0]]}],
+  draw(k,t){if(k(2,0,.1)>0){txt('TANTANGAN!',540,620,90,'#e8590c',k(2,0,.5),'center',700);txt('dapat nikmat = sujud … ?',540,770,50,NV,k(2,'@3',.5),'center',700);return}
+   const a=k(1,'@2',.5);[0,1,2].forEach(i=>sjdCard(i,200+i*340,720,1,a>0&&i===1));if(a<=0)qmark(540,1050,90,k(0,'@13',.4),t,'#e8590c');else chip(540,1050,'lupa → sahwi',C.o,a,52)}}]};
+VIDS.sujud7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
