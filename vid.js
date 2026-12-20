@@ -2314,6 +2314,65 @@ VIDS.arsir7={title:'Gelap-Terang dengan Arsir',sub:'Seni Rupa · Kelas 7',uli:'t
    if(r>0){hatch(520,850,150,r,.55,.8,()=>{g.ellipse(470,880,120,130,0,0,TAU)},0);g.save();g.globalAlpha=r*.5;g.beginPath();g.ellipse(360,985,180,32,0,0,TAU);g.fillStyle='#868e96';g.fill();g.restore()}else if(k(0,'@9',.1)>0)qmark(280,700,100,1,t,'#e8590c');
    if(k(2,0,.1)>0){txt('TANTANGAN!',540,1110,80,'#e8590c',k(2,0,.5),'center',700);txt('gelap-terang dengan garis = … ?',540,1200,44,'#495057',k(2,'@3',.5),'center',700)}}}]};
 VIDS.arsir7.note=(si,k)=>null;
+/* ===== pecahan7: kenapa penyebut disamakan (kertas, metode baru) ===== */
+function papan(){frect(80,230,920,1060,34,'#fffaf0','#e9d8c0',4)}
+function pita(x,y,w,h,n,fill,p,o={}){/* pita kertas dibagi n bagian; fill bagian pertama berwarna; o.cut: garis potong tambahan (membagi tiap bagian jadi 2); o.gone: indeks bagian yang diangkat (0..1 o.lift) */
+ if(p<=0)return;g.save();g.globalAlpha*=clamp(p*1.5);const pw=w/n,col=o.col||'#f08c00',emp='#ffffff';
+ for(let i=0;i<n;i++){let dx=0,dy=0;if(o.gone!==undefined&&i===o.gone){const L=ease(clamp(o.lift||0));dy=-(o.ly||110)*L;dx=40*L;if(o.fade)g.globalAlpha=clamp(1-o.fade)}
+  frect(x+i*pw+dx,y+dy,pw,h,i===0?10:0,i<fill?col:emp,'#495057',4);g.globalAlpha=clamp(p*1.5)}
+ if(o.cut>0)for(let i=0;i<n;i++){const cx=x+i*pw+pw/2;line(cx,y-14,cx,y-14+(h+28)*ease(clamp(o.cut*n-i)),1,'#c92a2a',5,[12,10])}
+ g.restore()}
+function pitaLbl(a,b,x,y,p,col){frac(a,b,x,y,64,col||C.w,p)}
+VIDS.pecahan7={title:'Kenapa Penyebut Harus Disamakan?',sub:'Matematika · Kelas 7',uli:'hitung',music:'ceria',theme:'kertas',audio:'vid/pecahan7/',unit:{c:'k7',s:'mtk',t:'Bilangan rasional'},scenes:[
+ {label:'Soal pita',beats:[
+  {say:'Rani punya pita sepanjang [tiga per empat] meter.',uli:'lambai',min:6,fx:[['pop','@3']]},
+  {say:'Ia memakai [satu per delapan] meter untuk menghias kado. Berapa sisa pitanya?',uli:'ide',min:7,fx:[['pop','@2']]},
+  {say:'Coba tebak dulu. Apakah jawabannya [dua per empat]?',uli:'ide',min:8,fx:[['hmm','@4'],['tick','@6',2.5]]}],
+  draw(k,t){papan();txt('Pita Rani',540,340,46,'#868e96',k(0,0,.5),'center',700);pita(120,470,840,130,4,3,k(0,'@3',.6));pitaLbl(3,4,540,700,k(0,'@3',.8),'#e8590c');
+   txt('dipakai',400,920,44,'#495057',k(1,'@2',.5),'left',700);pita(120,840,105,130,1,1,k(1,'@2',.6),{col:'#1c7ed6'});pitaLbl(1,8,300,860,k(1,'@2',.8),'#1c7ed6');
+   const q=k(2,'@4',.5);if(q>0){txt('3 − 1 = 2  →  2/4 ?',540,1150,54,'#495057',q,'center',700);qmark(880,1110,70,q,t,'#e8590c')}}},
+ {label:'Ukurannya beda',beats:[
+  {say:'Lihat baik-baik potongannya. Satu per empat adalah potongan [besar].',uli:'teropong',min:7,fx:[['pop','@5']]},
+  {say:'Satu per delapan adalah potongan [kecil], hanya setengahnya.',uli:'teropong',min:7,fx:[['pop','@1']]},
+  {say:'Potongan yang ukurannya [berbeda] tidak bisa langsung dikurangkan. Jadi dua per empat itu salah.',uli:'ide',min:9,fx:[['erase','@8']]}],
+  draw(k,t){papan();const a=k(0,'@5',.6),b=k(1,'@1',.6);
+   pita(330,480,420,190,1,1,a);pitaLbl(1,4,540,770,a,'#e8590c');txt('besar',870,595,46,'#e8590c',a,'center',700);
+   pita(330,920,210,190,1,1,b,{col:'#1c7ed6'});pitaLbl(1,8,435,1200,b,'#1c7ed6');txt('kecil',720,1035,46,'#1c7ed6',b,'center',700);
+   if(b>0){line(540,900,540,1140,b,'#868e96',3,[10,10])}
+   const c=k(2,'@8',.5);if(c>0){txt('3 − 1 = 2  →  2/4',540,350,48,'#495057',1,'center',700);cross(680,335,60,c)}}},
+ {label:'Samakan ukurannya',beats:[
+  {say:'Caranya: potong setiap bagian seperempat menjadi [dua] bagian sama besar.',uli:'tulis',min:8,fx:[['slide','@2',2.4]]},
+  {say:'Sekarang pitanya terbagi delapan. Yang berwarna ada [enam] potong kecil.',uli:'hitung',min:8,fx:[['ding','@7']]},
+  {say:'Jadi tiga per empat [sama panjang] dengan enam per delapan. Pitanya tidak berubah!',uli:'ide',min:8,fx:[['ding','@9']]}],
+  draw(k,t){papan();const c=k(0,'@2',2.4);txt(k(1,0,.1)>0?'sesudah dipotong':'sebelum dipotong',540,330,42,'#868e96',1,'center',700);
+   if(k(1,0,.1)<=0){pita(120,400,840,150,4,3,1,{cut:c});pitaLbl(3,4,540,640,1,'#e8590c')}
+   else{pita(120,400,840,150,8,6,1);const cn=k(1,'@7',1.2);for(let i=0;i<6;i++)if(cn*6>i)txt(String(i+1),120+105*i+52,500,44,'#fff',1,'center',700);pitaLbl(6,8,540,640,1,'#e8590c')}
+   const e=k(2,'@9',.6);if(e>0){pita(120,860,840,110,4,3,e);pita(120,1010,840,110,8,6,e);txt('=',540,1220,70,'#2b8a3e',e,'center',700);pitaLbl(3,4,380,1190,e,'#e8590c');pitaLbl(6,8,700,1190,e,'#e8590c')}}},
+ {label:'Baru dikurangkan',beats:[
+  {say:'Sekarang ukurannya sudah sama. Ada enam potong kecil, dipakai [satu] potong.',uli:'hitung',min:8,fx:[['whoosh','@9']]},
+  {say:'Sisanya [lima] potong kecil. Jadi sisa pita Rani lima per delapan meter.',uli:'sorak',min:8,fx:[['tada','@2']]}],
+  draw(k,t){papan();const L=k(0,'@9',1.2);pita(120,440,840,150,8,6,1,{gone:5,lift:L});
+   if(L>0)txt('dipakai',800,300,40,'#1c7ed6',L,'center',700);
+   const r=k(1,'@2',.8);if(r>0){for(let i=0;i<5;i++)txt(String(i+1),172+105*i,540,44,'#fff',clamp(r*5-i),'center',700)}
+   expr([['f',[6,8],250,k(0,'@3',.6),'#e8590c'],['t','−',380,k(0,'@9',.5)],['f',[1,8],510,k(0,'@9',.6),'#1c7ed6'],['t','=',640,r],['f',[5,8],780,r,'#2b8a3e']],820,80);
+   if(r>0)check(540,1120,70,k(1,'@2+1',.5))}},
+ {label:'Aturannya',beats:[
+  {say:'Jadi ingat: sebelum menambah atau mengurangi pecahan, samakan dulu [penyebutnya].',uli:'ide',min:9,fx:[['ding','@9']]},
+  {say:'Penyebut adalah angka di [bawah]. Ia menunjukkan ukuran potongan.',uli:'baca',min:7,fx:[['pop','@4']]},
+  {say:'Kalikan atas dan bawah dengan angka yang [sama], supaya nilainya tidak berubah.',uli:'hitung',min:8,fx:[['chalk','@2',2]]}],
+  draw(k,t){papan();chip(540,370,'samakan penyebut dulu',C.o,k(0,'@9',.5),50);
+   const p=k(1,'@4',.6);frac(3,4,320,640,110,C.w,1);if(p>0){g.save();g.globalAlpha=p;g.beginPath();g.ellipse(320,725,78,68,0,0,TAU);stroke('#4dabf7',7);g.stroke();g.restore();txt('penyebut = ukuran potongan',540,940,42,'#1c7ed6',p,'center',700)}
+   const m=k(2,'@2',2);if(m>0){txt('× 2',520,600,50,'#c92a2a',clamp(m*2),'center',700);txt('× 2',520,760,50,'#c92a2a',clamp(m*2),'center',700);txt('→',620,690,70,'#495057',clamp(m*2-.5),'center',700);frac(6,8,760,640,110,'#e8590c',clamp(m*2-1))}}},
+ {label:'Coba sendiri',beats:[
+  {say:'Sekarang kamu coba. Satu per dua dikurangi satu per empat. [Pikirkan dulu].',uli:'ide',min:9,fx:[['tick','@6',3]]},
+  {say:'Satu per dua sama dengan [dua per empat]. Lalu dua per empat kurang satu per empat, sisa [satu per empat].',uli:'sorak',min:10,fx:[['ding','@3'],['tada','@14']]},
+  {say:'Tantangan! Kerjakan soal pecahan berikutnya. Ingat, [samakan penyebutnya] dulu.',uli:'sorak',min:7,fx:[['pop',0]]}],
+  draw(k,t){papan();expr([['f',[1,2],330,k(0,0,.6),'#e8590c'],['t','−',460,k(0,0,.6)],['f',[1,4],590,k(0,0,.6),'#1c7ed6'],['t','= ?',740,k(0,0,.6)]],380,80);
+   const a=k(1,'@3',1.6);if(k(0,'@6',.1)>0&&a<=0)qmark(540,760,100,1,t,'#e8590c');
+   if(a>0){pita(120,560,840,120,2,1,1,{cut:a});const e2=k(1,'@6',.8);if(e2>0){frac(1,2,400,760,60,'#e8590c',e2);txt('=',540,800,60,'#2b8a3e',e2,'center',700);frac(2,4,680,760,60,'#e8590c',e2)}}
+   const b=k(1,'@10',1.2);if(b>0){pita(120,960,840,120,4,2,1,{gone:1,lift:b,ly:50,fade:clamp(b*1.4-.4)});frac(1,4,228,1150,70,'#2b8a3e',clamp(b-.3))}
+   if(k(2,0,.1)>0){g.save();g.fillStyle='#fffaf0';g.globalAlpha=k(2,0,.4);g.fillRect(84,560,912,720);g.restore();txt('TANTANGAN!',540,800,84,'#e8590c',k(2,0,.5),'center',700);txt('samakan penyebutnya dulu',540,920,50,'#495057',k(2,'@5',.5),'center',700)}}}]};
+VIDS.pecahan7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
