@@ -2729,6 +2729,49 @@ VIDS.biner7={title:'Kok Bisa Komputer Cuma Pakai 0 dan 1?',sub:'Informatika · K
   draw(k,t){pxBg('#e7f5ff','#f1f3f5',1100);if(k(2,0,.1)>0){hud(()=>{pT('TANTANGAN!',540,560,12,'#e8590c','center',k(2,0,.5));pT('BINER = ANGKA ... ?',540,760,7,PXD,'center',k(2,'@3',.5))});return}
    [260,540,820].forEach((x,i)=>pLamp(x,560,true,1,['4','2','1'][i]));hud(()=>{const a=k(1,'@7',.6);if(a>0)pT('4 + 2 + 1 = 7',540,1150,10,'#2b8a3e','center',a);else pT('111 = ?',540,1150,11,'#e8590c','center',k(0,0,.5))})}}]};
 VIDS.biner7.note=(si,k)=>null;
+/* ===== pivot7: dribbling & pivot (kapur papan taktik, analogi bola bekel & jangka) ===== */
+function bball(x,y,r,p=1){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);fcirc(x,y,r,'#e8590c',C.w,4);g.beginPath();g.moveTo(x-r,y);g.lineTo(x+r,y);g.moveTo(x,y-r);g.lineTo(x,y+r);stroke('#2b2b2b',3);g.stroke();g.restore()}
+function chalkPlayer(x,y,ph,o={}){/* pemain tampak samping dari garis kapur, tanpa wajah; ph: fase langkah */const a=Math.sin(ph)*.5;g.save();g.translate(x,y);g.scale(1.4,1.4);g.lineCap='round';
+ fcirc(0,-230,34,null,C.w,6);line(0,-195,0,-80,1,C.w,8);line(0,-80,Math.sin(a)*70,0,1,C.w,8);line(0,-80,-Math.sin(a)*70,0,1,C.w,8);
+ line(0,-170,-50*Math.cos(a),-110,1,C.w,7);if(o.hand)line(0,-170,o.hand[0],o.hand[1],1,C.w,7);else line(0,-170,50,-120,1,C.w,7);g.restore()}
+function foot(x,y,rot,col,lbl,p=1){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);g.translate(x,y);g.rotate(rot);g.beginPath();g.ellipse(0,0,30,52,0,0,TAU);stroke(col,6);g.stroke();if(lbl)txt(lbl,0,14,36,col,1,'center',700);g.restore()}
+function jangka(x,y,ang,p){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);const tx=x+Math.cos(ang)*170,ty=y+Math.sin(ang)*170;line(x,y,(x+tx)/2,y-200,1,C.w,7);line(tx,ty,(x+tx)/2,y-200,1,C.w,7);fcirc((x+tx)/2,y-210,14,null,C.w,5);fcirc(x,y,8,C.y,null);
+ g.beginPath();g.arc(x,y,170,-Math.PI*.1,ang);stroke(C.b,5);g.stroke();g.restore()}
+VIDS.pivot7={title:'Kok Bisa Pemain Basket Berputar Tanpa Melanggar?',sub:'PJOK · Kelas 7',uli:'sorak',music:'ceria',theme:'chalk',audio:'vid/pivot7/',unit:{c:'k7',s:'pjok',t:'Bola basket'},scenes:[
+ {label:'Tidak boleh lari',beats:[
+  {say:'Dalam bola basket, kamu [tidak boleh] berlari sambil memeluk bola.',uli:'teropong',min:7,fx:[['pop','@5']]},
+  {say:'Lalu, bagaimana pemain membawa bola dan berputar menghindari lawan? [Coba tebak dulu].',uli:'ide',min:9,fx:[['hmm','@7'],['tick','@9',2.5]]}],
+  draw(k,t){line(100,1000,980,1000,1,C.dim,5);chalkPlayer(540,1000,t*6,{hand:[40,-150]});bball(596,790,40);cross(540,430,70,k(0,'@5',.5));qmark(840,600,90,k(1,'@7',.4),t,C.y)}},
+ {label:'Traveling',beats:[
+  {say:'Berjalan lebih dari [dua langkah] sambil memegang bola itu pelanggaran.',uli:'hitung',min:8,fx:[['pop','@2'],['pop','@3'],['pop','@4']]},
+  {say:'Namanya [traveling]. Wasit akan meniup peluit, dan bola diberikan ke lawan.',uli:'teropong',min:9,fx:[['whoosh','@6']]}],
+  draw(k,t){[[300,1050,-.1],[460,850,.1],[620,650,-.1]].forEach(([x,y,r],i)=>foot(x,y,r,i<2?C.w:C.p,String(i+1),k(0,['@2','@3','@4'][i],.4)));cross(760,620,60,k(0,'@5',.5));
+   chip(540,380,'traveling',C.p,k(1,'@0',.5),60);txt('PRIIT!',820,860,64,C.y,k(1,'@6',.4),'center',800)}},
+ {label:'Dribbling',beats:[
+  {say:'Cara pertama: [dribbling]. Bola dipantulkan ke lantai sambil berjalan atau berlari.',uli:'sorak',min:9,fx:[['hop','@3',4]]},
+  {say:'Seperti memantulkan bola bekel. Dorong bola dengan [ujung jari], jangan ditepuk dengan telapak tangan.',uli:'tulis',min:10,fx:[['pop','@9']]}],
+  draw(k,t){line(80,1000,1000,1000,1,C.dim,5);const ph=t*5,x=lerp(260,820,(t*.08)%1),b=Math.abs(Math.sin(ph));chalkPlayer(x,1000,ph,{hand:[60,-110]});bball(x+90,1000-36-b*160,36);chip(540,300,'dribbling',C.o,k(0,'@0',.5),60);
+   if(k(1,'@9',.1)>0){g.save();g.translate(540,450);[-30,-10,10,30].forEach((d,i)=>line(d,-40,d*1.2,40,1,C.w,10));g.restore();txt('ujung jari',540,570,48,C.y,k(1,'@9',.5),'center',700)}}},
+ {label:'Pivot seperti jangka',beats:[
+  {say:'Cara kedua: [pivot]. Saat memegang bola, satu kaki tetap menempel di lantai sebagai [poros].',uli:'hitung',min:10,fx:[['pop','@9']]},
+  {say:'Kaki yang lain boleh melangkah berputar ke mana saja.',uli:'teropong',min:7,fx:[['slide','@2',3]]},
+  {say:'Seperti [jangka]! Satu kaki diam di tengah, kaki lainnya berputar membuat lingkaran.',uli:'ide',min:9,fx:[['chalk','@4',3]]}],
+  draw(k,t){if(k(2,0,.1)>0){jangka(540,780,lerp(-.1,Math.PI*1.8,k(2,'@4',3)),1);chip(540,360,'seperti jangka',C.b,k(2,'@4',.5),52);return}
+   txt('dilihat dari atas',540,330,40,C.dim,1,'center',700);foot(540,700,0,C.y,'P',k(0,'@9',.4));if(k(0,'@9',.1)>0)chip(250,700,'kaki poros',C.y,1,40);
+   const ang=lerp(.3,Math.PI*1.6,k(1,'@2',3));g.save();g.setLineDash([12,10]);g.beginPath();g.arc(540,700,200,.3,ang);stroke(C.b,5);g.stroke();g.restore();foot(540+Math.cos(ang)*200,700+Math.sin(ang)*200,ang+Math.PI/2,C.w,'',1)}},
+ {label:'Kalau poros pindah?',beats:[
+  {say:'Kalau kaki poros ikut terangkat lalu pindah tempat, bagaimana? [Pikirkan dulu].',uli:'ide',min:9,fx:[['tick','@6',3]]},
+  {say:'Itu [traveling]! Kaki poros harus tetap di tempatnya sampai bola dioper, ditembak, atau mulai didribel.',uli:'teropong',min:11,fx:[['erase','@1']]}],
+  draw(k,t){txt('dilihat dari atas',540,330,40,C.dim,1,'center',700);const m=k(0,'@2',1.5);if(m>0){g.save();g.setLineDash([10,10]);g.beginPath();g.ellipse(540,700,30,52,0,0,TAU);stroke(C.dim,5);g.stroke();g.restore();txt('tempat semula',540,800,34,C.dim,1,'center',700)}foot(540+m*160,700-m*60,0,C.y,'P',1);foot(400,820,.4,C.w,'',1);if(m>0)arrow(560,700,520+m*160,660-m*60,m,C.p,6);
+   const a=k(1,'@1',.5);if(a>0){cross(700,560,60,a);chip(540,1050,'traveling!',C.p,a,56)}else qmark(540,1050,90,k(0,'@6',.4),t,C.y)}},
+ {label:'Coba sendiri',beats:[
+  {say:'Jadi ingat: membawa bola sambil memantulkannya disebut [dribbling]. Berputar dengan satu kaki sebagai poros disebut [pivot].',uli:'baca',min:12,fx:[['pop','@8'],['pop','@16']]},
+  {say:'Coba di lapangan: pegang bola, tempelkan satu kaki, lalu berputar setengah lingkaran tanpa mengangkat kaki poros.',uli:'sorak',min:10},
+  {say:'Tantangan! Memutar badan dengan satu kaki sebagai poros disebut apa? Jawab di soal berikutnya.',uli:'sorak',min:7,fx:[['pop',0]]}],
+  draw(k,t){if(k(2,0,.1)>0){txt('TANTANGAN!',540,620,90,C.y,k(2,0,.5),'center',700);txt('berputar, satu kaki poros = … ?',540,770,48,C.w,k(2,'@3',.5),'center',600);return}
+   chip(540,480,'dribbling = memantulkan bola',C.o,k(0,'@8',.5),44);chip(540,640,'pivot = satu kaki poros',C.b,k(0,'@16',.5),44);
+   if(k(1,0,.1)>0){foot(540,960,0,C.y,'P',1);const ang=Math.PI*(.2+((t*.4)%1));foot(540+Math.cos(ang)*170,960+Math.sin(ang)*170*.6,ang,C.w,'',1)}}}]};
+VIDS.pivot7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
