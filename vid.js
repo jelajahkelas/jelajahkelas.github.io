@@ -2426,6 +2426,68 @@ VIDS.muai7={title:'Kok Bisa Rel Kereta Dikasih Celah?',sub:'IPA · Kelas 7',uli:
    frect(250,400,580,640,16,'#ffe8cc',NV,8);frect(300,450,480,540,4,'#495057',null);const a=k(1,'@4',1),gx=lerp(26,8,a);frect(300+gx,450+gx,480-2*gx,540-2*gx,6,'#d0ebff',NV,5);txt('kaca',540,560,44,'#1c7ed6',1,'center',700);
    if(a>0){arrow(440,720,330,720,a,'#e8590c',7);arrow(640,720,750,720,a,'#e8590c',7);txt('ada ruang untuk memuai',540,1140,46,NV,a,'center',700)}else{txt('celah kecil',540,1110,40,'#e8590c',1,'center',700);qmark(540,720,110,k(0,'@8',.4),t,'#e8590c')}}}]};
 VIDS.muai7.note=(si,k)=>null;
+/* ===== gempa7: kok bisa Indonesia sering gempa? (iso, analogi telur retak, bubur, lemari) ===== */
+function plates(dx,tilt,o={}){/* dua lempeng di atas lapisan panas; dx: geser lempeng kanan; tilt: pinggir terangkat */
+ isoBox(-7,-3,-1.2,14,6,1.2,'#ff922b',1,{lw:2});
+ isoBox(-6.6,-2.5,0,6.5,5,1.1,'#b08968',1,{lw:2});isoBox(-6.6,-2.5,1.1,6.5,5,.25,'#8ce99a',1,{lw:2});
+ const z=tilt*.6,bx=(o.gap===undefined?.5:o.gap)+dx;isoBox(bx,-2.5,z,6.5,5,1.1,'#9c6644',1,{lw:2});isoBox(bx,-2.5,1.1+z,6.5,5,.25,'#69db7c',1,{lw:2});
+ if(o.houses){const sh=o.shake||0;g.save();g.translate(Math.sin(S.clock*40)*14*sh,-1.35*ISO.u);isoHouse(-4.5,-1,'#ffd8a8','#e8590c');isoTree(-2.6,.6);g.restore();
+  g.save();g.translate(Math.sin(S.clock*43+1)*14*sh,-(1.35+z)*ISO.u);isoHouse(bx+2.5,-1,'#d0ebff','#1c7ed6');isoTree(bx+4.5,.8);g.restore()}}
+function eggCrack(x,y,r,p,t){popAt(p,x,y,()=>{g.beginPath();g.ellipse(0,0,r*.82,r,0,0,TAU);g.fillStyle='#fff4e6';g.fill();stroke(NV,6);g.stroke();
+ const c=[[[-r*.8,-r*.2],[-r*.3,-r*.05],[0,-r*.35],[r*.4,-r*.15],[r*.8,-r*.3]],[[-r*.3,-r*.05],[-r*.2,r*.5],[-r*.45,r*.85]],[[r*.4,-r*.15],[r*.3,r*.4],[r*.55,r*.75]],[[0,-r*.35],[-r*.1,-r*.95]]];
+ g.save();g.beginPath();g.ellipse(0,0,r*.82,r,0,0,TAU);g.clip();c.forEach(L=>poly(L,1,'#495057',6));g.restore()})}
+function cupboard(x,y,p,dx){popAt(p,x+dx,y,()=>{frect(-90,-260,180,260,10,'#c08552',NV,6);line(0,-250,0,-10,1,NV,4);fcirc(-16,-130,8,NV,null);fcirc(16,-130,8,NV,null)})}
+function meter(x,y,v,p,lbl){if(p<=0)return;g.save();g.globalAlpha=clamp(p);frect(x-30,y-240,60,240,30,'#fff',NV,5);const h=230*clamp(v);frect(x-25,y-5-h,50,h,25,v>.85?'#fa5252':'#ffa94d',null);txt(lbl,x,y+50,36,NV,1,'center',700);g.restore()}
+VIDS.gempa7={title:'Kok Bisa Indonesia Sering Gempa?',sub:'IPS · Kelas 7',uli:'teropong',music:'sains',theme:'iso',audio:'vid/gempa7/',unit:{c:'k7',s:'ips',t:'Iklim dan bencana alam'},scenes:[
+ {label:'Tanah bergoyang',beats:[
+  {say:'Indonesia termasuk negara yang paling sering mengalami [gempa bumi].',uli:'teropong',min:7,fx:[['whoosh','@5',1.5]]},
+  {say:'Kok bisa tanah yang kita injak tiba-tiba bergoyang? [Coba tebak dulu].',uli:'ide',min:8,fx:[['hmm','@4'],['tick','@6',2.5]]}],
+  draw(k,t){setIso(540,640,70);const sh=k(0,'@5',1.5);const shv=sh>0&&sh<1?1:0;g.save();g.translate(Math.sin(t*40)*12*shv,0);isoBox(-3,-3,-.4,6,6,.4,'#69db7c',1,{lw:2});isoHouse(-1.6,-1.2,'#ffd8a8','#e8590c',1.4);isoTree(1.2,.6,1.2);g.restore();
+   if(shv){[[-1,1],[1,1]].forEach(([d])=>{for(let i=0;i<3;i++)line(540+d*(330+i*26),560,540+d*(330+i*26),660,1,'#e8590c',6)})}
+   qmark(540,1080,110,k(1,'@4',.4),t,'#e8590c')}},
+ {label:'Kulit bumi retak',beats:[
+  {say:'Bayangkan telur rebus yang kulitnya [retak-retak].',uli:'ide',min:6,fx:[['pop','@2']]},
+  {say:'Kulit bumi juga begitu. Ia terpecah menjadi kepingan raksasa yang disebut [lempeng tektonik].',uli:'baca',min:9,fx:[['ding','@10']]},
+  {say:'Kepingan itu mengapung di atas lapisan batuan panas yang kental, seperti [bubur].',uli:'eksperimen',min:8,fx:[['drip','@9',2]]}],
+  draw(k,t){if(k(1,0,.1)<=0){eggCrack(540,720,280,k(0,'@2',.6),t);return}
+   setIso(540,700,46);plates(0,0);chip(540,330,'lempeng tektonik',C.b,k(1,'@10',.5),52);
+   const b=k(2,'@9',.6);if(b>0){const[X,Y]=isoP(5.5,2.8,-.6);chip(X-40,Y+60,'lapisan panas (seperti bubur)',C.o,b,40)}}},
+ {label:'Bergerak pelan',beats:[
+  {say:'Lempeng ini [bergerak], sangat pelan. Kira-kira secepat [kuku] kita tumbuh, beberapa sentimeter setahun.',uli:'hitung',min:11,fx:[['slide','@2',3]]},
+  {say:'Ada lempeng yang saling menjauh, ada juga yang saling [bertabrakan].',uli:'teropong',min:7,fx:[['pop','@7']]}],
+  draw(k,t){setIso(540,700,46);const m=k(0,'@2',6);plates(-.4*m,0,{houses:1});const L1=isoP(-5,-2.5,3.2),L2=isoP(-1.5,-2.5,3.2),R1=isoP(5.5,-2.5,3.2),R2=isoP(2,-2.5,3.2),ap=k(0,'@2',.5);
+   arrow(L1[0],L1[1],L2[0],L2[1],ap,'#e8590c',8);arrow(R1[0],R1[1],R2[0],R2[1],ap,'#e8590c',8);
+   chip(540,330,'± 5 cm / tahun',C.o,k(0,'@13',.5),48);chip(540,1150,'bertabrakan',C.p,k(1,'@7',.5),48)}},
+ {label:'Tersangkut lalu lepas',beats:[
+  {say:'Saat dua lempeng saling dorong, pinggirnya [tersangkut]. Tenaga dorongnya terus menumpuk.',uli:'ide',min:9,fx:[['heat','@3',3]]},
+  {say:'Seperti mendorong lemari yang berat. Kamu dorong terus, lemari belum bergerak...',uli:'hitung',min:8,fx:[['tick','@4',2]]},
+  {say:'Lalu tiba-tiba lemari [bergeser] sekaligus! Begitu juga lempeng. Hentakan itulah yang terasa sebagai [gempa].',uli:'teropong',min:11,fx:[['whoosh','@3'],['pop','@15']]}],
+  draw(k,t){if(k(1,0,.1)>0&&k(2,0,.1)<=0||k(2,0,.1)>0&&k(2,'@12',.1)<=0){const f=k(1,0,8),s2=k(2,'@3',.25);line(120,980,960,980,1,NV,6);
+     g.save();g.translate(0,0);frect(170,620,80,180,30,'#495057',null);fcirc(210,580,46,'#495057',null);line(250,700,400,700,1,'#495057',26);g.restore();
+     cupboard(520,980,1,s2*170);meter(900,720,s2>0?0:clamp(f*1.1),1,'tenaga');if(s2>0){for(let i=0;i<3;i++)line(560+i*30,960,600+i*30,900,s2,'#e8590c',6)}return}
+   setIso(540,720,46);const p=k(0,'@3',4),snap=k(2,'@12',.3),sh=snap>0?clamp(1-(k(2,'@12',2)-.15)):0;
+   plates(snap>0?-.45:-.4*ease(clamp(p)),snap>0?.5*ease(snap):.12*ease(clamp(p)),{houses:1,shake:sh});meter(950,620,snap>0?.1:clamp(p*1.1),1,'tenaga');
+   if(sh>0){g.save();g.globalAlpha=sh;for(let i=0;i<3;i++){g.beginPath();g.arc(540,620,80+i*90+(t*200%90),Math.PI*1.1,Math.PI*1.9);stroke('#e8590c',6);g.stroke()}g.restore()}
+   chip(540,1150,'gempa!',C.p,k(2,'@15',.5),58);if(k(2,'@12',.1)<=0)chip(540,1150,'tersangkut',C.o,k(0,'@7',.5),48)}},
+ {label:'Di pertemuan lempeng',beats:[
+  {say:'Indonesia berada tepat di pertemuan [tiga lempeng] besar.',uli:'teropong',min:7,fx:[['pop','@5']]},
+  {say:'Yaitu lempeng [Eurasia], [Indo-Australia], dan [Pasifik]. Karena saling dorong terus, Indonesia sering gempa.',uli:'baca',min:11,fx:[['pop','@4'],['pop','@5'],['pop','@7']]}],
+  draw(k,t){const a=k(0,'@5',.8);g.save();g.globalAlpha=clamp(a*1.5);
+   g.beginPath();g.moveTo(100,260);g.lineTo(980,260);g.lineTo(980,560);g.quadraticCurveTo(700,660,540,640);g.quadraticCurveTo(300,620,100,700);g.closePath();g.fillStyle='#ffe066';g.fill();stroke(NV,5);g.stroke();
+   g.beginPath();g.moveTo(100,700);g.quadraticCurveTo(300,620,540,640);g.lineTo(640,1250);g.lineTo(100,1250);g.closePath();g.fillStyle='#ffc9c9';g.fill();stroke(NV,5);g.stroke();
+   g.beginPath();g.moveTo(540,640);g.quadraticCurveTo(700,660,980,560);g.lineTo(980,1250);g.lineTo(640,1250);g.closePath();g.fillStyle='#d0ebff';g.fill();stroke(NV,5);g.stroke();g.restore();
+   txt('Eurasia',540,400,52,NV,k(1,'@4',.5),'center',700);txt('Indo-Australia',330,1000,48,NV,k(1,'@5',.5),'center',700);txt('Pasifik',800,1000,52,NV,k(1,'@7',.5),'center',700);
+   if(a>0){const pul=1+.08*Math.sin(t*4);fcirc(540,650,34*pul,'#e03131',NV,5);chip(540,760,'Indonesia',C.p,a,46)}
+   [[540,520,540,600],[300,800,470,690],[800,820,620,700]].forEach(([x1,y1,x2,y2])=>arrow(x1,y1,x2,y2,k(1,'@9',.6),'#e8590c',8))}},
+ {label:'Coba sendiri',beats:[
+  {say:'Sekarang kamu jawab. Kalau gempa terjadi saat kamu di dalam kelas, apa yang harus dilakukan? Pikirkan dulu.',uli:'ide',min:11,fx:[['tick','@13',3]]},
+  {say:'Berlindung di [bawah meja yang kokoh] dan lindungi kepala. Jauhi kaca dan lemari.',uli:'sorak',min:9,fx:[['tada','@4']]},
+  {say:'Tantangan! Indonesia rawan gempa karena terletak di pertemuan apa? Jawab di soal berikutnya.',uli:'sorak',min:7,fx:[['pop',0]]}],
+  draw(k,t){if(k(2,0,.1)>0){txt('TANTANGAN!',540,640,90,'#e8590c',k(2,0,.5),'center',700);txt('Indonesia di pertemuan … ?',540,780,50,NV,k(2,'@3',.5),'center',700);return}
+   setIso(540,760,90);[[-1.9,-1.1],[1.75,-1.1],[-1.9,1.05]].forEach(([x,y])=>isoBox(x,y,0,.15,.15,1.4,'#9c6644',1,{lw:2}));isoBox(-2,-1.2,1.4,4,2.4,.25,'#c08552',1,{lw:2});isoBox(1.75,1.05,0,.15,.15,1.4,'#9c6644',1,{lw:2});
+   const a=k(1,'@4',.6);if(a>0){g.save();g.globalAlpha=a;const[X,Y]=isoP(-.3,.4,0);frect(X-60,Y-50,120,70,30,'#495057',null);fcirc(X+20,Y-70,36,'#495057',null);frect(X-20,Y-112,90,24,12,'#4dabf7',null);g.restore();chip(540,1180,'di bawah meja, lindungi kepala',C.g,a,42)}
+   else qmark(540,420,100,k(0,'@13',.4),t,'#e8590c')}}]};
+VIDS.gempa7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
