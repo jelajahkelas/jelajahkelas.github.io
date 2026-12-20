@@ -2812,6 +2812,43 @@ VIDS.motif7={title:'Kok Bisa Motif Batik Rapi Berulang?',sub:'Seni Rupa · Kelas
   draw(k,t){if(k(2,0,.1)>0){txt('TANTANGAN!',540,600,90,'#e8590c',k(2,0,.5),'center',700);txt('pola diulang-ulang = … ?',540,750,50,NV,k(2,'@3',.5),'center',700);return}
    frect(190,360,700,520,14,'#fff4e6','#ced4da',4);for(let i=0;i<5;i++)for(let j=0;j<4;j++)triU(270+i*135,440+j*120,100,1);const a=k(1,'@3',.5);if(a>0)chip(540,1020,'geometris',C.b,a,58);else qmark(540,1020,90,k(0,'@9',.4),t,'#e8590c')}}]};
 VIDS.motif7.note=(si,k)=>null;
+/* ===== rasio7: membagi dengan perbandingan (vector, analogi bagi kartu per putaran) ===== */
+function jarV(x,y,lbl,col,n,p=1,per=5){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);frect(x-130,y-200,260,260,30,'rgba(255,255,255,.7)',NV,6);frect(x-100,y-230,200,40,10,'#dee2e6',NV,5);
+ const RC=col===C.b?['#74c0fc','#1971c2','#0b4f8a']:['#faa2c1','#c2255c','#7a1238'];for(let i=0;i<n;i++){const r=Math.floor(i/per),cx=x-(per-1)*24+(i%per)*48,cy=y+20-r*52;ball(cx,cy,21,per<5?RC[r%3]:col)}txt(lbl,x,y+130,52,col,1,'center',700);g.restore()}
+function pileV(x,y,n,col){for(let i=0;i<n;i++)ball(x-110+(i%5)*55,y-Math.floor(i/5)*55,22,col)}
+VIDS.rasio7={title:'Cara Gampang Membagi dengan Perbandingan',sub:'Matematika · Kelas 7',uli:'hitung',music:'ceria',theme:'vector',audio:'vid/rasio7/',unit:{c:'k7',s:'mtk',t:'Rasio'},scenes:[
+ {label:'Soal kelereng',beats:[
+  {say:'Ani dan Budi berbagi [sepuluh] kelereng dengan perbandingan [tiga banding dua].',uli:'lambai',min:8,fx:[['pop','@5']]},
+  {say:'Berapa kelereng Ani? Apakah tiga? [Coba tebak dulu].',uli:'ide',min:8,fx:[['hmm','@5'],['tick','@7',2.5]]}],
+  draw(k,t){pileV(540,1100,10,'#4dabf7');txt('10 kelereng',540,1210,44,NV,1,'center',700);txt('Ani : Budi = 3 : 2',540,520,64,NV,k(0,'@5',.5),'center',700);qmark(540,760,100,k(1,'@5',.4),t,'#e8590c')}},
+ {label:'Arti 3 : 2',beats:[
+  {say:'Perbandingan tiga banding dua artinya: setiap Ani dapat [tiga], Budi dapat [dua].',uli:'ide',min:9,fx:[['pop','@6'],['pop','@8']]},
+  {say:'Jadi bukan berarti Ani pasti dapat tiga. Bisa lebih, asal [polanya] tetap tiga dan dua.',uli:'hitung',min:9}],
+  draw(k,t){jarV(270,820,'Ani',C.b,k(0,'@6',.1)>0?3:0,1,3);jarV(810,820,'Budi',C.p,k(0,'@8',.1)>0?2:0,1,2);txt('3',270,420,110,C.b,k(0,'@6',.5),'center',800);txt('2',810,420,110,C.p,k(0,'@8',.5),'center',800);txt(':',540,420,110,NV,k(0,'@6',.5),'center',800);chip(540,1180,'pola 3 dan 2',C.o,k(1,'@9',.5),48)}},
+ {label:'Bagi per putaran',beats:[
+  {say:'Bayangkan membagi kelereng seperti [membagi kartu], putaran demi putaran.',uli:'tulis',min:7},
+  {say:'Putaran pertama: Ani tiga, Budi dua.',uli:'hitung',min:7,fx:[['pop','@2'],['pop','@4']]},
+  {say:'Putaran kedua: Ani tiga lagi, Budi dua lagi. Kelerengnya [habis]!',uli:'hitung',min:8,fx:[['pop','@2'],['tada','@8']]}],
+  draw(k,t){const b1=k(1,'@2',2.5),b2=k(2,'@2',2.5);const tot=10;let given=Math.floor((b1*.5+b2*.5)*tot+1e-6);let A=0,B=0;for(let i=0;i<given;i++){if(i%5<3)A++;else B++}
+   pileV(540,1180,tot-given,'#adb5bd');jarV(270,820,'Ani',C.b,A,1,3);jarV(810,820,'Budi',C.p,B,1,2);txt('putaran: '+Math.floor(given/5),540,420,56,NV,given>0?1:k(0,0,.5),'center',700)}},
+ {label:'Hitung hasilnya',beats:[
+  {say:'Ada [dua] putaran. Ani dapat tiga kali dua sama dengan [enam].',uli:'hitung',min:9,fx:[['ding','@10']]},
+  {say:'Budi dapat dua kali dua sama dengan [empat]. Cek: enam tambah empat sama dengan sepuluh. [Pas]!',uli:'sorak',min:10,fx:[['tada','@12']]}],
+  draw(k,t){jarV(270,820,'Ani',C.b,6,1,3);jarV(810,820,'Budi',C.p,4,1,2);txt('2 putaran',540,380,56,NV,1,'center',700);txt('3 × 2 = 6',270,520,52,C.b,k(0,'@6',.5),'center',700);txt('2 × 2 = 4',810,520,52,C.p,k(1,'@3',.5),'center',700);
+   txt('6 + 4 = 10',540,1200,60,'#2b8a3e',k(1,'@8',.5),'center',700);if(k(1,'@12',.1)>0)check(820,1180,50,k(1,'@12',.5))}},
+ {label:'Cara cepat',beats:[
+  {say:'Cara cepatnya ada tiga langkah. Satu: [satu putaran] berisi tiga tambah dua, yaitu lima kelereng.',uli:'hitung',min:11,fx:[['pop','@6']]},
+  {say:'Dua: banyak putaran sama dengan sepuluh dibagi lima, yaitu [dua].',uli:'hitung',min:8,fx:[['pop','@3']]},
+  {say:'Tiga: bagian Ani sama dengan tiga kali dua, yaitu [enam].',uli:'hitung',min:7,fx:[['ding','@4']]}],
+  draw(k,t){const L=[['1. satu putaran = 3 + 2 = 5',k(0,'@6',.5)],['2. putaran = 10 : 5 = 2',k(1,'@3',.5)],['3. Ani = 3 × 2 = 6',k(2,'@4',.5)]];L.forEach(([s2,p],i)=>{if(p>0){frect(130,400+i*230,820,170,24,'#fff',i===2?'#2b8a3e':'#ced4da',i===2?7:4);txt(s2,540,500+i*230,54,i===2?'#2b8a3e':NV,p,'center',700)}})}},
+ {label:'Coba sendiri',beats:[
+  {say:'Sekarang kamu coba. Perbandingan tujuh banding sembilan, jumlahnya empat puluh delapan. Kelereng Ani berapa? Pikirkan dulu.',uli:'ide',min:13,fx:[['tick','@14',3]]},
+  {say:'Satu putaran: tujuh tambah sembilan, enam belas. Putaran: empat puluh delapan dibagi enam belas, tiga. Ani: tujuh kali tiga, [dua puluh satu].',uli:'sorak',min:15,fx:[['tada','@19']]},
+  {say:'Tantangan! Kerjakan soal perbandingan berikutnya dengan cara [putaran].',uli:'sorak',min:6,fx:[['pop',0]]}],
+  draw(k,t){if(k(2,0,.1)>0){txt('TANTANGAN!',540,620,90,'#e8590c',k(2,0,.5),'center',700);txt('pakai cara putaran',540,770,52,NV,k(2,'@3',.5),'center',700);return}
+   txt('Ani : Budi = 7 : 9',540,420,62,NV,1,'center',700);txt('jumlah 48',540,530,52,NV,1,'center',700);const a=k(1,0,.1)>0;
+   if(!a)qmark(540,850,100,k(0,'@14',.4),t,'#e8590c');else{[['satu putaran = 7 + 9 = 16',k(1,'@2',.5)],['putaran = 48 : 16 = 3',k(1,'@9',.5)],['Ani = 7 × 3 = 21',k(1,'@15',.5)]].forEach(([s2,p],i)=>txt(s2,540,720+i*150,52,i===2?'#2b8a3e':NV,p,'center',700))}}}]};
+VIDS.rasio7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
