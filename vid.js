@@ -2772,6 +2772,46 @@ VIDS.pivot7={title:'Kok Bisa Pemain Basket Berputar Tanpa Melanggar?',sub:'PJOK 
    chip(540,480,'dribbling = memantulkan bola',C.o,k(0,'@8',.5),44);chip(540,640,'pivot = satu kaki poros',C.b,k(0,'@16',.5),44);
    if(k(1,0,.1)>0){foot(540,960,0,C.y,'P',1);const ang=Math.PI*(.2+((t*.4)%1));foot(540+Math.cos(ang)*170,960+Math.sin(ang)*170*.6,ang,C.w,'',1)}}}]};
 VIDS.pivot7.note=(si,k)=>null;
+/* ===== motif7: ragam hias & kawung (kertas, analogi stempel) ===== */
+function kawungU(x,y,r,col='#8d5524',bg='#fff4e6',p=1){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);g.translate(x,y);[0,1,2,3].forEach(i=>{g.save();g.rotate(Math.PI/4+i*Math.PI/2);g.beginPath();g.ellipse(r*.5,0,r*.5,r*.3,0,0,TAU);g.fillStyle=col;g.fill();g.beginPath();g.ellipse(r*.55,0,r*.3,r*.14,0,0,TAU);g.fillStyle=bg;g.fill();g.restore()});fcirc(0,0,r*.12,'#e8590c',null);g.restore()}
+function floraU(x,y,r,p=1){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);g.translate(x,y);g.beginPath();g.moveTo(-r,0);g.bezierCurveTo(-r*.5,-r*.6,r*.5,r*.6,r,0);stroke('#2b8a3e',6);g.stroke();[[-.5,-.2,-.6],[.5,.2,.6]].forEach(([a,b,rot])=>{g.save();g.translate(a*r,b*r);g.rotate(rot);g.beginPath();g.ellipse(0,-r*.22,r*.12,r*.26,0,0,TAU);g.fillStyle='#69db7c';g.fill();g.restore()});fcirc(0,0,r*.16,'#f06595',null);g.restore()}
+function triU(x,y,r,p=1){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);g.beginPath();g.moveTo(x,y-r*.5);g.lineTo(x+r*.5,y+r*.4);g.lineTo(x-r*.5,y+r*.4);g.closePath();g.fillStyle='#1c7ed6';g.fill();g.restore()}
+function stamp(x,y,s,down){g.save();g.translate(x,y-(1-down)*70);frect(-60*s,-170*s,120*s,110*s,16*s,'#c08552',NV,5);frect(-90*s,-60*s,180*s,60*s,10*s,'#e9ecef',NV,5);g.restore()}
+VIDS.motif7={title:'Kok Bisa Motif Batik Rapi Berulang?',sub:'Seni Rupa · Kelas 7',uli:'tulis',music:'ceria',theme:'kertas',audio:'vid/motif7/',unit:{c:'k7',s:'seni',t:'Mendesain ragam hias'},scenes:[
+ {label:'Rapi berulang',beats:[
+  {say:'Lihat kain batik ini. Polanya [rapi] dan berulang dari ujung ke ujung.',uli:'teropong',min:8,fx:[['pop','@3']]},
+  {say:'Kok bisa serapi itu? [Coba tebak dulu].',uli:'ide',min:7,fx:[['hmm','@2'],['tick','@4',2.5]]}],
+  draw(k,t){const p=k(0,'@3',.8);frect(110,300,860,860,10,'#fff4e6','#c08552',6);g.save();rr(g,110,300,860,860,10);g.clip();for(let i=0;i<6;i++)for(let j=0;j<6;j++)kawungU(180+i*144,370+j*144,130,'#8d5524','#fff4e6',clamp(p*3-(i+j)*.12));g.restore();qmark(540,1240,80,k(1,'@2',.4),t,'#e8590c')}},
+ {label:'Satu bentuk kecil',beats:[
+  {say:'Rahasianya: semua dimulai dari [satu bentuk kecil]. Bentuk ini disebut [motif].',uli:'ide',min:9,fx:[['pop','@9']]}],
+  draw(k,t){const z=k(0,'@3',1.2);frect(110,300,860,860,10,'#fff4e6','#c08552',6);g.save();rr(g,110,300,860,860,10);g.clip();g.globalAlpha=1-z*.75;for(let i=0;i<6;i++)for(let j=0;j<6;j++)kawungU(180+i*144,370+j*144,130);g.restore();
+   if(z>0){frect(540-200*z,730-200*z,400*z,400*z,20,'#fff4e6','#e8590c',6);kawungU(540,730,360*z)}chip(540,1240,'motif',C.o,k(0,'@9',.5),56)}},
+ {label:'Seperti stempel',beats:[
+  {say:'Bayangkan sebuah [stempel]. Satu bentuk dicap ke kanan, lalu ke bawah, berulang-ulang.',uli:'tulis',min:10,fx:[['pop','@4'],['pop','@5'],['pop','@6'],['pop','@7']]},
+  {say:'Dari satu motif, jadilah pola yang besar dan rapi.',uli:'sorak',min:6},
+  {say:'Hiasan dengan pola yang diulang-ulang seperti ini disebut [ragam hias].',uli:'baca',min:8,fx:[['ding','@9']]}],
+  draw(k,t){frect(110,300,860,860,10,'#fffaf0','#ced4da',4);const n=Math.floor(k(0,'@3',8)*16+k(1,0,1)*20);const tot=Math.min(36,n);
+   g.save();rr(g,110,300,860,860,10);g.clip();for(let q=0;q<tot;q++){const i=q%6,j=Math.floor(q/6);kawungU(180+i*144,370+j*144,130)}g.restore();
+   if(tot<36&&k(0,'@3',.1)>0){const i=tot%6,j=Math.floor(tot/6),ph=(t*3)%1;stamp(180+i*144,370+j*144+20,.7,ph<.5?ph*2:1-(ph-.5)*2)}chip(540,1240,'ragam hias',C.p,k(2,'@9',.5),56)}},
+ {label:'Motif kawung',beats:[
+  {say:'Contoh terkenal: motif [kawung].',uli:'teropong',min:5,fx:[['pop','@3']]},
+  {say:'Bentuknya [empat bulatan lonjong] yang bertemu di tengah, seperti irisan buah kolang-kaling.',uli:'ide',min:10,fx:[['pop','@4'],['pop','@4+.4'],['pop','@4+.8'],['pop','@4+1.2']]},
+  {say:'Karena tersusun dari bentuk bangun seperti lingkaran dan elips, kawung termasuk motif [geometris].',uli:'hitung',min:10,fx:[['ding','@12']]}],
+  draw(k,t){const r=380;g.save();g.translate(540,700);[0,1,2,3].forEach(i=>{const p=k(1,'@4',.4,i*.4);if(p<=0)return;g.save();g.globalAlpha=clamp(p);g.rotate(Math.PI/4+i*Math.PI/2);g.beginPath();g.ellipse(r*.5,0,r*.5,r*.3,0,0,TAU);g.fillStyle='#8d5524';g.fill();g.beginPath();g.ellipse(r*.55,0,r*.3,r*.14,0,0,TAU);g.fillStyle='#fff4e6';g.fill();g.restore()});g.restore();
+   txt('kawung',540,360,60,'#8d5524',k(0,'@3',.5),'center',700);const gm=k(2,'@12',.6);if(gm>0){g.save();g.globalAlpha=gm;g.setLineDash([12,10]);g.translate(540,700);g.rotate(Math.PI/4);g.beginPath();g.ellipse(r*.5,0,r*.5,r*.3,0,0,TAU);stroke('#1c7ed6',6);g.stroke();g.restore();chip(540,1150,'geometris',C.b,gm,58)}}},
+ {label:'Jenis motif',beats:[
+  {say:'Selain [geometris], ada motif [flora] dari tumbuhan, seperti daun dan bunga.',uli:'baca',min:9,fx:[['pop','@1'],['pop','@5']]},
+  {say:'Ada juga motif [fauna] dari hewan, yang bentuknya digayakan atau disederhanakan.',uli:'baca',min:8,fx:[['pop','@4']]}],
+  draw(k,t){const a=k(0,'@1',.5),b=k(0,'@5',.5);frect(110,320,400,400,14,'#fff4e6','#ced4da',4);frect(570,320,400,400,14,'#f4fce3','#ced4da',4);
+   for(let i=0;i<3;i++)for(let j=0;j<3;j++){if(a>0)triU(180+i*130,400+j*130,100,a);if(b>0)floraU(640+i*130,390+j*130,58,b)}
+   txt('geometris',310,800,46,'#1c7ed6',a,'center',700);txt('flora',770,800,46,'#2b8a3e',b,'center',700);chip(540,1000,'fauna: hewan yang digayakan',C.o,k(1,'@4',.5),42)}},
+ {label:'Coba sendiri',beats:[
+  {say:'Sekarang kamu jawab. Motif segitiga yang berjajar rapi termasuk jenis apa? Pikirkan dulu.',uli:'ide',min:10,fx:[['tick','@9',3]]},
+  {say:'Motif [geometris], karena berasal dari bentuk bangun. Coba buat sendiri: gambar satu bentuk, lalu ulangi ke kanan dan ke bawah.',uli:'tulis',min:12,fx:[['tada','@3']]},
+  {say:'Tantangan! Hiasan berupa pola yang diulang-ulang disebut apa? Jawab di soal berikutnya.',uli:'sorak',min:7,fx:[['pop',0]]}],
+  draw(k,t){if(k(2,0,.1)>0){txt('TANTANGAN!',540,600,90,'#e8590c',k(2,0,.5),'center',700);txt('pola diulang-ulang = … ?',540,750,50,NV,k(2,'@3',.5),'center',700);return}
+   frect(190,360,700,520,14,'#fff4e6','#ced4da',4);for(let i=0;i<5;i++)for(let j=0;j<4;j++)triU(270+i*135,440+j*120,100,1);const a=k(1,'@3',.5);if(a>0)chip(540,1020,'geometris',C.b,a,58);else qmark(540,1020,90,k(0,'@9',.4),t,'#e8590c')}}]};
+VIDS.motif7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
