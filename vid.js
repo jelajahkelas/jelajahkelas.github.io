@@ -2488,6 +2488,67 @@ VIDS.gempa7={title:'Kok Bisa Indonesia Sering Gempa?',sub:'IPS · Kelas 7',uli:'
    const a=k(1,'@4',.6);if(a>0){g.save();g.globalAlpha=a;const[X,Y]=isoP(-.3,.4,0);frect(X-60,Y-50,120,70,30,'#495057',null);fcirc(X+20,Y-70,36,'#495057',null);frect(X-20,Y-112,90,24,12,'#4dabf7',null);g.restore();chip(540,1180,'di bawah meja, lindungi kepala',C.g,a,42)}
    else qmark(540,420,100,k(0,'@13',.4),t,'#e8590c')}}]};
 VIDS.gempa7.note=(si,k)=>null;
+/* ===== fantasi7: rahasia cerita fantasi (krayon, analogi perjalanan perahu) ===== */
+function cloudK(x,y,s,col='#fff'){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();[[-70,10,50],[-20,-20,62],[45,-5,55],[85,20,38],[0,25,55]].forEach(([a,b,r])=>{g.moveTo(a+r,b);g.arc(a,b,r,0,TAU)});g.fillStyle=col;g.fill();g.restore()}
+function seaK(y,amp,t,col='#74c0fc'){g.beginPath();g.moveTo(80,1300);for(let x=80;x<=1000;x+=20)g.lineTo(x,y+Math.sin(x*.012+t*1.6)*amp+Math.sin(x*.031-t*2.2)*amp*.4);g.lineTo(1000,1300);g.closePath();g.fillStyle=col;g.fill();stroke('#1c7ed6',5);g.stroke()}
+function boatK(x,y,rot){g.save();g.translate(x,y);g.rotate(rot);g.beginPath();g.moveTo(-110,-10);g.lineTo(110,-10);g.lineTo(80,40);g.lineTo(-80,40);g.closePath();g.fillStyle='#c08552';g.fill();stroke('#495057',5);g.stroke();line(0,-10,0,-170,1,'#495057',7);
+ g.beginPath();g.moveTo(6,-165);g.lineTo(90,-40);g.lineTo(6,-40);g.closePath();g.fillStyle='#fff';g.fill();stroke('#495057',4);g.stroke();g.restore()}
+function umbrellaK(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);line(0,0,0,170,1,'#495057',8);g.beginPath();g.arc(0,175,18,0,Math.PI);stroke('#495057',8);g.stroke();
+ g.beginPath();g.moveTo(-150,0);g.quadraticCurveTo(0,-170,150,0);[100,50,0,-50,-100].forEach((xx,i)=>g.quadraticCurveTo(xx+25,-25,xx,0));g.closePath();g.fillStyle=o.col||'#cc5de8';g.fill();stroke('#495057',6);g.stroke();
+ if(o.torn){g.beginPath();g.moveTo(20,-95);g.lineTo(60,-50);g.lineTo(35,-35);g.lineTo(85,-5);g.lineTo(120,-10);g.lineTo(95,-45);g.lineTo(110,-60);g.lineTo(70,-85);g.closePath();g.fillStyle='#d0ebff';g.fill();stroke('#495057',5);g.stroke()}
+ if(o.mend>0){g.save();g.globalAlpha=clamp(o.mend);g.beginPath();g.moveTo(20,-95);g.lineTo(60,-50);g.lineTo(35,-35);g.lineTo(85,-5);g.lineTo(120,-10);g.lineTo(95,-45);g.lineTo(110,-60);g.lineTo(70,-85);g.closePath();g.fillStyle='#cc5de8';g.fill();['#fa5252','#fd7e14','#fab005','#40c057','#228be6'].forEach((c,i)=>line(30+i*16,-85+i*12,70+i*12,-40+i*8,1,c,7));g.restore()}g.restore()}
+function rainbowK(x,y,r,p){if(p<=0)return;['#fa5252','#fd7e14','#fab005','#40c057','#228be6','#7950f2'].forEach((c,i)=>{g.beginPath();g.arc(x,y,r-i*18,Math.PI,Math.PI+Math.PI*ease(clamp(p)));stroke(c,18);g.stroke()})}
+function storyBoard(k){/* diagram perahu tiga tahap */}
+VIDS.fantasi7={title:'Rahasia Cerita Fantasi yang Bikin Penasaran',sub:'Bahasa Indonesia · Kelas 7',uli:'baca',music:'ceria',theme:'krayon',audio:'vid/fantasi7/',unit:{c:'k7',s:'bindo',t:'Berkelana di dunia imajinasi'},scenes:[
+ {label:'Bikin penasaran',beats:[
+  {say:'Pernah membaca cerita yang bikin kamu tidak mau berhenti sampai habis?',uli:'baca',min:7,fx:[['pop','@2']]},
+  {say:'Apa rahasianya? [Coba tebak dulu].',uli:'ide',min:7,fx:[['hmm','@2'],['tick','@4',2.5]]}],
+  draw(k,t){popAt(k(0,'@2',.6),540,700,()=>{g.rotate(-.05);frect(-230,-260,230,420,18,'#fff4e6','#495057',6);frect(0,-260,230,420,18,'#fff4e6','#495057',6);for(let i=0;i<6;i++){line(-200,-200+i*55,-30,-200+i*55,1,'#adb5bd',6);line(30,-200+i*55,200,-200+i*55,1,'#adb5bd',6)}});
+   stars(540,700,330,k(0,'@4',1),t);qmark(540,1100,110,k(1,'@2',.4),t,'#e8590c')}},
+ {label:'Seperti naik perahu',beats:[
+  {say:'Cerita yang seru itu seperti [perjalanan naik perahu].',uli:'ide',min:6,fx:[['whoosh','@3']]},
+  {say:'Awalnya laut [tenang]. Kita berkenalan dengan perahu dan penumpangnya.',uli:'baca',min:7},
+  {say:'Lalu datang [badai]! Ombak tinggi, kita jadi deg-degan. Apakah perahunya selamat?',uli:'teropong',min:9,fx:[['whoosh','@3']]},
+  {say:'Akhirnya perahu sampai di [pelabuhan]. Kita pun lega.',uli:'sorak',min:6,fx:[['tada','@5']]}],
+  draw(k,t){const st=k(2,'@3',1)*(1-k(3,0,1));g.save();g.fillStyle=mixHex('#e7f5ff','#868e96',st*.6);g.fillRect(80,230,920,1060);g.restore();
+   if(st>0){g.save();g.globalAlpha=st;cloudK(300,340,1.3,'#adb5bd');cloudK(760,320,1.5,'#adb5bd');if(Math.sin(t*3)>.85)poly([[620,420],[580,520],[620,520],[570,640]],1,'#fab005',10);g.restore()}
+   else{sun(860,350,60,t,1-k(2,0,.5)+k(3,0,1))}
+   const amp=lerp(10,70,st),bx=lerp(260,560,k(1,0,8))+k(3,0,4)*170;seaK(900,amp,t);boatK(bx,880+Math.sin(t*2)*amp*.6,Math.sin(t*1.8)*lerp(.04,.25,st));
+   if(k(3,0,.1)>0){frect(860,840,140,120,6,'#c08552','#495057',5);line(880,840,880,760,1,'#495057',6);g.beginPath();g.moveTo(880,760);g.lineTo(940,780);g.lineTo(880,800);g.fillStyle='#fa5252';g.fill()}}},
+ {label:'Awal: orientasi',beats:[
+  {say:'Sekarang kita lihat sebuah cerita. Dika menemukan [payung tua] di gudang.',uli:'baca',min:8,fx:[['pop','@6']]},
+  {say:'Saat dibuka, payung itu membawanya terbang ke [negeri awan]!',uli:'sorak',min:7,fx:[['whoosh','@3']]},
+  {say:'Payung bisa terbang? Tidak masuk akal, kan? Itulah ciri cerita fantasi: ada [keajaiban].',uli:'ide',min:10,fx:[['sparkle','@13']]},
+  {say:'Bagian awal ini mengenalkan tokoh dan tempat. Namanya [orientasi], seperti laut yang tenang.',uli:'baca',min:9,fx:[['ding','@10']]}],
+  draw(k,t){const f=k(1,'@3',2);g.save();g.fillStyle=mixHex('#fff4e6','#d0ebff',f);g.fillRect(80,230,920,1060);g.restore();if(f>0){cloudK(260,500,1,'#fff');cloudK(800,420,1.2,'#fff');cloudK(560,1150,1.6,'#fff')}
+   const y=lerp(1000,640,ease(f))+Math.sin(t*2)*10*f;const kp=k(0,'@6',.5);kidFront(540,y+120,.55,kp,{hold:1});if(kp>0)umbrellaK(540,y-120,.9,{});
+   chip(540,330,'keajaiban',C.p,k(2,'@13',.5),52);chip(540,1200,'orientasi',C.b,k(3,'@10',.5),56)}},
+ {label:'Masalah: komplikasi',beats:[
+  {say:'Tiba-tiba angin kencang [merobek] payungnya! Dika terjebak di negeri awan.',uli:'teropong',min:9,fx:[['whoosh','@3']]},
+  {say:'Inilah badai dalam cerita. Masalah mulai muncul, namanya [komplikasi].',uli:'ide',min:8,fx:[['ding','@9']]},
+  {say:'Menurutmu, bagaimana cara Dika pulang? [Tebak dulu].',uli:'ide',min:8,fx:[['tick','@5',3]]}],
+  draw(k,t){g.save();g.fillStyle='#d0ebff';g.fillRect(80,230,920,1060);g.restore();cloudK(560,1050,2.2,'#fff');const w=k(0,'@3',1);
+   for(let i=0;i<4;i++){const yy=420+i*90,xx=((t*500+i*260)%1100)-60;g.save();g.globalAlpha=w*(1-k(1,0,.5)*.5);line(xx,yy,xx+220,yy,1,'#495057',8);g.restore()}
+   kidFront(430,900,.55,1,{});umbrellaK(760,780,.85,{torn:w>.5});if(w>.5)chip(760,1000,'robek!',C.p,w,40);chip(540,330,'komplikasi',C.o,k(1,'@9',.5),56);qmark(540,620,90,k(2,'@5',.4),t,'#e8590c')}},
+ {label:'Selesai: resolusi',beats:[
+  {say:'Dika melihat [pelangi]. Ia menarik benang warna-warni dari pelangi itu.',uli:'ide',min:8,fx:[['sparkle','@3']]},
+  {say:'Ia menjahit payungnya, lalu terbang [pulang]. Masalah selesai!',uli:'sorak',min:7,fx:[['whoosh','@5']]},
+  {say:'Bagian akhir ini disebut [resolusi], seperti perahu yang sampai di pelabuhan.',uli:'baca',min:8,fx:[['tada','@5']]}],
+  draw(k,t){g.save();g.fillStyle='#d0ebff';g.fillRect(80,230,920,1060);g.restore();rainbowK(540,820,420,k(0,'@3',1.2));cloudK(560,1050,2.2,'#fff');const fl=k(1,'@5',2.5);
+   const y=900-ease(fl)*700;g.save();g.globalAlpha=1-clamp(fl*1.4-.4);kidFront(fl>0?540:430,y,.55,1,{hold:fl>0});umbrellaK(fl>0?540:760,fl>0?y-240:780,fl>0?.9:.85,{torn:1,mend:k(1,0,1)});g.restore();
+   chip(540,330,'resolusi',C.g,k(2,'@5',.5),56)}},
+ {label:'Coba sendiri',beats:[
+  {say:'Jadi strukturnya: [orientasi], [komplikasi], lalu [resolusi]. Tanpa masalah, cerita terasa datar seperti laut tanpa ombak.',uli:'baca',min:12,fx:[['pop','@3'],['pop','@4'],['pop','@6']]},
+  {say:'Sekarang kamu jawab. Bagian Dika terjebak di negeri awan termasuk bagian apa? Pikirkan dulu.',uli:'ide',min:10,fx:[['tick','@12',3]]},
+  {say:'Benar, [komplikasi], karena di situ masalahnya muncul.',uli:'sorak',min:6,fx:[['tada','@1']]},
+  {say:'Tantangan! Struktur cerita fantasi: orientasi, komplikasi, dan apa? Jawab di soal berikutnya.',uli:'sorak',min:7,fx:[['pop',0]]}],
+  draw(k,t){if(k(3,0,.1)>0){txt('TANTANGAN!',540,640,90,'#e8590c',k(3,0,.5),'center',700);txt('orientasi, komplikasi, … ?',540,780,50,'#495057',k(3,'@3',.5),'center',700);return}
+   seaK(860,0,t,'#a5d8ff');g.save();g.beginPath();g.moveTo(400,860);[...Array(11)].forEach((_,i)=>{const x=400+i*28;g.lineTo(x,860-Math.abs(Math.sin(i*.9+t*2))*90)});g.lineTo(700,860);g.closePath();g.fillStyle='#4dabf7';g.fill();g.restore();
+   boatK(230,830,0);boatK(550,700,.18);boatK(880,830,0);
+   chip(230,1050,'orientasi',C.b,k(0,'@3',.5),44);chip(550,1050,'komplikasi',C.o,k(0,'@4',.5),44);chip(870,1050,'resolusi',C.g,k(0,'@6',.5),44);
+   txt('tenang',230,1130,38,'#495057',k(0,'@3',.5),'center',700);txt('badai',550,1130,38,'#495057',k(0,'@4',.5),'center',700);txt('lega',870,1130,38,'#495057',k(0,'@6',.5),'center',700);
+   const a=k(2,'@1',.5);if(a>0){g.save();g.globalAlpha=a;g.beginPath();g.ellipse(550,1050,150,50,0,0,TAU);stroke('#e8590c',7);g.stroke();g.restore()}else qmark(550,450,90,k(1,'@12',.4),t,'#e8590c')}}]};
+VIDS.fantasi7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
