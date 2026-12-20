@@ -244,3 +244,16 @@ Pemilik ingin video semudah channel edukasi seperti *Kok Bisa?* (hanya prinsipny
 - Tunjukkan proses "dari dalam" (diperbesar), lalu kembali ke benda nyata.
 - Tetap metode baru: satu konsep, jeda tebak, lalu jawaban, contoh sehari-hari, coba sendiri, Tantangan.
 - Sertakan tautan tinjau `https://jelajahkelas.github.io/?video=<id>` dan pratinjau MP4 setiap kali video baru selesai.
+
+## Pelajaran dari video referensi "Kok bisa kloset nyedot?" (dikirim pemilik, 20 Des 2026)
+Video 46 detik, 3D terang, satu pertanyaan, satu mekanisme. Teknik yang dipakai (prinsipnya saja, tanpa meniru gambar/merek):
+1. **Pembuka kejutan visual**: benda sehari-hari "dibelah" (potongan melintang) supaya bagian dalamnya terlihat. Penutup kembali ke adegan pembuka (melingkar).
+2. **Bantah dugaan dulu**: "Nggak ada mesin" (ikon roda gigi dicoret) → "Kok bisa nyedot sekuat itu?"
+3. **Analogi digambar menimpa benda asli**: pipa bengkok ditebalkan kuning lalu berubah jadi leher angsa; aliran air diganti gerbong kereta yang sambung-menyambung menarik temannya.
+4. **Percobaan pembanding**: 1 gelas air → tidak menyedot; seember/tangki → menyedot. Anak melihat syaratnya sendiri.
+5. **Label panggil (callout)**: kotak kecil + garis penunjuk (TEKAN, TUAS, KARET MERAH, UDARA, LUBANG AIR) muncul tepat saat disebut.
+6. **Kata bunyi besar** di layar: BYUUUR!, PENUH!, KESEDOT!, GLUK!, PUTUS! — sekali muncul, besar, miring sedikit, lalu hilang.
+7. **Jalur gerak putus-putus** (oranye/kuning) yang mengalir di sepanjang pipa untuk menunjukkan arah.
+8. **Kamera** maju pelan ke bagian yang dibahas, lalu mundur lagi; tidak ada guncangan.
+9. **Bonus fungsi** di akhir: air yang tertahan ternyata menahan bau dari septic tank (jawaban "untuk apa").
+10. Tempo cepat (±1 ide per 3–5 detik), teks 2–3 kata per potong. **Untuk JELAS tetap pakai kalimat lengkap** (keputusan pemilik "kejelasan di atas efek"), kecuali pemilik memutuskan lain.
