@@ -2373,6 +2373,59 @@ VIDS.pecahan7={title:'Kenapa Penyebut Harus Disamakan?',sub:'Matematika · Kelas
    const b=k(1,'@10',1.2);if(b>0){pita(120,960,840,120,4,2,1,{gone:1,lift:b,ly:50,fade:clamp(b*1.4-.4)});frac(1,4,228,1150,70,'#2b8a3e',clamp(b-.3))}
    if(k(2,0,.1)>0){g.save();g.fillStyle='#fffaf0';g.globalAlpha=k(2,0,.4);g.fillRect(84,560,912,720);g.restore();txt('TANTANGAN!',540,800,84,'#e8590c',k(2,0,.5),'center',700);txt('samakan penyebutnya dulu',540,920,50,'#495057',k(2,'@5',.5),'center',700)}}}]};
 VIDS.pecahan7.note=(si,k)=>null;
+/* ===== muai7: kok bisa rel kereta dikasih celah? (vector, gaya tanya-jawab + analogi) ===== */
+function sleeper(x,y){frect(x-22,y,44,40,6,'#a0703c',NV,4)}
+function railSide(x0,y,len,gap,bend,o={}){/* rel tampak samping: dua batang dengan celah di tengah; bend>0: rel melengkung ke atas */
+ for(let i=0;i<=8;i++)sleeper(x0+i*len/8,y+28);const mid=x0+len/2,a=x0,b=mid-gap/2,c=mid+gap/2,d=x0+len,h=o.h||30;
+ if(bend>0){const B=bend*170;g.beginPath();g.moveTo(a,y);g.quadraticCurveTo(mid,y-B*2,d,y);g.lineTo(d,y+h);g.quadraticCurveTo(mid,y-B*2+h,a,y+h);g.closePath();g.fillStyle='#868e96';g.fill();stroke(NV,5);g.stroke();return}
+ frect(a,y,b-a,h,6,'#868e96',NV,5);frect(c,y,d-c,h,6,'#868e96',NV,5);frect(a,y,b-a,9,4,'#ced4da',null);frect(c,y,d-c,9,4,'#ced4da',null)}
+function partGrid(cx,cy,R,amp,sp,t,o={}){/* partikel besi dalam lingkaran kaca pembesar */g.save();g.beginPath();g.arc(cx,cy,R,0,TAU);g.fillStyle='#f1f3f5';g.fill();g.clip();
+ const n=o.n||7,rad=o.r||24;for(let i=-n;i<=n;i++)for(let j=-3;j<=3;j++){const id=i*31+j*7,jx=Math.sin(t*(9+hash(id)*5)+id)*amp,jy=Math.cos(t*(8+hash(id+3)*5)+id*1.7)*amp;
+  ball(cx+i*sp+jx,cy+j*sp+jy,rad,o.col||'#748ffc')}g.restore();g.beginPath();g.arc(cx,cy,R,0,TAU);stroke(NV,8);g.stroke()}
+function heatWaves(x,y,w,p,t){if(p<=0)return;g.save();g.globalAlpha=clamp(p)*.8;for(let i=0;i<4;i++){const xx=x+i*w/3-w/2;g.beginPath();for(let k=0;k<=20;k++){const yy=y-k*6;g.lineTo(xx+Math.sin(k*.6-t*5+i)*9,yy)}stroke('#ff922b',6);g.stroke()}g.restore()}
+function kidRow(cx,y,n,spread,jump,t,p){/* barisan anak tanpa wajah; jump 0..1: melompat & barisan melebar */if(p<=0)return;const sp=lerp(120,120+spread,ease(clamp(jump)));
+ for(let i=0;i<n;i++){const x=cx+(i-(n-1)/2)*sp,dy=jump>0?-Math.abs(Math.sin(t*6+i*1.3))*40*clamp(jump):0;kidFront(x,y+dy,.42,p)}}
+function pole(x,y){frect(x-12,y,24,330,6,'#868e96',NV,4);frect(x-50,y,100,16,4,'#495057',null)}
+VIDS.muai7={title:'Kok Bisa Rel Kereta Dikasih Celah?',sub:'IPA · Kelas 7',uli:'teropong',music:'sains',theme:'vector',audio:'vid/muai7/',unit:{c:'k7',s:'ipa',t:'Suhu, kalor, dan pemuaian'},scenes:[
+ {label:'Ada celah',beats:[
+  {say:'Pernah lihat rel kereta dari dekat? Ternyata sambungannya [tidak rapat]. Ada celah kecil.',uli:'teropong',min:8,fx:[['pop','@7']]},
+  {say:'Kok bisa? Apa tukang relnya lupa merapatkan? [Coba tebak dulu].',uli:'ide',min:8,fx:[['hmm','@3'],['tick','@6',2.5]]}],
+  draw(k,t){railSide(120,760,840,34,0,{h:44});const z=k(0,'@7',.6);if(z>0){g.save();g.globalAlpha=z;g.beginPath();g.arc(540,782,74,0,TAU);stroke('#e8590c',7);g.stroke();arrow(540,560,540,690,z,'#e8590c',7);g.restore();txt('celah',540,520,48,'#e8590c',z,'center',700)}
+   qmark(540,1060,110,k(1,'@3',.4),t,'#e8590c')}},
+ {label:'Isi besi',beats:[
+  {say:'Ayo kita perbesar besinya. Di dalamnya ada butiran super kecil, namanya [partikel].',uli:'teropong',min:8,fx:[['whoosh','@0'],['pop','@9']]},
+  {say:'Partikel ini tidak pernah diam. Mereka selalu [bergetar] sedikit di tempatnya.',uli:'ide',min:7}],
+  draw(k,t){const p=k(0,0,1);railSide(120,1140,840,26,0);g.save();g.globalAlpha=clamp(p*2);line(300,1140,330,900,1,NV,4,[10,10]);line(420,1140,750,900,1,NV,4,[10,10]);g.restore();
+   if(p>0)partGrid(540,620,lerp(80,320,ease(p)),k(1,0,.1)>0?5:1.5,66,t);chip(540,1010,'partikel',C.b,k(0,'@9',.5),46)}},
+ {label:'Kena panas',beats:[
+  {say:'Siang hari, matahari memanaskan rel. Partikelnya bergetar makin [kencang].',uli:'eksperimen',min:8,fx:[['heat','@2',3]]},
+  {say:'Bayangkan murid berbaris rapat. Kalau semuanya mulai [melompat-lompat], barisannya jadi lebih panjang, karena butuh ruang.',uli:'ide',min:11,fx:[['hop','@5',3]]},
+  {say:'Begitu juga besi. Partikel yang bergetar kencang saling dorong, sehingga besinya [memanjang]. Ini disebut [pemuaian].',uli:'baca',min:10,fx:[['ding','@14']]}],
+  draw(k,t){const h=k(0,'@2',2);sun(900,300,70,t,k(0,0,.6));
+   if(k(1,0,.1)<=0){const sp=lerp(70,88,ease(h)),W0=8*70+60,W=8*sp+60;txt('batang besi (diperbesar)',540,470,42,'#868e96',1,'center',700);g.save();g.setLineDash([14,12]);g.strokeStyle='#868e96';g.lineWidth=4;g.strokeRect(540-W0/2,540,W0,270);g.restore();frect(540-W/2,540,W,270,24,null,NV,6);for(let i=0;i<9;i++)for(let j=0;j<3;j++){const id=i*7+j,a=lerp(2,12,h);ball(540+(i-4)*sp+Math.sin(t*(10+hash(id)*6)+id)*a,610+j*66+Math.cos(t*(9+hash(id+2)*6)+id)*a,24,h>.3?'#ff8787':'#748ffc')}heatWaves(540,960,520,h,t);if(h>.5){arrow(540-W0/2-10,880,540-W/2-30,880,1,'#e8590c',7);arrow(540+W0/2+10,880,540+W/2+30,880,1,'#e8590c',7)}}
+   else if(k(2,0,.1)<=0){const j=k(1,'@5',1.5);kidRow(540,760,5,50,j,t,1);txt(j>0?'butuh ruang lebih':'berbaris rapat',540,1170,48,NV,1,'center',700);const Wk=4*lerp(120,170,ease(clamp(j)))+110;line(540-Wk/2,1060,540+Wk/2,1060,1,'#e8590c',6);line(540-Wk/2,1035,540-Wk/2,1085,1,'#e8590c',6);line(540+Wk/2,1035,540+Wk/2,1085,1,'#e8590c',6);txt('panjang barisan',540,1030,36,'#e8590c',1,'center',700)}
+   else{const e=k(2,'@6',2);g.save();g.translate(540,760);railSide(-420-40*e,0,840+80*e,0,0);g.restore();arrow(110,700,60-40*e,700,e,'#e8590c',7);arrow(970,700,1020+40*e,700,e,'#e8590c',7);
+    chip(540,520,'memanjang',C.o,k(2,'@6',.5),48);chip(540,1000,'pemuaian',C.p,k(2,'@14',.5),58)}}},
+ {label:'Tanpa celah?',beats:[
+  {say:'Nah, kalau rel dipasang rapat tanpa celah, apa yang terjadi saat siang? [Pikirkan dulu].',uli:'ide',min:9,fx:[['tick','@6',3]]},
+  {say:'Rel saling dorong lalu [melengkung]! Kereta bisa keluar jalur. Bahaya!',uli:'teropong',min:8,fx:[['whoosh','@3'],['pop','@5']]},
+  {say:'Celah kecil memberi rel [ruang] untuk memanjang. Siang memanjang, malam memendek lagi.',uli:'ide',min:9,fx:[['slide','@6',2]]}],
+  draw(k,t){const c0=k(2,0,.1)>0?(Math.sin(k(2,'@6',4)*Math.PI*2-Math.PI/2)+1)/2:1;sun(900,300,70,t,c0);if(c0<1){g.save();g.globalAlpha=1-c0;fcirc(900,300,60,'#fff3bf',NV,4);fcirc(925,285,52,'#e7f5ff',null);g.restore()}if(k(2,0,.1)<=0){const b=k(1,'@3',1.2);railSide(120,820,840,0,b);qmark(540,1080,100,k(0,'@6',.4)*(b>0?0:1),t,'#e8590c');if(b>0)cross(820,560,60,k(1,'@5',.5))}
+   else{const c=(Math.sin(k(2,'@6',4)*Math.PI*2-Math.PI/2)+1)/2;railSide(120,820,840,lerp(40,6,c),0);txt(c>.5?'siang: celah menyempit':'malam: celah melebar',540,620,48,NV,k(2,'@6',.4),'center',700);check(540,1060,60,k(2,0,.5))}}},
+ {label:'Di sekitar kita',beats:[
+  {say:'Contoh lain: kabel listrik sengaja dipasang [kendur]. Malam hari kabel menyusut, jadi tidak putus.',uli:'teropong',min:10,fx:[['pop','@6']]},
+  {say:'Tutup botol logam yang macet? Siram dengan [air panas]. Tutupnya memuai, jadi mudah dibuka.',uli:'ide',min:10,fx:[['drip','@4',2]]}],
+  draw(k,t){if(k(1,0,.1)<=0){const p=k(0,0,.6);pole(200,520);pole(880,520);g.save();g.globalAlpha=p;g.beginPath();g.moveTo(200,540);g.quadraticCurveTo(540,lerp(640,720,k(0,'@6',1)),880,540);stroke(NV,6);g.stroke();g.restore();chip(540,980,'kabel kendur',C.b,k(0,'@6',.5),46)}
+   else{const w=k(1,'@4',2);popAt(1,540,800,()=>{frect(-110,-150,220,330,40,'#d0ebff',NV,6);frect(-80,-215,160,70,12,lerp(0,1,w)>.5?'#ff8787':'#adb5bd',NV,6)});
+    if(w>0){for(let i=0;i<5;i++){const yy=520+((t*160+i*60)%180);fcirc(480+i*30,yy,10,'#4dabf7',null)}heatWaves(540,560,200,w,t)}chip(540,1120,'tutup memuai',C.o,k(1,'@8',.5),46)}}},
+ {label:'Coba sendiri',beats:[
+  {say:'Sekarang kamu jawab. Kenapa kaca jendela dipasang agak [longgar] di bingkainya? Pikirkan dulu.',uli:'ide',min:10,fx:[['tick','@8',3]]},
+  {say:'Supaya saat kaca [memuai] karena panas, kaca tidak tertekan lalu pecah.',uli:'sorak',min:8,fx:[['tada','@4']]},
+  {say:'Tantangan! Celah pada rel kereta dibuat untuk mengatasi apa? Jawab di soal berikutnya.',uli:'sorak',min:7,fx:[['pop',0]]}],
+  draw(k,t){if(k(2,0,.1)>0){txt('TANTANGAN!',540,640,90,'#e8590c',k(2,0,.5),'center',700);txt('celah rel kereta untuk mengatasi … ?',540,780,46,NV,k(2,'@3',.5),'center',700);return}
+   frect(250,400,580,640,16,'#ffe8cc',NV,8);frect(300,450,480,540,4,'#495057',null);const a=k(1,'@4',1),gx=lerp(26,8,a);frect(300+gx,450+gx,480-2*gx,540-2*gx,6,'#d0ebff',NV,5);txt('kaca',540,560,44,'#1c7ed6',1,'center',700);
+   if(a>0){arrow(440,720,330,720,a,'#e8590c',7);arrow(640,720,750,720,a,'#e8590c',7);txt('ada ruang untuk memuai',540,1140,46,NV,a,'center',700)}else{txt('celah kecil',540,1110,40,'#e8590c',1,'center',700);qmark(540,720,110,k(0,'@8',.4),t,'#e8590c')}}}]};
+VIDS.muai7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
