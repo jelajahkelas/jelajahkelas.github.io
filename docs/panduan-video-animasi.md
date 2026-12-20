@@ -235,3 +235,12 @@ Versi pertama gaya lab dinilai tidak natural dan membuat mata sakit. Tujuan vide
 
 ### Koreksi kedua (16 Des 2026): "silau sekali"
 Latar gelap + benda bercahaya = silau di HP. Gaya `lab` sekarang memakai **lab terang**: latar abu-biru muda, meja terang, bola muatan matte dengan bayangan lembut, garis tegas tanpa pendar, teks gelap, tanpa bloom dan bokeh. Hindari latar gelap dengan banyak cahaya terang untuk video belajar; pakai latar gelap hanya bila materinya memang gelap (antariksa) dan tetap tanpa cahaya yang menyilaukan.
+
+## Gaya bahasa "tanya-jawab + analogi" (permintaan pemilik, 20 Des 2026)
+Pemilik ingin video semudah channel edukasi seperti *Kok Bisa?* (hanya prinsipnya, tanpa meniru karakter atau gambar mereka):
+- Judul berupa pertanyaan sehari-hari yang memancing rasa penasaran ("Kok bisa…?", "Kenapa…?").
+- Bahasa sehari-hari, menyapa "kamu", kalimat pendek, sedikit humor ringan ("Apa tukang relnya lupa?").
+- Setiap konsep abstrak dijelaskan dengan **analogi** yang dekat dengan anak (partikel memuai = barisan murid yang melompat butuh ruang lebih).
+- Tunjukkan proses "dari dalam" (diperbesar), lalu kembali ke benda nyata.
+- Tetap metode baru: satu konsep, jeda tebak, lalu jawaban, contoh sehari-hari, coba sendiri, Tantangan.
+- Sertakan tautan tinjau `https://jelajahkelas.github.io/?video=<id>` dan pratinjau MP4 setiap kali video baru selesai.
