@@ -2598,6 +2598,52 @@ VIDS.tobe7={title:'Kapan Pakai Am, Is, atau Are?',sub:'Bahasa Inggris · Kelas 7
    const a=k(1,'@1',.5);txt('Dika and Rani',540,520,60,C.w,1,'center',600);txt(a>0?'are':'___',540,640,70,a>0?C.b:C.w,1,'center',700);txt('my best friends.',540,760,60,C.w,1,'center',600);
    if(a>0){fcirc(420,900,26,null,C.b,6);fcirc(500,900,26,null,C.b,6);txt('= 2 orang',680,915,48,C.b,a,'center',700)}else{[['am',C.p],['is',C.o],['are',C.b]].forEach(([s2,col],i)=>txt(s2,300+i*240,980,64,col,k(0,'@9',.5),'center',700));qmark(540,1150,90,k(0,'@13',.4),t,C.y)}}}]};
 VIDS.tobe7.note=(si,k)=>null;
+/* ===== norma7: kenapa kita butuh norma? (kertas, analogi aturan main bola, "siapa yang menegur") ===== */
+function fieldK(){frect(90,300,900,820,20,'#8ce99a','#2b8a3e',6);line(540,300,540,1120,1,'#fff',6);g.beginPath();g.arc(540,710,110,0,TAU);stroke('#fff',6);g.stroke();frect(90,580,90,260,0,null,'#fff',6);frect(900,580,90,260,0,null,'#fff',6)}
+function socBall(x,y,r){fcirc(x,y,r,'#fff',NV,4);fcirc(x,y,r*.35,'#343a40',null)}
+function icKitab(x,y,s){frect(x-60*s,y-75*s,120*s,150*s,10*s,'#2b8a3e',NV,5);frect(x-40*s,y-30*s,80*s,14*s,4*s,'#ffd43b',null)}
+function icHati(x,y,s){heart(x,y+10*s,2.4*s,1,'#ff6b6b')}
+function icOrang(x,y,s){[-55,0,55].forEach((d,i)=>{fcirc(x+d*s,y-30*s+(i===1?-10*s:0),24*s,'#ffa94d',NV,4);frect(x+d*s-28*s,y-2*s+(i===1?-10*s:0),56*s,60*s,22*s,'#ffa94d',NV,4)})}
+function icPalu(x,y,s){g.save();g.translate(x,y);g.rotate(-.6);frect(-14*s,-10*s,28*s,120*s,8*s,'#a0703c',NV,4);frect(-60*s,-60*s,120*s,54*s,10*s,'#8d5524',NV,5);g.restore();frect(x-60*s,y+70*s,120*s,22*s,6*s,'#8d5524',NV,4)}
+const NORMA=[['agama','dosa',icKitab,'#2b8a3e'],['kesusilaan','rasa bersalah',icHati,'#e03131'],['kesopanan','ditegur, malu',icOrang,'#e8590c'],['hukum','denda, penjara',icPalu,'#1c7ed6']];
+function normCard(i,x,y,p,hi){const [n,sk,ic,col]=NORMA[i];popAt(p,x,y,()=>{frect(-190,-170,380,340,24,hi?'#fff9db':'#fff',hi?col:'#ced4da',hi?8:4);ic(0,-60,.8);txt('norma',0,60,34,'#868e96',1,'center',700);txt(n,0,108,46,col,1,'center',700);txt(sk,0,150,30,'#495057',1,'center',600)})}
+function motor(x,y,p){popAt(p,x,y,()=>{fcirc(-120,40,55,'#343a40',null);fcirc(120,40,55,'#343a40',null);fcirc(-120,40,22,'#adb5bd',null);fcirc(120,40,22,'#adb5bd',null);g.beginPath();g.moveTo(-150,0);g.lineTo(80,-10);g.lineTo(140,-80);g.lineTo(160,-70);g.lineTo(130,20);g.lineTo(-90,30);g.closePath();g.fillStyle='#e03131';g.fill();stroke(NV,5);g.stroke();frect(-90,-40,120,30,12,'#343a40',null)})}
+VIDS.norma7={title:'Kenapa Kita Butuh Norma?',sub:'Pendidikan Pancasila · Kelas 7',uli:'baca',music:'ceria',theme:'kertas',audio:'vid/norma7/',unit:{c:'k7',s:'pancasila',t:'Patuh terhadap norma'},scenes:[
+ {label:'Main tanpa aturan',beats:[
+  {say:'Bayangkan main sepak bola [tanpa aturan]. Boleh pegang bola, boleh dorong teman, gawangnya boleh dipindah.',uli:'teropong',min:10,fx:[['pop','@3']]},
+  {say:'Kira-kira apa yang terjadi? [Coba tebak dulu].',uli:'ide',min:7,fx:[['hmm','@3'],['tick','@5',2.5]]},
+  {say:'Pasti [kacau]! Ada yang curang, ada yang terluka, dan semua bertengkar.',uli:'teropong',min:8,fx:[['whoosh','@2']]}],
+  draw(k,t){fieldK();const ch=k(2,'@2',.5);const pts=[[300,560],[460,820],[640,560],[780,860],[380,980],[720,700]];
+   pts.forEach(([x,y],i)=>{const jx=ch>0?Math.sin(t*9+i*2)*30:Math.sin(t*1.5+i)*8,jy=ch>0?Math.cos(t*8+i)*24:0;kidFront(x+jx,y+jy,.32,k(0,'@3',.5,i*.08))});socBall(540+Math.sin(t*(ch>0?7:1.2))*(ch>0?160:60),720,26);
+   chip(540,1200,'tanpa aturan',C.p,k(0,'@3',.5),44);qmark(540,420,90,k(1,'@3',.4)*(1-ch),t,'#e8590c');if(ch>0)chip(540,420,'kacau!',C.p,ch,60)}},
+ {label:'Norma',beats:[
+  {say:'Aturan membuat permainan jadi [aman] dan [adil].',uli:'ide',min:6,fx:[['ding','@4']]},
+  {say:'Dalam hidup sehari-hari, aturan seperti itu disebut [norma].',uli:'baca',min:7,fx:[['pop','@8']]},
+  {say:'Kita butuh norma karena manusia adalah [makhluk sosial]: kita hidup bersama dan membutuhkan orang lain.',uli:'baca',min:10,fx:[['pop','@6']]}],
+  draw(k,t){if(k(2,0,.1)<=0){fieldK();[[300,700],[420,880],[660,700],[780,880]].forEach(([x,y])=>kidFront(x,y,.32,1));socBall(540,720,26);chip(540,1200,'aman dan adil',C.g,k(0,'@4',.5),48);chip(540,400,'norma',C.b,k(1,'@8',.5),64);return}
+   const p=k(2,'@6',.8);[[270,760],[540,700],[810,760]].forEach(([x,y],i)=>kidFront(x,y,.5,clamp(p*3-i)));for(let i=0;i<2;i++){line(340+i*270,660,470+i*270,660,clamp(p*2-.5),'#e8590c',6,[12,10])}chip(540,1150,'makhluk sosial',C.o,p,52)}},
+ {label:'Siapa yang menegur?',beats:[
+  {say:'Ada [empat] norma. Cara gampang membedakannya: lihat [siapa yang menegur] kalau aturannya dilanggar.',uli:'ide',min:11,fx:[['pop','@3'],['pop','@3+.4'],['pop','@3+.8'],['pop','@3+1.2']]}],
+  draw(k,t){[[300,560],[780,560],[300,960],[780,960]].forEach(([x,y],i)=>normCard(i,x,y,k(0,'@3',.5,i*.3),0));chip(540,300,'siapa yang menegur?',C.p,k(0,'@11',.5),48)}},
+ {label:'Dari dalam diri',beats:[
+  {say:'Kalau kamu mencontek dan tidak ketahuan, hatimu tetap [tidak tenang], kan?',uli:'ide',min:8,fx:[['hmm','@9']]},
+  {say:'Yang menegur adalah [hati nurani]. Itulah norma [kesusilaan], sanksinya rasa bersalah.',uli:'baca',min:9,fx:[['ding','@10']]},
+  {say:'Norma [agama] berasal dari ajaran agama. Melanggarnya berarti berdosa.',uli:'baca',min:7,fx:[['pop','@1']]}],
+  draw(k,t){if(k(2,0,.1)>0){normCard(0,540,700,k(2,'@1',.5),1);return}kidFront(380,800,.6,1);const a=k(0,'@9',.8);if(a>0){const pul=1+.12*Math.sin(t*5);heart(380,840,1.5*pul,a,'#ff6b6b');txt('!',380,850,46,'#fff',a,'center',800)}
+   frect(560,560,330,240,18,'#fff','#ced4da',4);for(let i=0;i<4;i++)line(600,620+i*45,850,620+i*45,1,'#adb5bd',5);txt('ulangan',725,840,40,'#495057',1,'center',700);
+   if(k(1,0,.1)>0)normCard(1,540,1060,k(1,'@10',.5),1)}},
+ {label:'Dari orang lain',beats:[
+  {say:'Pergi tanpa pamit? Orang lain menganggapmu [tidak sopan]. Kamu ditegur atau jadi malu. Itu norma [kesopanan].',uli:'teropong',min:11,fx:[['pop','@15']]},
+  {say:'Naik motor tanpa [helm]? Polisi memberi tilang. Aturan ini dibuat negara dan [memaksa]. Itu norma [hukum].',uli:'teropong',min:11,fx:[['pop','@14']]}],
+  draw(k,t){if(k(1,0,.1)<=0){icOrang(280,600,1.3);frect(780,380,170,330,10,'#c08552',NV,6);fcirc(920,550,10,'#ffd43b',null);kidFront(lerp(560,720,k(0,'@2',3)),620,.45,1);txt('pergi tanpa pamit',680,860,40,'#495057',k(0,'@2',.5),'center',700);txt('Tidak sopan!',280,420,50,'#e8590c',k(0,'@6',.5),'center',700);normCard(2,540,1000,k(0,'@15',.5),1);return}
+   motor(540,600,1);fcirc(560,450,36,'#f5c49b',NV,4);frect(520,480,80,90,26,'#4dabf7',NV,4);cross(680,420,46,k(1,'@3',.5));txt('tanpa helm',680,350,40,'#e03131',k(1,'@3',.5),'center',700);normCard(3,540,1000,k(1,'@14',.5),1)}},
+ {label:'Coba sendiri',beats:[
+  {say:'Sekarang kamu jawab. Rani berbohong kepada ibunya, lalu terus merasa bersalah. Norma apa yang menegurnya? Pikirkan dulu.',uli:'ide',min:12,fx:[['tick','@14',3]]},
+  {say:'Norma [kesusilaan], karena yang menegur adalah hati nuraninya sendiri.',uli:'sorak',min:7,fx:[['tada','@2']]},
+  {say:'Tantangan! Norma yang dibuat lembaga negara dan bersifat memaksa adalah norma apa? Jawab di soal berikutnya.',uli:'sorak',min:8,fx:[['pop',0]]}],
+  draw(k,t){if(k(2,0,.1)>0){txt('TANTANGAN!',540,600,90,'#e8590c',k(2,0,.5),'center',700);txt('dibuat negara, memaksa = norma … ?',540,750,44,NV,k(2,'@3',.5),'center',700);return}
+   const a=k(1,'@2',.5);[[300,560],[780,560],[300,960],[780,960]].forEach(([x,y],i)=>normCard(i,x,y,1,a>0&&i===1));if(a<=0)qmark(540,760,90,k(0,'@14',.4),t,'#e8590c')}}]};
+VIDS.norma7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
