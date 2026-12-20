@@ -2549,6 +2549,55 @@ VIDS.fantasi7={title:'Rahasia Cerita Fantasi yang Bikin Penasaran',sub:'Bahasa I
    txt('tenang',230,1130,38,'#495057',k(0,'@3',.5),'center',700);txt('badai',550,1130,38,'#495057',k(0,'@4',.5),'center',700);txt('lega',870,1130,38,'#495057',k(0,'@6',.5),'center',700);
    const a=k(2,'@1',.5);if(a>0){g.save();g.globalAlpha=a;g.beginPath();g.ellipse(550,1050,150,50,0,0,TAU);stroke('#e8590c',7);g.stroke();g.restore()}else qmark(550,450,90,k(1,'@12',.4),t,'#e8590c')}}]};
 VIDS.fantasi7.note=(si,k)=>null;
+/* ===== tobe7: am, is, are (kapur, analogi kunci & gembok) ===== */
+function lockC(x,y,lbl,col,p,o={}){popAt(p,x,y,()=>{const sc=o.s||1,sh=o.shake?Math.sin(S.clock*40)*10*o.shake:0;g.translate(sh,0);g.scale(sc,sc);const L=lbl.split(' '),W=L.length>1?250:190,H=L.length>1?230:170;
+ g.beginPath();g.arc(0,-70,62,Math.PI,0);g.lineTo(62,-70+(o.open?-34:0));stroke(C.w,12);g.stroke();
+ frect(-W/2,-75,W,H,22,null,col,7);L.forEach((w,i)=>txt(w,0,(L.length>1?-10:35)+i*62,L.length>1?48:60,col,1,'center',700));})}
+function keyC(x,y,lbl,col,p,rot=0){popAt(p,x,y,()=>{g.save();g.rotate(rot);g.beginPath();g.arc(-80,0,56,0,TAU);stroke(col,8);g.stroke();line(-24,0,100,0,1,col,9);line(70,0,70,28,1,col,8);line(92,0,92,22,1,col,8);g.restore();
+ txt(lbl,-80*Math.cos(rot),-80*Math.sin(rot)+16,lbl.length>2?40:46,col,1,'center',700)})}
+function keyIn(lx,ly,lbl,col,a){/* kunci masuk dari kanan ke lubang gembok */const fx=lx+170,fy=ly-20;keyC(lerp(fx+260,fx,ease(a)),lerp(fy-240,fy,ease(a)),lbl,col,1,Math.PI)}
+VIDS.tobe7={title:'Kapan Pakai Am, Is, atau Are?',sub:'Bahasa Inggris · Kelas 7',uli:'baca',music:'ceria',theme:'chalk',audio:'vid/tobe7/',unit:{c:'k7',s:'eng',t:'Hobi dan teman'},scenes:[
+ {label:'Kok beda-beda?',beats:[
+  {say:'Dalam bahasa Indonesia, kita cukup bilang: aku senang, dia senang, mereka senang.',uli:'baca',min:8,fx:[['chalk','@2',1],['chalk','@5',1],['chalk','@7',1]]},
+  {say:'Dalam bahasa Inggris, ada kata penyambung: I [am] happy. She [is] happy. They [are] happy.',uli:'baca',min:10,fx:[['pop','@8'],['pop','@11'],['pop','@14']]},
+  {say:'Kok bisa beda-beda? Kapan pakai am, is, atau are? [Coba tebak dulu].',uli:'ide',min:9,fx:[['hmm','@9'],['tick','@11',2.5]]}],
+  draw(k,t){const ind=[['Aku senang.',380],['Dia senang.',500],['Mereka senang.',620]];ind.forEach(([s2,y],i)=>txt(s2,240,y,46,C.w,k(0,i===0?'@2':i===1?'@5':'@7',.5),'center',600));
+   txt('Indonesia',240,300,40,C.dim,k(0,0,.5),'center',700);txt('Inggris',780,300,40,C.dim,k(1,0,.5),'center',700);
+   [['I','am','happy.',380,C.p,'@8'],['She','is','happy.',500,C.o,'@11'],['They','are','happy.',620,C.b,'@14']].forEach(([a,b,c,y,col,d])=>{const p=k(1,d,.5);txt(a,700,y,46,C.w,p,'right',600);txt(b,760,y,46,col,p,'center',700);txt(c,815,y,46,C.w,p,'left',600)});
+   qmark(540,1000,110,k(2,'@9',.4),t,C.y)}},
+ {label:'Kunci dan gembok',beats:[
+  {say:'Bayangkan am, is, dan are adalah tiga [kunci].',uli:'ide',min:6,fx:[['pop','@4']]},
+  {say:'Setiap kata di depannya punya [gembok], dan setiap gembok hanya cocok dengan satu kunci.',uli:'ide',min:9,fx:[['pop','@4'],['pop','@6'],['pop','@8']]}],
+  draw(k,t){const kp=k(0,'@4',.6);keyC(250,420,'am',C.p,kp,-.1);keyC(570,400,'is',C.o,kp,.08);keyC(890,430,'are',C.b,kp,-.05);
+   lockC(200,860,'I',C.p,k(1,'@4',.5),{s:.85});lockC(540,860,'He She It',C.o,k(1,'@6',.5),{s:.85});lockC(880,860,'You We They',C.b,k(1,'@8',.5),{s:.85})}},
+ {label:'I selalu am',beats:[
+  {say:'Gembok [I], artinya saya, hanya cocok dengan kunci [am].',uli:'hitung',min:7,fx:[['slide','@5',1],['ding','@7']]},
+  {say:'Coba kunci is? Tidak cocok! Jadi kita tidak pernah bilang I is. Yang benar: [I am Dika].',uli:'teropong',min:10,fx:[['erase','@3'],['pop','@14']]}],
+  draw(k,t){const a=k(0,'@5',1.2),w=k(1,'@3',1);lockC(420,760,'I',C.p,1,{open:a>.95&&w<=0,shake:w>0&&w<.6?1:0,s:1.2});
+   if(w<=0)keyIn(420,760,'am',C.p,a);else{keyIn(420,760,'is',C.o,1);cross(700,740,70,clamp(w*2))}
+   txt('I am Dika.',540,1120,64,C.y,k(1,'@14',.5),'center',700)}},
+ {label:'Satu orang: is',beats:[
+  {say:'Gembok [he, she, it], atau nama satu orang, cocok dengan kunci [is].',uli:'hitung',min:8,fx:[['slide','@8',1]]},
+  {say:'Rani is kind. The cat is cute. Ingat: [satu] orang atau satu benda, pakai is.',uli:'baca',min:10,fx:[['pop','@0'],['pop','@3'],['ding','@8']]}],
+  draw(k,t){const a=k(0,'@8',1.2);lockC(400,680,'He She It',C.o,1,{open:a>.95});keyIn(420,700,'is',C.o,a);
+   txt('Rani is kind.',540,1010,58,C.w,k(1,'@0',.5),'center',600);txt('The cat is cute.',540,1110,58,C.w,k(1,'@3',.5),'center',600);chip(540,1230,'satu → is',C.o,k(1,'@8',.5),48)}},
+ {label:'Banyak: are',beats:[
+  {say:'Gembok [you, we, they], atau lebih dari satu orang, cocok dengan kunci [are].',uli:'hitung',min:9,fx:[['slide','@9',1]]},
+  {say:'They are my friends. We are students. Lebih dari satu, pakai [are].',uli:'baca',min:9,fx:[['pop','@0'],['pop','@4'],['ding','@8']]},
+  {say:'Tips gampang: [hitung orangnya]. Satu pakai is, lebih dari satu pakai are. Khusus you, selalu are.',uli:'ide',min:11,fx:[['pop','@3']]}],
+  draw(k,t){if(k(2,0,.1)>0){txt('Tips: hitung orangnya!',540,380,60,C.y,k(2,'@3',.5),'center',700);
+     const fig=(x,n,col)=>{for(let i=0;i<n;i++){fcirc(x+(i-(n-1)/2)*70,600,26,null,col,6);frect(x+(i-(n-1)/2)*70-26,632,52,80,20,null,col,6)}};
+     fig(300,1,C.o);fig(760,3,C.b);txt('1 orang → is',300,800,48,C.o,1,'center',700);txt('banyak → are',760,800,48,C.b,1,'center',700);txt('you → selalu are',540,1000,52,C.b,k(2,'@12',.5),'center',700);return}
+   const a=k(0,'@9',1.2);lockC(400,680,'You We They',C.b,1,{open:a>.95});keyIn(420,700,'are',C.b,a);
+   txt('They are my friends.',540,1010,56,C.w,k(1,'@0',.5),'center',600);txt('We are students.',540,1110,56,C.w,k(1,'@4',.5),'center',600)}},
+ {label:'Coba sendiri',beats:[
+  {say:'Sekarang kamu jawab. Dika and Rani, blank, my best friends. Am, is, atau are? Pikirkan dulu.',uli:'ide',min:11,fx:[['tick','@13',3]]},
+  {say:'Jawabannya [are], karena Dika dan Rani itu dua orang.',uli:'sorak',min:7,fx:[['tada','@1']]},
+  {say:'Tantangan! They, blank, my best friends. Isi dengan kunci yang tepat di soal berikutnya.',uli:'sorak',min:8,fx:[['pop',0]]}],
+  draw(k,t){if(k(2,0,.1)>0){txt('TANTANGAN!',540,640,90,C.y,k(2,0,.5),'center',700);txt('They ___ my best friends.',540,790,54,C.w,k(2,'@2',.5),'center',600);return}
+   const a=k(1,'@1',.5);txt('Dika and Rani',540,520,60,C.w,1,'center',600);txt(a>0?'are':'___',540,640,70,a>0?C.b:C.w,1,'center',700);txt('my best friends.',540,760,60,C.w,1,'center',600);
+   if(a>0){fcirc(420,900,26,null,C.b,6);fcirc(500,900,26,null,C.b,6);txt('= 2 orang',680,915,48,C.b,a,'center',700)}else{[['am',C.p],['is',C.o],['are',C.b]].forEach(([s2,col],i)=>txt(s2,300+i*240,980,64,col,k(0,'@9',.5),'center',700));qmark(540,1150,90,k(0,'@13',.4),t,C.y)}}}]};
+VIDS.tobe7.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
