@@ -2984,6 +2984,52 @@ VIDS.spldv9={title:'Kok Bisa Tahu Harga Buku?',sub:'Matematika · Kelas 9',uli:'
   {say:'Tantangan! x tambah y sama dengan delapan, x kurang y sama dengan dua. Berapa x? Jawab di soal berikutnya.',uli:'sorak',min:7,fx:[['pop',0]]}],
   draw(k,t){bgDesk();frect(130,420,820,420,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,520,86,'#e8590c',k(0,0,.5),'center',900);txt('x + y = 8',540,640,62,NV,k(0,'@3',.5),'center',800);txt('x − y = 2',540,730,62,NV,k(0,'@7',.5),'center',800);txt('x = ?',540,1000,80,'#1c7ed6',k(0,'@10',.5),'center',900)}}]};
 VIDS.spldv9.note=(si,k)=>null;
+/* ===== tekanan9: kok bisa dongkrak kecil angkat mobil? (hukum Pascal, gaya cepat bervolume) ===== */
+function bgGarage(){g.save();g.fillStyle=LGa(0,0,0,1920,[[0,'#e9ecef'],[.62,'#dee2e6'],[.63,'#868e96'],[1,'#495057']]);g.fillRect(0,0,1080,1920);g.globalAlpha=.25;g.strokeStyle='#ced4da';g.lineWidth=4;for(let y=60;y<1190;y+=120){g.beginPath();g.moveTo(0,y);g.lineTo(1080,y);g.stroke()}
+ g.globalAlpha=1;g.fillStyle='#fab005';for(let x=-40;x<1080;x+=120){g.beginPath();g.moveTo(x,1190);g.lineTo(x+60,1190);g.lineTo(x+30,1220);g.lineTo(x-30,1220);g.closePath();g.fill()}g.fillStyle=RGa(540,400,60,900,[[0,'rgba(255,255,255,.45)'],[1,'rgba(255,255,255,0)']]);g.fillRect(0,0,1080,1300);g.restore()}
+function carV(x,y,s=1,p=1){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);g.translate(x,y);g.scale(s,s);g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(0,64,190,16,0,0,TAU);g.fill();
+ g.beginPath();g.moveTo(-190,30);g.lineTo(-180,-20);g.quadraticCurveTo(-120,-40,-90,-45);g.lineTo(-50,-100);g.lineTo(80,-100);g.lineTo(130,-45);g.quadraticCurveTo(185,-35,195,-5);g.lineTo(195,30);g.closePath();g.fillStyle=LGa(0,-100,0,40,[[0,'#ff8787'],[.5,'#e03131'],[1,'#a61e1e']]);g.fill();g.strokeStyle='#1f2a44';g.lineWidth=5;g.stroke();
+ g.fillStyle=LGa(0,-95,0,-50,[[0,'#d0ebff'],[1,'#74c0fc']]);g.beginPath();g.moveTo(-40,-90);g.lineTo(10,-90);g.lineTo(10,-50);g.lineTo(-75,-50);g.closePath();g.fill();g.beginPath();g.moveTo(25,-90);g.lineTo(75,-90);g.lineTo(110,-50);g.lineTo(25,-50);g.closePath();g.fill();
+ [-115,120].forEach(w=>{g.fillStyle='#212529';g.beginPath();g.arc(w,32,38,0,TAU);g.fill();g.fillStyle=RGa(w-8,24,2,22,[[0,'#f1f3f5'],[1,'#868e96']]);g.beginPath();g.arc(w,32,18,0,TAU);g.fill()});g.restore()}
+function jackX(t,press,o={}){/* dongkrak hidrolik potongan melintang: press 0..1 menekan piston kecil */const L=200,Lw=110,R=560,Rw=360,top=520,bot=1060,ch=980;const dl=press*180,dr=press*30;
+ g.save();g.fillStyle=LGa(0,top,0,bot,[[0,'#ffd43b'],[1,'#e67700']]);g.fillRect(L,top+60+dl,Lw,bot-top-60-dl);g.fillRect(R,top+60-dr,Rw,bot-top-60+dr);g.fillRect(L,ch,R+Rw-L,bot-ch);g.restore();
+ g.save();g.globalAlpha=.35;for(let i=0;i<9;i++){const xx=L+20+((i*97+t*40)%(R+Rw-L-40)),yy=ch+20+((i*53)%50);fcirc(xx,yy,6,'#fff',null)}g.restore();
+ g.save();g.lineWidth=14;g.strokeStyle=LGa(0,0,1080,0,[[0,'#868e96'],[.5,'#dee2e6'],[1,'#868e96']]);g.beginPath();g.moveTo(L,top);g.lineTo(L,bot);g.lineTo(R+Rw,bot);g.lineTo(R+Rw,top);g.moveTo(L+Lw,top);g.lineTo(L+Lw,ch);g.lineTo(R,ch);g.lineTo(R,top);g.stroke();g.restore();
+ const pk=(x,w,y)=>{g.fillStyle=LGa(x,0,x+w,0,[[0,'#868e96'],[.5,'#f1f3f5'],[1,'#868e96']]);rr(g,x+8,y,w-16,46,8);g.fill();g.strokeStyle='#343a40';g.lineWidth=4;g.stroke()};
+ pk(L,Lw,top+14+dl);pk(R,Rw,top+14-dr);g.fillStyle=LGa(L+40,0,L+70,0,[[0,'#868e96'],[1,'#dee2e6']]);g.fillRect(L+42,top-160+dl,26,174);
+ if(o.car)carV(R+Rw/2,top-60-dr,.85,1)}
+VIDS.tekanan9={title:'Kok Bisa Dongkrak Kecil Angkat Mobil?',sub:'IPA · Kelas 9',uli:'eksperimen',music:'sains',theme:'vector',cap:'chunk',audio:'vid/tekanan9/',unit:{c:'k9',s:'ipa',t:'Tekanan'},scenes:[
+ {label:'Mobil terangkat',beats:[
+  {say:'Mobil seberat satu ton... diangkat dengan [satu tangan]?',uli:'teropong',min:4.5,fx:[['pop','@6']]},
+  {say:'Pakai dongkrak hidrolik, [bisa]! Kok bisa?',uli:'ide',min:4,fx:[['tada','@3']]}],
+  draw(k,t){bgGarage();const u=k(1,'@2',1.2);carV(540,860-ease(u)*90,1.6,1);g.save();g.fillStyle=LGa(470,0,610,0,[[0,'#c92a2a'],[.5,'#ff8787'],[1,'#a61e1e']]);rr(g,490,1000-ease(u)*90,100,180+ease(u)*90,10);g.fill();g.restore();
+   txt('1 ton',540,430,80,NV,k(0,'@6',.5),'center',900);bunyi('HUP!',820,560,k(1,'@3',1.6),'#ffd43b',100);bunyi('KOK BISA?!',540,330,k(1,'@6',2),'#ffd43b',96)}},
+ {label:'Ada mesin?',beats:[
+  {say:'Ada mesinnya? [Tidak]! Kita belah dongkraknya.',uli:'teropong',min:4.5,fx:[['erase','@2'],['whoosh','@5']]},
+  {say:'Isinya cuma [oli], dua piston kecil dan besar.',uli:'ide',min:4.5,fx:[['pop','@3'],['pop','@6']]}],
+  draw(k,t){bgGarage();const c=k(0,'@5',.5);if(c<=0){txt('⚙',540,640,240,'#868e96',1,'center',900);cross(540,600,140,k(0,'@2',.5))}else{jackX(t,0);if(c<1){g.save();g.globalAlpha=1-c;g.fillStyle='#fff';g.fillRect(0,0,1080,1300);g.restore()}}
+   bunyi('SRET!',820,400,k(0,'@5',1.4),'#fa5252',86,.08);callout(700,1010,820,1160,'OLI',k(1,'@3',.6),'#e67700');callout(255,560,200,420,'PISTON KECIL',k(1,'@4',.6),'#495057');callout(740,560,800,420,'PISTON BESAR',k(1,'@6',.6),'#495057')}},
+ {label:'Hukum Pascal',beats:[
+  {say:'Tekan piston kecil...',uli:'hitung',min:3,fx:[['slide','@1',1.5]]},
+  {say:'Tekanannya diteruskan oli [sama besar] ke segala arah.',uli:'ide',min:5,fx:[['ding','@5']]},
+  {say:'Inilah [hukum Pascal].',uli:'baca',min:3,fx:[['pop','@3']]}],
+  draw(k,t){bgGarage();const pr=ease(k(0,'@1',1.5));jackX(t,pr,{car:1});if(pr>0)arrow(255,330,255,420,pr,'#fa5252',12);
+   const f=k(1,0,.5);if(f>0){dashFlow([[255,700],[255,1010],[745,1010],[745,640]],t,'#fff',f,12);[[180,800],[340,800],[460,1010],[900,800]].forEach(([x,y],i)=>arrow(i===0?220:i===1?290:i===2?460:860,y,i===0?180:i===1?340:i===2?460:900,i===2?y+0:y,f,'#1c7ed6',8))}
+   chip(540,1150,'hukum Pascal',C.b,k(2,'@3',.5),60)}},
+ {label:'Kok gayanya membesar?',beats:[
+  {say:'Tekanan itu [gaya dibagi luas].',uli:'hitung',min:4,fx:[['pop','@3']]},
+  {say:'Tekanannya sama, tapi piston besar luasnya [seratus kali]. Jadi gayanya juga seratus kali!',uli:'sorak',min:6.5,fx:[['tada','@12']]}],
+  draw(k,t){bgGarage();frect(140,300,800,150,30,'#fff','#495057',6);txt('tekanan = gaya : luas',540,395,60,NV,k(0,'@3',.5),'center',900);
+   const a=k(1,0,.5);g.save();g.globalAlpha=a;frect(160,560,200,200,16,'#ffd43b','#e67700',6);txt('1 cm²',260,670,44,NV,1,'center',800);txt('10 N',260,820,56,'#fa5252',1,'center',900);g.restore();
+   const b=k(1,'@6',.6);g.save();g.globalAlpha=b;frect(480,500,440,320,16,'#ffd43b','#e67700',6);for(let i=1;i<10;i++){line(480+i*44,500,480+i*44,820,1,'rgba(230,119,0,.4)',2);line(480,500+i*32,920,500+i*32,1,'rgba(230,119,0,.4)',2)}txt('100 cm²',700,670,48,NV,1,'center',800);txt('1.000 N',700,900,64,'#2b8a3e',k(1,'@12',.5),'center',900);g.restore();
+   bunyi('×100!',540,1080,k(1,'@12',2),'#69db7c',100)}},
+ {label:'Di sekitar kita',beats:[
+  {say:'Rem mobil dan kursi tukang cukur juga pakai [hukum Pascal].',uli:'teropong',min:5,fx:[['pop','@1']]},
+  {say:'Tantangan! Dongkrak hidrolik bekerja berdasarkan hukum siapa? Jawab di soal berikutnya.',uli:'sorak',min:6,fx:[['pop',0]]}],
+  draw(k,t){bgGarage();if(k(1,0,.1)>0){frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(1,0,.5),'center',900);txt('dongkrak hidrolik = hukum … ?',540,750,46,NV,k(1,'@4',.5),'center',800);return}
+   carV(320,760,1,k(0,'@1',.5));popAt(k(0,'@4',.5),760,760,()=>{frect(-80,-40,160,80,20,'#495057',null);frect(-60,-170,120,140,30,'#fa5252','#1f2a44',5);frect(-14,40,28,130,6,'#adb5bd','#1f2a44',4);frect(-90,170,180,24,10,'#868e96',null)});
+   txt('rem mobil',320,960,44,NV,k(0,'@1',.5),'center',800);txt('kursi cukur',760,960,44,NV,k(0,'@4',.5),'center',800)}}]};
+VIDS.tekanan9.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
