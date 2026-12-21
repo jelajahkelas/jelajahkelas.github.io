@@ -3030,6 +3030,46 @@ VIDS.tekanan9={title:'Kok Bisa Dongkrak Kecil Angkat Mobil?',sub:'IPA · Kelas 9
    carV(320,760,1,k(0,'@1',.5));popAt(k(0,'@4',.5),760,760,()=>{frect(-80,-40,160,80,20,'#495057',null);frect(-60,-170,120,140,30,'#fa5252','#1f2a44',5);frect(-14,40,28,130,6,'#adb5bd','#1f2a44',4);frect(-90,170,180,24,10,'#868e96',null)});
    txt('rem mobil',320,960,44,NV,k(0,'@1',.5),'center',800);txt('kursi cukur',760,960,44,NV,k(0,'@4',.5),'center',800)}}]};
 VIDS.tekanan9.note=(si,k)=>null;
+/* ===== digital9: kok bisa bayar tanpa uang? (uang elektronik = catatan angka; gaya cepat bervolume) ===== */
+function bgWarung(){g.save();g.fillStyle=LGa(0,0,0,1920,[[0,'#e3fafc'],[.6,'#c5f6fa'],[.61,'#e67700'],[.66,'#d9480f'],[1,'#a33a0c']]);g.fillRect(0,0,1080,1920);
+ for(let i=0;i<9;i++){g.fillStyle=i%2?'#ff6b6b':'#fff';g.beginPath();g.moveTo(i*120,0);g.lineTo(i*120+120,0);g.lineTo(i*120+120,90);g.quadraticCurveTo(i*120+60,130,i*120,90);g.closePath();g.fill()}
+ g.fillStyle=RGa(540,500,60,900,[[0,'rgba(255,255,255,.45)'],[1,'rgba(255,255,255,0)']]);g.fillRect(0,0,1080,1300);g.restore()}
+function phoneV(x,y,s,fn,p=1){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);g.translate(x,y);g.scale(s,s);g.fillStyle='rgba(0,0,0,.18)';rr(g,-112,-200,240,420,40);g.fill();g.fillStyle=LGa(-120,0,120,0,[[0,'#343a40'],[.5,'#495057'],[1,'#212529']]);rr(g,-120,-210,240,420,40);g.fill();
+ g.fillStyle=LGa(0,-190,0,190,[[0,'#ffffff'],[1,'#e7f5ff']]);rr(g,-104,-188,208,376,26);g.fill();g.fillStyle='#212529';rr(g,-30,-200,60,12,6);g.fill();g.save();rr(g,-104,-188,208,376,26);g.clip();fn&&fn();g.restore();g.restore()}
+function qrV(x,y,s,p=1){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);g.translate(x,y);g.fillStyle='#fff';rr(g,-s/2-14,-s/2-14,s+28,s+28,14);g.fill();g.strokeStyle='#1f2a44';g.lineWidth=4;g.stroke();const n=13,c=s/n;g.fillStyle='#1f2a44';
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){const cor=(i<4&&j<4)||(i>n-5&&j<4)||(i<4&&j>n-5);if(cor){if((i%(n-4)===0||i%(n-4)===3||j%(n-4)===0||j%(n-4)===3)||((i%(n-4)>0&&i%(n-4)<3)&&(j%(n-4)>0&&j%(n-4)<3)))g.fillRect(-s/2+i*c,-s/2+j*c,c,c)}else if(hash(i*17+j*5)>.5)g.fillRect(-s/2+i*c,-s/2+j*c,c,c)}g.restore()}
+function esTeh(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='rgba(0,0,0,.15)';g.beginPath();g.ellipse(0,110,70,14,0,0,TAU);g.fill();g.beginPath();g.moveTo(-70,-100);g.lineTo(70,-100);g.lineTo(55,105);g.lineTo(-55,105);g.closePath();g.fillStyle='rgba(230,248,255,.6)';g.fill();g.strokeStyle='#adb5bd';g.lineWidth=4;g.stroke();
+ g.beginPath();g.moveTo(-66,-60);g.lineTo(66,-60);g.lineTo(55,105);g.lineTo(-55,105);g.closePath();g.fillStyle=LGa(0,-60,0,105,[[0,'rgba(217,119,6,.7)'],[1,'rgba(146,64,14,.85)']]);g.fill();[[-25,-40],[15,-30],[-5,0]].forEach(([a,b])=>{g.fillStyle='rgba(255,255,255,.7)';rr(g,a,b,30,26,6);g.fill()});line(20,-150,5,60,1,'#fa5252',8);g.restore()}
+function serverV(x,y,p=1){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);for(let i=0;i<3;i++){g.fillStyle=LGa(x-110,0,x+110,0,[[0,'#495057'],[.5,'#868e96'],[1,'#343a40']]);rr(g,x-110,y-120+i*80,220,68,10);g.fill();fcirc(x+80,y-86+i*80,8,i===1&&Math.sin(S.clock*8)>0?'#69db7c':'#40c057',null)}txt('BANK',x,y+150,40,NV,1,'center',900);g.restore()}
+VIDS.digital9={title:'Kok Bisa Bayar Tanpa Uang?',sub:'IPS · Kelas 9',uli:'teropong',music:'ceria',theme:'vector',cap:'chunk',audio:'vid/digital9/',unit:{c:'k9',s:'ips',t:'Perkembangan ekonomi digital'},scenes:[
+ {label:'Scan, lunas',beats:[
+  {say:'Beli es teh, cukup scan kode QR...',uli:'lambai',min:4,fx:[['pop','@5']]},
+  {say:'[Tit!] Lunas. Tapi kok tidak ada uang yang pindah tangan?',uli:'ide',min:5,fx:[['ding','@0'],['hmm','@6']]}],
+  draw(k,t){bgWarung();esTeh(300,800,1.3);qrV(760,620,220,k(0,'@5',.5));const s2=k(1,0,.6);phoneV(lerp(760,700,s2),lerp(1060,900,s2),.9,()=>{if(s2>0){txt('LUNAS',0,-20,46,'#2b8a3e',1,'center',900);txt('Rp5.000',0,40,38,NV,1,'center',800)}},k(0,'@2',.5));
+   bunyi('TIT!',540,420,k(1,'@0',1.4),'#69db7c',100);bunyi('KOK BISA?!',540,1180,k(1,'@6',2),'#ffd43b',90)}},
+ {label:'Seperti buku catatan',beats:[
+  {say:'Bayangkan [buku catatan] di warung. Saldomu ditulis: dua puluh ribu.',uli:'baca',min:5.5,fx:[['chalk','@8',1]]},
+  {say:'Bayar lima ribu: angkamu [dikurangi], angka penjual [ditambah].',uli:'hitung',min:5.5,fx:[['erase','@4'],['pop','@7']]}],
+  draw(k,t){bgWarung();const pg=(x,ttl,v0,v1,p)=>{g.save();g.translate(x,700);g.rotate(x<540?-.04:.04);g.fillStyle='rgba(0,0,0,.15)';rr(g,-170,-250,350,500,16);g.fill();g.fillStyle=LGa(0,-260,0,260,[[0,'#fffdf5'],[1,'#fff3bf']]);rr(g,-180,-260,350,500,16);g.fill();g.strokeStyle='#c9a26a';g.lineWidth=5;g.stroke();
+    for(let i=0;i<7;i++)line(-150,-150+i*60,140,-150+i*60,1,'#e9d8a6',3);txt(ttl,-5,-200,44,NV,1,'center',900);const a=k(1,p,.6);txt(v0,-5,-40,58,a>0?'#adb5bd':NV,1,'center',800);if(a>0){line(-120,-50,110,-30,a,'#fa5252',8);txt(v1,-5,80,62,x<540?'#e03131':'#2b8a3e',a,'center',900)}g.restore()};
+   pg(290,'Saldomu','20.000','15.000','@4');pg(790,'Penjual','50.000','55.000','@7');dashFlow([[420,760],[660,760]],t,'#40c057',k(1,'@5',.5),12);bunyi('−5.000',290,1060,k(1,'@4',1.6),'#ff8787',72,0);bunyi('+5.000',790,1060,k(1,'@7',1.6),'#69db7c',72,0)}},
+ {label:'Catatan di bank',beats:[
+  {say:'Uang elektronik juga begitu. Saldomu cuma [catatan angka] di komputer bank.',uli:'ide',min:5.5,fx:[['pop','@4']]},
+  {say:'Yang berpindah bukan uang kertas, tapi [data]. Ini disebut pembayaran [nontunai].',uli:'baca',min:6,fx:[['whoosh','@5'],['ding','@9']]}],
+  draw(k,t){bgWarung();serverV(540,520,k(0,'@4',.5));phoneV(220,900,.75,()=>{txt('Rp15.000',0,0,34,NV,1,'center',900)});phoneV(860,900,.75,()=>{txt('Rp55.000',0,0,34,NV,1,'center',900)});
+   const d=k(1,'@5',.5);dashFlow([[260,760],[460,560]],t,'#1c7ed6',d,10);dashFlow([[620,560],[820,760]],t,'#1c7ed6',d,10);callout(540,600,540,320,'DATA',d,'#1c7ed6');chip(540,1180,'nontunai',C.b,k(1,'@9',.5),60)}},
+ {label:'Belanja online',beats:[
+  {say:'Belanja online juga: [pesan], [bayar] nontunai, barang [dikirim]. Namanya [e-commerce].',uli:'teropong',min:7,fx:[['pop','@2'],['pop','@3'],['pop','@6'],['ding','@8']]}],
+  draw(k,t){bgWarung();[['🛒','pesan','@2'],['💳','bayar','@3'],['📦','dikirim','@6']].forEach(([ic,l,d],i)=>{const p=k(0,d,.5),x=220+i*320;popAt(p,x,620,()=>{fcirc(0,0,120,'#fff','#1c7ed6',8);txt(ic,0,25,110,NV,1,'center',400)});txt(l,x,820,48,NV,p,'center',900);if(i<2)arrow(x+140,620,x+180,620,k(0,['@3','@6'][i],.5),'#1c7ed6',8)});
+   chip(540,1040,'e-commerce',C.p,k(0,'@8',.5),64)}},
+ {label:'Awas penipuan',beats:[
+  {say:'Karena saldo itu catatan, siapa pun yang tahu [PIN] atau [kode OTP]-mu bisa memindahkannya!',uli:'teropong',min:6.5,fx:[['pop','@5']]},
+  {say:'Jangan pernah [bagikan], walau ngakunya petugas bank.',uli:'ide',min:4.5,fx:[['erase','@3']]}],
+  draw(k,t){bgWarung();phoneV(540,700,1.4,()=>{txt('Kode OTP',0,-90,34,NV,1,'center',900);txt('4 8 2 9',0,0,56,'#1c7ed6',1,'center',900);txt('JANGAN BERIKAN',0,80,22,'#e03131',1,'center',900)});
+   bunyi('BAHAYA!',540,330,k(0,'@5',2.2),'#fa5252',100);cross(540,700,240,k(1,'@3',.5))}},
+ {label:'Tantangan',beats:[{say:'Tantangan! Uang elektronik termasuk sistem pembayaran apa? Jawab di soal berikutnya.',uli:'sorak',min:6,fx:[['pop',0]]}],
+  draw(k,t){bgWarung();frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(0,0,.5),'center',900);txt('uang elektronik = pembayaran … ?',540,750,44,NV,k(0,'@4',.5),'center',800)}}]};
+VIDS.digital9.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
