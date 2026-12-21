@@ -2937,6 +2937,53 @@ VIDS.apung7={title:'Kok Bisa Kapal Besi Mengapung?',sub:'IPA · Kelas 7',uli:'ek
   draw(k,t){bgLab();if(k(1,0,.1)>0){frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(1,0,.5),'center',800);txt('terapung jika massa jenisnya … ?',540,750,44,NV,k(1,'@4',.5),'center',700);return}
    const f=k(0,'@6',2.5);tankHQ(t,780,{seed:5});shipHQ(540,lerp(790,1060,ease(f)),1.35,{cut:1,water:f>.3});if(f>0)bubbles(380,700,800,lerp(800,1100,f),t,10,12);bunyi('BYUUUR!',540,430,k(0,'@6',2.2),'#74c0fc',100)}}]};
 VIDS.apung7.note=(si,k)=>null;
+/* ===== spldv9: kok bisa tahu harga buku? eliminasi (gaya cepat, 2D bervolume) ===== */
+function bgDesk(){g.save();g.fillStyle=LGa(0,0,0,1920,[[0,'#fff3e0'],[.6,'#ffe8cc'],[.61,'#c98f5a'],[1,'#8f5b30']]);g.fillRect(0,0,1080,1920);g.globalAlpha=.08;for(let i=0;i<14;i++){g.fillStyle=i%2?'#fff':'#e8a65d';g.fillRect(i*80,0,40,1170)}g.globalAlpha=1;
+ g.fillStyle=LGa(0,1170,0,1210,[[0,'#d9a066'],[1,'#a86f3d']]);g.fillRect(0,1170,1080,40);g.fillStyle=RGa(540,500,60,900,[[0,'rgba(255,255,255,.4)'],[1,'rgba(255,255,255,0)']]);g.fillRect(0,0,1080,1300);g.restore()}
+function bookV(x,y,s=1,col='#4dabf7',p=1){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);g.translate(x,y);g.scale(s,s);g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(6,62,62,12,0,0,TAU);g.fill();
+ g.fillStyle='#f8f9fa';rr(g,-50,-58,104,118,8);g.fill();g.fillStyle=LGa(-56,0,56,0,[[0,col],[.5,mixHex(col,'#ffffff',.25)],[1,mixHex(col,'#000000',.25)]]);rr(g,-56,-64,104,118,10);g.fill();g.strokeStyle='#1f2a44';g.lineWidth=4;g.stroke();
+ g.fillStyle='rgba(255,255,255,.75)';rr(g,-36,-44,64,16,5);g.fill();g.fillStyle=mixHex(col,'#000000',.35);g.fillRect(-56,-64,14,118);g.restore()}
+function pencilV(x,y,s=1,p=1,rot=-.5){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);g.translate(x,y);g.rotate(rot);g.scale(s,s);g.fillStyle=LGa(0,-14,0,14,[[0,'#ffe066'],[.5,'#fab005'],[1,'#e67700']]);g.fillRect(-70,-14,120,28);
+ g.fillStyle='#f4c48c';g.beginPath();g.moveTo(50,-14);g.lineTo(86,0);g.lineTo(50,14);g.closePath();g.fill();g.fillStyle='#343a40';g.beginPath();g.moveTo(74,-5);g.lineTo(86,0);g.lineTo(74,5);g.closePath();g.fill();
+ g.fillStyle=LGa(0,-14,0,14,[[0,'#ffc9c9'],[1,'#fa5252']]);g.fillRect(-92,-14,22,28);g.fillStyle='#adb5bd';g.fillRect(-72,-14,8,28);g.strokeStyle='#1f2a44';g.lineWidth=3;g.strokeRect(-92,-14,142,28);g.restore()}
+function receipt(x,y,w,h,title,p=1){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);g.translate(x,y);g.fillStyle='rgba(0,0,0,.15)';rr(g,-w/2+10,-h/2+12,w,h,10);g.fill();g.beginPath();g.moveTo(-w/2,-h/2);g.lineTo(w/2,-h/2);for(let i=0;i<=12;i++)g.lineTo(w/2-i*w/12,h/2+(i%2?14:0));g.lineTo(-w/2,-h/2);g.fillStyle=LGa(0,-h/2,0,h/2,[[0,'#ffffff'],[1,'#f1f3f5']]);g.fill();
+ g.strokeStyle='#adb5bd';g.lineWidth=3;g.stroke();txt(title,0,-h/2+52,40,NV,1,'center',800);g.setLineDash([8,8]);line(-w/2+24,-h/2+80,w/2-24,-h/2+80,1,'#ced4da',3);g.restore()}
+VIDS.spldv9={title:'Kok Bisa Tahu Harga Buku?',sub:'Matematika · Kelas 9',uli:'hitung',music:'ceria',theme:'vector',cap:'chunk',audio:'vid/spldv9/',unit:{c:'k9',s:'mtk',t:'Sistem persamaan linear dua variabel'},scenes:[
+ {label:'Dua struk',beats:[
+  {say:'Rani beli [dua buku] dan satu pensil. Bayar tujuh ribu.',uli:'baca',min:4.5,fx:[['pop','@2'],['pop','@5']]},
+  {say:'Dika beli [satu buku] dan satu pensil. Bayar empat ribu.',uli:'baca',min:4.5,fx:[['pop','@2']]},
+  {say:'Harga satu buku berapa? [Kok bisa] ditebak?',uli:'ide',min:4,fx:[['hmm','@4']]}],
+  draw(k,t){bgDesk();receipt(290,640,420,620,'Rani',k(0,0,.5));receipt(790,640,420,620,'Dika',k(1,0,.5));
+   bookV(220,560,1,'#4dabf7',k(0,'@2',.5));bookV(360,560,1,'#4dabf7',k(0,'@2',.5,.2));pencilV(290,720,1,k(0,'@4',.5),0);if(k(0,'@5',.1)>0)txt('Rp7.000',290,850,56,'#2b8a3e',k(0,'@5',.5),'center',800);
+   bookV(790,560,1,'#4dabf7',k(1,'@2',.5));pencilV(790,720,1,k(1,'@3',.5),0);if(k(1,'@6',.1)>0)txt('Rp4.000',790,850,56,'#2b8a3e',k(1,'@6',.5),'center',800);
+   bunyi('KOK BISA?!',540,1080,k(2,'@4',2.2),'#ffd43b',96)}},
+ {label:'Bandingkan',beats:[
+  {say:'Taruh berdampingan, lalu [coret] barang yang sama.',uli:'teropong',min:4.5,fx:[['erase','@5'],['erase','@5+.8']]},
+  {say:'Bedanya cuma [satu buku]!',uli:'ide',min:3.5,fx:[['ding','@3']]}],
+  draw(k,t){bgDesk();receipt(290,640,420,620,'Rani',1);receipt(790,640,420,620,'Dika',1);bookV(220,560,1);bookV(360,560,1);pencilV(290,720,1,1,0);bookV(790,560,1);pencilV(790,720,1,1,0);
+   txt('Rp7.000',290,850,56,'#2b8a3e',1,'center',800);txt('Rp4.000',790,850,56,'#2b8a3e',1,'center',800);const c1=k(0,'@5',.5),c2=k(0,'@5+.8',.5);
+   if(c1>0){line(160,500,280,620,c1,'#fa5252',12);line(730,500,850,620,c1,'#fa5252',12);dashFlow([[280,560],[730,560]],t,'#fa5252',c1*.8,8)}if(c2>0){line(190,690,390,750,c2,'#fa5252',12);line(690,690,890,750,c2,'#fa5252',12)}
+   bunyi('CORET!',540,330,k(0,'@5',1.6),'#fa5252',90,.06);if(k(1,0,.1)>0){g.save();g.globalAlpha=k(1,'@3',.5);g.beginPath();g.arc(360,560,90,0,TAU);g.strokeStyle='#40c057';g.lineWidth=10;g.stroke();g.restore();callout(360,470,360,330,'SISA 1 BUKU',k(1,'@3',.6),'#2b8a3e')}}},
+ {label:'Selisih harga',beats:[
+  {say:'Selisih harganya: tujuh ribu dikurangi empat ribu, sama dengan [tiga ribu].',uli:'hitung',min:5,fx:[['ding','@9']]},
+  {say:'Itulah harga [satu buku]!',uli:'sorak',min:3,fx:[['tada','@3']]}],
+  draw(k,t){bgDesk();txt('7.000 − 4.000',540,420,96,NV,k(0,'@2',.5),'center',800);txt('= 3.000',540,560,110,'#2b8a3e',k(0,'@9',.5),'center',900);bookV(540,850,1.8,'#4dabf7',k(1,0,.5));bunyi('TING!',820,760,k(1,'@3',1.8),'#ffd43b',90,.08);
+   if(k(1,'@3',.1)>0)callout(620,820,820,1000,'Rp3.000',k(1,'@3',.6),'#2b8a3e')}},
+ {label:'Harga pensil',beats:[
+  {say:'Masukkan ke struk Dika: tiga ribu ditambah pensil, sama dengan empat ribu.',uli:'hitung',min:5.5},
+  {say:'Jadi pensil [seribu] rupiah!',uli:'sorak',min:3,fx:[['tada','@2']]}],
+  draw(k,t){bgDesk();receipt(540,640,560,620,'Dika',1);bookV(450,560,1);pencilV(650,560,1,1,0);txt('3.000',450,690,48,'#2b8a3e',k(0,'@3',.5),'center',800);txt('+',550,690,48,NV,k(0,'@3',.5),'center',800);
+   txt(k(1,0,.1)>0?'1.000':'?',650,690,48,k(1,0,.1)>0?'#2b8a3e':'#e8590c',k(0,'@6',.5),'center',800);txt('= 4.000',540,820,60,NV,k(0,'@8',.5),'center',800);bunyi('SERIBU!',540,1080,k(1,'@2',2),'#69db7c',90)}},
+ {label:'Namanya eliminasi',beats:[
+  {say:'Dalam matematika, buku itu x, pensil itu y.',uli:'baca',min:4.5,fx:[['pop','@6']]},
+  {say:'Kurangkan dua persamaan, y [hilang]. Cara ini disebut [eliminasi].',uli:'hitung',min:5.5,fx:[['erase','@4'],['ding','@8']]}],
+  draw(k,t){bgDesk();frect(160,300,760,520,30,'#fff','#495057',6);const a=k(0,'@6',.5);txt('2x + y = 7.000',540,420,64,NV,a,'center',800);txt('x + y = 4.000',540,520,64,NV,a,'center',800);txt('−',220,520,70,'#fa5252',a,'center',900);
+   line(240,580,840,580,a,NV,6);const h=k(1,'@4',.6);txt('x = 3.000',540,680,70,'#2b8a3e',h,'center',900);if(h>0){g.save();g.font=`800 64px ${FONT}`;const w1=g.measureText('2x + y = 7.000').width,o1=g.measureText('2x + ').width,w2=g.measureText('x + y = 4.000').width,o2=g.measureText('x + ').width,yw=g.measureText('y').width;g.restore();const x1=540-w1/2+o1,x2=540-w2/2+o2;line(x1-6,390,x1+yw+6,440,h,'#fa5252',8);line(x2-6,490,x2+yw+6,540,h,'#fa5252',8)}
+   bunyi('y HILANG!',540,940,k(1,'@4',1.8),'#fa5252',86);chip(540,1120,'eliminasi',C.b,k(1,'@8',.5),60)}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! x tambah y sama dengan delapan, x kurang y sama dengan dua. Berapa x? Jawab di soal berikutnya.',uli:'sorak',min:7,fx:[['pop',0]]}],
+  draw(k,t){bgDesk();frect(130,420,820,420,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,520,86,'#e8590c',k(0,0,.5),'center',900);txt('x + y = 8',540,640,62,NV,k(0,'@3',.5),'center',800);txt('x − y = 2',540,730,62,NV,k(0,'@7',.5),'center',800);txt('x = ?',540,1000,80,'#1c7ed6',k(0,'@10',.5),'center',900)}}]};
+VIDS.spldv9.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
