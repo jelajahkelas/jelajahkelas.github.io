@@ -2688,7 +2688,7 @@ function curMigrate(p){const NL=NODES.length;p.cmig=p.cmig||{};
     if(tot&&p.prog)p.prog[mk]=Object.assign({},p.prog[CUR_MERGE[mk][0][0]]||{},{done:tot*NL})});Object.keys(CUR_OLDU).forEach(k=>{if(p.cmig[k])return;p.cmig[k]=1;const o=p.prog&&(p.prog[k]||(CUR_ALIAS[k]&&p.prog[CUR_ALIAS[k]]));if(!o||!o.done)return;const [cid,sid]=k.split('/'),c=COURSE.find(x=>x.id===cid),s=c&&c.subjects.find(x=>x.id===sid);if(!s)return;
   const oc=CUR_OLDU[k].length,nc=s.units.length,du=Math.min(oc,Math.floor(o.done/NL)),nu=du>=oc?nc:Math.round(du/oc*nc);p.prog[k]=Object.assign({},o,{done:nu*NL+(nu<nc&&du<oc?o.done%NL:0)})})}
 /* progres Matematika kelas 1–6 dipindahkan sebanding ke jalur baru (sekali saja) */
-function mmMigrate(p){if(!p)return;try{curMigrate(p)}catch(e){}if(p.mmv)return;const NL=NODES.length;
+function mmMigrate(p){if(!p)return;try{node4Migrate(p)}catch(e){}try{curMigrate(p)}catch(e){}if(p.mmv)return;const NL=NODES.length;
   Object.keys(MM_OLDU).forEach(cid=>{const k=cid+'/mtk',o=p.prog&&p.prog[k];if(!o||!o.done)return;const oc=MM_OLDU[cid].length,nc=MM_MERDEKA[+cid.slice(1)].length;
     const du=Math.min(oc,Math.floor(o.done/NL));const nu=du>=oc?nc:Math.round(du/oc*nc);p.prog[k]=Object.assign({},o,{done:nu*NL+(nu<nc&&du<oc?o.done%NL:0)})});
   p.mmv=1}
@@ -6137,7 +6137,10 @@ function unitQs0(u,n){
   return out;
 }
 /* nodes inside each unit, in path order */
-const NODES=[{k:'lesson',n:1},{k:'game'},{k:'lesson',n:2},{k:'chest'},{k:'test'}];
+/* jalur per unit (keputusan pemilik 21 Des 2026): video → coba sendiri → Pelajaran 1 → olahraga → game → peti → ujian */
+const NODES=[{k:'lesson',n:1},{k:'game'},{k:'chest'},{k:'test'}];
+/* progres lama memakai 5 titik per unit (ada Pelajaran 2); dipindahkan sekali ke 4 titik */
+function node4Migrate(p){if(!p||p.n4||!p.prog){if(p)p.n4=1;return}const M=[0,1,2,2,3];for(const k in p.prog){const o=p.prog[k];if(!o||!o.done)continue;const u=Math.floor(o.done/5),r=o.done%5;o.done=u*4+M[r]}p.n4=1}
 
 /* ---------- storage ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('jk_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('jk_'+k,JSON.stringify(v))}catch(e){}}};
@@ -9072,7 +9075,7 @@ function go(tab){if(tab==='learn'&&curTab==='play')setTimeout(()=>{if(window.tou
 
 /* ---------- learning path ---------- */
 const OFFS=[0,-45,-70,-45,0];
-function nodeTitle(s,ui,ni){const nd=NODES[ni];return nd.k==='lesson'?`Pelajaran ${nd.n}`:nd.k==='game'?(MODE_LIST.find(m=>m.id===gameFor(s,ui))||{name:'Game'}).name:nd.k==='chest'?'Peti hadiah':'Ujian unit'}
+function nodeTitle(s,ui,ni){const nd=NODES[ni];return nd.k==='lesson'?`Pelajaran`:nd.k==='game'?(MODE_LIST.find(m=>m.id===gameFor(s,ui))||{name:'Game'}).name:nd.k==='chest'?'Peti hadiah':'Ujian unit'}
 /* =========================================================
    LEVEL OLAHRAGA: diselipkan di setiap unit jalur belajar.
    Prinsip Atomic Habits: mulai sangat kecil, naik sedikit demi sedikit (1% lebih baik),
@@ -9115,8 +9118,8 @@ function spAmount(id,mini){const e=SP_EX[id],lv=spFit().lv[id]||0;let name=e.n,a
 /* Level olahraga di jalur belajar: push-up saja (bisa dihitung otomatis dengan kamera) */
 function spPlan(mini){return [spAmount('pu',mini)]}
 function spKey(ui){return `${P.cls}/${SUBJ().id}/${ui}`}
-function spDone(ui){const pr=progOf(),base=ui*NODES.length;return !!((P.sportDone||{})[spKey(ui)])||pr.done>base+2}
-function spPending(ui){const pr=progOf(),base=ui*NODES.length;return pr.done===base+2&&!spDone(ui)}
+function spDone(ui){const pr=progOf(),base=ui*NODES.length;return !!((P.sportDone||{})[spKey(ui)])||pr.done>base+1}
+function spPending(ui){const pr=progOf(),base=ui*NODES.length;return pr.done===base+1&&!spDone(ui)}
 function spToday(){const d=spFit().days[dayKey()];return typeof d==='number'?d:(d?1:0)}
 function spRestLeft(){const f=spFit();return Math.max(0,90*60e3-(Date.now()-(f.last||0)))}
 /* ===== Animasi olahraga: kerangka tubuh dengan gerakan halus sesuai teknik yang benar =====
@@ -9772,9 +9775,9 @@ function renderPath(){try{if(CLS().id==='tk')setTimeout(tkSuaraKeep,4000)}catch(
     const spP=spPending(ui),spD=spDone(ui);
     {const vid=vidOf(ui);if(vid){const w=!!(P.vw&&P.vw[vid]),vs=locked?'lock':w?'done':'';h+=`<div class="nrow vidrow" data-u="${ui}" data-vid="${vid}"><button class="node k-video ${vs}" aria-label="Video pembelajaran ${esc(u.t)}"><i data-icon="play"></i></button></div>`}}
     {const lab=labOf(ui);if(lab){const w=!!(P.lw&&P.lw[lab]),vs=locked?'lock':w?'done':'';h+=`<div class="nrow labrow" style="--x:${-30*sign}px" data-u="${ui}" data-lab="${lab}"><button class="node k-lab ${vs}" aria-label="Coba sendiri: ${esc(u.t)}"><svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6h10M21 6v12L10 38a4 4 0 0 0 3.5 6h21A4 4 0 0 0 38 38L27 18V6"/><path d="M15 30h18" /><circle cx="22" cy="36" r="2" fill="currentColor"/><circle cx="29" cy="33" r="1.6" fill="currentColor"/></svg></button></div>`}}
-    NODES.forEach((nd,ni)=>{const idx=base+ni;let st=idx<done?'done':idx===done?'cur':'lock';if(ni===2&&spP)st='lock';
+    NODES.forEach((nd,ni)=>{const idx=base+ni;let st=idx<done?'done':idx===done?'cur':'lock';if(ni===1&&spP)st='lock';
       h+=`<div class="nrow" style="--x:${OFFS[ni]*sign}px" data-u="${ui}" data-n="${ni}">${st==='cur'?`<span class="starttip">${done===0?'MULAI':nd.k==='chest'?'BUKA':'LANJUT'}</span>`:''}<button class="node ${st} k-${nd.k}" aria-label="${esc(nodeTitle(s,ui,ni))}">${ico(nd.k==='chest'&&st==='done'?'chestOpen':NODE_ICON[nd.k])}</button></div>`;
-      if(ni===1){const ss=spD?'done':spP?'cur':'lock';h+=`<div class="nrow sprow" style="--x:${-OFFS[ni]*sign*.3}px" data-u="${ui}" data-sport="1">${ss==='cur'?'<span class="starttip">OLAHRAGA</span>':''}<button class="node ${ss} k-sport" aria-label="Level olahraga"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="8" r="4.5" fill="currentColor" stroke="none"/><path d="M16 22l8-6 6 4 6 6M24 16l-4 12 8 6-2 10M20 28l-6 10H8"/></svg></button></div>`}});
+      if(ni===0){const ss=spD?'done':spP?'cur':'lock';h+=`<div class="nrow sprow" style="--x:${-OFFS[ni]*sign*.3}px" data-u="${ui}" data-sport="1">${ss==='cur'?'<span class="starttip">OLAHRAGA</span>':''}<button class="node ${ss} k-sport" aria-label="Level olahraga"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="8" r="4.5" fill="currentColor" stroke="none"/><path d="M16 22l8-6 6 4 6 6M24 16l-4 12 8 6-2 10M20 28l-6 10H8"/></svg></button></div>`}});
     h+=`<div class="deco ${sign>0?'r':'l'}" style="--dy:${24+ui%3*10}%">${decoPose(ui)}</div></div></div>`});
   if(done>=totalNodes(s))h+=`<div class="pathend">Semua unit ${esc(s.name)} selesai! Pilih mata pelajaran lain di kiri atas.</div>`;
   $('#path').innerHTML=h;hydrate($('#path'));pathLinks();
@@ -9785,12 +9788,12 @@ function renderPath(){try{if(CLS().id==='tk')setTimeout(tkSuaraKeep,4000)}catch(
 function scrollToCurrent(){const n=document.querySelector('.node.cur');if(n&&!$('#vLearn').hidden){const r=n.getBoundingClientRect();window.scrollTo({top:Math.max(0,window.scrollY+r.top-window.innerHeight*.45),behavior:'smooth'})}}
 function nodePop(ui,ni,row){const s=SUBJ(),u=s.units[ui],nd=NODES[ni],idx=ui*NODES.length+ni,done=progOf().done;let st=idx<done?'done':idx===done?'cur':'lock';if(ni===2&&spPending(ui))st='lock';
   let t='',p='',btn='';
-  if(nd.k==='lesson'){t=`Pelajaran ${nd.n} dari 2`;p=`${u.t} · 5 soal`;btn=st==='done'?'Ulangi +5 XP':'Mulai +10 XP'}
+  if(nd.k==='lesson'){t=`Pelajaran`;p=`${u.t} · 5 soal`;btn=st==='done'?'Ulangi +5 XP':'Mulai +10 XP'}
   if(nd.k==='game'){const m=MODE_LIST.find(x=>x.id===gameFor(s,ui));t=m.id==='kuis'?'Kuis bergambar':`Level game: ${m.name}`;p=`${m.desc}. 6 soal, lulus dengan ${CLS().lv==='tk'?2:3} jawaban benar.`;btn=st==='done'?'Main lagi +5 XP':'Main +10 XP'}
   if(nd.k==='chest'){t='Peti hadiah';p=st==='done'?'Peti ini sudah kamu buka.':'Berisi permata untuk belanja di Toko.';btn=st==='cur'?'Buka peti':''}
   if(nd.k==='test'){t=`Ujian Unit ${ui+1}`;p=`8 soal dari unit ${u.t}. Lulus dengan 70% benar.`;btn=st==='done'?'Ulangi ujian +8 XP':'Mulai ujian +15 XP'}
   if(st==='lock'){p='Selesaikan semua level di atasnya untuk membuka level ini.';btn=''}
-  if(ni===2&&spPending(ui)&&st!=='done'){p='Selesaikan dulu level olahraga di atasnya, sebentar saja kok!';btn=''}
+  if(ni===1&&spPending(ui)&&st!=='done'){p='Selesaikan dulu level olahraga di atasnya, sebentar saja kok!';btn=''}
   row.insertAdjacentHTML('beforeend',`<div class="npop ${st==='lock'?'lock':''} ${st==='done'?'done':''}"><b>${esc(t)}</b><p>${esc(p)}</p>${btn?`<button class="primary press" id="nodeGo">${btn}</button>`:st==='lock'?'<button class="primary nplock" disabled>Terkunci</button>':''}</div>`);row.classList.add('popopen');
   const g=$('#nodeGo');if(g)g.onclick=e=>{e.stopPropagation();closePop();startNode(ui,ni)};
   row.querySelector('.npop').onclick=e=>e.stopPropagation();
@@ -10092,7 +10095,7 @@ function uniqQs(list,n,noBS){const seen=new Set(),out=[],rest=[];list.forEach(q=
   let i=0;while(out.length<n&&rest.length&&i<rest.length*2){out.push(rest[i%rest.length]);i++}return shuffle(out.slice(0,n))}
 function startNode(ui,ni){const s=SUBJ(),u=s.units[ui],nd=NODES[ni],idx=ui*NODES.length+ni,pr=progOf();const replay=idx<pr.done;
   if(idx>pr.done)return;
-  if(ni===2&&spPending(ui)){openSport(ui);return}
+  if(ni===1&&spPending(ui)){openSport(ui);return}
   if(nd.k==='chest'){openChest(idx);return}
   if(nd.k!=='game'&&!HUNL()&&P.hearts<=0){openHearts();return}
   const prev=s.units.slice(0,ui);const review=k=>prev.length?Array.from({length:k},()=>{const pu=pick(prev),q=unitQs(pu,1)[0];if(q)q.rev=pu.t;return q}):unitQs(u,k);
