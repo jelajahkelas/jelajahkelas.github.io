@@ -15868,7 +15868,7 @@ function vidPop(ui,row){const u=SUBJ().units[ui],vid=row.dataset.vid,base=ui*NOD
   {const np=row.querySelector('.npop');const rr=row.getBoundingClientRect(),wd=np.offsetWidth,cx=rr.left+rr.width/2,W=document.documentElement.clientWidth,m=12;let dx=0;if(cx-wd/2<m)dx=m-(cx-wd/2);else if(cx+wd/2>W-m)dx=W-m-(cx+wd/2);if(dx)np.style.setProperty('--dx',Math.round(dx)+'px')}}
 /* lab interaktif "Coba sendiri" sesudah video (lihat lab.js) */
 const LAB_UNIT=window.LAB_UNIT||{};
-function labOf(ui){try{const c=CLS(),s=SUBJ(),u=s.units[ui];return ((LAB_UNIT[c.id]||{})[s.id]||{})[u.t]||null}catch(e){return null}}
+function labOf(ui){try{const c=CLS(),s=SUBJ(),u=s.units[ui];const x=((LAB_UNIT[c.id]||{})[s.id]||{})[u.t];if(x)return x;const v=vidOf(ui);return v&&(window.LAB_IDS||[]).includes(v)?v:null}catch(e){return null}}
 let LABP=null;function labLoad(){if(window.JLAB)return Promise.resolve();return LABP||(LABP=new Promise(r=>{const s=document.createElement('script');s.src='lab.js?v='+(window.LAB_V||1);s.onload=()=>r();s.onerror=()=>{LABP=null;r()};document.head.appendChild(s)}))}
 function labRun(lab,after){labLoad().then(()=>{if(!window.JLAB||!JLAB.open(lab,{onDone:()=>{P.lw=Object.assign({},P.lw||{},{[lab]:Date.now()});try{save()}catch(e){}try{renderPath()}catch(e){}after&&after()},onClose:()=>{try{renderPath()}catch(e){}}}))after&&after()})}
 function labPop(ui,row){const u=SUBJ().units[ui],lab=row.dataset.lab,base=ui*NODES.length,locked=progOf().done<base,w=!!(P.lw&&P.lw[lab]);
