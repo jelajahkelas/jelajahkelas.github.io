@@ -3086,8 +3086,8 @@ function frame(){if(!S)return;const x=S.ctx,k=S.k,V=S.V;x.setTransform(1,0,0,1,0
   else{const lb=(S.si+1)+' · '+V.scenes[S.si].label;x.font=`700 40px ${FONT}`;const lw=x.measureText(lb).width+56;x.fillStyle=TH[S.th].chipBg;rr(x,60,84,lw,68,34);x.fill();x.strokeStyle=TH[S.th].fill;x.lineWidth=4;rr(x,60,84,lw,68,34);x.stroke();x.fillStyle=TH[S.th].chip;x.textAlign='left';x.textBaseline='middle';x.fillText(lb,88,120)}
   /* catatan pojok */
   const ns=noteState(V,S.si,kc);if(ns)drawNote(x,ns);
-  /* Uli */
-  {const pu=pop(clamp(S.uliT/.45)),bob=Math.sin(S.clock*2.4)*7;x.save();x.translate(950,1505+bob);x.scale(pu*.9,pu*.9);x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(0,18,80,13,0,0,TAU);x.fill();x.fillStyle=S.th!=='chalk'&&S.th!=='cinema'&&S.th!=='pixel'?'rgba(255,255,255,.85)':'rgba(255,255,255,.12)';x.beginPath();x.arc(0,-70,112,0,TAU);x.fill();try{helperIcon(x,S.uliPose)}catch(e){}x.restore()}
+  /* Uli: ikon pendamping pojok kanan bawah dimatikan (keputusan pemilik 21 Des 2026) */
+  if(false){const pu=pop(clamp(S.uliT/.45)),bob=Math.sin(S.clock*2.4)*7;x.save();x.translate(950,1505+bob);x.scale(pu*.9,pu*.9);x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(0,18,80,13,0,0,TAU);x.fill();x.fillStyle=S.th!=='chalk'&&S.th!=='cinema'&&S.th!=='pixel'?'rgba(255,255,255,.85)':'rgba(255,255,255,.12)';x.beginPath();x.arc(0,-70,112,0,TAU);x.fill();try{helperIcon(x,S.uliPose)}catch(e){}x.restore()}
   /* teks karaoke */
   caption(x);}
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
