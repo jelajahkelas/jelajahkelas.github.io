@@ -12922,7 +12922,7 @@ function upPage(uid,th,me,pres){const el=upEl();
    <div class="upgbody">
     <p class="upgmeta">${th.user?'@'+esc(th.user)+' · ':''}${yr?'BERGABUNG SEJAK '+yr:''}</p>${presLine(pres||th)}
     <div class="upgcnt"><div><span class="upgcls${clsBadge(crs).length>9?' sm':''}" style="--uc:${crs.color||'#1CB0F6'}">${esc(clsBadge(crs))}</span><small>Kelas</small></div><div><b>${+th.nfo||0}</b><small>Mengikuti</small></div><div><b>${+th.nfr||0}</b><small>Pengikut</small></div></div>
-    <div class="upgacts"><span id="upFol"></span><button class="ghost press upgduel" id="upDuel" aria-label="Tantang ${esc(th.name)}">${ico('team')}</button><button class="ghost press upgduel" id="upBlk" aria-label="Blokir ${esc(th.name)}" title="Blokir" style="font-size:20px">🚫</button></div>
+    <div class="upgacts"><span id="upFol"></span><button class="ghost press upgduel" id="upDuel" aria-label="Tantang ${esc(th.name)}">${ico('team')}</button><button class="ghost press upgduel" id="upBlk" aria-label="Blokir ${esc(th.name)}" title="Blokir" style="color:var(--bad)">${BLK_IC}</button></div>
     <h4 class="upgh">PROGRES MINGGUAN</h4><div class="upgchart">${ch.svg}</div>
     <div class="upglg"><div><i style="background:#1CB0F6"></i>${esc(th.name)}<span>${ch.sa} XP</span></div><div><i style="background:#C9CED6"></i>Kamu<span>${ch.sb} XP</span></div></div>
     <p class="upmsg">${cmpLine(me,th,th.name)}</p>
@@ -12932,7 +12932,7 @@ function upPage(uid,th,me,pres){const el=upEl();
   el.hidden=false;el.scrollTop=0;hydrate(el);document.body.classList.add('upgopen');
   const close=upClose;
   $('#upgX').onclick=close;el.onclick=e=>{if(e.target===el)close()};
-  {const fo={uid,name:th.name,av:th.av||null,user:th.user||''};const put=()=>{const h=$('#upFol');if(!h)return;h.innerHTML=folBtn(fo);folBind(h,[fo])};if(FOL.following)put();else folLoad().then(put).catch(()=>{})}
+  {const fo={uid,name:th.name,av:th.av||null,user:th.user||''};const put=()=>{const h=$('#upFol');if(!h)return;h.innerHTML=folBtn(fo,0,1);folBind(h,[fo])};if(FOL.following)put();else folLoad().then(put).catch(()=>{})}
   {const bb=$('#upBlk');if(bb)bb.onclick=()=>window.blkAsk({uid,name:th.name,av:th.av||null},()=>{close();try{renderLeague()}catch(e){}})}
   $('#upDuel').onclick=()=>{close();const f={uid,name:th.name,av:th.av||null};openAjak();setTimeout(()=>{const ab=document.querySelector(`#ajList .ajinv[data-uid="${CSS.escape(uid)}"]`);ajakInvite(f,ab||null)},350)}}
 addEventListener('keydown',e=>{if(e.key==='Escape'){const el=$('#upPage');if(el&&!el.hidden){const b=$('#upgX');b&&b.click()}}});
@@ -13158,9 +13158,11 @@ async function folDo(f,on){const me=FBX.user.uid,id=me+'_'+f.uid;if(f.uid===me)r
     FOL.following=(FOL.following||[]).filter(x=>x.uid!==f.uid).concat([{uid:f.uid,name:d.toName,av:d.toAv,user:d.toUser,at:d.at}]);notifyServer('follow',id)}
   else{await FB.db.doc('fol/'+id).delete();FOL.following=(FOL.following||[]).filter(x=>x.uid!==f.uid)}}
 async function folRemoveFollower(uid){await FB.db.doc('fol/'+uid+'_'+FBX.user.uid).delete();FOL.followers=(FOL.followers||[]).filter(x=>x.uid!==uid)}
-function folBtn(f,small){const on=isFollowing(f.uid);return `<button class="${on?'ghost':'primary'} press folb${small?' sm':''}" data-follow="${esc(f.uid)}" aria-pressed="${on}">${on?'✓ DIIKUTI':'IKUTI'}</button>`}
+const FOL_IC={add:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.9 3.1-6 7-6s7 2.1 7 6M19 8v6M16 11h6"/></svg>',on:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.9 3.1-6 7-6 1.5 0 2.9.3 4 .9M15.5 17.5l2 2 4-4.5"/></svg>'};
+const BLK_IC='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';
+function folBtn(f,small,ic){const on=isFollowing(f.uid);if(ic)return `<button class="${on?'ghost':'primary'} press folb ic" data-follow="${esc(f.uid)}" aria-pressed="${on}" aria-label="${on?'Berhenti mengikuti':'Ikuti'} ${esc(f.name||'')}" title="${on?'Diikuti (ketuk untuk berhenti)':'Ikuti'}">${on?FOL_IC.on:FOL_IC.add}</button>`;return `<button class="${on?'ghost':'primary'} press folb${small?' sm':''}" data-follow="${esc(f.uid)}" aria-pressed="${on}">${on?'✓ DIIKUTI':'IKUTI'}</button>`}
 function folBind(root,list,after){root.querySelectorAll('[data-follow]').forEach(b=>b.onclick=async e=>{e.stopPropagation();const f=list.find(x=>x.uid===b.dataset.follow);if(!f)return;const on=!isFollowing(f.uid);b.disabled=true;
-  try{await folDo(f,on);if(on){try{sfx.ok()}catch(_){}toast('team',`Kamu mengikuti ${f.name}.`)}b.outerHTML=folBtn(f,b.classList.contains('sm'));folBind(root,list,after);after&&after()}catch(err){b.disabled=false;toast('lock',fbErr(err))}})}
+  try{await folDo(f,on);if(on){try{sfx.ok()}catch(_){}toast('team',`Kamu mengikuti ${f.name}.`)}b.outerHTML=folBtn(f,b.classList.contains('sm'),b.classList.contains('ic'));folBind(root,list,after);after&&after()}catch(err){b.disabled=false;toast('lock',fbErr(err))}})}
 const shareIcon='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3 V15 M7 8 L12 3 L17 8 M5 13 V19 C5 20 6 21 7 21 H17 C18 21 19 20 19 19 V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const qrIcon='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" stroke-linecap="round"/></svg>';
 let QRP=null;function loadQR(){return QRP||(QRP=new Promise((ok,no)=>{if(window.QRCodeLib)return ok();const sc=document.createElement('script');sc.src='lib/qr.js?v=495';sc.onload=()=>ok();sc.onerror=()=>{QRP=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
