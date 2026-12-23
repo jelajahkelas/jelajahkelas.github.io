@@ -113,7 +113,7 @@ service cloud.firestore {
           (resource.data.teacherUid == request.auth.uid && request.resource.data.teacherUid == request.auth.uid
             && (!changedKeys().hasAny(['members'])
                 || request.resource.data.members.size() <= resource.data.get('members', {}).size()
-                || request.resource.data.members.size() <= (isProUid(request.auth.uid) ? 2000 : 10)))
+                || request.resource.data.members.size() <= 2000))
           || (changedKeys().hasOnly(['members'])
               && request.resource.data.members.diff(resource.data.members).affectedKeys().hasOnly([request.auth.uid])
               && !(request.auth.uid in request.resource.data.members))));
@@ -315,8 +315,17 @@ service cloud.firestore {
       allow read: if signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
       allow create, update: if signedIn() && request.resource.data.from == request.auth.uid
         && request.resource.data.to is string && request.resource.data.to != request.auth.uid
-        && id == request.auth.uid + '_' + request.resource.data.to;
+        && id == request.auth.uid + '_' + request.resource.data.to
+        && !exists(/databases/$(database)/documents/blk/$(request.resource.data.to + '_' + request.auth.uid));
       allow delete: if signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+    }
+
+    // Blokir antarpengguna: blk/{pemblokir}_{yang diblokir}. Hanya pemblokir yang bisa membaca dan mengubahnya.
+    match /blk/{id} {
+      allow read, delete: if signedIn() && resource.data.from == request.auth.uid;
+      allow create, update: if signedIn() && request.resource.data.from == request.auth.uid
+        && request.resource.data.to is string && request.resource.data.to != request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.to;
     }
 
     // Liga mingguan: penghitung isi grup per liga per minggu.
@@ -387,7 +396,8 @@ service cloud.firestore {
     // Undangan tanding dari teman.
     match /invites/{id} {
       allow read: if signedIn() && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
-      allow create: if signedIn() && request.resource.data.from == request.auth.uid;
+      allow create: if signedIn() && request.resource.data.from == request.auth.uid
+        && !exists(/databases/$(database)/documents/blk/$(request.resource.data.to + '_' + request.auth.uid));
       allow update: if signedIn() && resource.data.to == request.auth.uid
         && changedKeys().hasOnly(['status', 'toName', 'toAv']);
       allow delete: if signedIn() && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
