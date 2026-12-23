@@ -10293,7 +10293,7 @@ function openSettings(){if(!P)return;openModal(`<div class="setsheet"><div class
   if($('#sUnl'))$('#sUnl').onclick=()=>{P.unlimited=!P.unlimited;save();renderTop();(rs(),renderProfile())};
   $('#sTV').onclick=()=>{TV=!TV;store.set('tv',TV);applyTV();(rs(),renderProfile())};
   $('#sGoal').querySelectorAll('button').forEach(b=>b.onclick=()=>{P.goal=+b.dataset.g;if(P.quests)P.quests.list.forEach(q=>{if(q.id==='xp')q.goal=P.goal});save();(rs(),renderProfile());renderTop()});
-  {const sb=$('#sBlk');if(sb)sb.onclick=()=>{sb.disabled=true;blkLoad().then(()=>blkManage())}}
+  {const sb=$('#sBlk');if(sb)sb.onclick=()=>{sb.disabled=true;window.blkLoad().then(()=>window.blkManage())}}
   $('#sFull').onclick=()=>{try{if(!document.fullscreenElement){const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{$('#sFull').textContent='Tidak tersedia'})}else document.exitFullscreen()}catch(e){}};
   };rs()}
 function renderProfile(){const t=tierOf(P);
@@ -12886,7 +12886,7 @@ function cmpLine(me,th,name){const lead=CMP.filter(([k])=>me[k]>th[k]).length,lo
   return `Kamu unggul di <b>${lead}</b> dari ${CMP.length} statistik. Kurang <b>${gap} ${l.toLowerCase()}</b> lagi untuk menyalip ${esc(name)}. Ayo kejar!`}
 async function openUserProfile(uid,fb){if(!P||!FBX.user)return;fb=fb||{};
   if(uid===FBX.user.uid){go('profile');return}
-  if(!BLK.ok)await blkLoad();if(isBlk(uid)){openModal(`<div style="text-align:center"><div style="width:90px;margin:0 auto">${avSpan({name:fb.name,avatar:fb.av||null}).replace('class="avatar','class="avatar big')}</div><h3>${esc(fb.name||'Pengguna')}</h3><p class="note">Kamu memblokir pengguna ini.</p></div><div class="acts"><button class="primary press" id="ubGo">Buka blokir</button><button class="ghost" id="mNo">Tutup</button></div>`);$('#mNo').onclick=closeModal;$('#ubGo').onclick=()=>blkSet({uid},false).then(()=>{closeModal();toast('check','Blokir dibuka.');openUserProfile(uid,fb)}).catch(e=>toast('lock',fbErr(e)));return}
+  if(!BLK.ok)await window.blkLoad();if(isBlk(uid)){openModal(`<div style="text-align:center"><div style="width:90px;margin:0 auto">${avSpan({name:fb.name,avatar:fb.av||null}).replace('class="avatar','class="avatar big')}</div><h3>${esc(fb.name||'Pengguna')}</h3><p class="note">Kamu memblokir pengguna ini.</p></div><div class="acts"><button class="primary press" id="ubGo">Buka blokir</button><button class="ghost" id="mNo">Tutup</button></div>`);$('#mNo').onclick=closeModal;$('#ubGo').onclick=()=>window.blkSet({uid},false).then(()=>{closeModal();toast('check','Blokir dibuka.');openUserProfile(uid,fb)}).catch(e=>toast('lock',fbErr(e)));return}
   upShell(`<div class="upgbar"><button class="upgback" id="upgX" aria-label="Kembali"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>${esc(fb.name||'')}</b><span></span></div><div class="uprof"><p class="note" style="text-align:center;padding:40px 0">Membuka profil…</p></div>`);
   let th=null;try{const s=await FB.db.doc('pub/'+uid).get();if(s.exists)th=s.data()}catch(e){}const pres=th?{seen:th.seen,on:th.on}:null;if(th&&!th.name)th=null;
   const box=document.querySelector('#upPage .uprof');if(!box)return;
@@ -12933,7 +12933,7 @@ function upPage(uid,th,me,pres){const el=upEl();
   const close=upClose;
   $('#upgX').onclick=close;el.onclick=e=>{if(e.target===el)close()};
   {const fo={uid,name:th.name,av:th.av||null,user:th.user||''};const put=()=>{const h=$('#upFol');if(!h)return;h.innerHTML=folBtn(fo);folBind(h,[fo])};if(FOL.following)put();else folLoad().then(put).catch(()=>{})}
-  {const bb=$('#upBlk');if(bb)bb.onclick=()=>blkAsk({uid,name:th.name,av:th.av||null},()=>{close();try{renderLeague()}catch(e){}})}
+  {const bb=$('#upBlk');if(bb)bb.onclick=()=>window.blkAsk({uid,name:th.name,av:th.av||null},()=>{close();try{renderLeague()}catch(e){}})}
   $('#upDuel').onclick=()=>{close();const f={uid,name:th.name,av:th.av||null};openAjak();setTimeout(()=>{const ab=document.querySelector(`#ajList .ajinv[data-uid="${CSS.escape(uid)}"]`);ajakInvite(f,ab||null)},350)}}
 addEventListener('keydown',e=>{if(e.key==='Escape'){const el=$('#upPage');if(el&&!el.hidden){const b=$('#upgX');b&&b.click()}}});
 /* ---------- AJAK TANDING: bagikan, cari nama pengguna, undang teman ---------- */
@@ -13146,7 +13146,7 @@ function blkAsk(o,after){openModal(`<h3 style="margin:0">Blokir ${esc(o.name||'p
   $('#mNo').onclick=closeModal;$('#bkGo').onclick=()=>{$('#bkGo').disabled=true;blkSet(o,true).then(()=>{closeModal();toast('check',(o.name||'Pengguna')+' diblokir.');after&&after()}).catch(e=>{closeModal();toast('lock',fbErr(e))})}}
 function blkManage(){const L=BLK.list;openModal(`<h3 style="margin:0 0 6px">Pengguna yang diblokir</h3>${L.length?`<div class="blkl">${L.map(x=>`<div class="set"><span style="display:flex;align-items:center;gap:10px">${avSpan({uid:x.to,name:x.name,avatar:x.av||null})}<b>${esc(x.name||'Pengguna')}</b></span><button class="smallbtn" data-ub="${esc(x.to)}">Buka blokir</button></div>`).join('')}</div>`:'<p class="note">Belum ada pengguna yang kamu blokir.</p>'}<div class="acts"><button class="ghost" id="mNo">Tutup</button></div>`);
   $('#mNo').onclick=closeModal;document.querySelectorAll('[data-ub]').forEach(b=>b.onclick=()=>{b.disabled=true;blkSet({uid:b.dataset.ub},false).then(()=>{toast('check','Blokir dibuka.');blkManage()}).catch(e=>toast('lock',fbErr(e)))})}
-window.blkManage=blkManage;
+window.blkManage=blkManage;window.blkLoad=blkLoad;window.blkSet=blkSet;window.blkAsk=blkAsk;
 const IKUTI_KEY=(()=>{try{const q=new URLSearchParams(location.search),v=q.get('ikuti');if(v){sessionStorage.setItem('jk_ikuti',v.toLowerCase());q.delete('ikuti');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}}catch(e){}return 1})();
 window.folLoad=()=>folLoad();async function folLoad(){const me=FBX.user.uid;const [a,b]=await Promise.all([FB.db.collection('fol').where('from','==',me).get(),FB.db.collection('fol').where('to','==',me).get()]);
   FOL.following=a.docs.map(d=>{const x=d.data();return {uid:x.to,name:x.toName,av:x.toAv||null,user:x.toUser||'',at:x.at}});
