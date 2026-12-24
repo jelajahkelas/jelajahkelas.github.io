@@ -3083,6 +3083,76 @@ VIDS.digital9={title:'Kok Bisa Bayar Tanpa Uang?',sub:'IPS · Kelas 9',uli:'tero
  {label:'Tantangan',beats:[{say:'Tantangan! Uang elektronik termasuk sistem pembayaran apa? Jawab di soal berikutnya.',uli:'sorak',min:6,fx:[['pop',0]]}],
   draw(k,t){bgWarung();frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(0,0,.5),'center',900);txt('uang elektronik = pembayaran … ?',540,750,44,NV,k(0,'@4',.5),'center',800)}}]};
 VIDS.digital9.note=(si,k)=>null;
+/* ===== faktaopini9: kok bisa satu pesan bikin heboh? (fakta, opini, asumsi; gaya jelas: satu gerak per langkah) ===== */
+function bubV(x,y,w,lines,p,o={}){popAt(p,x,y,()=>{const fs=o.s||44,lh=fs*1.25,h=lines.length*lh+44,f=o.f||'#fff',c=o.c||'#1f2a44',tl=o.tail==null?-w/2+70:o.tail;
+ g.fillStyle='rgba(0,0,0,.12)';rr(g,-w/2+6,-h/2+10,w,h,30);g.fill();const tri=()=>{g.beginPath();g.moveTo(tl-6,h/2-4);g.lineTo(tl-14,h/2+38);g.lineTo(tl+34,h/2-4);g.closePath()};
+ tri();g.fillStyle=f;g.fill();g.strokeStyle=c;g.lineWidth=5;g.stroke();rr(g,-w/2,-h/2,w,h,30);g.fillStyle=f;g.fill();g.stroke();g.save();g.translate(0,-3);tri();g.fillStyle=f;g.fill();g.restore();
+ lines.forEach((l,i)=>{const y0=-h/2+22+lh*(i+.5)+fs*.36;if(o.hl&&o.hl[0]===i){g.font=`800 ${fs}px ${FONT}`;const W=g.measureText(l).width,pre=g.measureText(l.slice(0,o.hl[1])).width,ww=g.measureText(l.slice(o.hl[1],o.hl[2])).width;g.fillStyle=`rgba(255,212,59,${clamp(o.hp||0)})`;rr(g,-W/2+pre-6,y0-fs*.9,ww+12,fs*1.15,10);g.fill()}txt(l,0,y0,fs,o.tc||NV,1,'center',800)})})}
+function stampV(x,y,lbl,col,p,sz=72,rot=-.08){if(p<=0)return;const s=p<.3?lerp(2.2,1,ease(p/.3)):1;g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);g.globalAlpha*=clamp(p*3);g.font=`900 ${sz}px ${FONT}`;const w=g.measureText(lbl).width+56,h=sz*1.35;
+ g.fillStyle='rgba(255,255,255,.85)';rr(g,-w/2,-h/2,w,h,18);g.fill();g.strokeStyle=col;g.lineWidth=10;g.stroke();g.lineWidth=3;rr(g,-w/2+12,-h/2+12,w-24,h-24,10);g.stroke();g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(lbl,0,4);g.restore()}
+function bgKamar(){g.save();g.fillStyle=LGa(0,0,0,1920,[[0,'#e7f5ff'],[.6,'#d0ebff'],[.61,'#c98f5a'],[1,'#8f5b30']]);g.fillRect(0,0,1080,1920);g.globalAlpha=.07;for(let i=0;i<14;i++){g.fillStyle=i%2?'#fff':'#74c0fc';g.fillRect(i*80,0,40,1170)}g.globalAlpha=1;
+ g.fillStyle=LGa(0,1170,0,1210,[[0,'#d9a066'],[1,'#a86f3d']]);g.fillRect(0,1170,1080,40);g.fillStyle=RGa(540,600,60,900,[[0,'rgba(255,255,255,.45)'],[1,'rgba(255,255,255,0)']]);g.fillRect(0,0,1080,1300);g.restore()}
+function thermoV(x,y,lvl,p=1,sc=1){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);g.translate(x,y);g.scale(sc,sc);g.fillStyle='rgba(0,0,0,.12)';rr(g,-40,-300,92,420,46);g.fill();g.fillStyle='#fff';rr(g,-46,-310,92,420,46);g.fill();g.strokeStyle='#495057';g.lineWidth=5;g.stroke();
+ g.fillStyle='#f1f3f5';rr(g,-16,-280,32,330,16);g.fill();const top=40-lvl*300;g.fillStyle=LGa(0,top,0,60,[[0,'#ff6b6b'],[1,'#c92a2a']]);rr(g,-16,top,32,90-(top-40)-50+50,16);g.fill();fcirc(0,70,40,'#e03131','#495057',5);fcirc(-12,58,10,'rgba(255,255,255,.6)',null);
+ for(let i=0;i<=5;i++){const yy=40-i*60;line(20,yy,36,yy,1,'#495057',4);txt(String(i*10),70,yy+12,32,'#495057',1,'left',800)}g.restore()}
+function baksoV(x,y,s=1,t=0,p=1){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);g.translate(x,y);g.scale(s,s);g.globalAlpha*=.5;for(let i=0;i<3;i++){const ph=t*1.2+i;g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=10;g.lineCap='round';g.beginPath();g.moveTo(-60+i*60,-80-((ph%2)*20));g.bezierCurveTo(-90+i*60,-130,-30+i*60,-160,-60+i*60,-210);g.stroke()}g.globalAlpha/=.5;
+ g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(0,130,190,24,0,0,TAU);g.fill();g.fillStyle=LGa(0,-40,0,0,[[0,'#e8590c'],[1,'#c2410c']]);g.beginPath();g.ellipse(0,-30,200,46,0,0,TAU);g.fill();
+ [[-90,-40],[0,-50],[90,-38],[-40,-30],[50,-28]].forEach(([a,b])=>{g.fillStyle=RGa(a-10,b-12,2,34,[[0,'#d6b38a'],[1,'#8a5a32']]);g.beginPath();g.arc(a,b,34,0,TAU);g.fill()});[[-140,-36],[140,-34]].forEach(([a,b])=>{g.fillStyle='#69db7c';g.beginPath();g.ellipse(a,b,26,10,.4,0,TAU);g.fill()});
+ g.beginPath();g.moveTo(-205,-30);g.quadraticCurveTo(-190,120,0,124);g.quadraticCurveTo(190,120,205,-30);g.quadraticCurveTo(0,10,-205,-30);g.fillStyle=LGa(-200,0,200,0,[[0,'#dee2e6'],[.4,'#ffffff'],[1,'#adb5bd']]);g.fill();g.strokeStyle='#495057';g.lineWidth=5;g.stroke();
+ g.strokeStyle='#1c7ed6';g.lineWidth=8;g.beginPath();g.moveTo(-170,30);g.quadraticCurveTo(0,80,170,30);g.stroke();g.restore()}
+function roadV(wet){g.save();g.fillStyle=LGa(0,760,0,1170,[[0,'#868e96'],[1,'#495057']]);g.beginPath();g.moveTo(380,760);g.lineTo(700,760);g.lineTo(1080,1170);g.lineTo(0,1170);g.closePath();g.fill();
+ g.setLineDash([60,50]);g.strokeStyle='#fff';g.lineWidth=12;g.beginPath();g.moveTo(540,770);g.lineTo(540,1160);g.stroke();g.setLineDash([]);if(wet>0){g.globalAlpha=clamp(wet)*.75;[[380,1010,150,34],[700,930,120,26],[560,1100,190,40],[470,850,80,18]].forEach(([a,b,rx,ry])=>{g.fillStyle=RGa(a,b,4,rx,[[0,'#a5d8ff'],[1,'rgba(116,192,252,.25)']]);g.beginPath();g.ellipse(a,b,rx,ry,0,0,TAU);g.fill()})}g.restore()}
+function cloudV(x,y,s,p,col='#ced4da'){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);g.translate(x,y);g.scale(s,s);g.fillStyle=col;[[-70,10,60],[0,-20,80],[80,10,60],[0,30,70]].forEach(([a,b,r])=>{g.beginPath();g.arc(a,b,r,0,TAU);g.fill()});g.restore()}
+function hoseV(x,y,t,p){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);g.strokeStyle='#2f9e44';g.lineWidth=26;g.lineCap='round';g.beginPath();g.moveTo(1100,y+260);g.bezierCurveTo(x+260,y+300,x+160,y+60,x,y);g.stroke();frect(x-46,y-24,70,48,12,'#fab005','#495057',5);
+ g.setLineDash([22,18]);g.lineDashOffset=-t*220;g.strokeStyle='rgba(77,171,247,.95)';g.lineWidth=14;for(let i=-1;i<=1;i++){g.beginPath();g.moveTo(x-46,y);g.quadraticCurveTo(x-200,y-80+i*30,x-300-i*40,y+150+i*40);g.stroke()}g.restore()}
+function grupHP(x,y,s,lines,p,o={}){phoneV(x,y,s,()=>{g.fillStyle='#2b8a3e';g.fillRect(-104,-188,208,52);txt(o.ttl||'Grup Kelas 9A',0,-153,20,'#fff',1,'center',900);if(lines){g.fillStyle=o.f||'#fff';rr(g,-92,-120,184,26+lines.length*26,14);g.fill();g.strokeStyle='#ced4da';g.lineWidth=2;g.stroke();lines.forEach((l,i)=>txt(l,0,-90+i*26,19,i===0&&!o.plain?'#e03131':NV,1,'center',800))}},p)}
+VIDS.faktaopini9={title:'Kok Bisa Satu Pesan Bikin Heboh?',sub:'Bahasa Indonesia · Kelas 9',uli:'baca',music:'ceria',theme:'vector',cap:'chunk',audio:'vid/faktaopini9/',unit:{c:'k9',s:'bindo',t:'Komunikasi ujung jari'},scenes:[
+ {label:'Pesan heboh',beats:[
+  {say:'Ting! Ada pesan di grup kelas: besok [libur], katanya sekolah kebanjiran!',uli:'lambai',min:6,fx:[['ding',0],['pop','@6']]},
+  {say:'Semua langsung heboh dan [menyebarkannya]. Padahal, benar nggak sih?',uli:'ide',min:5.5,fx:[['whoosh','@4'],['hmm','@7']]},
+  {say:'Sebelum percaya, pilah dulu: ini [fakta], [opini], atau [asumsi]?',uli:'baca',min:6,fx:[['pop','@6'],['pop','@7'],['pop','@9']]}],
+  draw(k,t){bgKamar();const sh=ease(k(1,0,.8));const s=lerp(2.25,1.45,sh),y=lerp(700,530,sh);grupHP(540,y,s,k(0,'@6',.4)>0?['BESOK LIBUR!!','Katanya sekolah','kebanjiran.']:null,1);bunyi('TING!',860,260,k(0,0,1.4),'#69db7c',90);
+   const f=k(1,'@4',.6)*(1-k(2,0,.4));if(f>0){[[170,1040],[540,1080],[910,1040]].forEach(([a,b],i)=>{dashFlow([[540,840],[a,b-110]],t,'#ff922b',f,12);phoneV(a,b,.55,()=>{txt('!!',0,20,90,'#e03131',1,'center',900)},f)})}bunyi('HEBOH!',540,250,k(1,'@4',2),'#ffd43b',100);
+   stampV(200,1010,'FAKTA','#1c7ed6',k(2,'@6',.5),62,-.06);stampV(540,1060,'OPINI','#e8590c',k(2,'@7',.5),62,.04);stampV(880,1010,'ASUMSI','#7048e8',k(2,'@9',.5),62,-.05)}},
+ {label:'Fakta',beats:[
+  {say:'[Fakta] adalah hal yang [bisa dibuktikan].',uli:'baca',min:4.5,fx:[['pop',0]]},
+  {say:'Contoh: suhu hari ini [tiga puluh satu derajat].',uli:'baca',min:4.5,fx:[['pop','@1']]},
+  {say:'Kita cek pakai termometer... [benar], tiga puluh satu! Bisa dibuktikan, jadi ini fakta.',uli:'eksperimen',min:7,fx:[['slide','@2',2],['ding','@5']]}],
+  draw(k,t){bgKamar();stampV(540,300,'FAKTA','#1c7ed6',k(0,0,.5),80);txt('bisa dibuktikan',540,450,54,NV,k(0,'@5',.5),'center',900);
+   bubV(320,700,520,['Suhu hari ini','31 °C.'],k(1,'@1',.5),{s:60,tail:-120});const lv=ease(k(2,'@2',2))*.62;thermoV(800,930,lv,k(2,0,.5),1.25);const ry=930+(40-.62*300)*1.25;spot(800,ry,110,k(2,'@5',.4)*(1-k(2,'@9',.4)));
+   if(k(2,'@5',.1)>0){bunyi('31!',600,ry,k(2,'@5',3),'#ff8787',80,0)}check(320,960,80,k(2,'@9',.6))}},
+ {label:'Opini',beats:[
+  {say:'[Opini] adalah [pendapat]. Bisa berbeda tiap orang.',uli:'baca',min:5,fx:[['pop',0]]},
+  {say:'Contoh: bakso Pak Udin [paling enak].',uli:'baca',min:4.5,fx:[['pop','@1']]},
+  {say:'Kamu bilang enak, temanmu bilang [biasa saja]. Dua-duanya boleh!',uli:'ide',min:5.5,fx:[['pop','@1'],['pop','@5']]},
+  {say:'Ciri opini: ada kata [menurut saya], [paling], atau [sebaiknya].',uli:'tulis',min:6,fx:[['pop','@4'],['pop','@6'],['pop','@8']]}],
+  draw(k,t){bgKamar();const c3=k(3,0,.5);g.save();g.globalAlpha=1-c3;stampV(540,300,'OPINI','#e8590c',k(0,0,.5),80);txt('pendapat',540,450,54,NV,k(0,'@3',.5),'center',900);
+   baksoV(540,960,1.35,t,k(1,0,.5));bubV(540,640,660,['Bakso Pak Udin','paling enak!'],k(1,'@1',.5)*(1-k(2,0,.3)),{s:56,tail:0,hl:[1,0,6],hp:k(1,'@5',.4)});
+   bubV(250,640,400,['Enak!'],k(2,'@1',.5),{s:64,tail:60,c:'#2b8a3e'});bubV(820,640,420,['Biasa saja.'],k(2,'@5',.5),{s:56,tail:-60,c:'#e8590c'});g.restore();
+   if(c3>0){stampV(540,300,'CIRI OPINI','#e8590c',c3,64);chip(540,560,'menurut saya','#e8590c',k(3,'@4',.5),76);chip(540,780,'paling','#e8590c',k(3,'@6',.5),76);chip(540,1000,'sebaiknya','#e8590c',k(3,'@8',.5),76)}}},
+ {label:'Asumsi',beats:[
+  {say:'[Asumsi] adalah [dugaan] yang dianggap benar, padahal [belum ada bukti].',uli:'baca',min:6,fx:[['pop',0]]},
+  {say:'Jalan basah. Pasti habis [hujan]?',uli:'teropong',min:4,fx:[['drip','@0',2],['hmm','@3']]},
+  {say:'Ternyata ada yang [menyiram] jalan! Jadi, asumsi [perlu dibuktikan].',uli:'ide',min:6,fx:[['whoosh','@2'],['ding','@8']]}],
+  draw(k,t){bgKamar();stampV(540,300,'ASUMSI','#7048e8',k(0,0,.5),80);txt('dugaan tanpa bukti',540,450,54,NV,k(0,'@5',.5),'center',900);
+   const w=k(1,0,.6);if(w>0){g.save();g.globalAlpha=clamp(w*2);roadV(w);g.restore()}const c=k(1,'@3',.5);cloudV(300,600,1.5,c);qmark(300,620,150,c,t,'#7048e8');
+   hoseV(820,880,t,k(2,'@2',.5));cross(300,610,110,k(2,'@3',.5));spot(820,880,170,k(2,'@3',.4)*(1-k(2,'@7',.3)));chip(540,1100,'perlu dibuktikan','#7048e8',k(2,'@8',.5),56)}},
+ {label:'Cek pesan tadi',beats:[
+  {say:'Kembali ke pesan tadi. Kata [katanya] berarti belum ada bukti. Itu [asumsi].',uli:'teropong',min:6.5,fx:[['pop','@11']]},
+  {say:'Cek [sumber resmi]: pengumuman sekolah bilang besok [masuk seperti biasa].',uli:'baca',min:6,fx:[['slide','@1'],['ding','@8']]},
+  {say:'Jadi pesan tadi [hoaks]: berita bohong!',uli:'ide',min:4.5,fx:[['pop','@3']]}],
+  draw(k,t){bgKamar();const m=k(1,0,.6);bubV(lerp(540,270,ease(m)),lerp(600,560,ease(m)),lerp(640,440,ease(m)),['BESOK LIBUR!!','Katanya sekolah','kebanjiran.'],1,{s:lerp(56,36,ease(m)),tail:-80,hl:[1,0,7],hp:k(0,'@5',.4)});
+   stampV(lerp(540,270,ease(m)),lerp(880,780,ease(m)),'ASUMSI','#7048e8',k(0,'@11',.5),lerp(70,48,ease(m)));
+   grupHP(780,720,1.9,['PENGUMUMAN RESMI','Besok masuk','seperti biasa.'],k(1,'@1',.5),{ttl:'Info Sekolah',plain:1,f:'#ebfbee'});check(780,860,80,k(1,'@8',.6));
+   stampV(270,560,'HOAKS','#e03131',k(2,'@3',.5),84,-.14);bunyi('BOHONG!',540,300,k(2,'@3',2),'#ff8787',90)}},
+ {label:'Warganet bijak',beats:[
+  {say:'Jadi [warganet] yang bijak: [baca] sampai habis, [cek] sumbernya, baru [bagikan].',uli:'sorak',min:7,fx:[['pop','@4'],['pop','@7'],['pop','@10']]},
+  {say:'Ingat: fakta [dibuktikan], opini [dihargai], asumsi [dicek dulu].',uli:'baca',min:6,fx:[['ding','@3'],['ding','@5'],['ding','@8']]}],
+  draw(k,t){bgKamar();const r=k(1,0,.4);g.save();g.globalAlpha=1-r;[['1','BACA','@4','#1c7ed6'],['2','CEK','@7','#7048e8'],['3','BAGIKAN','@10','#2b8a3e']].forEach(([n,l,d,c],i)=>{const p=k(0,d,.5),y=420+i*280;popAt(p,540,y,()=>{frect(-330,-100,660,200,36,'#fff',c,8);fcirc(-230,0,64,c,null);txt(n,-230,24,72,'#fff',1,'center',900);txt(l,70,26,72,c,1,'center',900)});if(i<2)arrow(540,y+110,540,y+170,k(0,[ '@7','@10'][i],.4),'#495057',10)});g.restore();
+   if(r>0)[['FAKTA','dibuktikan','#1c7ed6','@3'],['OPINI','dihargai','#e8590c','@5'],['ASUMSI','dicek dulu','#7048e8','@8']].forEach(([a,b,c,d],i)=>{const y=420+i*280;stampV(320,y,a,c,r,56,0);txt(b,760,y+20,58,NV,k(1,d,.5),'center',900)})}},
+ {label:'Tantangan',beats:[{say:'Tantangan! Dugaan yang dianggap benar tanpa bukti disebut apa? Jawab di soal berikutnya.',uli:'sorak',min:6.5,fx:[['pop',0]]}],
+  draw(k,t){bgKamar();frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(0,0,.5),'center',900);txt('dugaan tanpa bukti = … ?',540,750,50,NV,k(0,'@4',.5),'center',800)}}]};
+VIDS.faktaopini9.note=(si,k)=>null;
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
