@@ -653,7 +653,7 @@ VIDS.siklus3={title:'Siklus Makhluk Hidup',sub:'IPAS · Kelas 3',uli:'teropong',
 /* ===== Gaya sinematik (luar angkasa) ===== */
 function starfield(t){for(let i=0;i<230;i++){const x=hash(i*3.1)*W,y=hash(i*7.7)*H,r=hash(i*1.3)<.88?1.6+hash(i)*1.4:2.8+hash(i)*1.6,a=.35+.65*Math.abs(Math.sin(t*(.4+hash(i*5)*1.4)+i));g.globalAlpha=a;dot(x+Math.sin(t*.05+i)*2,y,r,i%9?'#e9ecf5':'#ffe8a3')}g.globalAlpha=1}
 function cam(cx,cy,z,fn){g.save();g.translate(540,760);g.scale(z,z);g.translate(-cx,-cy);fn();g.restore()}
-function sun(x,y,r,t,p=1){if(p<=0)return;g.save();g.globalAlpha=clamp(p);const pr=1+.03*Math.sin(t*2);let gr=g.createRadialGradient(x,y,r*.6,x,y,r*2.6*pr);gr.addColorStop(0,'rgba(255,200,80,.55)');gr.addColorStop(1,'rgba(255,140,40,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,r*2.6*pr,0,TAU);g.fill();
+function sun(x,y,r,t,p=1){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);const pr=1+.03*Math.sin(t*2);let gr=g.createRadialGradient(x,y,r*.6,x,y,r*2.6*pr);gr.addColorStop(0,'rgba(255,200,80,.55)');gr.addColorStop(1,'rgba(255,140,40,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,r*2.6*pr,0,TAU);g.fill();
   gr=g.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r);gr.addColorStop(0,'#fffbe6');gr.addColorStop(.45,'#ffd43b');gr.addColorStop(1,'#f76707');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();g.restore()}
 const LAND=[[0,.35,.55,.35],[1.2,-.2,.45,.5],[2.3,.5,.6,.25],[3.4,-.35,.35,.4],[4.4,.15,.7,.3],[5.4,-.55,.4,.2],[0.6,-.7,.5,.18]];
 function earth(x,y,r,rot,light,p=1,night=.82){if(p<=0)return;g.save();g.globalAlpha=clamp(p);g.save();g.beginPath();g.arc(x,y,r,0,TAU);g.clip();
@@ -3153,6 +3153,76 @@ VIDS.faktaopini9={title:'Kok Bisa Satu Pesan Bikin Heboh?',sub:'Bahasa Indonesia
  {label:'Tantangan',beats:[{say:'Tantangan! Dugaan yang dianggap benar tanpa bukti disebut apa? Jawab di soal berikutnya.',uli:'sorak',min:6.5,fx:[['pop',0]]}],
   draw(k,t){bgKamar();frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(0,0,.5),'center',900);txt('dugaan tanpa bukti = … ?',540,750,50,NV,k(0,'@4',.5),'center',800)}}]};
 VIDS.faktaopini9.note=(si,k)=>null;
+/* ===== takdir9: kok bisa sudah usaha tapi hasilnya beda? (qada, qadar, ikhtiar, tawakal, qanaah) ===== */
+function bgKebun(t){g.save();g.fillStyle=LGa(0,0,0,1300,[[0,'#a5d8ff'],[1,'#e7f5ff']]);g.fillRect(0,0,1080,1300);g.fillStyle=LGa(0,1080,0,1920,[[0,'#8ce99a'],[.15,'#51cf66'],[1,'#2b8a3e']]);g.beginPath();g.moveTo(0,1110);g.quadraticCurveTo(540,1050,1080,1110);g.lineTo(1080,1920);g.lineTo(0,1920);g.fill();
+ g.fillStyle='rgba(255,255,255,.85)';[[180,260,1],[820,200,.8]].forEach(([a,b,s])=>{const x=a+Math.sin(t*.15+a)*20;[[-50,0,40],[0,-18,52],[55,0,40]].forEach(([u,v,r])=>{g.beginPath();g.arc(x+u*s,b+v*s,r*s,0,TAU);g.fill()})});g.restore()}
+function cabaiPot(x,y,gr,wl,t,p=1,o={}){if(p<=0)return;g.save();g.globalAlpha*=clamp(p*2);g.translate(x,y);const s=o.s||1;g.scale(s,s);
+ g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(0,112,120,18,0,0,TAU);g.fill();
+ const h=40+gr*300,droop=wl*1.1,sw=Math.sin(t*1.6+x)*.04*(1-wl);
+ const P=u=>{const a=sw+droop*u*u;return[Math.sin(a)*h*u*.9+droop*u*u*50,-h*u*Math.cos(a*.8)+droop*u*u*h*.55]};
+ g.strokeStyle=wl>.5?'#94b84a':'#2f9e44';g.lineWidth=14;g.lineCap='round';g.beginPath();for(let i=0;i<=12;i++){const[a,b]=P(i/12);i?g.lineTo(a,b):g.moveTo(a,b)}g.stroke();
+ const lc=wl>.5?'#c0c96a':'#51cf66';[[.3,1],[.45,-1],[.6,1],[.75,-1],[.9,1]].forEach(([u,sd],i)=>{if(gr<u*.9)return;const[a,b]=P(u);g.save();g.translate(a,b);g.rotate(sd*(.5+wl*1.2)+sw);g.fillStyle=LGa(0,-20,0,20,[[0,lc],[1,wl>.5?'#8f9a3a':'#2f9e44']]);g.beginPath();g.ellipse(sd*44,0,46*(1-wl*.3),18,0,0,TAU);g.fill();g.restore()});
+ const nc=o.cabai==null?Math.min(5,Math.floor(Math.max(0,gr-.45)*9)):o.cabai;for(let i=0;i<nc;i++){const u=.42+i*.12,[a,b]=P(Math.min(u,.95));const sd=i%2?1:-1;g.save();g.translate(a+sd*26,b+18);g.rotate(sd*.25+wl);g.scale(1.5,1.5);g.fillStyle=LGa(-8,0,8,0,[[0,'#ff6b6b'],[1,'#c92a2a']]);g.beginPath();g.moveTo(-9,0);g.quadraticCurveTo(-10,40,2,62);g.quadraticCurveTo(10,40,9,0);g.closePath();g.fill();g.fillStyle='#2f9e44';g.fillRect(-6,-8,12,10);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(-5,6,3,22);g.restore()}
+ g.fillStyle=LGa(-90,0,90,0,[[0,'#c2410c'],[.35,'#fd7e14'],[1,'#a63e0a']]);g.beginPath();g.moveTo(-88,0);g.lineTo(88,0);g.lineTo(66,110);g.lineTo(-66,110);g.closePath();g.fill();g.fillStyle=LGa(0,-16,0,14,[[0,'#ffa94d'],[1,'#e8590c']]);rr(g,-100,-18,200,32,12);g.fill();g.fillStyle='#5c3d2e';g.beginPath();g.ellipse(0,-14,86,9,0,0,TAU);g.fill();
+ if(o.lbl)txt(o.lbl,0,76,54,'#fff',1,'center',900);g.restore()}
+function siram(x,y,t,p){if(p<=0)return;g.save();g.globalAlpha*=clamp(p*3);g.translate(x,y);g.rotate(-.35);g.fillStyle=LGa(-70,0,70,0,[[0,'#1971c2'],[.4,'#4dabf7'],[1,'#1864ab']]);rr(g,-70,-50,140,100,22);g.fill();g.strokeStyle='#1864ab';g.lineWidth=14;g.beginPath();g.arc(0,-50,46,Math.PI,0);g.stroke();
+ g.beginPath();g.moveTo(-60,10);g.lineTo(-160,-50);g.lineWidth=18;g.stroke();g.restore();g.save();g.globalAlpha*=clamp(p*3);for(let i=0;i<9;i++){const u=((t*1.8+i/9)%1),dx=x-150-u*40+(i%3-1)*14,dy=y+10+u*150;drop(dx,dy,8,1,'#4dabf7')}g.restore()}
+function kartuV(x,y,w,ttl,sub,col,p,o={}){popAt(p,x,y,()=>{g.fillStyle='rgba(0,0,0,.14)';rr(g,-w/2+6,-90+10,w,180,30);g.fill();g.fillStyle='#fff';rr(g,-w/2,-90,w,180,30);g.fill();g.strokeStyle=col;g.lineWidth=8;g.stroke();txt(ttl,0,-12,o.ts||70,col,1,'center',900);txt(sub,0,58,o.ss||46,NV,1,'center',800)})}
+function lockV(x,y,s,p,open=0){popAt(p,x,y,()=>{g.scale(s,s);g.strokeStyle='#868e96';g.lineWidth=16;g.beginPath();g.arc(0,-30-open*24,36,Math.PI,0);g.lineTo(36,-30+(open?-24:0));g.stroke();g.fillStyle=LGa(0,-30,0,50,[[0,'#ffd43b'],[1,'#f59f00']]);rr(g,-54,-34,108,86,16);g.fill();fcirc(0,2,12,'#5c3d2e',null);g.fillStyle='#5c3d2e';g.fillRect(-5,4,10,26)})}
+function tanganDoa(x,y,s,p,t){popAt(p,x,y,()=>{g.scale(s,s);const A=g.globalAlpha;g.globalAlpha=A*(.55+.45*Math.sin(t*2)**2);g.fillStyle=RGa(0,-150,10,190,[[0,'rgba(255,236,153,.95)'],[1,'rgba(255,236,153,0)']]);g.beginPath();g.arc(0,-150,190,0,TAU);g.fill();g.globalAlpha=A;
+ [-1,1].forEach(sd=>{g.save();g.scale(sd,1);g.translate(70,0);g.rotate(.16);g.fillStyle='#4c6ef5';rr(g,-58,40,116,120,24);g.fill();g.fillStyle='#3b5bdb';g.fillRect(-58,40,116,18);
+  g.fillStyle=LGa(-60,0,60,0,[[0,'#f5c49b'],[1,'#dca57a']]);rr(g,-56,-110,112,160,46);g.fill();[-36,-12,12,36].forEach((fx,i)=>{rr(g,fx-12,-200+Math.abs(i-1.5)*14,24,110,12);g.fill()});
+  g.beginPath();g.ellipse(-66,-40,18,46,-.5,0,TAU);g.fill();g.strokeStyle='rgba(150,95,60,.45)';g.lineWidth=4;g.beginPath();g.moveTo(-30,-20);g.quadraticCurveTo(0,10,34,-10);g.stroke();g.restore()})})}
+VIDS.takdir9={title:'Kok Bisa Sudah Usaha, Hasilnya Beda?',sub:'Pendidikan Agama Islam · Kelas 9',uli:'ide',music:'ceria',theme:'vector',cap:'chunk',audio:'vid/takdir9/',unit:{c:'k9',s:'pai',t:'Qadā’ dan qadar'},scenes:[
+ {label:'Dua pot cabai',beats:[
+  {say:'Ini dua pot cabai, [A] dan [B]. Ditanam di hari yang sama.',uli:'teropong',min:5,fx:[['pop','@3'],['pop','@5']]},
+  {say:'Sebulan kemudian, A [tumbuh lebat]. B malah [layu]. Kok bisa?',uli:'hmm',min:6,fx:[['sparkle','@4'],['drip','@7'],['hmm','@9']]},
+  {say:'Jawabannya ada di pelajaran [qada] dan [qadar].',uli:'ide',min:4,fx:[['pop','@5'],['pop','@7']]}],
+  draw(k,t){bgKebun(t);const gr=ease(k(1,0,2.5));cabaiPot(290,1000,.15+gr*.85,0,t,k(0,'@3',.5),{lbl:'A',s:1.55});cabaiPot(790,1000,.15+gr*.25,gr*.9,t,k(0,'@5',.5),{lbl:'B',s:1.55,cabai:0});
+   bunyi('LEBAT!',300,380,k(1,'@4',2),'#69db7c',80);bunyi('LAYU…',780,560,k(1,'@7',2),'#ced4da',80,.06);qmark(540,300,160,k(1,'@9',.5)*(1-k(2,0,.3)),t,'#e8590c');
+   stampV(320,300,'QADA','#1c7ed6',k(2,'@5',.5),76,-.05);stampV(760,300,'QADAR','#2b8a3e',k(2,'@7',.5),76,.05)}},
+ {label:'Qada dan qadar',beats:[
+  {say:'[Qada] adalah [ketetapan] Allah sejak zaman azali, sebelum semuanya ada.',uli:'baca',min:6,fx:[['pop',0]]},
+  {say:'[Qadar] adalah [terwujudnya] ketetapan itu dalam kenyataan.',uli:'baca',min:5,fx:[['slide','@0'],['pop','@3']]},
+  {say:'Qada dan qadar bersama disebut [takdir].',uli:'ide',min:4,fx:[['ding','@5']]}],
+  draw(k,t){bgKebun(t);kartuV(540,420,760,'QADA','ketetapan Allah',  '#1c7ed6',k(0,0,.5));arrow(540,540,540,700,k(1,0,.6),'#495057',12);kartuV(540,820,760,'QADAR','terwujud dalam kenyataan','#2b8a3e',k(1,'@1',.5));
+   const tk=k(2,'@5',.5);if(tk>0){g.save();g.globalAlpha=clamp(tk);g.strokeStyle='#e8590c';g.lineWidth=10;g.setLineDash([24,16]);rr(g,130,300,820,640,40);g.stroke();g.restore();stampV(540,1050,'= TAKDIR','#e8590c',tk,72,-.03)}}},
+ {label:'Dua jenis takdir',beats:[
+  {say:'Ada takdir [mubram]: pasti, tidak bisa diubah. Misalnya, matahari selalu terbit dari [timur].',uli:'teropong',min:7,fx:[['pop','@2'],['sparkle','@12']]},
+  {say:'Ada juga takdir [muallaq]: bisa berubah karena [usaha] manusia.',uli:'ide',min:5.5,fx:[['pop','@4']]},
+  {say:'Pot A [disiram] tiap hari, jadi lebat. Pot B [dibiarkan], jadi layu.',uli:'eksperimen',min:6.5,fx:[['drip','@3',2],['hmm','@8']]}],
+  draw(k,t){bgKebun(t);const sw=ease(k(1,0,.6));g.save();g.globalAlpha=1-sw;stampV(540,260,'MUBRAM','#495057',k(0,'@2',.5),72);lockV(860,260,.9,k(0,'@2',.5));
+   const su=ease(k(0,'@12',2));sun(240,lerp(1100,640,su),90,t,k(0,'@10',.4));txt('TIMUR',240,1180,56,NV,k(0,'@12',.5),'center',900);arrow(240,1060,240,780,k(0,'@12',1.5),'#f08c00',12);g.restore();
+   if(sw>0){g.save();g.globalAlpha=sw;stampV(540,260,'MUALLAQ','#2b8a3e',sw,72);lockV(880,260,.9,sw,1);txt('bisa berubah dengan usaha',540,420,48,NV,k(1,'@4',.5),'center',900);
+    const w=k(2,'@3',3);const ga=ease(w);cabaiPot(290,1010,.3+ga*.7,0,t,1,{lbl:'A',s:1.45});siram(500,640,t,k(2,'@3',.3)*(1-k(2,'@7',.3)));cabaiPot(790,1010,.3,ease(k(2,'@8',1.5))*.9,t,1,{lbl:'B',s:1.45,cabai:0});
+    g.restore()}}},
+ {label:'Ikhtiar',beats:[
+  {say:'Usaha sungguh-sungguh itu namanya [ikhtiar].',uli:'tulis',min:4.5,fx:[['pop','@4']]},
+  {say:'Untuk cabai: [siram], beri [pupuk], dan taruh di tempat yang kena [matahari].',uli:'eksperimen',min:6.5,fx:[['pop','@1'],['pop','@4'],['pop','@11']]},
+  {say:'Untuk ujian? Ikhtiarnya [belajar] dengan rajin!',uli:'baca',min:4.5,fx:[['ding','@3']]}],
+  draw(k,t){bgKebun(t);stampV(540,260,'IKHTIAR','#2b8a3e',k(0,'@4',.5),80);txt('usaha sungguh-sungguh',540,410,50,NV,k(0,'@4',.6),'center',900);
+   const e=k(2,0,.5);g.save();g.globalAlpha=1-e;cabaiPot(540,1010,.4+.6*ease(k(1,'@11',2)),0,t,1,{s:1.5});
+   chip(210,600,'siram','#1c7ed6',k(1,'@1',.5),60);chip(870,600,'pupuk','#8f5b30',k(1,'@4',.5),60);chip(210,800,'matahari','#f08c00',k(1,'@11',.5),60);sun(870,800,64,t,k(1,'@11',.5));g.restore();
+   if(e>0){bookV(540,800,2.2,'#4dabf7',e);pencilV&&pencilV(720,880,1.4,e);chip(540,1080,'belajar','#1c7ed6',k(2,'@3',.5),64)}}},
+ {label:'Tawakal',beats:[
+  {say:'Setelah berusaha, kita [berdoa], lalu [berserah diri] kepada Allah.',uli:'baca',min:5.5,fx:[['sparkle','@4'],['pop','@6']]},
+  {say:'Itulah [tawakal]. Ikhtiar dulu, [baru] tawakal.',uli:'ide',min:5,fx:[['pop','@2']]},
+  {say:'Kalau cuma pasrah tanpa usaha? Pot C tidak disiram sama sekali. [Layu]! Itu bukan tawakal.',uli:'hmm',min:7,fx:[['drip','@10'],['erase','@11']]}],
+  draw(k,t){bgKebun(t);const c=k(2,0,.5);g.save();g.globalAlpha=1-c;tanganDoa(540,820,1.5,k(0,'@4',.6),t);stampV(540,300,'TAWAKAL','#7048e8',k(1,'@2',.5),80);
+   const f=k(1,'@5',.5);if(f>0){chip(330,460,'1. ikhtiar','#2b8a3e',f,52);arrow(500,460,580,460,f,'#495057',10);chip(760,460,'2. tawakal','#7048e8',f,52)}g.restore();
+   if(c>0){cabaiPot(540,1010,.3,ease(k(2,'@10',1.5))*.95,t,c,{lbl:'C',s:1.5,cabai:0});chip(540,300,'pasrah tanpa usaha','#868e96',c,56);cross(540,620,120,k(2,'@11',.6),'#e03131')}}},
+ {label:'Qanaah',beats:[
+  {say:'Sudah ikhtiar dan tawakal, tapi panennya [sedikit]?',uli:'hmm',min:5,fx:[['pop','@6']]},
+  {say:'Terima dengan rela dan [bersyukur]. Itu namanya [qanaah]. Hati jadi [tenang].',uli:'ide',min:6.5,fx:[['sparkle','@4'],['pop','@7'],['ding','@11']]},
+  {say:'Lalu evaluasi: apa yang bisa diperbaiki untuk [tanam berikutnya]?',uli:'tulis',min:5,fx:[['pop','@7']]}],
+  draw(k,t){bgKebun(t);cabaiPot(540,1010,.85,0,t,k(0,0,.5),{s:1.5,cabai:2});bunyi('CUMA 2…',540,380,k(0,'@6',2.5),'#ffd43b',80);
+   stampV(540,300,'QANAAH','#e8590c',k(1,'@7',.5)*(1-k(2,0,.3)),80);heart(860,560,1.4,k(1,'@11',.5)*(.85+.15*Math.sin(t*4)));txt('rela + syukur',540,450,52,NV,k(1,'@4',.5)*(1-k(2,0,.3)),'center',900);
+   const e=k(2,'@3',.5);if(e>0){bubV(540,330,780,['Besok: pupuk lebih rutin!'],e,{s:50,tail:0,c:'#1c7ed6'})}}},
+ {label:'Ringkasan',beats:[
+  {say:'Ingat urutannya: [ikhtiar], [berdoa], [tawakal], lalu [qanaah].',uli:'baca',min:6,fx:[['pop','@3'],['pop','@4'],['pop','@5'],['pop','@7']]}],
+  draw(k,t){bgKebun(t);[['IKHTIAR','usaha','#2b8a3e','@3'],['BERDOA','memohon','#1c7ed6','@4'],['TAWAKAL','berserah diri','#7048e8','@5'],['QANAAH','rela & syukur','#e8590c','@7']].forEach(([a,b,c,d],i)=>{const y=330+i*230;kartuV(540,y,760,a,b,c,k(0,d,.5),{ts:62,ss:42});if(i<3)arrow(540,y+92,540,y+138,k(0,d,.5),'#495057',8)})}},
+ {label:'Tantangan',beats:[{say:'Tantangan! Berserah diri kepada Allah setelah berusaha disebut apa? Jawab di soal berikutnya.',uli:'sorak',min:6.5,fx:[['pop',0]]}],
+  draw(k,t){bgKebun(t);frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(0,0,.5),'center',900);txt('usaha dulu, lalu … ?',540,750,52,NV,k(0,'@4',.5),'center',800)}}]};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
