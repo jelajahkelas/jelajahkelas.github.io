@@ -53,13 +53,13 @@ function open(id,opt={}){const L=LABS[id];if(!L)return false;close();
  document.body.appendChild(root);S={L,i:0,root,opt,lock:false,H:1000,tries:0};root.querySelector('.lx').onclick=()=>{close();opt.onClose&&opt.onClose()};
  try{history.pushState({jlab:1},'')}catch(e){}S.pop=()=>{if(S){close();opt.onClose&&opt.onClose()}};addEventListener('popstate',S.pop);
  task();return true}
-function task(){const L=S.L,T0=L.tasks[S.i],T=Object.assign({},T0,{html:T0.html||T0.setup.html,tip:T0.tip||T0.setup.tip}),r=S.root;S.lock=false;S.tries=0;r.querySelector('.lbar i').style.width=(S.i/L.tasks.length*100)+'%';r.querySelector('.lq').textContent=T.q;
+function task(){const L=S.L,T0=L.tasks[S.i],T=Object.assign({},T0,{html:T0.html||T0.setup.html,tip:T0.tip||T0.setup.tip}),r=S.root;S.lock=false;S.tries=0;r.querySelector('.lbar i').style.width=(S.i/L.tasks.length*100)+'%';const lq=r.querySelector('.lq');lq.textContent=(L.kid?'🔊 ':'')+T.q;if(L.kid){lq.style.cursor='pointer';lq.onclick=()=>kidSay(T.q);setTimeout(()=>kidSay(T.q),350)}
  const st=r.querySelector('.ls');st.innerHTML='';S.H=T.h||1000;let box=null;if(T.html){box=document.createElement('div');box.className='lhtml';st.appendChild(box)}const svg=T.html?el('svg',{}):el('svg',{class:'st',viewBox:`0 0 ${VB} ${S.H}`,preserveAspectRatio:'xMidYMid meet'},st);
  const f=r.querySelector('.lf'),msg=r.querySelector('.lmsg'),btn=r.querySelector('.lbtn');f.className='lf';msg.textContent=T.tip||'';btn.textContent=T.btn||'Periksa';
  const api={box,svg,el,tx,piece:(x,y,draw,o)=>piece(svg,o&&o.layer||svg,x,y,draw,o),tap,live:fn=>{S.live=fn},anim:fn=>{let raf;const t0=performance.now();const lp=now=>{if(!S||S.svg!==svg)return;fn((now-t0)/1000);raf=requestAnimationFrame(lp)};raf=requestAnimationFrame(lp)}};S.svg=svg;
  const h=T.setup(api)||{};btn.onclick=()=>{if(f.classList.contains('ok')){S.i++;if(S.i>=L.tasks.length)end();else task();return}
-  const res=h.check?h.check():{ok:true};S.tries++;if(res.ok){S.lock=true;f.className='lf ok';msg.textContent='✓ '+(res.msg||T.why||'Benar!');btn.textContent=S.i+1>=L.tasks.length?'Selesai':'Lanjut';snd(true);h.win&&h.win()}
-  else{f.className='lf no';msg.textContent=res.msg||'Belum tepat. Coba lagi!';btn.textContent='Periksa lagi';snd(false)}}}
+  const res=h.check?h.check():{ok:true};S.tries++;if(res.ok){S.lock=true;f.className='lf ok';msg.textContent='✓ '+(res.msg||T.why||'Benar!');if(L.kid)kidSay('Hebat! '+(res.msg||T.why||'Benar!'));btn.textContent=S.i+1>=L.tasks.length?'Selesai':'Lanjut';snd(true);h.win&&h.win()}
+  else{f.className='lf no';msg.textContent=res.msg||'Belum tepat. Coba lagi!';if(L.kid)kidSay(res.msg||'Belum tepat. Coba lagi!');btn.textContent='Periksa lagi';snd(false)}}}
 function end(){const r=S.root,L=S.L;r.querySelector('.lbar i').style.width='100%';['.lq','.ls','.lf','.lh'].forEach(s=>r.querySelector(s).remove());
  r.insertAdjacentHTML('beforeend',`<div class="lend"><div style="font-size:72px">🎉</div><b>Hebat!</b><p>${L.done||'Kamu sudah mencoba sendiri. Sekarang lanjut ke soal latihan.'}</p><button class="lbtn" style="min-width:240px">Lanjut</button></div>`);
  snd(true);const o=S.opt;r.querySelector('.lend .lbtn').onclick=()=>{close();o.onDone&&o.onDone()}}
@@ -368,5 +368,19 @@ LABS.takdir9={title:'Ikhtiar dan tawakal',done:'Takdir muallaq bisa berubah kare
  {q:'Rawat pot cabai ini. Lakukan semua ikhtiar, lalu berdoa dan tawakal.',setup:rawatTask()},
  {q:'Pilah: takdir MUBRAM (tidak bisa diubah) atau MUALLAQ (bisa berubah karena usaha)?',setup:sortTask([['Matahari terbit dari timur',0],['Pintar karena rajin belajar',1],['Bumi berputar pada porosnya',0],['Sehat karena rajin olahraga',1],['Panen banyak karena tanaman dirawat',1],['Siang dan malam silih berganti',0]],[['Mubram','#495057'],['Muallaq','#2b8a3e']],{why:'Mubram pasti terjadi dan tidak bisa diubah manusia. Muallaq bisa berubah karena ikhtiar.',hint:'Tanya: bisakah usaha manusia mengubahnya?'})},
  {q:'Urutkan sikap seorang muslim saat menginginkan sesuatu.',setup:orderTask(['Ikhtiar: berusaha sungguh-sungguh.','Berdoa: memohon kepada Allah.','Tawakal: berserah diri kepada Allah.','Qanaah: menerima hasil dengan rela dan bersyukur.'],{why:'Ikhtiar, berdoa, tawakal, lalu qanaah. Hati menjadi tenang.'})}]};
+
+function kidSay(t){try{t=String(t).replace(/[🔊⬆⬇✓]/g,'');if(typeof window.say==='function'){window.say(t);return}const s=window.speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.85;s.speak(u)}catch(e){}}
+/* TK: masukkan benda ke air; semua benda harus dicoba */
+const APB=[['🍃','daun',1],['🪨','batu',0],['⚽','bola',1],['🔑','kunci',0],['🪵','kayu',1],['🪙','koin',0]];
+function airTask(){const f=api=>{const B=api.box;const W=document.createElement('div');W.style.cssText='display:flex;flex-direction:column;align-items:center;gap:10px';
+ W.innerHTML='<div class="airt" style="position:relative;width:min(86vw,330px);height:230px;border:6px solid #8aa3b5;border-top:none;border-radius:0 0 22px 22px;background:linear-gradient(#ffffff00 0 22%,#74c0fc 22%,#1c7ed6);overflow:hidden"></div><div class="airlog" style="font-weight:900;font-size:20px;min-height:28px"></div><div class="airb" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%"></div>';
+ B.appendChild(W);const tank=W.querySelector('.airt'),log=W.querySelector('.airlog'),G=W.querySelector('.airb');const tried=new Set();let n=0;
+ APB.forEach(([e,nm,up])=>{const b=document.createElement('button');b.className='cd';b.style.cssText='width:100%;text-align:center;font-size:40px;line-height:1.1;padding:8px 4px';b.innerHTML=e+'<div style="font-size:15px;font-weight:900">'+nm+'</div>';
+  b.onclick=()=>{if(S.lock||tried.has(nm))return;tried.add(nm);b.classList.add('sel');const o=document.createElement('div');const x=12+(n++%6)*14;o.textContent=e;o.style.cssText=`position:absolute;left:${x}%;top:-50px;font-size:44px;transition:top 1.4s cubic-bezier(.3,.1,.3,1)`;tank.appendChild(o);
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{o.style.top=up?'22px':'168px'}));const msg=nm[0].toUpperCase()+nm.slice(1)+(up?' terapung ⬆':' tenggelam ⬇');setTimeout(()=>{log.textContent=msg;log.style.color=up?'#2b8a3e':'#e03131';kidSay(msg)},900)};G.appendChild(b)});
+ return{check:()=>tried.size<APB.length?{ok:false,msg:`Masih ada ${APB.length-tried.size} benda yang belum dicoba.`}:{ok:true,msg:'Daun, bola, dan kayu terapung. Batu, kunci, dan koin tenggelam.'}}};f.html=true;f.tip='Ketuk bendanya satu per satu.';return f}
+LABS.apungtk={title:'Terapung atau tenggelam',kid:true,done:'Hebat! Daun, bola, dan kayu terapung. Batu, kunci, dan koin tenggelam. Coba di rumah bersama ayah atau ibu, ya!',tasks:[
+ {q:'Ketuk bendanya. Lihat, terapung atau tenggelam?',setup:airTask()},
+ {q:'Mana yang terapung, mana yang tenggelam? Ketuk benda, lalu ketuk kotaknya.',setup:sortTask([['🍃 daun',0],['🪨 batu',1],['⚽ bola',0],['🔑 kunci',1],['🪵 kayu',0],['🪙 koin',1]],[['⬆ Terapung','#2b8a3e'],['⬇ Tenggelam','#e03131']],{why:'Daun, bola, kayu terapung. Batu, kunci, koin tenggelam.',hint:'Ingat percobaan tadi.'})}]};
 function lerp(a,b,t){return a+(b-a)*t}
 })();

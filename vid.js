@@ -3223,6 +3223,48 @@ VIDS.takdir9={title:'Kok Bisa Sudah Usaha, Hasilnya Beda?',sub:'Pendidikan Agama
   draw(k,t){bgKebun(t);[['IKHTIAR','usaha','#2b8a3e','@3'],['BERDOA','memohon','#1c7ed6','@4'],['TAWAKAL','berserah diri','#7048e8','@5'],['QANAAH','rela & syukur','#e8590c','@7']].forEach(([a,b,c,d],i)=>{const y=330+i*230;kartuV(540,y,760,a,b,c,k(0,d,.5),{ts:62,ss:42});if(i<3)arrow(540,y+92,540,y+138,k(0,d,.5),'#495057',8)})}},
  {label:'Tantangan',beats:[{say:'Tantangan! Berserah diri kepada Allah setelah berusaha disebut apa? Jawab di soal berikutnya.',uli:'sorak',min:6.5,fx:[['pop',0]]}],
   draw(k,t){bgKebun(t);frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(0,0,.5),'center',900);txt('usaha dulu, lalu … ?',540,750,52,NV,k(0,'@4',.5),'center',800)}}]};
+/* ===== apungtk: Terapung atau tenggelam? (TK, pelan, kalimat pendek) ===== */
+function benda(id,x,y,s,rot=0){g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);
+ if(id==='daun'){g.fillStyle=LGa(-90,0,90,0,[[0,'#69db7c'],[1,'#2b8a3e']]);g.beginPath();g.moveTo(-100,0);g.quadraticCurveTo(0,-70,100,0);g.quadraticCurveTo(0,70,-100,0);g.fill();g.strokeStyle='#237032';g.lineWidth=5;g.beginPath();g.moveTo(-110,0);g.lineTo(90,0);g.stroke();for(let i=-2;i<=2;i++){g.beginPath();g.moveTo(i*30,0);g.lineTo(i*30+24,-26);g.moveTo(i*30,0);g.lineTo(i*30+24,26);g.stroke()}}
+ else if(id==='batu'){g.fillStyle=RGa(-25,-25,5,95,[[0,'#ced4da'],[1,'#495057']]);g.beginPath();g.moveTo(-80,20);g.quadraticCurveTo(-85,-45,-20,-55);g.quadraticCurveTo(60,-65,82,-5);g.quadraticCurveTo(90,50,20,55);g.quadraticCurveTo(-70,62,-80,20);g.fill();g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(-30,-30,22,10,-.4,0,TAU);g.fill()}
+ else if(id==='bola'){g.save();g.beginPath();g.arc(0,0,80,0,TAU);g.clip();['#ff6b6b','#fff','#4dabf7','#fff','#ffd43b','#fff'].forEach((c,i)=>{g.fillStyle=c;g.beginPath();g.moveTo(0,0);g.arc(0,0,82,i*TAU/6,(i+1)*TAU/6);g.fill()});g.fillStyle=RGa(-30,-30,5,90,[[0,'rgba(255,255,255,.5)'],[.6,'rgba(255,255,255,0)'],[1,'rgba(0,0,0,.25)']]);g.fillRect(-80,-80,160,160);g.restore();fcirc(0,0,14,'#fff','#adb5bd',3)}
+ else if(id==='kunci'){g.strokeStyle='#e6a700';g.fillStyle=LGa(0,-40,0,40,[[0,'#ffe066'],[1,'#f08c00']]);g.lineWidth=6;g.beginPath();g.arc(-55,0,36,0,TAU);g.fill();g.stroke();fcirc(-55,0,14,'#a5d8ff',null);rr(g,-22,-11,110,22,6);g.fill();g.stroke();g.fillRect(55,8,12,26);g.fillRect(75,8,12,18)}
+ else if(id==='kayu'){g.fillStyle=LGa(0,-40,0,40,[[0,'#c08457'],[1,'#7c4a26']]);rr(g,-150,-38,300,76,30);g.fill();g.fillStyle=RGa(150,0,2,40,[[0,'#f0c48a'],[1,'#b07a45']]);g.beginPath();g.ellipse(146,0,22,38,0,0,TAU);g.fill();g.strokeStyle='#8a5a32';g.lineWidth=3;[14,26].forEach(r=>{g.beginPath();g.ellipse(146,0,r*.55,r,0,0,TAU);g.stroke()});g.strokeStyle='rgba(90,50,20,.4)';g.lineWidth=4;[-14,10].forEach(y=>{g.beginPath();g.moveTo(-130,y);g.lineTo(110,y);g.stroke()})}
+ g.restore()}
+function pilihTK(pu,pd,on){const P=(x,lbl,c,ar,p,act)=>{if(p<=0)return;popAt(p,x,1275,()=>{const s=act?1+.06*Math.sin(0):1;g.fillStyle=act?c:'#fff';rr(g,-215,-62,430,124,62);g.fill();g.strokeStyle=c;g.lineWidth=8;g.stroke();
+  g.fillStyle=act?'#fff':c;g.beginPath();if(ar<0){g.moveTo(-160,22);g.lineTo(-128,-26);g.lineTo(-96,22)}else{g.moveTo(-160,-22);g.lineTo(-128,26);g.lineTo(-96,-22)}g.closePath();g.fill();txt(lbl,30,18,50,act?'#fff':c,1,'center',900)})};
+ P(290,'terapung','#2b8a3e',-1,pu,on==='u');P(790,'tenggelam','#e03131',1,pd,on==='d')}
+function cobaBenda(id,nama,up,t,k,bi){const d=k(bi+1,0,2.4),wl=720;let y,rot=0;const top=440,flo=wl-(id==='daun'?8:id==='bola'?70:20),bot={batu:1070,kunci:1110}[id]||1080;
+ if(d<=0){y=top+Math.sin(t*2)*14}else if(d<.28){y=lerp(top,wl,ease(d/.28)*ease(d/.28))}else if(up){const q=(d-.28)/.72;y=lerp(wl+40,flo,ease(Math.min(1,q*2)))+Math.sin(t*2.4)*6;rot=Math.sin(t*1.7)*.05}else{const q=(d-.28)/.72;y=lerp(wl,bot,ease(q));rot=q*.2}
+ tankHQ(t,wl);benda(id,540,y,2,rot);waterFront(t,wl);if(d>.25&&d<.6){const s=(d-.25)/.35;g.save();g.globalAlpha=1-s;g.strokeStyle='#fff';g.lineWidth=8;g.beginPath();g.ellipse(540,wl,80+s*260,14+s*30,0,0,TAU);g.stroke();g.restore()}
+ bunyi('PLUNG!',540,240,k(bi+1,'@0',2),'#4dabf7',90);txt(nama,540,230,90,NV,(1-k(bi+1,'@0',.3)),'center',900);
+ const ask=k(bi,'@1',.5);pilihTK(ask,ask,d>.55?(up?'u':'d'):null);if(d>.55)spot(up?290:790,1275,240,k(bi+1,'@2',.4)*(1-k(bi+1,'@4',.4)))}
+const ATK_O=[['daun','Daun',1],['batu','Batu',0],['bola','Bola',1],['kunci','Kunci',0]];
+VIDS.apungtk={title:'Terapung atau Tenggelam?',sub:'Alam Sekitar · TK',uli:'eksperimen',music:'ceria',theme:'vector',cap:'chunk',audio:'vid/apungtk/',unit:{c:'tk',s:'sains',t:'Terapung atau tenggelam'},scenes:[
+ {label:'Baskom air',beats:[
+  {say:'Halo! Ini [air] di dalam baskom.',uli:'lambai',min:4,fx:[['bubble',0]]},
+  {say:'Kita masukkan [benda] satu per satu.',uli:'eksperimen',min:4},
+  {say:'Benda itu [terapung] di atas, atau [tenggelam] ke bawah? Ayo tebak!',uli:'hmm',min:6.5,fx:[['pop','@3'],['pop','@5']]}],
+  draw(k,t){bgLab();tankHQ(t,720);waterFront(t,720);pilihTK(k(2,'@3',.5),k(2,'@5',.5),null);bunyi('AIR',540,330,k(0,'@3',2),'#4dabf7',90,0)}},
+ ...ATK_O.map(([id,nama,up])=>({label:nama,beats:[
+  {say:`Ini [${nama.toLowerCase()}]. Terapung atau tenggelam? Tebak dulu!`,uli:'hmm',min:6,fx:[['pop',0],['hmm','@3']]},
+  {say:`Plung! ${nama} [${up?'terapung':'tenggelam'}]${up?' di atas air.':' ke dasar.'}`,uli:up?'ide':'eksperimen',min:5.5,fx:[['drip','@0'],[up?'ding':'tick','@2']]}],
+  draw(k,t){bgLab();cobaBenda(id,nama,up,t,k,0)}})),
+ {label:'Kayu dan kunci',beats:[
+  {say:'Wah, lihat! [Kayu] ini besar, tapi [terapung].',uli:'teropong',min:5.5,fx:[['drip','@2'],['ding','@6']]},
+  {say:'[Kunci] ini kecil, tapi [tenggelam]!',uli:'ide',min:4.5,fx:[['drip','@0'],['tick','@4']]},
+  {say:'Jadi, besar atau kecil, [belum tentu] tenggelam.',uli:'baca',min:5,fx:[['pop','@4']]}],
+  draw(k,t){bgLab();const wl=720;tankHQ(t,wl);const a=ease(k(0,'@2',1.5)),b=ease(k(1,'@0',2));
+   benda('kayu',330,a<1?lerp(440,wl-14,a):wl-14+Math.sin(t*2.4)*6,1.35,Math.sin(t*1.7)*.04);benda('kunci',790,lerp(440,b<.3?lerp(440,wl,b/.3):lerp(wl,1120,(b-.3)/.7),b>0?1:0)+(b>0?0:Math.sin(t*2)*12),1.8,b*.2);waterFront(t,wl);
+   chip(330,290,'besar','#8f5b30',k(0,'@4',.5),64);chip(790,290,'kecil','#f08c00',k(1,'@3',.5),64);
+   if(k(0,'@6',.1)>0)arrow(330,620,330,500,k(0,'@6',.4),'#2b8a3e',14);if(k(1,'@4',.1)>0)arrow(780,1000,780,1100,k(1,'@4',.4),'#e03131',14);qmark(560,440,120,k(2,'@4',.5),t,'#7048e8')}},
+ {label:'Ingat ya',beats:[
+  {say:'Yang [terapung]: daun, bola, dan kayu.',uli:'baca',min:5,fx:[['pop','@2'],['pop','@3'],['pop','@5']]},
+  {say:'Yang [tenggelam]: batu dan kunci.',uli:'baca',min:4.5,fx:[['pop','@2'],['pop','@4']]}],
+  draw(k,t){bgLab();frect(60,240,460,1000,40,'rgba(235,251,238,.95)','#2b8a3e',8);frect(560,240,460,1000,40,'rgba(255,245,245,.95)','#e03131',8);txt('terapung',290,340,58,'#2b8a3e',k(0,0,.5),'center',900);txt('tenggelam',790,340,58,'#e03131',k(1,0,.5),'center',900);
+   [['daun','@2'],['bola','@3'],['kayu','@5']].forEach(([id,d],i)=>popAt(k(0,d,.5),290,540+i*270,()=>benda(id,0,0,id==='kayu'?.68:id==='bola'?1.2:1.05)));[['batu','@2'],['kunci','@4']].forEach(([id,d],i)=>popAt(k(1,d,.5),790,600+i*320,()=>benda(id,0,0,id==='kunci'?1.25:1.4)))}},
+ {label:'Coba di rumah',beats:[{say:'Coba di rumah bersama [ayah] atau [ibu], ya! Lalu jawab soal berikutnya.',uli:'sorak',min:6,fx:[['tada',0]]}],
+  draw(k,t){bgLab();tankHQ(t,720);benda('bola',400,650+Math.sin(t*2.4)*6,1.4);benda('batu',700,1100,1.4);waterFront(t,720);frect(170,250,740,200,40,'#fff','#e8590c',8);txt('Coba di rumah!',540,375,70,'#e8590c',k(0,0,.5),'center',900)}}]};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
