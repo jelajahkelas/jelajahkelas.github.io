@@ -1,7 +1,7 @@
 // Cepat dibuka: aplikasi langsung tampil dari salinan di HP, versi terbaru diunduh diam-diam dan dipakai saat dibuka berikutnya.
 // Nama cache tetap (tidak ikut versi) supaya pembaruan tidak menghapus semua salinan dan memaksa unduh ulang seluruh aplikasi.
 const CACHE = 'jelas-app';
-const SW_V = 537;
+const SW_V = 538;
 // Suara (hewan, hijaiyah, narasi video) disimpan terpisah supaya bisa diputar tanpa internet.
 // Narasi video: hanya video yang pernah ditonton, maksimal 20 video terakhir (±10–12 MB); yang paling lama dihapus otomatis.
 const SND = 'jelas-suara', VID_MAX = 20; // naikkan hanya jika sw.js sendiri berubah
@@ -10,7 +10,7 @@ const MP_CACHE = 'jk-mediapipe-0.10.14';
 // Suara bawaan (hewan TK + huruf hijaiyah, ±0,4 MB) langsung disimpan saat aplikasi pertama kali dibuka setelah diunduh,
 // jadi sudah siap dipakai tanpa internet tanpa perlu diputar dulu.
 const SND_PRE = ["sounds/hewan/anjing.mp3", "sounds/hewan/ayam.mp3", "sounds/hewan/bebek.mp3", "sounds/hewan/burung.mp3", "sounds/hewan/kambing.mp3", "sounds/hewan/katak.mp3", "sounds/hewan/kucing.mp3", "sounds/hewan/lebah.mp3", "sounds/hewan/sapi.mp3", "sounds/hewan/singa.mp3", "sounds/hijaiyah/huruf_ain.mp3", "sounds/hijaiyah/huruf_alif.mp3", "sounds/hijaiyah/huruf_ba.mp3", "sounds/hijaiyah/huruf_dal.mp3", "sounds/hijaiyah/huruf_dhod.mp3", "sounds/hijaiyah/huruf_dzal.mp3", "sounds/hijaiyah/huruf_fa.mp3", "sounds/hijaiyah/huruf_ghoin.mp3", "sounds/hijaiyah/huruf_ha_h.mp3", "sounds/hijaiyah/huruf_ha_kecil.mp3", "sounds/hijaiyah/huruf_hamzah.mp3", "sounds/hijaiyah/huruf_jim.mp3", "sounds/hijaiyah/huruf_kaf.mp3", "sounds/hijaiyah/huruf_kho.mp3", "sounds/hijaiyah/huruf_lam.mp3", "sounds/hijaiyah/huruf_mim.mp3", "sounds/hijaiyah/huruf_nun.mp3", "sounds/hijaiyah/huruf_qof.mp3", "sounds/hijaiyah/huruf_ro.mp3", "sounds/hijaiyah/huruf_shod.mp3", "sounds/hijaiyah/huruf_sin.mp3", "sounds/hijaiyah/huruf_syin.mp3", "sounds/hijaiyah/huruf_ta.mp3", "sounds/hijaiyah/huruf_tho.mp3", "sounds/hijaiyah/huruf_tsa.mp3", "sounds/hijaiyah/huruf_wau.mp3", "sounds/hijaiyah/huruf_ya.mp3", "sounds/hijaiyah/huruf_za.mp3", "sounds/hijaiyah/huruf_zho.mp3"];
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SND).then(c => Promise.all(SND_PRE.map(p => { const key = self.location.origin + '/' + p; return c.match(key).then(h => h || fetch(p).then(r => { if (r.ok) return c.put(key, r); }).catch(() => {})); }))).catch(() => {})); });
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(shell().catch(() => {})); e.waitUntil(caches.open(SND).then(c => Promise.all(SND_PRE.map(p => { const key = self.location.origin + '/' + p; return c.match(key).then(h => h || fetch(p).then(r => { if (r.ok) return c.put(key, r); }).catch(() => {})); }))).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== MP_CACHE && k !== SND).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -53,9 +53,9 @@ self.addEventListener('fetch', e => {
   if (url.searchParams.has('v') && req.mode !== 'navigate') {
     const key = url.origin + url.pathname + url.search;
     e.respondWith(caches.open(CACHE).then(c => c.match(key).then(hit => hit || fetch(req).then(res => {
-      if (ok(res)) { const copy = res.clone(); c.put(key, copy).then(() => c.keys()).then(ks => ks.forEach(k => { const u = new URL(k.url); if (u.pathname === url.pathname && u.search && u.search !== url.search) c.delete(k); })).catch(() => {}); }
+      if (ok(res)) { const copy = res.clone(); c.put(key, copy).then(() => tidyOld(c, url)).catch(() => {}); }
       return res;
-    }))));
+    }).catch(() => c.match(url.origin + url.pathname, { ignoreSearch: true }).then(r => r || Response.error())))));
     return;
   }
   // 2) Halaman dan berkas lain: tampilkan salinan di HP seketika, sambil memperbarui salinannya di belakang layar.
@@ -63,12 +63,28 @@ self.addEventListener('fetch', e => {
   const isApp = url.pathname === '/' || url.pathname.endsWith('/index.html') && !url.pathname.includes('/belajar/');
   const key = req.mode === 'navigate' ? (isApp ? './' : url.origin + url.pathname) : url.origin + url.pathname;
   const net = (req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req, { cache: 'no-cache' })).then(res => {
-    if (ok(res)) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)).catch(() => {}); }
+    if (ok(res)) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)).catch(() => {}); if (req.mode === 'navigate' && isApp) e.waitUntil(res.clone().text().then(assets).catch(() => {})); }
     return res;
   });
   e.waitUntil(net.catch(() => {}));
-  e.respondWith(caches.match(key).then(hit => hit || net.catch(() => req.mode === 'navigate' && isApp ? caches.match('./') : Response.error()).then(r => r || Response.error())));
+  const nav = req.mode === 'navigate';
+  e.respondWith(caches.match(key).then(hit => hit || net.catch(() => nav && isApp ? appCopy() : (nav ? caches.match(url.origin + url.pathname, { ignoreSearch: true }) : caches.match(req, { ignoreSearch: true }))))
+    .then(r => r ? (nav ? clean(r) : r) : (nav ? offlinePage() : Response.error())).catch(() => nav ? offlinePage() : Response.error()));
 });
+
+// Salinan aplikasi untuk dibuka tanpa internet: halaman utama + semua berkas berversi yang dipakainya.
+const SHELL = self.location.origin + '/';
+async function shell() { const r = await fetch(SHELL, { cache: 'no-cache', credentials: 'same-origin' }); if (!r.ok) return; const c = await caches.open(CACHE); await c.put('./', r.clone()); await assets(await r.text()); }
+async function assets(html) {
+  const c = await caches.open(CACHE); const list = [...new Set([...html.matchAll(/(?:src|href)="([^"#]+\?v=[^"]+)"/g)].map(m => m[1]))];
+  for (const p of list) { const u = new URL(p, SHELL); if (u.origin !== self.location.origin) continue; const key = u.origin + u.pathname + u.search;
+    if (await c.match(key)) continue; try { const r = await fetch(u.href); if (r.ok && r.type === 'basic') { await c.put(key, r); await tidyOld(c, u); } } catch (e) {} }
+}
+async function tidyOld(c, url) { const ks = await c.keys(); for (const k of ks) { const u = new URL(k.url); if (u.pathname === url.pathname && u.search && u.search !== url.search) await c.delete(k); } }
+async function appCopy() { return (await caches.match('./')) || (await caches.match(SHELL, { ignoreSearch: true })) || (await caches.match(SHELL + 'index.html', { ignoreSearch: true })); }
+// Halaman yang dialihkan tidak boleh dipakai untuk navigasi: salin ulang tanpa tanda "dialihkan".
+async function clean(r) { if (!r.redirected) return r; const b = await r.blob(); return new Response(b, { status: r.status, statusText: r.statusText, headers: r.headers }); }
+function offlinePage() { return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JELAS</title><body style="font-family:sans-serif;text-align:center;padding:60px 24px;color:#1f2a44"><div style="font-size:64px">📶</div><h2>Belum ada salinan JELAS di HP ini</h2><p>Sambungkan internet sekali, buka JELAS, lalu aplikasi bisa dipakai tanpa internet.</p><button onclick="location.reload()" style="font-size:18px;padding:12px 28px;border-radius:14px;border:0;background:#58cc02;color:#fff;font-weight:800">Coba lagi</button></body>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } }); }
 
 // Rapikan simpanan suara: buang versi lama klip yang sama; catat waktu tonton per video dan hapus video tertua bila lebih dari VID_MAX.
 async function sndTidy(c, url) {
