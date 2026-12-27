@@ -474,5 +474,19 @@ LABS.listrik9={title:'Rangkaian listrik',done:'Seri: satu jalan. Paralel: bercab
  {q:'Rangkaian SERI. Putuskan satu lampu!',setup:rangkaian('seri')},
  {q:'Rangkaian PARALEL. Putuskan satu lampu!',setup:rangkaian('paralel')},
  {q:'V = 12 volt, R = 4 ohm. Berapa arusnya (I)?',setup:(()=>{const f=api=>{const d=document.createElement('div');d.style.cssText='font-weight:900;font-size:22px;text-align:center;margin:12px 0 16px';d.innerHTML='V = I × R → I = V : R';api.box.appendChild(d);const ans=chipRow(api.box,['48 A','3 A','8 A'],'');return{check:()=>ans()<0?{ok:false,msg:'Pilih jawabannya.'}:ans()!==1?{ok:false,msg:'I = V : R = 12 : 4.'}:{ok:true,msg:'I = 12 : 4 = 3 ampere.'}}};f.html=true;f.tip='Bagi tegangan dengan hambatan.';return f})()}]};
+
+const ANGK=['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh'];
+function hitungTK(n,emo,opts){const f=api=>{const B=api.box;const d=document.createElement('div');d.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:52px;margin:6px 0 14px;line-height:1.1';let c=0;
+ for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent=emo;s.style.cursor='pointer';s.onclick=()=>{if(s.dataset.k)return;s.dataset.k=1;c++;s.style.filter='drop-shadow(0 0 6px #ffd43b)';s.insertAdjacentHTML('beforeend',`<sup style="font-size:20px;font-weight:900;color:#e8590c">${c}</sup>`);kidSay(ANGK[c])};d.appendChild(s)}B.appendChild(d);
+ const r=document.createElement('div');r.style.cssText='display:flex;gap:10px';let sel=-1;const bs=opts.map((o,i)=>{const b=document.createElement('button');b.className='cd';b.style.cssText='flex:1;font-size:46px;font-weight:900;text-align:center;padding:10px 0';b.textContent=o;b.onclick=()=>{if(S.lock)return;sel=i;bs.forEach(x=>x.classList.toggle('sel',x===b));kidSay(ANGK[o])};r.appendChild(b);return b});B.appendChild(r);
+ return{check:()=>sel<0?{ok:false,msg:'Ketuk angkanya, ya.'}:opts[sel]!==n?{ok:false,msg:'Belum tepat. Ketuk bendanya satu per satu sambil menghitung.'}:{ok:true,msg:`Ada ${ANGK[n]}!`}}};f.html=true;f.tip='Ketuk bendanya sambil menghitung, lalu pilih angkanya.';return f}
+function ketukN(n){const f=api=>{const B=api.box;const big=document.createElement('div');big.style.cssText='text-align:center;font-size:90px;font-weight:900;color:#e8590c;line-height:1';big.textContent=n;B.appendChild(big);const d=document.createElement('div');d.style.cssText='display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:50px;text-align:center;margin-top:10px';let c=0;
+ for(let i=0;i<8;i++){const s=document.createElement('button');s.className='cd';s.style.cssText='font-size:44px;padding:6px 0;text-align:center;filter:grayscale(1);opacity:.6';s.textContent='🍎';s.onclick=()=>{if(S.lock)return;const on=s.dataset.on==='1';s.dataset.on=on?'0':'1';c+=on?-1:1;s.style.filter=on?'grayscale(1)':'none';s.style.opacity=on?.6:1;if(!on)kidSay(ANGK[c])};d.appendChild(s)}B.appendChild(d);
+ return{check:()=>c===n?{ok:true,msg:`Pas, ${ANGK[n]} apel!`}:{ok:false,msg:c<n?'Kurang. Ketuk lagi.':'Kebanyakan. Ketuk lagi untuk mengurangi.'}}};f.html=true;f.tip='Ketuk apel sebanyak angka di atas.';return f}
+LABS.angkatk={title:'Ayo berhitung',kid:true,done:'Hebat! Kamu pandai berhitung. Coba hitung benda di rumah bersama ayah atau ibu, ya!',tasks:[
+ {q:'Ada berapa bola? Ketuk satu per satu.',setup:hitungTK(3,'⚽',[2,3,5])},
+ {q:'Ada berapa bintang?',setup:hitungTK(5,'⭐',[5,4,6])},
+ {q:'Ada berapa balon?',setup:hitungTK(7,'🎈',[8,6,7])},
+ {q:'Ketuk empat apel.',setup:ketukN(4)}]};
 function lerp(a,b,t){return a+(b-a)*t}
 })();

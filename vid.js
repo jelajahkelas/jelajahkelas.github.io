@@ -740,6 +740,7 @@ function b6place(S,ph,t){S.earthG.position.set(Math.cos(ph)*4.6,0,-Math.sin(ph)*
 function b6ts(){return V3D.get('b6ts',S=>{S.light.position.set(0,0,0);S.scene.add(V3D.planetMesh('matahari',1));const D=[['Merkurius','merkurius',1.7,.12,4.1],['Venus','venus',2.3,.2,1.6],['Bumi','bumi',3,.22,1],['Mars','mars',3.7,.16,.53],['Yupiter','yupiter',5.2,.6,.084],['Saturnus','saturnus',6.7,.5,.034],['Uranus','uranus',7.9,.33,.012],['Neptunus','neptunus',9,.32,.006]];
   const P=D.map(([n,id,r,s,w],i)=>{const m=V3D.planetMesh(id,s);S.scene.add(m,V3D.orbitLine(r,0x8ea0c8,.35));return{n,m,r:s,d:r,w,a0:-.45-i*.2}});return{P,step:t=>P.forEach(p=>{const a=p.a0+t*p.w*.06;p.m.position.set(Math.cos(a)*p.d,0,-Math.sin(a)*p.d);p.m.rotation.y=t})}},()=>V3D.spaceRig(.45))}
 function b6gal(){return V3D.get('b6gal',S=>{const T=V3D.THREE;const G=new T.Group();G.add(V3D.galaxy(9000,10));const sm=new T.Sprite(new T.SpriteMaterial({map:V3D.dotTex(),color:0xffe066,depthWrite:false}));sm.scale.set(.5,.5,.5);const a=2.2,r=6.4;sm.position.set(Math.cos(a)*r,0,Math.sin(a)*r);G.add(sm);S.scene.add(G);
+  return{G,sunM:sm,mk:z=>{const p=sm.getWorldPosition(new T.Vector3());return[p.x*(1-z),0,p.z*(1-z)]}}},()=>V3D.spaceRig(1))}
 /* ===== Narasi iklan (bukan video pelajaran; dipakai untuk video promosi MP4) ===== */
 /* ===== Pendidikan Pancasila Kelas 3: Ayo mengenal Pancasila (vektor, tanpa tokoh bergambar) ===== */
 function star5(r,col){g.beginPath();for(let i=0;i<10;i++){const rr2=i%2?r*.42:r,a=-Math.PI/2+i*Math.PI/5;g.lineTo(Math.cos(a)*rr2,Math.sin(a)*rr2)}g.closePath();g.fillStyle=col;g.fill()}
@@ -762,7 +763,6 @@ function table9(x,y,p,ok){popAt(p,x,y,()=>{for(let i=0;i<9;i++){const a=-Math.PI
 function sajadah(x,y,p){popAt(p,x,y,()=>{frect(-80,-120,160,240,16,'#2b8a3e','#2b3550',6);frect(-62,-102,124,204,10,null,'#ffd43b',5);g.beginPath();g.moveTo(-40,-30);g.lineTo(-40,-70);g.quadraticCurveTo(0,-110,40,-70);g.lineTo(40,-30);stroke('#ffd43b',6);g.stroke();for(let i=0;i<4;i++)line(-60+i*40,120,-60+i*40,138,1,'#ffd43b',5)})}
 function backpack(x,y,p){popAt(p,x,y,()=>{stroke('#2b3550',6);g.beginPath();g.arc(0,-110,40,Math.PI,0);g.stroke();frect(-95,-110,190,230,46,'#1c7ed6','#2b3550',6);frect(-60,10,120,80,20,'#4dabf7','#2b3550',5);line(-60,40,60,40,1,'#2b3550',4);frect(-20,-70,40,26,8,'#ffd43b','#2b3550',4)})}
 function broom(x,y,s,rot,p){popAt(p,x,y,()=>{g.scale(s,s);g.rotate(rot);line(0,-150,0,40,1,'#a9744f',12);g.beginPath();g.moveTo(-18,40);g.lineTo(18,40);g.lineTo(55,140);g.lineTo(-55,140);g.closePath();g.fillStyle='#f59f00';g.fill();stroke('#2b3550',5);g.stroke();for(let i=-2;i<=2;i++)line(i*8,50,i*20,136,1,'#e67700',4)})}
-  return{G,sunM:sm,mk:z=>{const p=sm.getWorldPosition(new T.Vector3());return[p.x*(1-z),0,p.z*(1-z)]}}},()=>V3D.spaceRig(1))}
 
 VIDS.pancasila3={title:'Ayo Mengenal Pancasila',sub:'Pendidikan Pancasila · Kelas 3',uli:'baca',music:'ceria',theme:'vector',audio:'vid/pancasila3/',unit:{c:'k3',s:'pancasila',t:'Ayo mengenal Pancasila'},scenes:[
  {label:'Tebak dulu',beats:[
@@ -2295,7 +2295,7 @@ VIDS.sprint7={title:'Start Jongkok Lari Jarak Pendek',sub:'PJOK · Kelas 7',uli:
   draw(k,t){trackBg(t,610);runner(360,1090,1.35,RP.siap,.35);const s=k(0,0,.4);if(s>0){g.save();g.translate(540,330);g.scale(pop(s),pop(s));txt('TANTANGAN!',0,0,100,'#e8590c',1,'center',700);g.restore()}txt('start … ?',540,560,90,NV,k(0,'@3',.5),'center',700);qmark(860,520,100,k(0,'@10',.4),t,'#e8590c');txt('Jawab di soal berikutnya!',540,720,52,NV,k(1,0,.8),'center',700)}}]};
 VIDS.sprint7.note=(si,k)=>null;
 /* ===== Seni Rupa Kelas 7: Menggambar — SATU konsep: gelap-terang dengan arsir (krayon, cara baru) ===== */
-function hatch(cx,cy,r,p,dens,ang=-.8,clipFn,side=1){/* arsir: garis sejajar, makin rapat makin gelap; hanya di sisi jauh dari cahaya */if(p<=0)return;g.save();g.beginPath();clipFn?clipFn():g.arc(cx,cy,r,0,TAU);g.clip();const gap=lerp(26,8,dens),n=Math.ceil(r*4/gap);
+function hatchA(cx,cy,r,p,dens,ang=-.8,clipFn,side=1){/* arsir: garis sejajar, makin rapat makin gelap; hanya di sisi jauh dari cahaya */if(p<=0)return;g.save();g.beginPath();clipFn?clipFn():g.arc(cx,cy,r,0,TAU);g.clip();const gap=lerp(26,8,dens),n=Math.ceil(r*4/gap);
  for(let i=0;i<n;i++){const q=clamp(p*n/ (n*.7)-i/(n*.7)*.85);if(q<=0)continue;const o=-r*2+i*gap,x1=cx+o,y1=cy-r*1.5,L=r*3;const sx=x1+Math.cos(ang)*0,dx=Math.sin(-ang)*L,dy=Math.cos(ang)*L;
   const mx=sx+dx*.5;if(side&&mx<cx-r*.15)continue;line(sx,y1,sx+dx*q,y1+dy*q,1,'#495057',3)}g.restore()}
 function appleArt(x,y,r,p,o={}){popAt(p,x,y,()=>{g.beginPath();g.moveTo(0,-r*.75);g.bezierCurveTo(r*.9,-r*1.2,r*1.25,-r*.1,r*.8,r*.6);g.bezierCurveTo(r*.45,r*1.05,r*.1,r*.95,0,r*.8);g.bezierCurveTo(-r*.1,r*.95,-r*.45,r*1.05,-r*.8,r*.6);g.bezierCurveTo(-r*1.25,-r*.1,-r*.9,-r*1.2,0,-r*.75);g.closePath();
@@ -2308,7 +2308,7 @@ VIDS.arsir7={title:'Gelap-Terang dengan Arsir',sub:'Seni Rupa · Kelas 7',uli:'t
   {say:'Dua gambar ini sama-sama lingkaran.',uli:'teropong',min:4,fx:[['pop','@0'],['pop','@3']]},
   {say:'Tapi kenapa gambar kanan terlihat seperti bola yang [bulat]? Coba pikirkan dulu.',uli:'ide',min:8,fx:[['hmm','@7'],['tick','@9',2.5]]}],
   draw(k,t){paperSheet();popAt(k(0,'@0',.5),300,700,()=>{fcirc(0,0,150,'#fff',null);g.beginPath();g.arc(0,0,150,0,TAU);stroke('#495057',5);g.stroke()});popAt(k(0,'@3',.5),780,700,()=>{fcirc(0,0,150,'#fff',null);g.beginPath();g.arc(0,0,150,0,TAU);stroke('#495057',5);g.stroke()});
-   hatch(780,700,150,k(0,'@3',.1)>0?1:0,.75,-.8);if(k(0,'@3',.1)>0)hatch(780,700,150,1,.35,.8);qmark(540,1020,110,k(1,'@7',.4),t,'#e8590c')}},
+   hatchA(780,700,150,k(0,'@3',.1)>0?1:0,.75,-.8);if(k(0,'@3',.1)>0)hatchA(780,700,150,1,.35,.8);qmark(540,1020,110,k(1,'@7',.4),t,'#e8590c')}},
  {label:'Alam benda',beats:[
   {say:'Gambar benda mati, seperti buah dan vas, disebut gambar [alam benda].',uli:'baca',min:6,fx:[['chalk',0,1.6],['ding','@9']]},
   {say:'Kita akan menggambar apel, lalu membuatnya terlihat [bervolume].',uli:'tulis',min:5}],
@@ -2324,7 +2324,7 @@ VIDS.arsir7={title:'Gelap-Terang dengan Arsir',sub:'Seni Rupa · Kelas 7',uli:'t
   {say:'Untuk membuat bagian gelap, kita pakai [arsir]: garis-garis yang dibuat berjajar.',uli:'tulis',min:7,fx:[['chalk','@3',3]]},
   {say:'Lihat tiga kotak ini. Makin rapat garisnya, makin [gelap].',uli:'hitung',min:8,fx:[['chalk','@2',2.4],['ding','@8']]},
   {say:'Garis bisa juga disilang, namanya [arsir silang], untuk bagian paling gelap.',uli:'ide',min:7,fx:[['chalk','@2',1.6]]}],
-  draw(k,t){paperSheet();chip(540,330,'arsir',C.o,k(0,'@3',.5),60);const box=(x,dens,p,cross)=>{frect(x-110,480,220,220,10,'#fff','#adb5bd',4);hatch(x,590,110,p,dens,-.8,()=>g.rect(x-110,480,220,220),0);if(cross)hatch(x,590,110,cross,dens,.8,()=>g.rect(x-110,480,220,220),0)};
+  draw(k,t){paperSheet();chip(540,330,'arsir',C.o,k(0,'@3',.5),60);const box=(x,dens,p,cross)=>{frect(x-110,480,220,220,10,'#fff','#adb5bd',4);hatchA(x,590,110,p,dens,-.8,()=>g.rect(x-110,480,220,220),0);if(cross)hatchA(x,590,110,cross,dens,.8,()=>g.rect(x-110,480,220,220),0)};
    const b=k(1,'@2',2.4);if(k(0,'@3',.1)>0){box(270,.15,clamp(b*3),0);box(540,.5,clamp(b*3-1),0);box(810,.85,clamp(b*3-2),k(2,'@2',1.6))}
    txt('renggang',270,760,40,'#495057',clamp(b*3),'center',700);txt('rapat',540,760,40,'#495057',clamp(b*3-1),'center',700);txt('sangat rapat',810,760,40,'#495057',clamp(b*3-2),'center',700);
    if(k(1,'@8',.1)>0){const gr=g.createLinearGradient(160,0,920,0);gr.addColorStop(0,'#f1f3f5');gr.addColorStop(1,'#343a40');g.fillStyle=gr;g.fillRect(160,860,760,50);txt('terang',200,960,40,'#868e96',1,'left',700);txt('gelap',880,960,40,'#343a40',1,'right',700)}
@@ -2332,14 +2332,14 @@ VIDS.arsir7={title:'Gelap-Terang dengan Arsir',sub:'Seni Rupa · Kelas 7',uli:'t
  {label:'Mengarsir apel',beats:[
   {say:'Sekarang arsir apel di sisi kanan, mulai renggang di tengah, makin rapat ke pinggir.',uli:'tulis',min:9,fx:[['chalk','@0',6]]},
   {say:'Tambahkan bayangan di meja. Apel pun terlihat [bervolume]!',uli:'sorak',min:6,fx:[['chalk','@0',1.6],['tada','@7']]}],
-  draw(k,t){paperSheet();line(140,980,940,980,1,'#868e96',4);lampL(220,520,1,t);const sh=k(1,'@0',1.6);if(sh>0){g.save();g.beginPath();g.ellipse(700,985,190,34,0,0,TAU);g.clip();hatch(700,985,200,sh,.6,-.8,()=>g.ellipse(700,985,190,34,0,0,TAU),0);g.restore()}
-   appleArt(560,830,140,1);const ap=k(0,'@0',6);const clipA=()=>{g.ellipse(560,860,150,150,0,0,TAU)};hatch(560,850,150,clamp(ap*2),.35,-.8,clipA,1);hatch(620,860,110,clamp(ap*2-1),.75,-.8,()=>{g.ellipse(640,880,110,120,0,0,TAU)},0);chip(540,420,'bervolume',C.g,k(1,'@7',.5),56)}},
+  draw(k,t){paperSheet();line(140,980,940,980,1,'#868e96',4);lampL(220,520,1,t);const sh=k(1,'@0',1.6);if(sh>0){g.save();g.beginPath();g.ellipse(700,985,190,34,0,0,TAU);g.clip();hatchA(700,985,200,sh,.6,-.8,()=>g.ellipse(700,985,190,34,0,0,TAU),0);g.restore()}
+   appleArt(560,830,140,1);const ap=k(0,'@0',6);const clipA=()=>{g.ellipse(560,860,150,150,0,0,TAU)};hatchA(560,850,150,clamp(ap*2),.35,-.8,clipA,1);hatchA(620,860,110,clamp(ap*2-1),.75,-.8,()=>{g.ellipse(640,880,110,120,0,0,TAU)},0);chip(540,420,'bervolume',C.g,k(1,'@7',.5),56)}},
  {label:'Coba sendiri',beats:[
   {say:'Kalau lampu dipindah ke [kanan atas], bagian mana yang diarsir? Pikirkan dulu.',uli:'ide',min:8,fx:[['whoosh','@0'],['tick','@9',2.5]]},
   {say:'Sisi [kiri bawah], karena jauh dari cahaya.',uli:'sorak',min:5.5,fx:[['tada','@1']]},
   {say:'Tantangan! Teknik gelap-terang dengan garis disebut apa? Jawab di soal berikutnya.',uli:'sorak',min:6,fx:[['pop',0]]}],
   draw(k,t){paperSheet();line(140,980,940,980,1,'#868e96',4);lampL(860,520,k(0,0,.5),t);rays(840,500,520,800,k(0,'@2',1));appleArt(520,830,140,1);const r=k(1,'@1',1.4);
-   if(r>0){hatch(520,850,150,r,.55,.8,()=>{g.ellipse(470,880,120,130,0,0,TAU)},0);g.save();g.globalAlpha=r*.5;g.beginPath();g.ellipse(360,985,180,32,0,0,TAU);g.fillStyle='#868e96';g.fill();g.restore()}else if(k(0,'@9',.1)>0)qmark(280,700,100,1,t,'#e8590c');
+   if(r>0){hatchA(520,850,150,r,.55,.8,()=>{g.ellipse(470,880,120,130,0,0,TAU)},0);g.save();g.globalAlpha=r*.5;g.beginPath();g.ellipse(360,985,180,32,0,0,TAU);g.fillStyle='#868e96';g.fill();g.restore()}else if(k(0,'@9',.1)>0)qmark(280,700,100,1,t,'#e8590c');
    if(k(2,0,.1)>0){txt('TANTANGAN!',540,1110,80,'#e8590c',k(2,0,.5),'center',700);txt('gelap-terang dengan garis = … ?',540,1200,44,'#495057',k(2,'@3',.5),'center',700)}}}]};
 VIDS.arsir7.note=(si,k)=>null;
 /* ===== pecahan7: kenapa penyebut disamakan (kertas, metode baru) ===== */
@@ -3520,6 +3520,27 @@ VIDS.listrik9={title:'Kok Bisa Satu Lampu Mati, yang Lain Tetap Nyala?',sub:'IPA
   draw(k,t){bgDesk();kartuV(540,440,860,'SERI','1 jalan → semua padam','#1c7ed6',k(0,'@1',.5));kartuV(540,760,860,'PARALEL','bercabang → tetap nyala','#2b8a3e',k(0,'@8',.5));kartuV(540,1060,860,'V = I × R','hukum Ohm','#e8590c',k(0,'@8+1',.5))}},
  {label:'Tantangan',beats:[{say:'Tantangan! Tegangan dua belas volt, hambatan empat ohm. Berapa arusnya? Jawab di soal berikutnya.',uli:'sorak',min:7,fx:[['pop',0]]}],
   draw(k,t){bgDesk();frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(0,0,.5),'center',900);txt('V = 12 V, R = 4 Ω → I = … ?',540,750,52,NV,k(0,'@4',.5),'center',800)}}]};
+/* ===== angkatk: Mengenal angka 1–10 (TK, pelan) ===== */
+function bgPagi(){g.save();g.fillStyle=LGa(0,0,0,1920,[[0,'#fff9db'],[.6,'#ffe8cc'],[1,'#ffd8a8']]);g.fillRect(0,0,1080,1920);g.globalAlpha=.25;[[140,240,90],[900,320,120],[200,1250,110],[880,1180,80]].forEach(([x,y,r])=>fcirc(x,y,r,'#fff',null));g.restore()}
+function apelV(x,y,s,p=1){popAt(p,x,y,()=>{g.scale(s,s);g.fillStyle=RGa(-18,-18,4,60,[[0,'#ff8787'],[1,'#c92a2a']]);g.beginPath();g.arc(-16,4,40,0,TAU);g.arc(16,4,40,0,TAU);g.fill();frect(-4,-52,8,24,4,'#8f5b30',null);g.fillStyle='#40c057';g.beginPath();g.ellipse(18,-44,18,9,-.5,0,TAU);g.fill();fcirc(-24,-12,9,'rgba(255,255,255,.55)',null)})}
+function balonV(x,y,s,col,t,p=1){popAt(p,x,y+Math.sin(t*2+x)*6,()=>{g.scale(s,s);g.strokeStyle='#868e96';g.lineWidth=3;g.beginPath();g.moveTo(0,52);g.quadraticCurveTo(12,90,0,130);g.stroke();g.fillStyle=RGa(-14,-20,4,60,[[0,'#fff'],[.25,col],[1,col]]);g.beginPath();g.ellipse(0,0,40,52,0,0,TAU);g.fill();g.fillStyle=col;g.beginPath();g.moveTo(-8,56);g.lineTo(8,56);g.lineTo(0,46);g.fill()})}
+function bintangV(x,y,s,p=1){popAt(p,x,y,()=>{g.scale(s,s);star5(50,'#fab005');g.save();g.scale(.6,.6);star5(50,'#ffe066');g.restore()})}
+const ANG=['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh'],BCOL=['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#4dabf7','#9775fa','#f783ac','#38d9a9','#ff922b','#748ffc'];
+function angkaBig(n,p,x=540,y=380){popAt(p,x,y,()=>{txt(String(n),0,70,230,BCOL[(n-1)%10],1,'center',900);txt(ANG[n],0,150,62,NV,1,'center',900)})}
+VIDS.angkatk={title:'Ayo Berhitung 1 sampai 10',sub:'Berhitung · TK',uli:'hitung',music:'ceria',theme:'vector',cap:'chunk',audio:'vid/angkatk/',unit:{c:'tk',s:'hitung',t:'Mengenal angka 1–10'},scenes:[
+ {label:'Halo',beats:[{say:'Halo! Ayo kita [berhitung] bersama!',uli:'lambai',min:4,fx:[['tada','@3']]}],
+  draw(k,t){bgPagi();[1,2,3].forEach(i=>balonV(300+i*120-120,700,1.4,BCOL[i],t,k(0,'@'+(i-1),.5)));txt('1 2 3',540,1050,140,'#e8590c',k(0,'@3',.5),'center',900)}},
+ {label:'Satu sampai lima',beats:[1,2,3,4,5].map(n=>({say:`${n>1?ANG.slice(1,n).join(', ')+', ':''}[${ANG[n]}]. Ada ${ANG[n]} apel.`,uli:'hitung',min:3+n*.75,fx:Array.from({length:n},(_,i)=>['pop','@'+i]).concat([['ding','@'+(n-1)]])})),
+  draw(k,t){bgPagi();let b=0;for(let i=4;i>=0;i--)if(k(i,0,.01)>0){b=i;break}const n=b+1;angkaBig(n,k(b,'@'+(n-1),.4));for(let i=0;i<n;i++){const row=n>3&&i>=3?1:0,inRow=row?n-3:Math.min(n,3),c=row?i-3:i,x=540+(c-(inRow-1)/2)*270,y=row?1110:840;apelV(x,y,2,k(b,'@'+i,.35))}}},
+ {label:'Enam sampai sepuluh',beats:[6,7,8,9,10].map(n=>({say:`Tambah satu: [${ANG[n]}]!`,uli:'hitung',min:3.4,fx:[['pop','@2'],['ding','@2']]})),
+  draw(k,t){bgPagi();let b=0;for(let i=4;i>=0;i--)if(k(i,0,.01)>0){b=i;break}const n=b+6;angkaBig(n,k(b,'@2',.4));frect(110,760,860,420,36,'rgba(255,255,255,.7)','#e8590c',6);
+   for(let i=0;i<n;i++){const r=Math.floor(i/5),c=i%5,x=210+c*165,y=870+r*200;const p=i<n-1?1:k(b,'@2',.4);balonV(x,y,1,BCOL[i],t,p)}}},
+ {label:'Ayo tebak',beats:[
+  {say:'Sekarang kamu! Ada [berapa] bintang? Hitung, ya.',uli:'hmm',min:6,fx:[['hmm','@5']]},
+  {say:'Satu, dua, tiga, empat. Ada [empat] bintang! Hebat!',uli:'sorak',min:6,fx:[['pop','@0'],['pop','@1'],['pop','@2'],['pop','@3'],['tada','@5']]}],
+  draw(k,t){bgPagi();[[300,720],[760,680],[420,980],[700,1000]].forEach(([x,y],i)=>{bintangV(x,y,1.6,1);const c=k(1,'@'+i,.3);if(c>0)numTag(x,y-110,String(i+1),c,'#e8590c',52)});qmark(540,380,130,k(0,'@3',.5)*(1-k(1,0,.3)),t,'#e8590c');angkaBig(4,k(1,'@5',.5))}},
+ {label:'Coba di rumah',beats:[{say:'Coba hitung sendok di dapur bersama [ayah] atau [ibu], ya! Lalu jawab soal berikutnya.',uli:'sorak',min:6.5,fx:[['tada',0]]}],
+  draw(k,t){bgPagi();frect(170,420,740,220,40,'#fff','#e8590c',8);txt('Ayo berhitung!',540,560,74,'#e8590c',k(0,0,.5),'center',900);[1,2,3].forEach(i=>apelV(300+i*120,900,1.3,k(0,'@'+i,.5)))}}]};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
