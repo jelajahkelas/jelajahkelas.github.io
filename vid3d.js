@@ -108,6 +108,43 @@ function galaxy(n = 9000, R0 = 10) { const R = rnd(7), pos = [], col = [], c = n
     c.setHSL(bulge ? .1 : (R() > .7 ? .62 : .12), bulge ? .9 : .6, bulge ? .78 : .7 + R() * .2); col.push(c.r, c.g, c.b); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   return new THREE.Points(geo, new THREE.PointsMaterial({ size: .16, map: dotTex(), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); }
+
+// ===== tabung yang bisa dibuka (jaring-jaring), kerucut wadah, cakram =====
+function labelTex() { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d');
+  ['#ff8787', '#ffd43b', '#74c0fc', '#8ce99a'].forEach((col, i) => { g.fillStyle = col; g.fillRect(i * 128, 0, 128, 256); });
+  g.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i < 8; i++) g.fillRect(0, 20 + i * 30, 512, 6); g.strokeStyle = '#1f2a44'; g.lineWidth = 8; g.strokeRect(4, 4, 504, 248);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+function tabungNet(r = 1, h = 2, capCol = 0xe9ecef) {
+  const root = new THREE.Group(), NU = 72, L = 2 * Math.PI * r;
+  const geo = new THREE.BufferGeometry(), pos = new Float32Array((NU + 1) * 2 * 3), uv = new Float32Array((NU + 1) * 2 * 2), idx = [];
+  for (let i = 0; i <= NU; i++) { uv.set([i / NU, 0], i * 4); uv.set([i / NU, 1], i * 4 + 2); if (i < NU) { const a = i * 2, b = a + 1, c = a + 2, d = a + 3; idx.push(a, c, b, b, c, d); } }
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx);
+  const side = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: labelTex(), side: THREE.DoubleSide, roughness: .7 })); root.add(side);
+  const capM = new THREE.MeshStandardMaterial({ color: capCol, side: THREE.DoubleSide, roughness: .5, metalness: .2 });
+  const top = new THREE.Mesh(new THREE.CircleGeometry(r, 48), capM), bot = new THREE.Mesh(new THREE.CircleGeometry(r, 48), capM); root.add(top, bot);
+  const ed = m => { const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 30), new THREE.LineBasicMaterial({ color: 0x1f2a44 })); m.add(e); }; ed(top); ed(bot);
+  const set = u => { const th = 2 * Math.PI * Math.max(1e-4, 1 - u), rho = L / th;
+    for (let i = 0; i <= NU; i++) { const s = i / NU, ph = (s - .5) * th, x = rho * Math.sin(ph), z = -rho * (1 - Math.cos(ph)) + r * (1 - u);
+      pos.set([x, -h / 2, z], i * 6); pos.set([x, h / 2, z], i * 6 + 3); }
+    geo.attributes.position.needsUpdate = true; geo.computeVertexNormals();
+    const cz = -rho + r * (1 - u), k = Math.min(1, u * 1.6);
+    top.position.set(0, h / 2 + r * k, cz * (1 - k)); top.rotation.x = -Math.PI / 2 * (1 - k);
+    bot.position.set(0, -h / 2 - r * k, cz * (1 - k)); bot.rotation.x = Math.PI / 2 * (1 - k); };
+  set(0); return { root, set, side, top, bot, L };
+}
+// wadah tembus pandang + air (tinggi isi f 0..1). kind: 'tabung' | 'kerucut' (ujung di bawah)
+function wadah(kind, r = 1, h = 2, col = 0x4dabf7) {
+  const root = new THREE.Group(), glassM = new THREE.MeshStandardMaterial({ color: 0xd0ebff, transparent: true, opacity: .22, side: THREE.DoubleSide, depthWrite: false });
+  const geoOf = (rr, hh) => kind === 'tabung' ? new THREE.CylinderGeometry(rr, rr, hh, 48, 1, true) : new THREE.ConeGeometry(rr, hh, 48, 1, true);
+  const glass = new THREE.Mesh(geoOf(r, h), glassM); if (kind === 'kerucut') glass.rotation.x = Math.PI; root.add(glass);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(r, .02, 8, 64), new THREE.MeshBasicMaterial({ color: 0x1f2a44 })); rim.rotation.x = Math.PI / 2; rim.position.y = h / 2; root.add(rim);
+  if (kind === 'tabung') { const b = rim.clone(); b.position.y = -h / 2; root.add(b); }
+  const wm = new THREE.MeshStandardMaterial({ color: col, transparent: true, opacity: .85, roughness: .2 });
+  const water = new THREE.Mesh(kind === 'tabung' ? new THREE.CylinderGeometry(r * .97, r * .97, 1, 48) : new THREE.ConeGeometry(r * .97, 1, 48), wm); if (kind === 'kerucut') water.rotation.x = Math.PI; root.add(water);
+  const fill = f => { water.visible = f > .005; if (kind === 'tabung') { water.scale.set(1, Math.max(.001, f * h), 1); water.position.y = -h / 2 + f * h / 2; }
+    else { const s = Math.cbrt(Math.max(1e-4, f)); water.scale.set(s, h * s, s); water.position.y = -h / 2 + h * s / 2; } };
+  fill(0); return { root, fill, water };
+}
 function get(key, build, mk = rig) { if (!CACHE[key]) { const r = mk(); CACHE[key] = Object.assign(r, build(r) || {}); } return CACHE[key]; }
 function render(S) { const r = ren(); r.render(S.scene, S.cam); return r.domElement; }
 // posisi titik 3D di layar, untuk label 2D. rect = [x, y, w, h] tempat gambar 3D ditempel
@@ -116,4 +153,4 @@ function proj(S, v, rect) { const p = new THREE.Vector3(...v); p.project(S.cam);
 function orbit(S, az, el, d, tgt = [0, 0, 0]) { const a = az * Math.PI / 180, e = el * Math.PI / 180; S.cam.position.set(tgt[0] + d * Math.cos(e) * Math.sin(a), tgt[1] + d * Math.sin(e), tgt[2] + d * Math.cos(e) * Math.cos(a)); S.cam.lookAt(...tgt); }
 // renderer khusus untuk percobaan (kanvas sendiri, ukuran mengikuti layar)
 function live(canvas) { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); r.outputColorSpace = THREE.SRGBColorSpace; r.setClearColor(0, 0); return r; }
-window.V3D = { THREE, W, H, planetTex, planetMesh, orbitLine, spaceRig, galaxy, dotTex, get, render, proj, orbit, faceTex, mat, cubeNet, cubes, pyramids, rig, live, COLS };
+window.V3D = { THREE, W, H, tabungNet, wadah, labelTex, planetTex, planetMesh, orbitLine, spaceRig, galaxy, dotTex, get, render, proj, orbit, faceTex, mat, cubeNet, cubes, pyramids, rig, live, COLS };

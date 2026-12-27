@@ -3346,6 +3346,55 @@ VIDS.kubus9={title:'Kok Bisa Kardus Dibuka Jadi Datar?',sub:'Matematika · Kelas
   draw(k,t){bgMeja3();[['Luas kubus','L = 6 × s²','#e03131','@4'],['Volume kubus','V = s³','#1c7ed6','@9'],['Volume limas','V = ⅓ × alas × t','#2b8a3e','@14']].forEach(([a,b,c,d],i)=>kartuV(540,380+i*300,820,b,a,c,k(0,d,.5),{ts:64,ss:42}))}},
  {label:'Tantangan',beats:[{say:'Tantangan! Rusuk kubus lima sentimeter. Berapa luas permukaannya? Jawab di soal berikutnya.',uli:'sorak',min:7,fx:[['pop',0]]}],
   draw(k,t){bgMeja3();frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(0,0,.5),'center',900);txt('s = 5 cm → L = … ?',540,750,56,NV,k(0,'@4',.5),'center',800)}}]};
+/* ===== lengkung9 (3D): kaleng dibuka, luas & volume tabung, kerucut, bola ===== */
+function lgNet(){return V3D.get('lgnet',S=>{const N=V3D.tabungNet(.9,2.2);S.scene.add(N.root);return{N}})}
+VIDS.lengkung9={title:'Kok Bisa Kaleng Dibuka Jadi Persegi Panjang?',sub:'Matematika · Kelas 9 · 3D',uli:'hitung',music:'ceria',theme:'vector',cap:'chunk',need3d:true,audio:'vid/lengkung9/',unit:{c:'k9',s:'mtk',t:'Lingkaran dan bangun ruang sisi lengkung'},scenes:[
+ {label:'Kaleng tabung',beats:[
+  {say:'Kaleng ini bentuknya [tabung].',uli:'teropong',min:4,fx:[['pop','@3']]},
+  {say:'Kalau dibuka... alas dan tutupnya [lingkaran], selimutnya jadi [persegi panjang]!',uli:'hmm',min:7,fx:[['whoosh','@0',2.5],['pop','@6'],['pop','@9']]}],
+  draw(k,t){bgMeja3();const S=lgNet(),u=easeIO(k(1,0,3));S.N.set(u);V3D.orbit(S,lerp(25+t*10,0,u),lerp(22,6,u),lerp(7.5,15,u));d3(S);
+   txt('TABUNG',540,290,90,'#7048e8',k(0,'@3',.5)*(1-k(1,0,.3)),'center',900);chip(540,280,'2 lingkaran',C.b,k(1,'@6',.5),52);chip(540,1170,'1 persegi panjang',C.o,k(1,'@9',.5),52)}},
+ {label:'Lebarnya keliling',beats:[
+  {say:'Panjang persegi panjang itu sama dengan [keliling lingkaran]: dua pi r.',uli:'ide',min:6.5,fx:[['pop','@4'],['ding','@8']]},
+  {say:'Lebarnya sama dengan [tinggi] tabung.',uli:'baca',min:4,fx:[['pop','@4']]}],
+  draw(k,t){bgMeja3();const S=lgNet(),f=easeIO(k(0,'@2',2.4));S.N.set(1-f*.0);V3D.orbit(S,0,6,15);d3(S);
+   const L=S.N.L,[ax,ay]=V3D.proj(S,[-L/2,-1.1,0],R3),[bx,by]=V3D.proj(S,[L/2,-1.1,0],R3),[cx,cy]=V3D.proj(S,[L/2,1.1,0],R3);
+   if(k(0,'@4',.1)>0){line(ax,ay+30,bx,by+30,k(0,'@4',.6),'#e8590c',8);chip(ax+150,ay+85,'2 × π × r',C.o,k(0,'@8',.5),50)}
+   if(k(1,'@4',.1)>0){line(bx+30,by,cx+30,cy,k(1,'@4',.6),'#1c7ed6',8);chip(bx+40,(by+cy)/2,'t',C.b,k(1,'@4',.5),50)}}},
+ {label:'Luas permukaan',beats:[
+  {say:'Luas permukaan: [dua lingkaran] ditambah [selimut].',uli:'tulis',min:5,fx:[['pop','@2'],['pop','@5']]},
+  {say:'Jari-jari tujuh, tinggi sepuluh. Dua lingkaran: [tiga ratus delapan]. Selimut: [empat ratus empat puluh].',uli:'hitung',min:9,fx:[['pop','@8'],['pop','@12']]},
+  {say:'Jumlahnya [tujuh ratus empat puluh delapan] sentimeter persegi!',uli:'sorak',min:5,fx:[['tada','@1']]}],
+  draw(k,t){bgMeja3();const S=lgNet();S.N.set(1);V3D.orbit(S,0,6,15);d3(S);const[tx,ty]=V3D.proj(S,[0,2.0,0],R3),[sx,sy]=V3D.proj(S,[0,0,0],R3),[bx,by]=V3D.proj(S,[0,-2.0,0],R3);
+   spot(tx,ty,110,k(0,'@2',.4)*(1-k(0,'@5',.3)));spot(bx,by,110,k(0,'@2',.4)*(1-k(0,'@5',.3)));
+   chip(sx,sy,'selimut',C.o,k(0,'@5',.5),54);const p1=k(1,'@8',.5),p2=k(1,'@12',.5);if(p1>0){numTag(tx+150,ty,'154',p1,'#1c7ed6',46);numTag(bx+150,by,'154',p1,'#1c7ed6',46)}if(p2>0)chip(sx,sy+90,'2πrt = 440',C.o,p2,50);
+   const r=k(2,'@1',.5);if(r>0){frect(110,1090,860,150,36,'#fff','#e03131',8);txt('L = 2πr² + 2πrt = 748 cm²',540,1188,54,'#e03131',r,'center',900)}}},
+ {label:'Volume tabung',beats:[
+  {say:'Volume tabung: tumpuk [lingkaran] setinggi tabung.',uli:'eksperimen',min:5.5,fx:[['tick','@1',3]]},
+  {say:'Jadi volume sama dengan [luas alas kali tinggi]: pi r kuadrat t.',uli:'tulis',min:6,fx:[['pop','@4']]}],
+  draw(k,t){bgMeja3();const S=V3D.get('lgvol',r=>{const T=V3D.THREE,G=new T.Group(),geo=new T.CylinderGeometry(.9,.9,.1,48),m=V3D.mat('#74c0fc');const L=[];for(let i=0;i<20;i++){const c=new T.Mesh(geo,m);c.position.y=-1.05+i*.11;G.add(c);L.push(c)}r.scene.add(G);const w=V3D.wadah('tabung',.92,2.2);r.scene.add(w.root);return{L}});
+   const n=k(0,'@1',3.5)*20;S.L.forEach((c,i)=>{c.visible=i<n;c.position.y=-1.05+i*.11+(i===Math.floor(n)?(1-n%1)*1.2:0)});V3D.orbit(S,25+t*6,24,7.2);d3(S);
+   chip(540,280,'luas alas = πr²',C.b,k(0,'@4',.5),52);const r=k(1,'@4',.5);if(r>0){frect(150,1090,780,150,36,'#fff','#1c7ed6',8);txt('V = πr² × t',540,1188,64,'#1c7ed6',r,'center',900)}}},
+ {label:'Kerucut',beats:[
+  {say:'Ini [kerucut] dengan alas dan tinggi yang sama.',uli:'teropong',min:4.5,fx:[['pop','@1']]},
+  {say:'Tuang airnya ke tabung. Satu... dua... [tiga] kali, baru penuh!',uli:'eksperimen',min:8,fx:[['drip','@3',4.5],['tada','@7']]},
+  {say:'Jadi volume kerucut = [sepertiga] volume tabung.',uli:'ide',min:5,fx:[['pop','@5']]}],
+  draw(k,t){bgMeja3();const S=V3D.get('lgcone',r=>{const a=V3D.wadah('kerucut',.85,2),b=V3D.wadah('tabung',.85,2);a.root.position.set(-1.25,0,0);b.root.position.set(1.25,0,0);r.scene.add(a.root,b.root);return{a,b}});
+   const pr=k(1,'@3',5)*3,i=Math.min(2,Math.floor(pr)),ph=pr>=3?1:pr-i;const cf=pr<=0?1:pr>=3?0:(ph<.6?1-ph/.6:ph<.8?0:(ph-.8)/.2);S.a.fill(pr>=3?1:cf);S.b.fill(Math.min(3,i+Math.min(1,ph/.6))/3);
+   V3D.orbit(S,8,18,7.6);d3(S);const[x1,y1]=V3D.proj(S,[-1.25,1.05,0],R3),[x2,y2]=V3D.proj(S,[1.25,1.05,0],R3);
+   if(pr>0&&pr<3&&ph<.6){g.save();g.setLineDash([18,12]);g.lineDashOffset=-t*120;g.beginPath();g.moveTo(x1+40,y1);g.quadraticCurveTo(540,y1-160,x2-20,y2);g.strokeStyle='#4dabf7';g.lineWidth=12;g.stroke();g.restore()}
+   txt('kerucut',x1,y1-40,50,'#2b3550',k(0,'@1',.5),'center',900);txt('tabung',x2,y2-40,50,'#2b3550',k(0,'@1',.5),'center',900);{const nn=Math.min(3,i+(ph>=.6?1:0));if(nn>0)txt(nn+'×',540,300,110,'#e8590c',1,'center',900)}
+   const r=k(2,'@5',.5);if(r>0){frect(150,1090,780,150,36,'#fff','#e8590c',8);txt('V = ⅓ × πr² × t',540,1188,62,'#e8590c',r,'center',900)}}},
+ {label:'Bonus: bola',beats:[
+  {say:'Bonus! Bola ini pas masuk ke dalam tabung.',uli:'teropong',min:5,fx:[['pop','@1']]},
+  {say:'Volume bola = [dua pertiga] volume tabung itu. Hasilnya: empat per tiga pi r pangkat tiga.',uli:'ide',min:9,fx:[['pop','@4'],['tada','@10']]}],
+  draw(k,t){bgMeja3();const S=V3D.get('lgbola',r=>{const T=V3D.THREE,w=V3D.wadah('tabung',1,2);r.scene.add(w.root);const b=new T.Mesh(new T.SphereGeometry(.97,48,32),new T.MeshStandardMaterial({color:0xff8787,roughness:.4}));r.scene.add(b);return{b}});
+   const d=easeIO(k(0,0,1.6));S.b.position.y=lerp(2.6,0,d);S.b.rotation.y=t;V3D.orbit(S,20+t*5,22,7.4);d3(S);chip(540,280,'tinggi tabung = 2r',C.b,k(0,'@1',.5),50);
+   const r=k(1,'@4',.5);if(r>0){frect(120,1060,840,190,36,'#fff','#e03131',8);txt('V bola = ⅔ × V tabung',540,1140,52,'#e03131',r,'center',900);txt('= 4/3 × π × r³',540,1215,56,'#2b3550',k(1,'@10',.5),'center',900)}}},
+ {label:'Ringkasan',beats:[{say:'Ingat: volume tabung [pi r kuadrat t], kerucut [sepertiganya], bola [empat per tiga pi r pangkat tiga].',uli:'baca',min:9,fx:[['pop','@3'],['pop','@8'],['pop','@10']]}],
+  draw(k,t){bgMeja3();[['V tabung','V = πr²t','#1c7ed6','@3'],['V kerucut','V = ⅓πr²t','#e8590c','@8'],['V bola','V = 4/3 πr³','#e03131','@10']].forEach(([a,b,c,d],i)=>kartuV(540,380+i*300,820,b,a,c,k(0,d,.5),{ts:64,ss:42}))}},
+ {label:'Tantangan',beats:[{say:'Tantangan! Tabung jari-jari tujuh, tinggi sepuluh. Berapa volumenya? Jawab di soal berikutnya.',uli:'sorak',min:7,fx:[['pop',0]]}],
+  draw(k,t){bgMeja3();frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(0,0,.5),'center',900);txt('r = 7, t = 10 → V = … ?',540,750,54,NV,k(0,'@4',.5),'center',800)}}]};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
@@ -3523,7 +3572,7 @@ function caption(x){if(S.lt<0&&S.bi===0)return;const b=curBeat(),ws=words(b.say)
 function close(){if(!S)return;stopSpeech();try{clearInterval(AU.iv);if(AU.ac){AU.ac.close();AU.ac=null}}catch(e){}if(S.ac)Object.values(S.ac).forEach(a=>{try{a.pause();a.src=''}catch(e){}});removeEventListener('resize',fit);S.el.remove();S=null}
 /* rekam/pratinjau deterministik */
 function seek(sec){if(!S)return;S.play=true;const dt=1/30;for(let t=0;t<sec&&!S.ended;t+=dt)tick(dt);frame()}
-const V3D_V=2;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
+const V3D_V=3;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
 function open3(id,opt={}){const X=VIDS[id];if(!X||!X.need3d||window.V3D)return open(id,opt);const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f211bd9;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 20px system-ui';w.textContent='Menyiapkan animasi 3D…';document.body.appendChild(w);
  load3d().then(()=>{w.remove();open(id,opt)},()=>{w.textContent='Animasi 3D perlu internet sekali untuk diunduh. Coba lagi saat online, ya.';setTimeout(()=>{w.remove();opt.onClose&&opt.onClose()},2600)});return true}
 window.JVID={open:open3,load3d,close,list:()=>Object.keys(VIDS),meta:()=>Object.entries(VIDS).map(([id,V])=>({id,title:V.title,sub:V.sub,unit:V.unit,audio:V.audio,promo:!!V.promo,n:beatCount(V)})),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,preview:V.preview||null,times:V.times||null,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};

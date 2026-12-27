@@ -64,7 +64,7 @@ function end(){const r=S.root,L=S.L;r.querySelector('.lbar i').style.width='100%
  r.insertAdjacentHTML('beforeend',`<div class="lend"><div style="font-size:72px">🎉</div><b>Hebat!</b><p>${L.done||'Kamu sudah mencoba sendiri. Sekarang lanjut ke soal latihan.'}</p><button class="lbtn" style="min-width:240px">Lanjut</button></div>`);
  snd(true);const o=S.opt;r.querySelector('.lend .lbtn').onclick=()=>{close();o.onDone&&o.onDone()}}
 function close(){if(!S)return;removeEventListener('popstate',S.pop);S.root.remove();S=null}
-const V3D_V=2;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
+const V3D_V=3;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
 function open3(id,opt={}){const X=LABS[id];if(!X||!X.need3d||window.V3D)return open(id,opt);const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f211bd9;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 20px system-ui';w.textContent='Menyiapkan animasi 3D…';document.body.appendChild(w);
  load3d().then(()=>{w.remove();open(id,opt)},()=>{w.textContent='Animasi 3D perlu internet sekali untuk diunduh. Coba lagi saat online, ya.';setTimeout(()=>{w.remove();opt.onClose&&opt.onClose()},2600)});return true}
 window.JLAB={open:open3,load3d,close,list:()=>Object.keys(LABS),_task:i=>{if(S){S.i=i;task()}}};
@@ -425,5 +425,18 @@ LABS.bumi6={title:'Bumi berputar 3D',need3d:true,done:'Rotasi: 24 jam, siang dan
  {q:'Putar bumi sampai Indonesia (titik merah) mengalami malam.',setup:rotTask()},
  {q:'Bawa bumi mengelilingi matahari satu kali.',setup:revTask()},
  {q:'Urutkan planet dari yang paling dekat dengan matahari.',setup:orderTask(['Merkurius','Venus','Bumi','Mars','Yupiter'],{why:'Merkurius, Venus, Bumi, Mars, Yupiter, lalu Saturnus, Uranus, Neptunus.'})}]};
+
+function bukaTabung(){const f=api=>{const B=api.box;let u=0;view3d(api,B,S3=>{const N=V3D.tabungNet(.9,2.2);S3.scene.add(N.root);return{tick:(t,st)=>{N.set(u);st.d=9+u*7.5}}},25,20,9);
+ const gv=rangeEl(B,'Buka',0,v=>{u=v});const ans=chipRow(B,['diameter','keliling','jari-jari'],'Panjang persegi panjang = … lingkaran');
+ return{check:()=>gv()<.95?{ok:false,msg:'Geser "Buka" sampai habis dulu.'}:ans()<0?{ok:false,msg:'Pilih jawabannya.'}:ans()!==1?{ok:false,msg:'Selimut itu melingkari tepi lingkaran.'}:{ok:true,msg:'Panjang selimut = keliling = 2πr, lebarnya = tinggi tabung.'}}};f.html=true;f.tip='Geser untuk membuka kaleng, putar gambarnya.';return f}
+function tuangTask(){const f=api=>{const B=api.box;let n=0,anim=0;const inf=infoEl(B);view3d(api,B,S3=>{const a=V3D.wadah('kerucut',.85,2),b=V3D.wadah('tabung',.85,2);a.root.position.set(-1.2,0,0);b.root.position.set(1.2,0,0);S3.scene.add(a.root,b.root);
+  return{tick:()=>{anim=Math.max(0,anim-.03);a.fill(anim>0?anim:1);b.fill(Math.min(1,(n-anim)/3));inf.textContent=`Dituang: ${n} kali`+(n>=3?' · penuh!':'')}}},8,18,8);
+ const w=document.createElement('button');w.className='cd';w.style.cssText='width:100%;text-align:center;font-size:20px;margin:2px 0 10px';w.textContent='💧 Tuang kerucut ke tabung';w.onclick=()=>{if(S.lock||n>=3||anim>0)return;n++;anim=1};B.appendChild(w);
+ const ans=chipRow(B,['½','⅓','¼'],'Volume kerucut = … volume tabung');
+ return{check:()=>n<3?{ok:false,msg:'Tuang terus sampai tabung penuh.'}:ans()<0?{ok:false,msg:'Pilih jawabannya.'}:ans()!==1?{ok:false,msg:'Berapa kali tuang sampai penuh?'}:{ok:true,msg:'3 kali tuang = penuh. V kerucut = ⅓ × πr² × t.'}}};f.html=true;f.tip='Tekan tombol tuang berkali-kali.';return f}
+LABS.lengkung9={title:'Tabung, kerucut, bola 3D',need3d:true,done:'L tabung = 2πr² + 2πrt, V tabung = πr²t, V kerucut = ⅓πr²t, V bola = 4/3 πr³.',tasks:[
+ {q:'Buka kaleng tabung ini menjadi jaring-jaring.',setup:bukaTabung()},
+ {q:'Tuang air dari kerucut ke tabung sampai penuh.',setup:tuangTask()},
+ {q:'Tabung r = 7 cm, t = 10 cm (π = 22/7). Berapa volumenya?',setup:(()=>{const f=api=>{const B=api.box;const d=document.createElement('div');d.style.cssText='font-weight:900;font-size:20px;text-align:center;margin:10px 0 16px;line-height:1.6';d.innerHTML='V = π × r × r × t<br>= 22/7 × 7 × 7 × 10';B.appendChild(d);const ans=chipRow(B,['440','1.540','4.620'],'');return{check:()=>ans()<0?{ok:false,msg:'Pilih jawabannya.'}:ans()!==1?{ok:false,msg:'22/7 × 49 = 154, lalu × 10.'}:{ok:true,msg:'22/7 × 7 × 7 × 10 = 1.540 cm³.'}}};f.html=true;f.tip='Hitung luas alas dulu, lalu kali tinggi.';return f})()}]};
 function lerp(a,b,t){return a+(b-a)*t}
 })();
