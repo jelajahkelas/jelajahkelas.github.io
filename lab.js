@@ -488,5 +488,14 @@ LABS.angkatk={title:'Ayo berhitung',kid:true,done:'Hebat! Kamu pandai berhitung.
  {q:'Ada berapa bintang?',setup:hitungTK(5,'⭐',[5,4,6])},
  {q:'Ada berapa balon?',setup:hitungTK(7,'🎈',[8,6,7])},
  {q:'Ketuk empat apel.',setup:ketukN(4)}]};
+
+function punnettTask(){const f=api=>{const B=api.box;const W=document.createElement('div');W.innerHTML='<div style="display:grid;grid-template-columns:50px 1fr 1fr;gap:6px;align-items:center;text-align:center;font-weight:900;font-size:26px"><span></span><span style="color:#e03131">M</span><span>m</span><span style="color:#e03131">M</span><button class="cd pq" data-i="0"></button><button class="cd pq" data-i="1"></button><span>m</span><button class="cd pq" data-i="2"></button><button class="cd pq" data-i="3"></button></div><div style="font-weight:800;font-size:15px;text-align:center;margin:8px 0">Ketuk kotak untuk mengganti: MM → Mm → mm</div>';B.appendChild(W);
+ const opt=['?','MM','Mm','mm'],st=[0,0,0,0];W.querySelectorAll('.pq').forEach(b=>{b.style.cssText='height:70px;font-size:28px;text-align:center';b.textContent='?';b.onclick=()=>{if(S.lock)return;const i=+b.dataset.i;st[i]=st[i]%3+1;b.textContent=opt[st[i]]+(st[i]===3?' 🤍':' ❤️')}});
+ const ans=chipRow(B,['1 : 1','3 : 1','1 : 2 : 1'],'Perbandingan merah : putih');const key=[1,2,2,3];
+ return{check:()=>st.some(x=>!x)?{ok:false,msg:'Isi semua kotak.'}:st.some((x,i)=>x!==key[i])?{ok:false,msg:'Gabungkan huruf di atas dan di samping setiap kotak.'}:ans()!==1?{ok:false,msg:'Hitung kotak yang punya M (merah).'}:{ok:true,msg:'MM, Mm, Mm, mm → 3 merah : 1 putih.'}}};f.html=true;f.tip='Gabungkan gen dari atas dan samping.';return f}
+LABS.pewarisan9={title:'Pewarisan sifat',done:'Gen dominan menutupi gen resesif. Monohibrid F2: 3 : 1.',tasks:[
+ {q:'Mm itu berwarna apa? Pilah setiap tanaman.',setup:sortTask([['MM',0],['Mm',0],['mm',1],['mM',0]],[['❤️ Merah','#e03131'],['🤍 Putih','#868e96']],{why:'Selama ada M (dominan), bunganya merah. Putih hanya jika mm.',hint:'Ada huruf M besar?'})},
+ {q:'Lengkapi kotak persilangan Mm × Mm.',setup:punnettTask()},
+ {q:'Persilangan dengan DUA sifat beda disebut …',setup:(()=>{const f=api=>{const ans=chipRow(api.box,['monohibrid','dihibrid','kultur jaringan'],'');return{check:()=>ans()<0?{ok:false,msg:'Pilih jawabannya.'}:ans()!==1?{ok:false,msg:'Mono = satu, di = dua.'}:{ok:true,msg:'Dihibrid: dua sifat beda, rasio F2 = 9 : 3 : 3 : 1.'}}};f.html=true;f.tip='Mono = satu, di = dua.';return f})()}]};
 function lerp(a,b,t){return a+(b-a)*t}
 })();

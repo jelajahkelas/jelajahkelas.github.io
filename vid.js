@@ -3541,6 +3541,47 @@ VIDS.angkatk={title:'Ayo Berhitung 1 sampai 10',sub:'Berhitung · TK',uli:'hitun
   draw(k,t){bgPagi();[[300,720],[760,680],[420,980],[700,1000]].forEach(([x,y],i)=>{bintangV(x,y,1.6,1);const c=k(1,'@'+i,.3);if(c>0)numTag(x,y-110,String(i+1),c,'#e8590c',52)});qmark(540,380,130,k(0,'@3',.5)*(1-k(1,0,.3)),t,'#e8590c');angkaBig(4,k(1,'@5',.5))}},
  {label:'Coba di rumah',beats:[{say:'Coba hitung sendok di dapur bersama [ayah] atau [ibu], ya! Lalu jawab soal berikutnya.',uli:'sorak',min:6.5,fx:[['tada',0]]}],
   draw(k,t){bgPagi();frect(170,420,740,220,40,'#fff','#e8590c',8);txt('Ayo berhitung!',540,560,74,'#e8590c',k(0,0,.5),'center',900);[1,2,3].forEach(i=>apelV(300+i*120,900,1.3,k(0,'@'+i,.5)))}}]};
+/* ===== pewarisan9: kok bisa warna putih hilang lalu muncul lagi? (monohibrid) ===== */
+function bungaV(x,y,s,col,t=0,p=1){popAt(p,x,y,()=>{g.scale(s,s);g.strokeStyle='#2f9e44';g.lineWidth=10;g.beginPath();g.moveTo(0,20);g.quadraticCurveTo(8,90,0,160);g.stroke();g.fillStyle='#51cf66';g.beginPath();g.ellipse(26,100,30,12,-.5,0,TAU);g.fill();
+ for(let i=0;i<6;i++){g.save();g.rotate(i*TAU/6+Math.sin(t*1.3)*.04);g.fillStyle=col==='w'?LGa(0,-70,0,0,[[0,'#ffffff'],[1,'#e9ecef']]):LGa(0,-70,0,0,[[0,'#ff6b6b'],[1,'#c92a2a']]);g.beginPath();g.ellipse(0,-38,24,40,0,0,TAU);g.fill();g.strokeStyle=col==='w'?'#ced4da':'#a61e1e';g.lineWidth=3;g.stroke();g.restore()}fcirc(0,0,22,'#fcc419','#e67700',4)})}
+function genV(x,y,a,b,p=1,s=1){popAt(p,x,y,()=>{g.scale(s,s);[a,b].forEach((c,i)=>{const X=(i?1:-1)*44;frect(X-38,-48,76,96,14,c==='M'?'#ffe3e3':'#f8f9fa',c==='M'?'#e03131':'#868e96',6);txt(c,X,24,64,c==='M'?'#e03131':'#495057',1,'center',900)})})}
+const fen=gt=>gt.includes('M')?'r':'w';
+VIDS.pewarisan9={title:'Kok Bisa Warna Putih Hilang, Lalu Muncul Lagi?',sub:'IPA · Kelas 9',uli:'eksperimen',music:'sains',theme:'vector',cap:'chunk',audio:'vid/pewarisan9/',unit:{c:'k9',s:'ipa',t:'Pewarisan sifat dan bioteknologi'},scenes:[
+ {label:'Teka-teki bunga',beats:[
+  {say:'Bunga [merah] disilangkan dengan bunga [putih].',uli:'eksperimen',min:5,fx:[['pop','@1'],['pop','@5']]},
+  {say:'Anak-anaknya... [merah semua]! Putihnya ke mana?',uli:'hmm',min:5.5,fx:[['pop','@1'],['hmm','@4']]},
+  {say:'Anehnya, di generasi berikutnya, putih [muncul lagi]! Kok bisa?',uli:'hmm',min:6,fx:[['tada','@6'],['hmm','@9']]}],
+  draw(k,t){bgKebun(t);const a=1-k(2,0,.4);g.save();g.globalAlpha=a;bungaV(300,420,1,'r',t,k(0,'@1',.5));txt('×',540,440,90,NV,k(0,'@4',.4),'center',900);bungaV(780,420,1,'w',t,k(0,'@5',.5));
+   [0,1,2,3].forEach(i=>bungaV(180+i*240,900,.8,'r',t,k(1,'@1+'+(i*.2),.5)));qmark(540,1180,90,k(1,'@4',.5),t,'#e8590c');g.restore();
+   if(a<1){['r','r','r','w'].forEach((c,i)=>bungaV(180+i*240,760,.9,c,t,k(2,'@3+'+(i*.25),.5)));spot(900,760,170,k(2,'@6',.4));chip(540,1150,'putih muncul lagi!',C.p,k(2,'@6',.5),52)}}},
+ {label:'Gen',beats:[
+  {say:'Sifat seperti warna dibawa oleh [gen].',uli:'baca',min:4.5,fx:[['pop','@5']]},
+  {say:'Setiap tanaman punya [dua] gen warna: satu dari [ayah], satu dari [ibu].',uli:'baca',min:7,fx:[['pop','@3'],['pop','@9'],['pop','@12']]}],
+  draw(k,t){bgKebun(t);stampV(540,290,'GEN','#7048e8',k(0,'@5',.5),86);bungaV(300,620,1,'r',t,1);genV(300,960,'M','M',k(1,'@3',.5));bungaV(780,620,1,'w',t,1);genV(780,960,'m','m',k(1,'@3',.5));
+   chip(300,1120,'MM',C.o,k(1,'@9',.5),48);chip(780,1120,'mm',C.b,k(1,'@12',.5),48)}},
+ {label:'Dominan',beats:[
+  {say:'Gen M besar (merah) itu [dominan]: kuat, menutupi yang lain.',uli:'ide',min:6,fx:[['pop','@6']]},
+  {say:'Gen m kecil (putih) itu [resesif]: tersembunyi kalau ada M.',uli:'baca',min:6,fx:[['pop','@6']]},
+  {say:'Jadi M m tetap [merah]! Putihnya hanya [bersembunyi].',uli:'ide',min:5.5,fx:[['pop','@3'],['sparkle','@6']]}],
+  draw(k,t){bgKebun(t);genV(300,420,'M','M',1,1.3);chip(300,580,'dominan',C.o,k(0,'@6',.5),54);genV(780,420,'m','m',1,1.3);chip(780,580,'resesif',C.b,k(1,'@6',.5),54);
+   const c=k(2,0,.5);genV(540,800,'M','m',c,1.6);bungaV(540,1010,.9,'r',t,k(2,'@3',.5));if(k(2,'@6',.1)>0){g.save();g.globalAlpha=.5+.3*Math.sin(t*4);txt('m sembunyi',840,820,44,'#868e96',1,'center',900);g.restore()}}},
+ {label:'Generasi pertama',beats:[
+  {say:'Induk M M dan m m. Masing-masing memberi [satu] gen.',uli:'eksperimen',min:6,fx:[['pop','@7']]},
+  {say:'Semua anak dapat M dan m. Jadi [semuanya merah]!',uli:'sorak',min:5.5,fx:[['ding','@7']]}],
+  draw(k,t){bgKebun(t);genV(300,330,'M','M',1,.8);genV(780,330,'m','m',1,.8);txt('×',540,350,70,NV,1,'center',900);const f=easeIO(k(0,'@7',1.5));
+   [0,1,2,3].forEach(i=>{const x=180+i*240;genV(x,760,'M','m',k(0,'@7+'+(.8+i*.15),.4),.7);bungaV(x,1000,.6,'r',t,k(1,'@7',.5))});arrow(540,420,540,620,f,'#495057',12);chip(540,520,'M + m',C.o,f,46);chip(540,1200,'F1: 100% merah',C.o,k(1,'@7',.5),50)}},
+ {label:'Generasi kedua',beats:[
+  {say:'Sekarang M m disilangkan dengan M m. Kita pakai [kotak].',uli:'tulis',min:6,fx:[['pop','@9']]},
+  {say:'Isi kotaknya: M M, M m, M m, dan... [m m]!',uli:'hitung',min:6.5,fx:[['pop','@2'],['pop','@4'],['pop','@6'],['tada','@9']]},
+  {say:'Tiga merah, satu putih. Perbandingan [tiga banding satu]!',uli:'sorak',min:5.5,fx:[['ding','@6']]}],
+  draw(k,t){bgKebun(t);const X=260,Y=420,C2=280;genV(540,290,'M','m',1,.7);txt('×',840,290,60,NV,1,'center',900);
+   ['M','m'].forEach((a,i)=>{txt(a,X+C2/2+i*C2,Y-20,72,a==='M'?'#e03131':'#495057',k(0,'@9',.5),'center',900);txt(a,X-60,Y+C2/2+i*C2+24,72,a==='M'?'#e03131':'#495057',k(0,'@9',.5),'center',900)});
+   const cells=[['M','M'],['M','m'],['M','m'],['m','m']],dl=['@2','@4','@6','@9'];cells.forEach(([a,b],i)=>{const cx=X+(i%2)*C2,cy=Y+Math.floor(i/2)*C2;frect(cx,cy,C2,C2,0,'rgba(255,255,255,.85)','#495057',4);const p=k(1,dl[i],.4);genV(cx+C2/2,cy+75,a,b,p,.66);bungaV(cx+C2/2,cy+165,.45,fen(a+b),t,p)});
+   frect(X,Y,C2*2,C2*2,0,null,'#1f2a44',6);const r=k(2,'@6',.5);if(r>0){frect(170,1030,740,160,36,'#fff','#e8590c',8);txt('merah : putih = 3 : 1',540,1130,60,'#e8590c',r,'center',900)}}},
+ {label:'Ringkasan',beats:[{say:'Ingat: gen [dominan] menutupi gen [resesif]. Silang monohibrid generasi kedua: [tiga banding satu].',uli:'baca',min:8,fx:[['pop','@2'],['pop','@5'],['pop','@11']]}],
+  draw(k,t){bgKebun(t);kartuV(540,400,860,'DOMINAN','M, menutupi','#e03131',k(0,'@2',.5));kartuV(540,680,860,'RESESIF','m, tersembunyi','#868e96',k(0,'@5',.5));kartuV(540,960,860,'F2 = 3 : 1','monohibrid','#e8590c',k(0,'@11',.5))}},
+ {label:'Tantangan',beats:[{say:'Tantangan! Persilangan dengan satu sifat beda disebut [apa]? Jawab di soal berikutnya.',uli:'sorak',min:6.5,fx:[['pop',0]]}],
+  draw(k,t){bgKebun(t);frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(0,0,.5),'center',900);txt('satu sifat beda = … ?',540,750,56,NV,k(0,'@4',.5),'center',800)}}]};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
