@@ -497,5 +497,15 @@ LABS.pewarisan9={title:'Pewarisan sifat',done:'Gen dominan menutupi gen resesif.
  {q:'Mm itu berwarna apa? Pilah setiap tanaman.',setup:sortTask([['MM',0],['Mm',0],['mm',1],['mM',0]],[['❤️ Merah','#e03131'],['🤍 Putih','#868e96']],{why:'Selama ada M (dominan), bunganya merah. Putih hanya jika mm.',hint:'Ada huruf M besar?'})},
  {q:'Lengkapi kotak persilangan Mm × Mm.',setup:punnettTask()},
  {q:'Persilangan dengan DUA sifat beda disebut …',setup:(()=>{const f=api=>{const ans=chipRow(api.box,['monohibrid','dihibrid','kultur jaringan'],'');return{check:()=>ans()<0?{ok:false,msg:'Pilih jawabannya.'}:ans()!==1?{ok:false,msg:'Mono = satu, di = dua.'}:{ok:true,msg:'Dihibrid: dua sifat beda, rasio F2 = 9 : 3 : 3 : 1.'}}};f.html=true;f.tip='Mono = satu, di = dua.';return f})()}]};
+
+function awalTK(emo,word,opts,ans){const f=api=>{const B=api.box;const d=document.createElement('div');d.style.cssText='text-align:center;font-size:110px;line-height:1.1;cursor:pointer';d.textContent=emo;d.onclick=()=>kidSay(word);B.appendChild(d);
+ const w=document.createElement('div');w.style.cssText='text-align:center;font-size:34px;font-weight:900;margin:0 0 14px';w.innerHTML=`<span style="color:#e8590c">_</span>${word.slice(1)}`;B.appendChild(w);
+ const r=document.createElement('div');r.style.cssText='display:flex;gap:10px';let sel=-1;const bs=opts.map((o,i)=>{const b=document.createElement('button');b.className='cd';b.style.cssText='flex:1;font-size:54px;font-weight:900;text-align:center;padding:10px 0';b.textContent=o;b.onclick=()=>{if(S.lock)return;sel=i;bs.forEach(x=>x.classList.toggle('sel',x===b));kidSay(o)};r.appendChild(b);return b});B.appendChild(r);
+ return{check:()=>sel<0?{ok:false,msg:'Ketuk hurufnya, ya.'}:opts[sel]!==ans?{ok:false,msg:`Dengarkan lagi: ${word}.`}:(w.innerHTML=`<span style="color:#e8590c">${word[0]}</span>${word.slice(1)}`,{ok:true,msg:`${ans}, ${word}!`})}};f.html=true;f.tip='Ketuk gambarnya untuk mendengar namanya.';return f}
+LABS.huruftk={title:'Huruf awal',kid:true,done:'Hebat! A apel, B bola, C cabai, D daun, E ember.',tasks:[
+ {q:'Apel dimulai dengan huruf apa?',setup:awalTK('🍎','apel',['B','A','D'],'A')},
+ {q:'Bola dimulai dengan huruf apa?',setup:awalTK('⚽','bola',['B','E','C'],'B')},
+ {q:'Daun dimulai dengan huruf apa?',setup:awalTK('🍃','daun',['A','C','D'],'D')},
+ {q:'Ember dimulai dengan huruf apa?',setup:awalTK('🪣','ember',['E','B','A'],'E')}]};
 function lerp(a,b,t){return a+(b-a)*t}
 })();

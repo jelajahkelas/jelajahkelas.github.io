@@ -3582,6 +3582,24 @@ VIDS.pewarisan9={title:'Kok Bisa Warna Putih Hilang, Lalu Muncul Lagi?',sub:'IPA
   draw(k,t){bgKebun(t);kartuV(540,400,860,'DOMINAN','M, menutupi','#e03131',k(0,'@2',.5));kartuV(540,680,860,'RESESIF','m, tersembunyi','#868e96',k(0,'@5',.5));kartuV(540,960,860,'F2 = 3 : 1','monohibrid','#e8590c',k(0,'@11',.5))}},
  {label:'Tantangan',beats:[{say:'Tantangan! Persilangan dengan satu sifat beda disebut [apa]? Jawab di soal berikutnya.',uli:'sorak',min:6.5,fx:[['pop',0]]}],
   draw(k,t){bgKebun(t);frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(0,0,.5),'center',900);txt('satu sifat beda = … ?',540,750,56,NV,k(0,'@4',.5),'center',800)}}]};
+/* ===== huruftk: huruf awal A sampai E (TK) ===== */
+function cabaiV(x,y,s,p=1){popAt(p,x,y,()=>{g.scale(s,s);g.rotate(.4);g.fillStyle=LGa(-14,0,14,0,[[0,'#ff6b6b'],[1,'#c92a2a']]);g.beginPath();g.moveTo(-16,-40);g.quadraticCurveTo(-20,40,6,90);g.quadraticCurveTo(20,40,16,-40);g.closePath();g.fill();frect(-12,-56,24,20,6,'#2f9e44',null);frect(-3,-76,6,24,3,'#2f9e44',null);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(-9,-30,5,50)})}
+function emberV(x,y,s,p=1){popAt(p,x,y,()=>{g.scale(s,s);g.strokeStyle='#495057';g.lineWidth=7;g.beginPath();g.arc(0,-40,70,Math.PI,0);g.stroke();g.fillStyle=LGa(-70,0,70,0,[[0,'#1c7ed6'],[.4,'#74c0fc'],[1,'#1864ab']]);g.beginPath();g.moveTo(-80,-40);g.lineTo(80,-40);g.lineTo(60,80);g.lineTo(-60,80);g.closePath();g.fill();g.fillStyle='#a5d8ff';g.beginPath();g.ellipse(0,-40,80,16,0,0,TAU);g.fill()})}
+const HURUF=[['A','apel','#e03131',(x,y,p)=>apelV(x,y,2.6,p)],['B','bola','#1c7ed6',(x,y,p)=>popAt(p,x,y,()=>benda('bola',0,0,1.6))],['C','cabai','#e8590c',(x,y,p)=>cabaiV(x,y,2.2,p)],['D','daun','#2b8a3e',(x,y,p)=>popAt(p,x,y,()=>benda('daun',0,0,1.8,-.3))],['E','ember','#7048e8',(x,y,p)=>emberV(x,y,1.8,p)]];
+function kataV(w,col,p,x=540,y=1150){if(p<=0)return;g.save();g.globalAlpha*=clamp(p*2);g.font=`900 110px ${FONT}`;const W=g.measureText(w).width,w1=g.measureText(w[0]).width;g.textAlign='left';g.fillStyle=col;g.fillText(w[0],x-W/2,y);g.fillStyle=NV;g.fillText(w.slice(1),x-W/2+w1,y);g.restore()}
+VIDS.huruftk={title:'Huruf Awal A sampai E',sub:'Huruf · TK',uli:'baca',music:'ceria',theme:'vector',cap:'chunk',audio:'vid/huruftk/',unit:{c:'tk',s:'huruf',t:'Huruf awal'},scenes:[
+ {label:'Halo',beats:[{say:'Halo! Setiap benda punya [huruf awal]. Ayo kita cari!',uli:'lambai',min:5,fx:[['tada','@4']]}],
+  draw(k,t){bgPagi();['A','B','C','D','E'].forEach((h,i)=>popAt(k(0,'@'+i,.5),160+i*190,700,()=>{frect(-80,-90,160,180,30,'#fff',HURUF[i][2],8);txt(h,0,45,120,HURUF[i][2],1,'center',900)}))}},
+ ...HURUF.map(([h,w,c,dr])=>({label:'Huruf '+h,beats:[
+  {say:`Ini apa? Ini [${w}]!`,uli:'hmm',min:4,fx:[['pop','@3']]},
+  {say:`${w[0].toUpperCase()+w.slice(1)} dimulai dengan huruf [${h}]. ${h}... ${w}!`,uli:'baca',min:5.5,fx:[['ding','@4']]}],
+  draw(k,t){bgPagi();dr(540,720,k(0,'@0',.5));kataV(w,c,k(0,'@3',.5));popAt(k(1,'@4',.5),540,330,()=>{frect(-110,-120,220,240,40,'#fff',c,10);txt(h,0,60,170,c,1,'center',900)})}})),
+ {label:'Ayo tebak',beats:[
+  {say:'Sekarang tebak! Ember dimulai dengan huruf apa?',uli:'hmm',min:5.5,fx:[['hmm','@6']]},
+  {say:'Huruf [E]! E... ember. Hebat!',uli:'sorak',min:4.5,fx:[['tada','@1']]}],
+  draw(k,t){bgPagi();emberV(540,640,1.6,1);[['A',290],['E',540],['C',790]].forEach(([h,x])=>{const ok=h==='E'&&k(1,'@1',.1)>0;popAt(k(0,'@6',.5),x,1080,()=>{frect(-100,-100,200,200,36,ok?'#7048e8':'#fff','#7048e8',8);txt(h,0,52,140,ok?'#fff':'#7048e8',1,'center',900)})})}},
+ {label:'Coba di rumah',beats:[{say:'Coba cari benda di rumah, lalu sebutkan huruf awalnya bersama [ayah] atau [ibu]!',uli:'sorak',min:6,fx:[['tada',0]]}],
+  draw(k,t){bgPagi();frect(170,420,740,220,40,'#fff','#e8590c',8);txt('Huruf apa ya?',540,560,74,'#e8590c',k(0,0,.5),'center',900);apelV(380,900,1.6,k(0,'@3',.5));emberV(700,920,1.2,k(0,'@5',.5))}}]};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
