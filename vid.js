@@ -3265,6 +3265,59 @@ VIDS.apungtk={title:'Terapung atau Tenggelam?',sub:'Alam Sekitar · TK',uli:'eks
    [['daun','@2'],['bola','@3'],['kayu','@5']].forEach(([id,d],i)=>popAt(k(0,d,.5),290,540+i*270,()=>benda(id,0,0,id==='kayu'?.68:id==='bola'?1.2:1.05)));[['batu','@2'],['kunci','@4']].forEach(([id,d],i)=>popAt(k(1,d,.5),790,600+i*320,()=>benda(id,0,0,id==='kunci'?1.25:1.4)))}},
  {label:'Coba di rumah',beats:[{say:'Coba di rumah bersama [ayah] atau [ibu], ya! Lalu jawab soal berikutnya.',uli:'sorak',min:6,fx:[['tada',0]]}],
   draw(k,t){bgLab();tankHQ(t,720);benda('bola',400,650+Math.sin(t*2.4)*6,1.4);benda('batu',700,1100,1.4);waterFront(t,720);frect(170,250,740,200,40,'#fff','#e8590c',8);txt('Coba di rumah!',540,375,70,'#e8590c',k(0,0,.5),'center',900)}}]};
+/* ===== kubus9 (3D, three.js): kok bisa kardus dibuka jadi datar? luas permukaan, volume, limas ===== */
+const R3=[90,170,900,1080];
+function d3(S){g.drawImage(V3D.render(S),R3[0],R3[1],R3[2],R3[3])}
+function wpos(S,obj){S.scene.updateMatrixWorld(true);const v=new V3D.THREE.Vector3();obj.getWorldPosition(v);return V3D.proj(S,[v.x,v.y,v.z],R3)}
+function numTag(x,y,s,p,col='#1f2a44',sz=64){popAt(p,x,y,()=>{fcirc(0,0,sz*.75,'#fff',col,6);txt(s,0,sz*.36,sz,col,1,'center',900)})}
+function bgMeja3(){g.save();g.fillStyle=LGa(0,0,0,1920,[[0,'#f3f0ff'],[.62,'#e5dbff'],[.63,'#d0bfff'],[1,'#b197fc']]);g.fillRect(0,0,1080,1920);g.fillStyle=RGa(540,700,60,800,[[0,'rgba(255,255,255,.6)'],[1,'rgba(255,255,255,0)']]);g.fillRect(0,0,1080,1300);g.restore()}
+function k9net(n){return V3D.get('k9net'+n,()=>({N:V3D.cubeNet(1.4,V3D.COLS,n)}))}
+VIDS.kubus9={title:'Kok Bisa Kardus Dibuka Jadi Datar?',sub:'Matematika · Kelas 9 · 3D',uli:'hitung',music:'ceria',theme:'vector',cap:'chunk',need3d:true,audio:'vid/kubus9/',unit:{c:'k9',s:'mtk',t:'Bangun ruang sisi datar'},scenes:[
+ {label:'Kardus kubus',beats:[
+  {say:'Kardus ini bentuknya [kubus].',uli:'teropong',min:4,fx:[['pop','@3']]},
+  {say:'Kalau dibuka... jadi [datar]! Kok bisa?',uli:'hmm',min:5.5,fx:[['whoosh','@0',2],['hmm','@5']]},
+  {say:'Berapa banyak kardus untuk membuatnya? Ayo kita [hitung]!',uli:'hitung',min:5,fx:[['pop','@7']]}],
+  draw(k,t){bgMeja3();const S=k9net(1);if(!S.scene.children.includes(S.N.root))S.scene.add(S.N.root);const u=ease(k(1,0,2.6));S.N.fold(1-u);V3D.orbit(S,lerp(25+t*9,0,u),lerp(24,70,u),lerp(6.2,11.5,u));d3(S);
+   txt('KUBUS',540,300,90,'#7048e8',k(0,'@3',.5)*(1-k(1,0,.3)),'center',900);bunyi('DATAR!',540,300,k(1,'@3',2),'#ffd43b',100);qmark(880,330,120,k(1,'@5',.5)*(1-k(2,0,.3)),t,'#e8590c');chip(540,1150,'hitung luas kardusnya!','#e8590c',k(2,'@7',.5),56)}},
+ {label:'Enam sisi',beats:[
+  {say:'Lihat: ada [enam] persegi.',uli:'hitung',min:6,fx:[['pop','@2'],['pop','@2+0.5'],['pop','@2+1'],['pop','@2+1.5'],['pop','@2+2'],['pop','@2+2.5']]},
+  {say:'Semua persegi itu [sama besar].',uli:'baca',min:4},
+  {say:'Dilipat lagi, jadi kubus. Kubus punya [enam sisi].',uli:'ide',min:6,fx:[['slide','@0',2],['ding','@8']]}],
+  draw(k,t){bgMeja3();const S=k9net(1);if(!S.scene.children.includes(S.N.root))S.scene.add(S.N.root);const u=ease(k(2,0,2.4));S.N.fold(u);V3D.orbit(S,lerp(0,35,u),lerp(70,26,u),lerp(11.5,6.2,u));d3(S);
+   if(u<.05)S.N.faces.forEach((f,i)=>{const[x,y]=wpos(S,f);numTag(x,y,String(i+1),k(0,'@2+'+(i*.5),.4),'#1f2a44',58)});
+   const sb=k(1,0,.5)*(1-k(2,0,.3));if(sb>0)chip(540,1150,'sisi = persegi','#7048e8',sb,58);if(k(2,'@8',.1)>0){stampV(540,300,'6 SISI','#7048e8',k(2,'@8',.5),80)}}},
+ {label:'Luas permukaan',beats:[
+  {say:'Misalnya rusuknya [tiga] sentimeter.',uli:'tulis',min:4.5,fx:[['pop','@3']]},
+  {say:'Satu sisi: tiga kali tiga, ada [sembilan] kotak.',uli:'hitung',min:5.5,fx:[['pop','@7']]},
+  {say:'Ada enam sisi. Enam kali sembilan, [lima puluh empat] sentimeter persegi!',uli:'hitung',min:7,fx:[['pop','@4'],['tada','@7']]}],
+  draw(k,t){bgMeja3();const S=k9net(3);if(!S.scene.children.includes(S.N.root))S.scene.add(S.N.root);S.N.fold(0);V3D.orbit(S,0,70,11.5);d3(S);
+   chip(540,260,'rusuk s = 3 cm','#1c7ed6',k(0,'@3',.5),58);const f0=S.N.faces[0],[x0,y0]=wpos(S,f0);spot(x0,y0,150,k(1,0,.4)*(1-k(2,0,.3)));if(k(1,'@7',.1)>0)numTag(x0,y0,'9',k(1,'@7',.4),'#e03131',56);
+   if(k(2,'@4',.1)>0)S.N.faces.forEach((f,i)=>{if(!i)return;const[x,y]=wpos(S,f);numTag(x,y,'9',k(2,'@4+'+(i*.15),.4),'#e03131',50)});
+   const r=k(2,'@7',.5);if(r>0){frect(150,1080,780,160,36,'#fff','#e03131',8);txt('L = 6 × s² = 54 cm²',540,1185,64,'#e03131',r,'center',900)}}},
+ {label:'Volume',beats:[
+  {say:'Sekarang [volume]: berapa kubus kecil muat di dalamnya?',uli:'eksperimen',min:5.5,fx:[['pop','@0']]},
+  {say:'Satu lapis: tiga kali tiga, [sembilan] kubus.',uli:'hitung',min:6,fx:[['tick','@0',3]]},
+  {say:'Ada tiga lapis. Jadi [dua puluh tujuh] kubus! Volume sama dengan s pangkat tiga.',uli:'ide',min:8,fx:[['tick','@0',3],['tada','@6']]}],
+  draw(k,t){bgMeja3();const S=V3D.get('k9vol',r=>{const T=V3D.THREE,C=V3D.cubes(3,1.5,'#74c0fc');r.scene.add(C.root);const e=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1.5,1.5,1.5)),new T.LineBasicMaterial({color:0x7048e8}));r.scene.add(e);return{C}});const c=Math.min(27,9*k(1,0,3.5)+18*k(2,0,3));S.C.show(c);V3D.orbit(S,35+t*6,28,6.6);d3(S);
+   txt('VOLUME',540,280,86,'#1c7ed6',k(0,0,.5),'center',900);txt(String(Math.min(27,Math.floor(c))),900,400,110,'#e8590c',k(1,0,.3),'center',900);
+   const r=k(2,'@6',.5);if(r>0){frect(150,1080,780,160,36,'#fff','#1c7ed6',8);txt('V = s³ = 3 × 3 × 3 = 27',540,1185,56,'#1c7ed6',r,'center',900)}}},
+ {label:'Bonus: dua kali',beats:[
+  {say:'Kalau rusuknya dibuat [dua kali] lebih panjang...',uli:'hmm',min:5,fx:[['pop','@4']]},
+  {say:'Volumenya jadi [delapan kali]! Dua kali dua kali dua.',uli:'ide',min:6,fx:[['whoosh','@0'],['tada','@3']]}],
+  draw(k,t){bgMeja3();const S=V3D.get('k9dua',r=>{const a=V3D.cubes(1,.8,'#ffd43b');a.root.position.set(-1.5,-.4,0);const b=V3D.cubes(2,1.6,'#ff8787');b.root.position.set(.9,0,0);r.scene.add(a.root,b.root);return{a,b}});
+   S.a.show(1);S.b.show(8,ease(k(1,0,1.2))*.35);V3D.orbit(S,10+Math.sin(t*.4)*8,24,9.2);d3(S);chip(300,1100,'rusuk 1','#f08c00',k(0,0,.5),52);chip(780,1100,'rusuk 2','#e03131',k(0,'@4',.5),52);
+   bunyi('8 KALI!',540,280,k(1,'@3',2.5),'#ff8787',100)}},
+ {label:'Limas',beats:[
+  {say:'Ini [limas] persegi. Alasnya persegi, puncaknya runcing.',uli:'teropong',min:6,fx:[['pop','@1']]},
+  {say:'Tiga limas yang sama... ternyata pas menyusun [satu kubus]!',uli:'eksperimen',min:6.5,fx:[['slide','@0',2],['tada','@8']]},
+  {say:'Jadi volume limas = [sepertiga] kali luas alas kali tinggi.',uli:'tulis',min:6,fx:[['pop','@4']]}],
+  draw(k,t){bgMeja3();const S=V3D.get('k9lim',r=>{const P=V3D.pyramids(1.7);r.scene.add(P.root);return{P}});const j=ease(k(1,0,3));S.P.ps[1].visible=S.P.ps[2].visible=k(1,0,.1)>0;S.P.apart(lerp(1,0,j));
+   V3D.orbit(S,30+t*8,24,lerp(8.6,6.8,j));d3(S);txt('LIMAS',540,280,86,'#e03131',k(0,'@1',.5)*(1-k(1,0,.3)),'center',900);stampV(540,290,'1 KUBUS = 3 LIMAS','#2b8a3e',k(1,'@8',.5)*(1-k(2,0,.3)),58);
+   const r=k(2,'@4',.5);if(r>0){frect(110,1080,860,160,36,'#fff','#e03131',8);txt('V = ⅓ × luas alas × tinggi',540,1185,56,'#e03131',r,'center',900)}}},
+ {label:'Ringkasan',beats:[{say:'Ingat: luas permukaan kubus [enam s kuadrat], volume kubus [s pangkat tiga], volume limas [sepertiga] alas kali tinggi.',uli:'baca',min:9,fx:[['pop','@4'],['pop','@9'],['pop','@14']]}],
+  draw(k,t){bgMeja3();[['Luas kubus','L = 6 × s²','#e03131','@4'],['Volume kubus','V = s³','#1c7ed6','@9'],['Volume limas','V = ⅓ × alas × t','#2b8a3e','@14']].forEach(([a,b,c,d],i)=>kartuV(540,380+i*300,820,b,a,c,k(0,d,.5),{ts:64,ss:42}))}},
+ {label:'Tantangan',beats:[{say:'Tantangan! Rusuk kubus lima sentimeter. Berapa luas permukaannya? Jawab di soal berikutnya.',uli:'sorak',min:7,fx:[['pop',0]]}],
+  draw(k,t){bgMeja3();frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(0,0,.5),'center',900);txt('s = 5 cm → L = … ?',540,750,56,NV,k(0,'@4',.5),'center',800)}}]};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
@@ -3442,5 +3495,8 @@ function caption(x){if(S.lt<0&&S.bi===0)return;const b=curBeat(),ws=words(b.say)
 function close(){if(!S)return;stopSpeech();try{clearInterval(AU.iv);if(AU.ac){AU.ac.close();AU.ac=null}}catch(e){}if(S.ac)Object.values(S.ac).forEach(a=>{try{a.pause();a.src=''}catch(e){}});removeEventListener('resize',fit);S.el.remove();S=null}
 /* rekam/pratinjau deterministik */
 function seek(sec){if(!S)return;S.play=true;const dt=1/30;for(let t=0;t<sec&&!S.ended;t+=dt)tick(dt);frame()}
-window.JVID={open,close,list:()=>Object.keys(VIDS),meta:()=>Object.entries(VIDS).map(([id,V])=>({id,title:V.title,sub:V.sub,unit:V.unit,audio:V.audio,promo:!!V.promo,n:beatCount(V)})),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,preview:V.preview||null,times:V.times||null,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
+const V3D_V=1;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
+function open3(id,opt={}){const X=VIDS[id];if(!X||!X.need3d||window.V3D)return open(id,opt);const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f211bd9;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 20px system-ui';w.textContent='Menyiapkan animasi 3D…';document.body.appendChild(w);
+ load3d().then(()=>{w.remove();open(id,opt)},()=>{w.textContent='Animasi 3D perlu internet sekali untuk diunduh. Coba lagi saat online, ya.';setTimeout(()=>{w.remove();opt.onClose&&opt.onClose()},2600)});return true}
+window.JVID={open:open3,load3d,close,list:()=>Object.keys(VIDS),meta:()=>Object.entries(VIDS).map(([id,V])=>({id,title:V.title,sub:V.sub,unit:V.unit,audio:V.audio,promo:!!V.promo,n:beatCount(V)})),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,preview:V.preview||null,times:V.times||null,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
 })();

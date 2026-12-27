@@ -64,7 +64,10 @@ function end(){const r=S.root,L=S.L;r.querySelector('.lbar i').style.width='100%
  r.insertAdjacentHTML('beforeend',`<div class="lend"><div style="font-size:72px">🎉</div><b>Hebat!</b><p>${L.done||'Kamu sudah mencoba sendiri. Sekarang lanjut ke soal latihan.'}</p><button class="lbtn" style="min-width:240px">Lanjut</button></div>`);
  snd(true);const o=S.opt;r.querySelector('.lend .lbtn').onclick=()=>{close();o.onDone&&o.onDone()}}
 function close(){if(!S)return;removeEventListener('popstate',S.pop);S.root.remove();S=null}
-window.JLAB={open,close,list:()=>Object.keys(LABS),_task:i=>{if(S){S.i=i;task()}}};
+const V3D_V=1;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
+function open3(id,opt={}){const X=LABS[id];if(!X||!X.need3d||window.V3D)return open(id,opt);const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f211bd9;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 20px system-ui';w.textContent='Menyiapkan animasi 3D…';document.body.appendChild(w);
+ load3d().then(()=>{w.remove();open(id,opt)},()=>{w.textContent='Animasi 3D perlu internet sekali untuk diunduh. Coba lagi saat online, ya.';setTimeout(()=>{w.remove();opt.onClose&&opt.onClose()},2600)});return true}
+window.JLAB={open:open3,load3d,close,list:()=>Object.keys(LABS),_task:i=>{if(S){S.i=i;task()}}};
 
 /* ================= LAB: Struktur atom (IPA kelas 8) ================= */
 const EL=['','H Hidrogen','He Helium','Li Litium','Be Berilium','B Boron','C Karbon','N Nitrogen','O Oksigen','F Fluorin','Ne Neon'];
@@ -382,5 +385,30 @@ function airTask(){const f=api=>{const B=api.box;const W=document.createElement(
 LABS.apungtk={title:'Terapung atau tenggelam',kid:true,done:'Hebat! Daun, bola, dan kayu terapung. Batu, kunci, dan koin tenggelam. Coba di rumah bersama ayah atau ibu, ya!',tasks:[
  {q:'Ketuk bendanya. Lihat, terapung atau tenggelam?',setup:airTask()},
  {q:'Mana yang terapung, mana yang tenggelam? Ketuk benda, lalu ketuk kotaknya.',setup:sortTask([['🍃 daun',0],['🪨 batu',1],['⚽ bola',0],['🔑 kunci',1],['🪵 kayu',0],['🪙 koin',1]],[['⬆ Terapung','#2b8a3e'],['⬇ Tenggelam','#e03131']],{why:'Daun, bola, kayu terapung. Batu, kunci, koin tenggelam.',hint:'Ingat percobaan tadi.'})}]};
+
+/* ===== percobaan 3D (three.js lewat V3D) ===== */
+function view3d(api,host,build,az0=30,el0=28,d0=6.5){const V=window.V3D,T=V.THREE;const cv=document.createElement('canvas');cv.style.cssText='width:100%;height:min(48vh,360px);display:block;touch-action:none;border-radius:18px;background:linear-gradient(#f3f0ff,#e5dbff)';host.appendChild(cv);
+ const r=V.live(cv),S=V.rig();const st={az:az0,el:el0,d:d0};const o=build(S)||{};let drag=null;
+ cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,st.az,st.el];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;st.az=drag[2]-(e.clientX-drag[0])*.5;st.el=Math.max(5,Math.min(85,drag[3]+(e.clientY-drag[1])*.4))});cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('pointercancel',()=>drag=null);
+ api.anim(t=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv.width!==Math.round(w*r.getPixelRatio())){r.setSize(w,h,false);S.cam.aspect=w/h;S.cam.updateProjectionMatrix()}o.tick&&o.tick(t,st);V.orbit(S,st.az,st.el,st.d);r.render(S.scene,S.cam)});
+ const hint=document.createElement('div');hint.textContent='☝️ Geser gambar untuk memutar';hint.style.cssText='font-size:13px;font-weight:800;color:#7048e8;text-align:center;margin:4px 0 8px';host.appendChild(hint);return Object.assign(o,{S,st})}
+function rangeEl(host,label,v0,on){const w=document.createElement('label');w.style.cssText='display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px;margin:4px 0 10px';w.innerHTML=`<span style="min-width:72px">${label}</span><input type="range" min="0" max="100" value="${v0}" style="flex:1;accent-color:#7048e8;height:28px">`;host.appendChild(w);const i=w.querySelector('input');i.oninput=()=>on(i.value/100);return()=>i.value/100}
+function chipRow(host,opts,label){const w=document.createElement('div');w.innerHTML=label?`<div style="font-weight:900;font-size:16px;margin:2px 0 6px">${label}</div>`:'';const r=document.createElement('div');r.style.cssText='display:flex;gap:8px';w.appendChild(r);host.appendChild(w);let sel=-1;const bs=opts.map((t,i)=>{const b=document.createElement('button');b.className='cd';b.style.cssText='flex:1;text-align:center;font-size:22px';b.textContent=t;b.onclick=()=>{if(S.lock)return;sel=i;bs.forEach(x=>x.classList.toggle('sel',x===b))};r.appendChild(b);return b});return()=>sel}
+function netTask(){const f=api=>{const B=api.box;let fold=1;const o=view3d(api,B,S3=>{const N=V3D.cubeNet(1.4);S3.scene.add(N.root);return{tick:()=>N.fold(fold)}},25,40,8.5);
+ const gv=rangeEl(B,'Buka',0,v=>{fold=1-v;o.st.d=6.5+v*5;if(v>.5)o.st.el=Math.max(o.st.el,55)});const ans=chipRow(B,['4','6','8'],'Kardusnya punya berapa persegi?');
+ return{check:()=>gv()<.95?{ok:false,msg:'Geser "Buka" sampai habis dulu.'}:ans()<0?{ok:false,msg:'Pilih jumlah perseginya.'}:ans()!==1?{ok:false,msg:'Hitung lagi persegi pada jaring-jaringnya.'}:{ok:true,msg:'Kubus punya 6 sisi persegi. Luas permukaan = 6 × s².'}}};f.html=true;f.tip='Geser untuk membuka, putar gambarnya, lalu pilih jawaban.';return f}
+function volTask(){const f=api=>{const B=api.box;let n=1,shown=0;const o=view3d(api,B,S3=>{const sets={};const T=V3D.THREE;const ed=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1.6,1.6,1.6)),new T.LineBasicMaterial({color:0x7048e8}));S3.scene.add(ed);
+  return{tick:(t)=>{if(!sets[n]){sets[n]=V3D.cubes(n,1.6,'#74c0fc');S3.scene.add(sets[n].root)}Object.entries(sets).forEach(([k,c])=>{c.root.visible=+k===n});shown=Math.min(n*n*n,shown+Math.max(.15,n*n*n/60));sets[n].show(shown)}}},35,28,6.2);
+ const w=document.createElement('div');w.style.cssText='display:flex;align-items:center;justify-content:center;gap:14px;font-weight:900;font-size:20px;margin:2px 0 10px';w.innerHTML='<button class="cd" style="width:56px;font-size:26px">−</button><span>rusuk = <b>1</b></span><button class="cd" style="width:56px;font-size:26px">+</button>';B.appendChild(w);
+ const [mi,pl]=w.querySelectorAll('button'),lb=w.querySelector('b');const set=v=>{if(S.lock)return;n=Math.max(1,Math.min(4,v));lb.textContent=n;shown=0};mi.onclick=()=>set(n-1);pl.onclick=()=>set(n+1);
+ const ans=chipRow(B,['9','18','27'],'Rusuk 3: berapa kubus kecil?');
+ return{check:()=>n!==3?{ok:false,msg:'Atur rusuknya menjadi 3 dulu.'}:ans()<0?{ok:false,msg:'Pilih jumlah kubus kecilnya.'}:ans()!==2?{ok:false,msg:'Ada 3 lapis, tiap lapis 3 × 3 = 9.'}:{ok:true,msg:'V = s³ = 3 × 3 × 3 = 27 kubus satuan.'}}};f.html=true;f.tip='Tekan + atau −, lalu hitung kubusnya.';return f}
+function limasTask(){const f=api=>{const B=api.box;let ap=1;view3d(api,B,S3=>{const P=V3D.pyramids(1.6);S3.scene.add(P.root);return{tick:()=>P.apart(ap)}},30,24,9.8);
+ const gv=rangeEl(B,'Satukan',0,v=>{ap=1-v});const ans=chipRow(B,['½','⅓','¼'],'Volume 1 limas = … volume kubus');
+ return{check:()=>gv()<.95?{ok:false,msg:'Geser "Satukan" sampai habis dulu.'}:ans()<0?{ok:false,msg:'Pilih jawabannya.'}:ans()!==1?{ok:false,msg:'Berapa limas yang menyusun satu kubus?'}:{ok:true,msg:'3 limas sama = 1 kubus. Jadi V limas = ⅓ × luas alas × tinggi.'}}};f.html=true;f.tip='Geser untuk menyatukan, lalu pilih jawaban.';return f}
+LABS.kubus9={title:'Kubus dan limas 3D',need3d:true,done:'L kubus = 6 × s², V kubus = s³, V limas = ⅓ × luas alas × tinggi.',tasks:[
+ {q:'Buka kardus kubus ini. Ada berapa persegi?',setup:netTask()},
+ {q:'Susun kubus kecil. Atur rusuknya menjadi 3.',setup:volTask()},
+ {q:'Satukan tiga limas yang sama.',setup:limasTask()}]};
 function lerp(a,b,t){return a+(b-a)*t}
 })();
