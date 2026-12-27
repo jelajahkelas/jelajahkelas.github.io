@@ -3395,6 +3395,54 @@ VIDS.lengkung9={title:'Kok Bisa Kaleng Dibuka Jadi Persegi Panjang?',sub:'Matema
   draw(k,t){bgMeja3();[['V tabung','V = πr²t','#1c7ed6','@3'],['V kerucut','V = ⅓πr²t','#e8590c','@8'],['V bola','V = 4/3 πr³','#e03131','@10']].forEach(([a,b,c,d],i)=>kartuV(540,380+i*300,820,b,a,c,k(0,d,.5),{ts:64,ss:42}))}},
  {label:'Tantangan',beats:[{say:'Tantangan! Tabung jari-jari tujuh, tinggi sepuluh. Berapa volumenya? Jawab di soal berikutnya.',uli:'sorak',min:7,fx:[['pop',0]]}],
   draw(k,t){bgMeja3();frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(0,0,.5),'center',900);txt('r = 7, t = 10 → V = … ?',540,750,54,NV,k(0,'@4',.5),'center',800)}}]};
+/* ===== hakwajib9: kok bisa hak dan kewajiban harus seimbang? (PKn 9) ===== */
+function timbangV(x,y,tilt,L,Rr,o={}){const a=clamp(tilt,-1,1)*.32;g.save();g.translate(x,y);g.fillStyle=LGa(-70,0,70,0,[[0,'#868e96'],[.5,'#dee2e6'],[1,'#868e96']]);g.beginPath();g.moveTo(-90,330);g.lineTo(90,330);g.lineTo(24,0);g.lineTo(-24,0);g.closePath();g.fill();frect(-150,320,300,40,14,'#495057',null);
+ g.save();g.rotate(a);frect(-380,-14,760,28,14,'#495057',null);g.restore();fcirc(0,0,30,'#f59f00','#495057',5);
+ [[-1,L,o.lc||'#1c7ed6',o.ll||'HAK'],[1,Rr,o.rc||'#e8590c',o.rl||'KEWAJIBAN']].forEach(([sd,items,c,lb])=>{const px=Math.cos(a)*360*sd,py=Math.sin(a)*360*sd;line(px,py,px-110,py+190,1,'#495057',4);line(px,py,px+110,py+190,1,'#495057',4);
+  g.fillStyle=c;g.beginPath();g.moveTo(px-150,py+190);g.quadraticCurveTo(px,py+260,px+150,py+190);g.closePath();g.fill();txt(lb,px,py+300,46,c,1,'center',900);
+  (items||[]).forEach((it,i)=>{const p=it[1];if(p<=0)return;popAt(p,px,py+140-i*82,()=>{frect(-140,-36,280,72,18,'#fff',c,5);txt(it[0],0,14,36,NV,1,'center',900)})})});g.restore()}
+function iconV(kind,x,y,s,p=1){popAt(p,x,y,()=>{g.scale(s,s);if(kind==='sekolah'){frect(-110,-40,220,130,10,'#ffe8cc','#495057',5);g.fillStyle='#e8590c';g.beginPath();g.moveTo(-130,-40);g.lineTo(0,-120);g.lineTo(130,-40);g.closePath();g.fill();frect(-24,30,48,60,6,'#8f5b30',null);[-75,45].forEach(xx=>frect(xx,-10,36,30,4,'#a5d8ff','#495057',3));frect(-4,-170,8,60,2,'#495057',null);frect(4,-170,50,28,3,'#e03131',null);frect(4,-156,50,14,0,'#fff',null)}
+ else if(kind==='jalan'){g.fillStyle='#495057';g.beginPath();g.moveTo(-40,-110);g.lineTo(40,-110);g.lineTo(130,100);g.lineTo(-130,100);g.closePath();g.fill();g.setLineDash([26,22]);line(0,-100,0,95,1,'#fff',8);g.setLineDash([])}
+ else if(kind==='taman'){g.fillStyle='#69db7c';g.beginPath();g.ellipse(0,80,140,30,0,0,TAU);g.fill();[[-60,0,60],[50,-20,75]].forEach(([a,b,r])=>{frect(a-8,b,16,80,4,'#8f5b30',null);fcirc(a,b-10,r*.7,'#40c057',null)})}
+ else if(kind==='koin'){fcirc(0,0,60,'#ffd43b','#e67700',6);txt('Rp',0,18,48,'#e67700',1,'center',900)}
+ else if(kind==='rambu'){frect(-6,0,12,120,3,'#868e96',null);fcirc(0,-30,60,'#fff','#e03131',12);txt('40',0,-12,52,NV,1,'center',900)}
+ else if(kind==='buku'){bookV(0,0,1.6,'#4dabf7',1)}
+ else if(kind==='sapu'){g.rotate(.35);frect(-6,-120,12,170,4,'#8f5b30',null);g.fillStyle='#ffd43b';g.beginPath();g.moveTo(-40,50);g.lineTo(40,50);g.lineTo(60,120);g.lineTo(-60,120);g.closePath();g.fill()}
+ else if(kind==='ibadah'){frect(-90,-20,180,120,8,'#e7f5ff','#495057',5);g.fillStyle='#4c6ef5';g.beginPath();g.arc(0,-20,70,Math.PI,0);g.fill();frect(-20,40,40,60,20,'#495057',null)}})}
+VIDS.hakwajib9={title:'Kok Bisa Hak dan Kewajiban Harus Seimbang?',sub:'Pendidikan Pancasila · Kelas 9',uli:'baca',music:'ceria',theme:'vector',cap:'chunk',audio:'vid/hakwajib9/',unit:{c:'k9',s:'pancasila',t:'Hak dan kewajiban warga negara'},scenes:[
+ {label:'Siapa yang membiayai?',beats:[
+  {say:'Sekolah, jalan yang mulus, taman yang bersih. Semua itu kita [nikmati].',uli:'lambai',min:6,fx:[['pop','@0'],['pop','@2'],['pop','@5'],['sparkle','@9']]},
+  {say:'Tapi siapa yang [membangun] dan [menjaganya]? Kok bisa ada?',uli:'hmm',min:5.5,fx:[['hmm','@7']]}],
+  draw(k,t){bgDesk();iconV('sekolah',290,600,1.8,k(0,'@0',.5));iconV('jalan',800,620,1.7,k(0,'@2',.5));iconV('taman',540,1030,2,k(0,'@5',.5));qmark(860,300,130,k(1,'@7',.5),t,'#e8590c')}},
+ {label:'Hak',beats:[
+  {say:'[Hak] adalah sesuatu yang [boleh kita terima].',uli:'baca',min:5,fx:[['pop','@0']]},
+  {say:'Contohnya, hak mendapat [pendidikan]: UUD Pasal tiga puluh satu.',uli:'baca',min:6,fx:[['pop','@4'],['ding','@6']]},
+  {say:'Dan hak [beribadah] sesuai agama: Pasal dua puluh sembilan.',uli:'baca',min:5.5,fx:[['pop','@2'],['ding','@6']]}],
+  draw(k,t){bgDesk();stampV(540,290,'HAK','#1c7ed6',k(0,0,.5),88);txt('boleh kita terima',540,440,54,NV,k(0,'@4',.5),'center',900);
+   iconV('buku',300,740,1.6,k(1,'@4',.5));chip(300,980,'Pasal 31',C.b,k(1,'@6',.5),56);txt('pendidikan',300,1080,46,NV,k(1,'@4',.5),'center',900);
+   iconV('ibadah',780,740,1.6,k(2,'@2',.5));chip(780,980,'Pasal 29',C.b,k(2,'@6',.5),56);txt('beribadah',780,1080,46,NV,k(2,'@2',.5),'center',900)}},
+ {label:'Kewajiban',beats:[
+  {say:'[Kewajiban] adalah sesuatu yang [harus kita lakukan].',uli:'tulis',min:5,fx:[['pop','@0']]},
+  {say:'Contohnya membayar [pajak]. Uang pajak dipakai membangun sekolah dan jalan!',uli:'hitung',min:7,fx:[['click','@3'],['whoosh','@8']]},
+  {say:'Juga [mematuhi aturan], dan [belajar] sungguh-sungguh untuk membela negara.',uli:'ide',min:6,fx:[['pop','@1'],['pop','@4']]}],
+  draw(k,t){bgDesk();stampV(540,290,'KEWAJIBAN','#e8590c',k(0,0,.5),76);txt('harus kita lakukan',540,440,54,NV,k(0,'@4',.5),'center',900);const c=k(2,0,.4);g.save();g.globalAlpha=1-c;
+   iconV('koin',220,760,1.6,k(1,'@3',.5));chip(220,900,'pajak',C.o,k(1,'@3',.5),52);const f=k(1,'@8',.6);if(f>0){dashFlow([[300,760],[560,760]],t,'#e8590c',f,12);dashFlow([[300,760],[560,1000]],t,'#e8590c',f,12)}iconV('sekolah',760,680,1.2,f);iconV('jalan',760,1020,1.1,f);g.restore();
+   if(c>0){iconV('rambu',300,780,1.7,k(2,'@1',.5));txt('patuhi aturan',300,1040,46,NV,k(2,'@1',.5),'center',900);iconV('buku',780,760,1.6,k(2,'@4',.5));txt('belajar',780,1040,46,NV,k(2,'@4',.5),'center',900)}}},
+ {label:'Timbangan',beats:[
+  {say:'Bayangkan [timbangan]. Di kiri hak, di kanan kewajiban.',uli:'teropong',min:5.5,fx:[['pop','@1']]},
+  {say:'Kalau kita cuma [menuntut hak]... timbangannya [miring]. Tidak adil!',uli:'hmm',min:6,fx:[['pop','@3'],['pop','@4'],['erase','@6']]},
+  {say:'Tambahkan [kewajiban]. Sekarang timbangannya [seimbang]!',uli:'sorak',min:5.5,fx:[['pop','@1'],['pop','@2'],['ding','@5']]}],
+  draw(k,t){bgDesk();const h=[['sekolah gratis',k(1,'@3',.5)],['jalan mulus',k(1,'@4',.5)]],w=[['bayar pajak',k(2,'@1',.5)],['jaga fasilitas',k(2,'@2',.5)]];
+   const tl=-(ease(k(1,'@3',1))*1)+ease(k(2,'@2',1))*1;timbangV(540,560,tl,h,w);bunyi('MIRING!',540,300,k(1,'@6',2)*(1-k(2,0,.3)),'#ff8787',90);stampV(540,300,'SEIMBANG','#2b8a3e',k(2,'@5',.5),80)}},
+ {label:'Di sekolah',beats:[
+  {say:'Di sekolah juga begitu. [Hakmu]: belajar di kelas yang nyaman.',uli:'baca',min:5.5,fx:[['pop','@4']]},
+  {say:'[Kewajibanmu]: ikut piket dan menjaga kebersihan kelas.',uli:'tulis',min:5,fx:[['pop','@0'],['sparkle','@6']]}],
+  draw(k,t){bgDesk();frect(70,260,450,860,36,'#e7f5ff','#1c7ed6',8);frect(560,260,450,860,36,'#fff4e6','#e8590c',8);txt('HAKMU',295,350,60,'#1c7ed6',k(0,'@4',.5),'center',900);txt('KEWAJIBANMU',785,350,52,'#e8590c',k(1,0,.5),'center',900);
+   iconV('sekolah',295,680,1.4,k(0,'@4',.5));txt('kelas nyaman',295,960,44,NV,k(0,'@4',.5),'center',900);iconV('sapu',785,680,1.6,k(1,'@2',.5));txt('piket & bersih',785,960,44,NV,k(1,'@2',.5),'center',900)}},
+ {label:'Ringkasan',beats:[{say:'Ingat: [hak] boleh diterima, [kewajiban] harus dilakukan. Keduanya harus [seimbang].',uli:'baca',min:7,fx:[['pop','@1'],['pop','@4'],['ding','@10']]}],
+  draw(k,t){bgDesk();kartuV(540,400,820,'HAK','boleh kita terima','#1c7ed6',k(0,'@1',.5));kartuV(540,680,820,'KEWAJIBAN','harus kita lakukan','#e8590c',k(0,'@4',.5),{ts:62});kartuV(540,960,820,'SEIMBANG','supaya adil','#2b8a3e',k(0,'@10',.5))}},
+ {label:'Tantangan',beats:[{say:'Tantangan! Membayar pajak itu termasuk hak atau [kewajiban]? Jawab di soal berikutnya.',uli:'sorak',min:6.5,fx:[['pop',0]]}],
+  draw(k,t){bgDesk();frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(0,0,.5),'center',900);txt('bayar pajak = … ?',540,750,56,NV,k(0,'@4',.5),'center',800)}}]};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
