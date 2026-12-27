@@ -73,7 +73,42 @@ function pyramids(size = 1, cols = ['#ff8787', '#74c0fc', '#8ce99a']) {
   const apart = e => ps.forEach(p => p.position.copy(p.userData.dir).multiplyScalar(e * size * 0.9));
   return { root, ps, apart };
 }
-function get(key, build) { if (!CACHE[key]) { const r = rig(); CACHE[key] = Object.assign(r, build(r) || {}); } return CACHE[key]; }
+
+// ===== antariksa =====
+function rnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function planetTex(kind) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'); const R = rnd(kind.length * 977 + 13);
+  const band = (cols) => { cols.forEach((col, i) => { g.fillStyle = col; g.fillRect(0, i * 256 / cols.length, 512, 256 / cols.length + 1); }); g.globalAlpha = .25; for (let i = 0; i < 40; i++) { g.fillStyle = R() > .5 ? '#fff' : '#000'; g.fillRect(0, R() * 256, 512, 1 + R() * 3); } g.globalAlpha = 1; };
+  if (kind === 'bumi') {
+    const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#1c5fa8'); gr.addColorStop(.5, '#1971c2'); gr.addColorStop(1, '#1c5fa8'); g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
+    const blob = (x, y, w, h, col) => { g.fillStyle = col; g.beginPath(); for (let i = 0; i <= 24; i++) { const a = i / 24 * Math.PI * 2, r = .75 + R() * .35; g.lineTo(x + Math.cos(a) * w * r, y + Math.sin(a) * h * r); } g.fill(); };
+    [[70, 80, 46, 40], [110, 150, 30, 50], [250, 70, 60, 34], [270, 140, 36, 46], [380, 80, 70, 40], [420, 170, 34, 22], [470, 120, 22, 26], [330, 120, 18, 14], [180, 200, 26, 12]].forEach(([x, y, w, h]) => { blob(x, y, w, h, '#2f9e44'); blob(x + 6, y + 4, w * .55, h * .5, '#a9843f'); });
+    g.fillStyle = '#f1f3f5'; g.fillRect(0, 0, 512, 14); g.fillRect(0, 242, 512, 14);
+    g.globalAlpha = .45; g.fillStyle = '#fff'; for (let i = 0; i < 26; i++) { g.beginPath(); g.ellipse(R() * 512, 30 + R() * 196, 20 + R() * 40, 4 + R() * 6, 0, 0, Math.PI * 2); g.fill(); } g.globalAlpha = 1;
+  } else if (kind === 'yupiter') band(['#d9b38c', '#b3825a', '#f1d7b5', '#c48b5f', '#e8c9a3', '#a86f48', '#f3dcc0', '#c99a72']);
+  else if (kind === 'saturnus') band(['#e9d8a6', '#d4bc82', '#f3e6bf', '#cdb377', '#efdfb0']);
+  else if (kind === 'uranus') band(['#a5e3ec', '#96d9e4', '#b2e8ef']);
+  else if (kind === 'neptunus') band(['#3b6fd8', '#4c80e6', '#2f5fc4', '#5b8cf0']);
+  else { const base = { merkurius: '#9e9e9e', venus: '#e6c36f', mars: '#c1440e', matahari: '#ffb703' }[kind] || '#aaa'; g.fillStyle = base; g.fillRect(0, 0, 512, 256);
+    for (let i = 0; i < 160; i++) { g.globalAlpha = .12 + R() * .18; g.fillStyle = R() > .5 ? '#000' : '#fff'; g.beginPath(); g.arc(R() * 512, R() * 256, 2 + R() * (kind === 'matahari' ? 18 : 10), 0, Math.PI * 2); g.fill(); } g.globalAlpha = 1; }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function planetMesh(kind, r) { const m = kind === 'matahari' ? new THREE.MeshBasicMaterial({ map: planetTex(kind) }) : new THREE.MeshStandardMaterial({ map: planetTex(kind), roughness: 1, metalness: 0 });
+  const p = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), m);
+  if (kind === 'saturnus') { const rg = new THREE.Mesh(new THREE.RingGeometry(r * 1.3, r * 1.9, 64), new THREE.MeshBasicMaterial({ color: 0xd8c690, side: THREE.DoubleSide, transparent: true, opacity: .75 })); rg.rotation.x = Math.PI / 2 - .4; p.add(rg); }
+  return p; }
+function orbitLine(r, col = 0x8ea0c8, op = .45) { const pts = []; for (let i = 0; i <= 128; i++) { const a = i / 128 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r)); } return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: op })); }
+function spaceRig(amb = .06) { const s = new THREE.Scene(); s.add(new THREE.AmbientLight(0xffffff, amb)); const L = new THREE.PointLight(0xffffff, 3.2, 0, 0); s.add(L); const cam = new THREE.PerspectiveCamera(30, W / H, .1, 400); return { scene: s, cam, light: L }; }
+function dotTex() { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }
+// galaksi spiral (Bima Sakti, gambaran sederhana)
+function galaxy(n = 9000, R0 = 10) { const R = rnd(7), pos = [], col = [], c = new THREE.Color();
+  for (let i = 0; i < n; i++) { const arm = i % 4, t = Math.pow(R(), .7), r = t * R0, a = arm * Math.PI / 2 + t * 5.2 + (R() - .5) * (.6 - t * .3), sp = (R() - .5) * (.9 - t * .5);
+    const bulge = i < n * .18; const rr = bulge ? Math.pow(R(), 1.8) * R0 * .22 : r, aa = bulge ? R() * Math.PI * 2 : a;
+    pos.push(Math.cos(aa) * rr + sp, (R() - .5) * (bulge ? 1.1 : .35) * (1 - t * .6), Math.sin(aa) * rr + sp);
+    c.setHSL(bulge ? .1 : (R() > .7 ? .62 : .12), bulge ? .9 : .6, bulge ? .78 : .7 + R() * .2); col.push(c.r, c.g, c.b); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  return new THREE.Points(geo, new THREE.PointsMaterial({ size: .16, map: dotTex(), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); }
+function get(key, build, mk = rig) { if (!CACHE[key]) { const r = mk(); CACHE[key] = Object.assign(r, build(r) || {}); } return CACHE[key]; }
 function render(S) { const r = ren(); r.render(S.scene, S.cam); return r.domElement; }
 // posisi titik 3D di layar, untuk label 2D. rect = [x, y, w, h] tempat gambar 3D ditempel
 function proj(S, v, rect) { const p = new THREE.Vector3(...v); p.project(S.cam); return [rect[0] + (p.x + 1) / 2 * rect[2], rect[1] + (1 - p.y) / 2 * rect[3]]; }
@@ -81,4 +116,4 @@ function proj(S, v, rect) { const p = new THREE.Vector3(...v); p.project(S.cam);
 function orbit(S, az, el, d, tgt = [0, 0, 0]) { const a = az * Math.PI / 180, e = el * Math.PI / 180; S.cam.position.set(tgt[0] + d * Math.cos(e) * Math.sin(a), tgt[1] + d * Math.sin(e), tgt[2] + d * Math.cos(e) * Math.cos(a)); S.cam.lookAt(...tgt); }
 // renderer khusus untuk percobaan (kanvas sendiri, ukuran mengikuti layar)
 function live(canvas) { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); r.outputColorSpace = THREE.SRGBColorSpace; r.setClearColor(0, 0); return r; }
-window.V3D = { THREE, W, H, get, render, proj, orbit, faceTex, mat, cubeNet, cubes, pyramids, rig, live, COLS };
+window.V3D = { THREE, W, H, planetTex, planetMesh, orbitLine, spaceRig, galaxy, dotTex, get, render, proj, orbit, faceTex, mat, cubeNet, cubes, pyramids, rig, live, COLS };

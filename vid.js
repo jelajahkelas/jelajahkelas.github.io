@@ -668,66 +668,70 @@ function planet(x,y,r,c1,c2,p=1,ring,bands){if(p<=0)return;g.save();g.globalAlph
   if(ring){stroke('rgba(240,220,170,.7)',r*.12);g.beginPath();g.ellipse(x,y,r*1.9,r*.5,-.25,0,Math.PI);g.stroke()}g.restore()}
 function glowTxt(s,x,y,size,col,p,align='center'){if(p<=0)return;g.save();g.shadowColor=col;g.shadowBlur=24;txt(s,x,y,size,col,p,align);g.restore()}
 const PLN=[['Merkurius',260,16,'#ced4da','#868e96'],['Venus',410,28,'#ffe8cc','#e8590c'],['Bumi',570,30,'#74c0fc','#1864ab'],['Mars',720,22,'#ffa8a8','#c92a2a'],['Jupiter',980,88,'#ffe3bf','#b35c1e',0,1],['Saturnus',1300,70,'#fff3bf','#c9a227',1],['Uranus',1590,46,'#c5f6fa','#3bc9db'],['Neptunus',1830,44,'#a5d8ff','#1c7ed6']];
-VIDS.bumi6={title:'Bumi dan Antariksa',sub:'IPAS · Kelas 6',uli:'teropong',music:'sains',theme:'cinema',audio:'vid/bumi6/',unit:{c:'k6',s:'ipas',t:'Bumi dan antariksa'},scenes:[
+VIDS.bumi6={title:'Kok Bisa Ada Siang dan Malam?',sub:'IPAS · Kelas 6 · 3D',uli:'teropong',music:'sains',theme:'cinema',cap:'chunk',need3d:true,audio:'vid/bumi6/',unit:{c:'k6',s:'ipas',t:'Bumi dan antariksa'},scenes:[
  {label:'Pertanyaan',beats:[
-  {say:'Pernahkah kamu bertanya, kenapa ada [siang] dan [malam]?',uli:'teropong',min:3.6,fx:[['whoosh',.2]]},
-  {say:'Dan kenapa satu tahun lamanya tiga ratus enam puluh lima hari?',uli:'ide',min:3.6,fx:[['whoosh',.4],['hmm','@9']]},
-  {say:'Jawabannya ada pada dua gerakan bumi. Ayo kita terbang ke luar angkasa!',uli:'sorak',min:3.6,fx:[['whoosh','@9'],['sparkle','@10']]}],
-  draw(k,t){const z=lerp(lerp(1.5,1.1,easeIO(k(0,0,4))),.55,easeIO(k(1,.3,3))),cx=lerp(540,380,easeIO(k(1,.3,3)));
-   cam(cx,760,z,()=>{sun(-420,760,150,t,k(1,.3,1.5));earth(540,760,240,t*.15,Math.PI,1)});
-   glowTxt('SIANG',260,540,54,C.y,k(0,'@4',.5));glowTxt('MALAM',820,540,54,C.b,k(0,'@6',.5));
-   glowTxt('365 hari?',540,1270,70,C.y,k(1,'@9',.6))}},
+  {say:'Kok bisa ada [siang] dan [malam]?',uli:'teropong',min:4,fx:[['whoosh',.2]]},
+  {say:'Dan kenapa satu tahun lamanya [tiga ratus enam puluh lima] hari?',uli:'hmm',min:5,fx:[['hmm','@9']]},
+  {say:'Ayo kita terbang ke [luar angkasa]!',uli:'sorak',min:3.5,fx:[['whoosh','@3',2]]}],
+  draw(k,t){starfield(t);const S=b6earth();const z=easeIO(k(2,'@3',2.5));b6spin(S,.2*t);V3D.orbit(S,lerp(25,0,z),lerp(8,12,z),lerp(5.2,8.8,z));d3s(S);sunGlow(-60,760,170,1);
+   glowTxt('SIANG?',260,420,64,C.y,k(0,'@3',.5));glowTxt('MALAM?',820,420,64,C.b,k(0,'@5',.5));glowTxt('365 hari?',540,1240,76,C.y,k(1,'@4',.6))}},
  {label:'Rotasi',beats:[
-  {say:'Bumi terus berputar pada porosnya. Gerakan ini disebut [rotasi].',uli:'teropong',min:3.6,fx:[['whoosh',.2],['pop','@7']]},
-  {say:'Satu kali putaran membutuhkan waktu sekitar [dua puluh empat jam], yaitu satu hari.',uli:'hitung',min:4,fx:[['tick','@6',1.5]]},
-  {say:'Bagian yang menghadap matahari mengalami [siang]. Bagian yang membelakangi mengalami [malam].',uli:'ide',min:4.4,fx:[['pop','@5'],['pop','@10']]},
-  {say:'Bumi berputar dari barat ke timur. Karena itu, matahari tampak terbit dari [timur].',uli:'sorak',min:4.4,fx:[['slide','@1',1],['ding','@12']]}],
-  draw(k,t){const ex=560,ey=760,R=290,rot=t*.35;sun(-260,760,170,t,1);
-   for(let i=0;i<5;i++){g.globalAlpha=.08*k(2,'@3',.6);line(-60,560+i*100,ex-R*.2,560+i*100,1,'#ffd43b',12);g.globalAlpha=1}
-   earth(ex,ey,R,rot,Math.PI,1);const ax=RAD(23.5);line(ex-Math.sin(ax)*(R+90),ey-Math.cos(ax)*(R+90),ex+Math.sin(ax)*(R+90),ey+Math.cos(ax)*(R+90),k(0,'@6',.8),'rgba(233,236,245,.75)',5,[14,12]);
-   glowTxt('poros',ex+Math.sin(ax)*(R+60)+90,ey-Math.cos(ax)*(R+110),40,C.w,k(0,'@6+.4',.4));
-   glowTxt('ROTASI',540,1180,92,C.y,k(0,'@7',.5));
-   const c=k(1,'@6',2.2);if(c>0){glowTxt(Math.round(c*24)+' jam',540,330,80,C.y,1)}
-   glowTxt('SIANG',ex-170,ey+20,56,'#fff3bf',k(2,'@5',.5));glowTxt('MALAM',ex+170,ey+20,56,C.b,k(2,'@10',.5));
-   const d=k(3,'@1',1);if(d>0){stroke(C.o,8);g.beginPath();g.ellipse(ex,ey-R-40,R*.9,60,0,Math.PI*1.05,Math.PI*(1.05+.9*d));g.stroke();if(d>=1)arrow(ex+R*.78,ey-R-62,ex+R*.9,ey-R-34,1,C.o,8)}
-   glowTxt('barat',ex-R-30,ey-R-60,40,C.o,k(3,'@3',.4));glowTxt('timur',ex+R+40,ey-R-60,40,C.o,k(3,'@5',.4))}},
+  {say:'Bumi selalu [berputar] pada porosnya. Namanya [rotasi].',uli:'teropong',min:5,fx:[['whoosh',.2],['pop','@6']]},
+  {say:'Satu kali putaran lamanya [dua puluh empat jam]: satu hari.',uli:'hitung',min:6,fx:[['tick','@5',3.5],['ding','@8']]},
+  {say:'Lihat titik merah: itu Indonesia. Saat menghadap matahari, [siang]. Saat membelakangi, [malam].',uli:'ide',min:8,fx:[['pop','@9'],['pop','@12']]},
+  {say:'Bumi berputar dari barat ke timur. Jadi matahari terbit dari [timur].',uli:'sorak',min:5.5,fx:[['ding','@10']]}],
+  draw(k,t){starfield(t);const S=b6earth();const c=easeIO(k(1,'@5',3.5));let sp=.22*t+TAU*c;const w2=easeIO(k(2,0,1.2));if(w2>0){const tg=lerp(-2.4,-.5,easeIO(k(2,'@10',2.2)))+k(3,0,10)*2.2;let b=sp%TAU;b=b-TAU*Math.round((b-tg)/TAU);sp=lerp(b,tg,w2)}b6spin(S,sp);S.axis.visible=k(0,'@3',.1)>0;S.pin.visible=k(2,0,.1)>0;V3D.orbit(S,0,10,8.8);d3s(S);sunGlow(-60,760,170,1);
+   glowTxt('ROTASI',540,1240,92,C.y,k(0,'@6',.5));if(k(1,'@5',.1)>0&&k(2,0,.1)<=0)glowTxt(Math.round(c*24)+' jam',540,300,90,C.y,1);
+   if(S.pin.visible){const pw=new V3D.THREE.Vector3();S.scene.updateMatrixWorld(true);S.pin.getWorldPosition(pw);const day=pw.x<-.02,front=pw.z>-.1;const[x,y]=V3D.proj(S,[pw.x,pw.y,pw.z],RS);
+    if(front){spot(x,y,80,.35*k(2,'@3',.4));glowTxt(day?'SIANG':'MALAM',x,y-70,58,day?'#fff3bf':C.b,k(2,'@5',.4))}glowTxt('cahaya matahari →',250,300,40,'#ffe066',k(2,'@9',.5))}
+   const d=k(3,0,.6);if(d>0){glowTxt('barat',230,760,46,C.w,d);glowTxt('timur',850,760,46,C.w,d);arrow(380,1090,700,1090,d,C.o,10)}}},
  {label:'Revolusi',beats:[
-  {say:'Sambil berputar, bumi juga bergerak mengelilingi matahari. Ini disebut [revolusi].',uli:'teropong',min:4,fx:[['whoosh',.2],['pop','@8']]},
-  {say:'Satu putaran penuh butuh sekitar tiga ratus enam puluh lima seperempat hari. Itulah [satu tahun].',uli:'hitung',min:5.4,fx:[['slide',.2,3],['ding','@12']]},
-  {say:'Sisa seperempat hari dikumpulkan. Setiap empat tahun, ada tahun [kabisat] dengan tiga ratus enam puluh enam hari.',uli:'ide',min:5,fx:[['pop','@4'],['chalk','@6',1],['ding','@10']]}],
-  draw(k,t){const sx=540,sy=760,rx=400,ry=250,f=k(0,.3,3)*.25+k(1,.2,4.6)*.75;
-   g.globalAlpha=.4;stroke('rgba(233,236,245,.5)',3);g.setLineDash([10,14]);g.beginPath();g.ellipse(sx,sy,rx,ry,0,0,TAU);g.stroke();g.setLineDash([]);g.globalAlpha=1;
-   sun(sx,sy,90,t,1);const a=f*TAU,exx=sx+rx*Math.cos(a),eyy=sy-ry*Math.sin(a);
-   if(f>0){stroke(C.b,6);g.beginPath();g.ellipse(sx,sy,rx,ry,0,0,-a,true);g.stroke()}
-   earth(exx,eyy,40,t*2,Math.atan2(sy-eyy,sx-exx),1,.7);
-   glowTxt('REVOLUSI',540,380,88,C.y,k(0,'@8',.5));
-   if(k(1,.2,.01)>0)glowTxt('hari ke-'+Math.round(k(1,.2,4.6)*365),540,1140,64,C.w,1);
-   glowTxt('365 ¼ hari = 1 tahun',540,1250,60,C.y,k(1,'@12',.6));
-   const kb=k(2,'@6',.6);if(kb>0){glowTxt('4 × ¼ hari = 1 hari',540,450,56,C.p,kb);glowTxt('kabisat: 366 hari',540,530,56,C.p,k(2,'@10',.6))}}},
+  {say:'Sambil berputar, bumi juga [mengelilingi] matahari. Namanya [revolusi].',uli:'teropong',min:6,fx:[['whoosh',.2],['pop','@7']]},
+  {say:'Satu putaran penuh: tiga ratus enam puluh lima seperempat hari. Itulah [satu tahun].',uli:'hitung',min:7,fx:[['tick','@0',5],['ding','@10']]},
+  {say:'Poros bumi [miring]. Jadi bagian bumi yang condong ke matahari bergantian. Itu sebabnya [musim] berganti.',uli:'ide',min:8,fx:[['pop','@3'],['pop','@14']]}],
+  draw(k,t){starfield(t);const S=b6orb();const dd=k(1,0,6);const ph=TAU*(.06*t*0+dd)+(k(2,0,.1)>0?TAU*k(2,0,7):0);b6place(S,ph,t);V3D.orbit(S,0,lerp(28,40,k(0,0,3)),25);d3s(S);
+   const[sx,sy]=V3D.proj(S,[0,0,0],RS);sunGlow(sx,sy,110,1);glowTxt('REVOLUSI',540,1250,88,C.y,k(0,'@7',.5));if(dd>0&&k(2,0,.1)<=0)glowTxt(Math.round(dd*365)+' hari',540,300,90,C.y,1);
+   if(k(1,'@10',.1)>0&&k(2,0,.1)<=0)glowTxt('= 1 tahun',540,400,60,'#fff3bf',k(1,'@10',.5));
+   if(k(2,'@3',.1)>0){const ep=S.earthG.position;const[x,y]=V3D.proj(S,[ep.x,ep.y,ep.z],RS);glowTxt('poros miring',x,y-90,44,C.w,k(2,'@3',.5))}glowTxt('MUSIM berganti',540,300,70,C.y,k(2,'@14',.5))}},
+ {label:'Tahun kabisat',beats:[
+  {say:'Sisa [seperempat] hari setiap tahun dikumpulkan.',uli:'hitung',min:4.5,fx:[['pop','@1']]},
+  {say:'Empat kali seperempat, jadi [satu hari]. Setiap empat tahun ada tahun [kabisat]: tiga ratus enam puluh enam hari.',uli:'ide',min:8,fx:[['slide','@0',1.5],['ding','@5'],['tada','@11']]}],
+  draw(k,t){starfield(t);const m=easeIO(k(1,0,1.6));[0,1,2,3].forEach(i=>{const p=k(0,'@1+'+(i*.4),.4);if(p<=0)return;const x=lerp(180+i*240,540,m),y=lerp(640,640,m);g.save();g.globalAlpha=clamp(p*2);g.translate(x,y);g.fillStyle=['#ffd43b','#ffa94d','#ff8787','#74c0fc'][i];g.beginPath();g.moveTo(0,0);g.arc(0,0,150,-Math.PI/2+i*Math.PI/2,i*Math.PI/2);g.closePath();g.fill();g.strokeStyle='#fff';g.lineWidth=5;g.stroke();g.restore();
+    glowTxt('tahun '+(i+1),180+i*240,820,40,C.w,p*(1-m));glowTxt('+¼',180+i*240,500,52,C.y,p*(1-m))});
+   glowTxt('= 1 hari',540,850,70,C.y,k(1,'@5',.5));glowTxt('KABISAT',540,1060,96,C.y,k(1,'@11',.5));glowTxt('366 hari',540,1180,70,'#fff3bf',k(1,'@11',.5))}},
  {label:'Tata surya',beats:[
-  {say:'Bumi hanyalah satu dari [delapan] planet yang mengelilingi matahari.',uli:'teropong',min:4.4,fx:PLN.map((_,i)=>['pop',.8+i*.35])},
-  {say:'Planet yang paling dekat dengan matahari adalah [Merkurius].',uli:'ide',min:3.4,fx:[['whoosh',0],['ding','@7']]},
-  {say:'Planet terbesar adalah [Jupiter], raksasa gas dengan pita awan berwarna.',uli:'sorak',min:3.8,fx:[['whoosh',0],['ding','@3'],['sparkle','@3+.2']]}],
-  draw(k,t){const a0=easeIO(k(0,.3,3.2)),a1=easeIO(k(1,0,1.4)),a2=easeIO(k(2,0,1.4));let cx=lerp(450,1150,a0),z=lerp(.95,.46,a0);cx=lerp(cx,330,a1);z=lerp(z,1.5,a1);cx=lerp(cx,980,a2);z=lerp(z,1.15,a2);
-   cam(cx,760,z,()=>{sun(-60,760,190,t,1);PLN.forEach(([n,x,r,c1,c2,ring,bands],i)=>{const p=k(0,.8+i*.35,.4);planet(x,760,r,c1,c2,p,ring,bands)})});
-   PLN.forEach(([n,x,r,c1,c2,ring],i)=>{const p=k(0,.8+i*.35,.4),sx=540+(x-cx)*z;if(p<=0||sx<-60||sx>1140)return;g.save();g.globalAlpha=clamp(p);txt(n,sx,i%2&&i<4?760-(r+20)*z-24:760+(r+(ring?44:30))*z+46,40,C.w,1);g.restore()});
-   const h1=k(1,'@7',.4);if(h1>0){g.globalAlpha=h1*(.6+.4*Math.sin(t*5));circ(540+(260-cx)*z,760,16*z+26,1,C.y,6);g.globalAlpha=1;glowTxt('terdekat',540+(260-cx)*z,620,46,C.y,h1)}
-   const h2=k(2,'@3',.4);if(h2>0){glowTxt('terbesar',540+(980-cx)*z,760-88*z-50,50,C.y,h2)}
-   txt('ilustrasi tidak sesuai skala',540,1300,38,C.dim,k(0,1,.5))}},
+  {say:'Bumi hanyalah satu dari [delapan] planet yang mengelilingi matahari.',uli:'teropong',min:6,fx:[['whoosh',.2],['pop','@5']]},
+  {say:'Yang paling dekat dengan matahari: [Merkurius].',uli:'ide',min:4.5,fx:[['pop','@6']]},
+  {say:'Yang paling besar: [Yupiter], raksasa gas bergaris-garis.',uli:'ide',min:5,fx:[['pop','@4']]}],
+  draw(k,t){starfield(t);const S=b6ts();S.step(t);V3D.orbit(S,0,lerp(55,38,easeIO(k(0,0,4))),lerp(46,36,easeIO(k(0,0,4))));d3s(S);const[sx,sy]=V3D.proj(S,[0,0,0],RS);sunGlow(sx,sy,70,1);
+   S.P.forEach((p,i)=>{const v=p.m.position,[x,y]=V3D.proj(S,[v.x,v.y,v.z],RS);glowTxt(p.n,x,y-26-p.r*60,30,'rgba(233,236,245,.85)',k(0,'@5',.6))});
+   const hl=(i,p)=>{if(p<=0)return;const v=S.P[i].m.position,[x,y]=V3D.proj(S,[v.x,v.y,v.z],RS);spot(x,y,i===4?90:55,p*(.9));};hl(0,k(1,'@6',.4)*(1-k(2,0,.3)));hl(4,k(2,'@4',.4));
+   glowTxt('8 PLANET',540,1250,80,C.y,k(0,'@5',.5)*(1-k(1,0,.3)));glowTxt('MERKURIUS: terdekat',540,1250,58,C.y,k(1,'@6',.5)*(1-k(2,0,.3)));glowTxt('YUPITER: terbesar',540,1250,62,C.y,k(2,'@4',.5))}},
+ {label:'Bonus: galaksi',beats:[
+  {say:'Kita terbang lebih jauh lagi...',uli:'teropong',min:4,fx:[['whoosh',0,3]]},
+  {say:'Matahari ternyata hanya [satu bintang] di galaksi [Bima Sakti].',uli:'ide',min:6,fx:[['sparkle','@5'],['pop','@8']]},
+  {say:'Bima Sakti berisi [ratusan miliar] bintang! Semuanya ciptaan Allah. [Masyaallah].',uli:'sorak',min:7,fx:[['sparkle','@3'],['tada','@8']]}],
+  draw(k,t){starfield(t);const S=b6gal();const z=easeIO(k(0,0,4)*.5+k(1,0,4)*.5);S.G.rotation.y=t*.03;V3D.orbit(S,20,lerp(30,58,z),lerp(5,26,z),S.mk(z));d3s(S);
+   const m=S.sunM.getWorldPosition(new V3D.THREE.Vector3()),[x,y]=V3D.proj(S,[m.x,m.y,m.z],RS);if(k(1,'@5',.1)>0){spot(x,y,60,.5*(1-k(2,0,.4)));glowTxt('Matahari kita di sini',clamp(x,300,780),y-80,44,C.y,k(1,'@5',.5)*(1-k(2,0,.4)))}
+   glowTxt('BIMA SAKTI',540,300,96,C.y,k(1,'@8',.6));glowTxt('ratusan miliar bintang',540,1250,58,'#fff3bf',k(2,'@3',.5))}},
  {label:'Ringkasan',beats:[
-  {say:'[Rotasi]: bumi berputar pada porosnya, dua puluh empat jam, menyebabkan siang dan malam.',uli:'baca',min:5,fx:[['pop',0],['chalk',.6,2]]},
-  {say:'[Revolusi]: bumi mengelilingi matahari, tiga ratus enam puluh lima seperempat hari, satu tahun.',uli:'baca',min:5,fx:[['pop',0],['chalk',.6,2]]}],
-  draw(k,t){glowTxt('INGAT',540,300,80,C.y,k(0,0,.5));
-   const card=(y,p,title,col,lines,ico)=>{if(p<=0)return;g.save();g.globalAlpha=clamp(p*2);frect(90,y,900,300,30,'rgba(255,255,255,.06)',col,3);glowTxt(title,140,y+80,64,col,1,'left');lines.forEach((l,i)=>txt(l,140,y+150+i*56,44,C.w,1,'left'));ico();g.restore()};
-   card(400,k(0,0,.4),'ROTASI',C.y,['berputar pada poros','24 jam · siang & malam'],()=>earth(860,550,80,t*.6,Math.PI,1));
-   card(780,k(1,0,.4),'REVOLUSI',C.b,['mengelilingi matahari','365 ¼ hari · 1 tahun'],()=>{sun(820,930,34,t,1);const a=t*.8;earth(820+90*Math.cos(a),930-50*Math.sin(a),20,t,Math.PI,1,.6)})}},
- {label:'Tantangan',beats:[
-  {say:'Tantangan! Perputaran bumi pada porosnya disebut [apa]?',uli:'ide',min:3.4,fx:[['pop',0],['hmm','@7']]},
-  {say:'Ingat dua gerakan bumi tadi, lalu jawab di soal berikutnya. Ayo, mulai!',uli:'sorak',min:3,fx:[['tick',.1,2],['sparkle',2.2]]}],
-  draw(k,t){const s=k(0,0,.4);if(s>0){g.save();g.translate(540,360);g.scale(pop(s),pop(s));glowTxt('TANTANGAN',0,0,96,C.y,1);g.restore()}
-   earth(540,780,230,t*.4,Math.PI,k(0,.3,.6));qmark(860,560,130,k(0,'@7',.4),t,C.p);glowTxt('Jawab di soal berikutnya!',540,1220,58,C.w,k(1,.6,1))}}]};
-
-
+  {say:'[Rotasi]: bumi berputar pada porosnya, dua puluh empat jam, membuat siang dan malam.',uli:'baca',min:7,fx:[['pop',0]]},
+  {say:'[Revolusi]: bumi mengelilingi matahari, satu tahun, membuat musim berganti.',uli:'baca',min:6.5,fx:[['pop',0]]}],
+  draw(k,t){starfield(t);[['ROTASI','berputar pada poros','24 jam → siang & malam',0],['REVOLUSI','mengelilingi matahari','1 tahun → musim berganti',1]].forEach(([a,b,c,i])=>{const p=k(i,0,.5);if(p<=0)return;const y=480+i*430;g.save();g.globalAlpha=p;frect(110,y-170,860,340,36,'rgba(20,30,60,.78)',i?'#74c0fc':'#ffd43b',6);glowTxt(a,540,y-60,84,i?C.b:C.y,1);txt(b,540,y+30,48,'#e9ecf5',1,'center',800);txt(c,540,y+110,48,'#fff3bf',1,'center',900);g.restore()})}},
+ {label:'Tantangan',beats:[{say:'Tantangan! Perputaran bumi pada porosnya disebut [apa]? Jawab di soal berikutnya.',uli:'sorak',min:6,fx:[['pop',0]]}],
+  draw(k,t){starfield(t);glowTxt('TANTANGAN!',540,600,96,C.y,k(0,0,.5));glowTxt('bumi berputar pada porosnya = … ?',540,760,48,'#e9ecf5',k(0,'@3',.5))}}]};
+const RS=[0,150,1080,1296];function d3s(S){g.drawImage(V3D.render(S),RS[0],RS[1],RS[2],RS[3])}
+function sunGlow(x,y,r,p=1){g.save();g.globalAlpha*=p;g.globalCompositeOperation='lighter';g.fillStyle=RGa(x,y,r*.2,r*3,[[0,'rgba(255,214,102,.8)'],[.35,'rgba(255,170,50,.28)'],[1,'rgba(255,140,0,0)']]);g.beginPath();g.arc(x,y,r*3,0,TAU);g.fill();g.restore()}
+function b6earth(){return V3D.get('b6earth',S=>{const T=V3D.THREE;S.light.position.set(-60,0,0);const tilt=new T.Group();tilt.rotation.z=-23.5*Math.PI/180;const e=V3D.planetMesh('bumi',1.3);tilt.add(e);
+  const ax=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(0,-1.9,0),new T.Vector3(0,1.9,0)]),new T.LineDashedMaterial({color:0xe9ecf5,dashSize:.12,gapSize:.08}));ax.computeLineDistances();tilt.add(ax);
+  const lat=-6*Math.PI/180,pin=new T.Mesh(new T.SphereGeometry(.11,16,12),new T.MeshBasicMaterial({color:0xff2d2d}));pin.position.set(Math.cos(lat)*1.31,Math.sin(lat)*1.31,0);e.add(pin);S.scene.add(tilt);return{earth:e,axis:ax,pin}},V3D.spaceRig)}
+function b6spin(S,a){S.earth.rotation.y=a}
+function b6orb(){return V3D.get('b6orb',S=>{const T=V3D.THREE;S.light.position.set(0,0,0);const sun=V3D.planetMesh('matahari',1.1);S.scene.add(sun,V3D.orbitLine(4.6));const eg=new T.Group();const tilt=new T.Group();tilt.rotation.z=-23.5*Math.PI/180;const e=V3D.planetMesh('bumi',.6);tilt.add(e);
+  const ax=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(0,-1,0),new T.Vector3(0,1,0)]),new T.LineBasicMaterial({color:0xe9ecf5}));tilt.add(ax);eg.add(tilt);S.scene.add(eg);return{earthG:eg,e}},()=>V3D.spaceRig(.1))}
+function b6place(S,ph,t){S.earthG.position.set(Math.cos(ph)*4.6,0,-Math.sin(ph)*4.6);S.e.rotation.y=t*2}
+function b6ts(){return V3D.get('b6ts',S=>{S.light.position.set(0,0,0);S.scene.add(V3D.planetMesh('matahari',1));const D=[['Merkurius','merkurius',1.7,.12,4.1],['Venus','venus',2.3,.2,1.6],['Bumi','bumi',3,.22,1],['Mars','mars',3.7,.16,.53],['Yupiter','yupiter',5.2,.6,.084],['Saturnus','saturnus',6.7,.5,.034],['Uranus','uranus',7.9,.33,.012],['Neptunus','neptunus',9,.32,.006]];
+  const P=D.map(([n,id,r,s,w],i)=>{const m=V3D.planetMesh(id,s);S.scene.add(m,V3D.orbitLine(r,0x8ea0c8,.35));return{n,m,r:s,d:r,w,a0:-.45-i*.2}});return{P,step:t=>P.forEach(p=>{const a=p.a0+t*p.w*.06;p.m.position.set(Math.cos(a)*p.d,0,-Math.sin(a)*p.d);p.m.rotation.y=t})}},()=>V3D.spaceRig(.45))}
+function b6gal(){return V3D.get('b6gal',S=>{const T=V3D.THREE;const G=new T.Group();G.add(V3D.galaxy(9000,10));const sm=new T.Sprite(new T.SpriteMaterial({map:V3D.dotTex(),color:0xffe066,depthWrite:false}));sm.scale.set(.5,.5,.5);const a=2.2,r=6.4;sm.position.set(Math.cos(a)*r,0,Math.sin(a)*r);G.add(sm);S.scene.add(G);
 /* ===== Narasi iklan (bukan video pelajaran; dipakai untuk video promosi MP4) ===== */
 /* ===== Pendidikan Pancasila Kelas 3: Ayo mengenal Pancasila (vektor, tanpa tokoh bergambar) ===== */
 function star5(r,col){g.beginPath();for(let i=0;i<10;i++){const rr2=i%2?r*.42:r,a=-Math.PI/2+i*Math.PI/5;g.lineTo(Math.cos(a)*rr2,Math.sin(a)*rr2)}g.closePath();g.fillStyle=col;g.fill()}
@@ -750,6 +754,8 @@ function table9(x,y,p,ok){popAt(p,x,y,()=>{for(let i=0;i<9;i++){const a=-Math.PI
 function sajadah(x,y,p){popAt(p,x,y,()=>{frect(-80,-120,160,240,16,'#2b8a3e','#2b3550',6);frect(-62,-102,124,204,10,null,'#ffd43b',5);g.beginPath();g.moveTo(-40,-30);g.lineTo(-40,-70);g.quadraticCurveTo(0,-110,40,-70);g.lineTo(40,-30);stroke('#ffd43b',6);g.stroke();for(let i=0;i<4;i++)line(-60+i*40,120,-60+i*40,138,1,'#ffd43b',5)})}
 function backpack(x,y,p){popAt(p,x,y,()=>{stroke('#2b3550',6);g.beginPath();g.arc(0,-110,40,Math.PI,0);g.stroke();frect(-95,-110,190,230,46,'#1c7ed6','#2b3550',6);frect(-60,10,120,80,20,'#4dabf7','#2b3550',5);line(-60,40,60,40,1,'#2b3550',4);frect(-20,-70,40,26,8,'#ffd43b','#2b3550',4)})}
 function broom(x,y,s,rot,p){popAt(p,x,y,()=>{g.scale(s,s);g.rotate(rot);line(0,-150,0,40,1,'#a9744f',12);g.beginPath();g.moveTo(-18,40);g.lineTo(18,40);g.lineTo(55,140);g.lineTo(-55,140);g.closePath();g.fillStyle='#f59f00';g.fill();stroke('#2b3550',5);g.stroke();for(let i=-2;i<=2;i++)line(i*8,50,i*20,136,1,'#e67700',4)})}
+  return{G,sunM:sm,mk:z=>{const p=sm.getWorldPosition(new T.Vector3());return[p.x*(1-z),0,p.z*(1-z)]}}},()=>V3D.spaceRig(1))}
+
 VIDS.pancasila3={title:'Ayo Mengenal Pancasila',sub:'Pendidikan Pancasila · Kelas 3',uli:'baca',music:'ceria',theme:'vector',audio:'vid/pancasila3/',unit:{c:'k3',s:'pancasila',t:'Ayo mengenal Pancasila'},scenes:[
  {label:'Tebak dulu',beats:[
   {say:'Setiap tanggal [satu Juni], ada hari penting untuk bangsa kita. Hari apa, ya?',uli:'ide',min:3.8,fx:[['pop','@2'],['hmm','@10']]},
@@ -3495,7 +3501,7 @@ function caption(x){if(S.lt<0&&S.bi===0)return;const b=curBeat(),ws=words(b.say)
 function close(){if(!S)return;stopSpeech();try{clearInterval(AU.iv);if(AU.ac){AU.ac.close();AU.ac=null}}catch(e){}if(S.ac)Object.values(S.ac).forEach(a=>{try{a.pause();a.src=''}catch(e){}});removeEventListener('resize',fit);S.el.remove();S=null}
 /* rekam/pratinjau deterministik */
 function seek(sec){if(!S)return;S.play=true;const dt=1/30;for(let t=0;t<sec&&!S.ended;t+=dt)tick(dt);frame()}
-const V3D_V=1;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
+const V3D_V=2;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
 function open3(id,opt={}){const X=VIDS[id];if(!X||!X.need3d||window.V3D)return open(id,opt);const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f211bd9;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 20px system-ui';w.textContent='Menyiapkan animasi 3D…';document.body.appendChild(w);
  load3d().then(()=>{w.remove();open(id,opt)},()=>{w.textContent='Animasi 3D perlu internet sekali untuk diunduh. Coba lagi saat online, ya.';setTimeout(()=>{w.remove();opt.onClose&&opt.onClose()},2600)});return true}
 window.JVID={open:open3,load3d,close,list:()=>Object.keys(VIDS),meta:()=>Object.entries(VIDS).map(([id,V])=>({id,title:V.title,sub:V.sub,unit:V.unit,audio:V.audio,promo:!!V.promo,n:beatCount(V)})),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,preview:V.preview||null,times:V.times||null,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
