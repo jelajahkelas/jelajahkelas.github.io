@@ -462,5 +462,17 @@ LABS.parity9={title:'Parity bit',done:'Parity bit membuat jumlah angka 1 selalu 
  {q:'Tentukan parity bit (genap) untuk setiap data.',setup:parPick()},
  {q:'Data diterima. Mana yang aman, mana yang rusak?',setup:sortTask([['1011 0010',0],['1101 0011',1],['0000 0000',0],['1110 1000',0],['0110 1101',1],['1000 0000',1]],[['Aman','#2b8a3e'],['Rusak','#e03131']],{why:'Jumlah angka 1 genap = aman. Ganjil = ada bit yang berubah.',hint:'Hitung angka 1 pada setiap data: genap atau ganjil?'})},
  {q:'Jadilah pengirim: buat datamu dan atur parity bit-nya.',setup:kirimTask()}]};
+
+function rangkaian(kind){const f=api=>{const B=api.box;let brk=-1;const W=document.createElement('div');B.appendChild(W);
+ const svg=(b)=>{const on=i=>kind==='seri'?b<0:b!==i;const L=(x,y,i)=>`<g data-i="${i}" style="cursor:pointer">${on(i)?`<circle cx="${x}" cy="${y}" r="44" fill="rgba(255,212,59,.4)"/>`:''}<circle cx="${x}" cy="${y}" r="26" fill="${on(i)?'#fff3bf':'#e9ecef'}" stroke="#495057" stroke-width="3"/>${b===i?`<path d="M${x-18} ${y-18}L${x+18} ${y+18}M${x+18} ${y-18}L${x-18} ${y+18}" stroke="#e03131" stroke-width="5"/>`:''}</g>`;
+  const lamps=kind==='seri'?[[150,60,0],[250,60,1]]:[[200,145,0],[320,145,1]];const wires=kind==='seri'?'<path d="M60 230V60H340V230H60" fill="none" stroke="#343a40" stroke-width="6"/>':'<path d="M60 230V60H320V230H60M200 60V230" fill="none" stroke="#343a40" stroke-width="6"/>';
+  return `<svg viewBox="0 0 400 260" style="width:100%;height:auto">${wires}<rect x="42" y="110" width="36" height="70" rx="6" fill="#2b8a3e"/><rect x="42" y="110" width="36" height="22" rx="6" fill="#ffd43b"/>${lamps.map(([x,y,i])=>L(x,y,i)).join('')}</svg>`};
+ const draw=()=>{W.innerHTML=svg(brk)+`<div style="text-align:center;font-weight:900;font-size:18px">${brk<0?'Ketuk satu lampu untuk memutusnya':'Lampu lain: '+(kind==='seri'?'❌ ikut padam':'✅ tetap nyala')}</div>`;W.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{if(S.lock)return;brk=+e.dataset.i;draw()})};draw();
+ const ans=chipRow(B,['tetap nyala','ikut padam'],'Jadi, pada rangkaian '+kind+' lampu lain …');
+ return{check:()=>brk<0?{ok:false,msg:'Putuskan satu lampu dulu.'}:ans()<0?{ok:false,msg:'Pilih jawabannya.'}:(ans()===(kind==='seri'?1:0))?{ok:true,msg:kind==='seri'?'Seri: satu jalan, satu putus semua padam.':'Paralel: bercabang, lampu lain tetap nyala.'}:{ok:false,msg:'Lihat lagi lampu yang lain.'}}};f.html=true;f.tip='Ketuk lampu untuk memutusnya.';return f}
+LABS.listrik9={title:'Rangkaian listrik',done:'Seri: satu jalan. Paralel: bercabang. Hukum Ohm: V = I × R.',tasks:[
+ {q:'Rangkaian SERI. Putuskan satu lampu!',setup:rangkaian('seri')},
+ {q:'Rangkaian PARALEL. Putuskan satu lampu!',setup:rangkaian('paralel')},
+ {q:'V = 12 volt, R = 4 ohm. Berapa arusnya (I)?',setup:(()=>{const f=api=>{const d=document.createElement('div');d.style.cssText='font-weight:900;font-size:22px;text-align:center;margin:12px 0 16px';d.innerHTML='V = I × R → I = V : R';api.box.appendChild(d);const ans=chipRow(api.box,['48 A','3 A','8 A'],'');return{check:()=>ans()<0?{ok:false,msg:'Pilih jawabannya.'}:ans()!==1?{ok:false,msg:'I = V : R = 12 : 4.'}:{ok:true,msg:'I = 12 : 4 = 3 ampere.'}}};f.html=true;f.tip='Bagi tegangan dengan hambatan.';return f})()}]};
 function lerp(a,b,t){return a+(b-a)*t}
 })();

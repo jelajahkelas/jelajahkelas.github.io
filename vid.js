@@ -3477,6 +3477,49 @@ VIDS.parity9={title:'Kok Bisa Komputer Tahu Datanya Rusak?',sub:'Informatika · 
   draw(k,t){bgDesk();kartuV(540,480,860,'PARITY BIT','bit tambahan','#7048e8',k(0,'@1',.5));kartuV(540,800,860,'DETEKSI','jumlah 1 harus genap','#2b8a3e',k(0,'@6',.5))}},
  {label:'Tantangan',beats:[{say:'Tantangan! Data satu nol satu nol nol nol nol. Parity bit-nya nol atau [satu]? Jawab di soal berikutnya.',uli:'sorak',min:8,fx:[['pop',0]]}],
   draw(k,t){bgDesk();txt('TANTANGAN!',540,420,90,'#e8590c',k(0,0,.5),'center',900);bitRow(540,700,[1,0,1,0,0,0,0,'?'],{w:98,par:7,p:i=>k(0,'@2+'+(i*.15),.4)})}}]};
+/* ===== listrik9: seri vs paralel, hukum Ohm (analogi air) ===== */
+function plen(P){let L=0;for(let i=1;i<P.length;i++)L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return L}
+function pat(P,d){for(let i=1;i<P.length;i++){const l=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(d<=l){const u=d/l;return[lerp(P[i-1][0],P[i][0],u),lerp(P[i-1][1],P[i][1],u)]}d-=l}return P[P.length-1]}
+function wire(P,col='#343a40',w=12){g.save();g.strokeStyle=col;g.lineWidth=w;g.lineJoin='round';g.lineCap='round';g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.restore()}
+function elek(P,t,on,p=1,sp=160){if(p<=0)return;const L=plen(P),n=Math.floor(L/70),off=on?(t*sp)%70:0;g.save();g.globalAlpha*=p;for(let i=0;i<n;i++){const[x,y]=pat(P,(i*70+off)%L);fcirc(x,y,10,'#ffd43b','#e67700',3)}g.restore()}
+function lampuV(x,y,on,rusak=0,p=1){popAt(p,x,y,()=>{if(on){g.fillStyle=RGa(0,-10,10,190,[[0,'rgba(255,236,153,.95)'],[.4,'rgba(255,212,59,.35)'],[1,'rgba(255,212,59,0)']]);g.beginPath();g.arc(0,-10,190,0,TAU);g.fill()}
+ frect(-30,38,60,44,8,'#868e96','#495057',4);fcirc(0,-10,58,on?'#fff3bf':'#e9ecef','#495057',5);g.strokeStyle=on?'#f08c00':'#868e96';g.lineWidth=5;g.beginPath();g.moveTo(-16,38);g.lineTo(-12,-10);g.lineTo(-4,-22);g.lineTo(4,-10);g.lineTo(12,-22);g.lineTo(16,38);g.stroke();
+ if(rusak){g.strokeStyle='#e03131';g.lineWidth=8;g.beginPath();g.moveTo(-40,-50);g.lineTo(40,30);g.moveTo(40,-50);g.lineTo(-40,30);g.stroke()}})}
+function bateraiV(x,y,p=1,lbl){popAt(p,x,y,()=>{frect(-46,-90,92,180,16,'#2b8a3e','#1f2a44',5);frect(-20,-108,40,20,6,'#868e96',null);frect(-46,-90,92,60,16,'#ffd43b',null);txt('+',0,-48,46,'#1f2a44',1,'center',900);txt('−',0,70,46,'#fff',1,'center',900);if(lbl)txt(lbl,0,20,34,'#fff',1,'center',900)})}
+const LS={A:[[240,1000],[240,500],[840,500],[840,1000],[240,1000]]};
+VIDS.listrik9={title:'Kok Bisa Satu Lampu Mati, yang Lain Tetap Nyala?',sub:'IPA · Kelas 9',uli:'eksperimen',music:'sains',theme:'vector',cap:'chunk',audio:'vid/listrik9/',unit:{c:'k9',s:'ipa',t:'Listrik, magnet, energi alternatif'},scenes:[
+ {label:'Dua kejadian',beats:[
+  {say:'Lampu hias ini: satu lampu [putus], semuanya ikut [mati]!',uli:'hmm',min:5.5,fx:[['pop','@4'],['erase','@6']]},
+  {say:'Tapi di rumah: satu lampu putus, lampu lain tetap [nyala]. Kok bisa beda?',uli:'hmm',min:6,fx:[['pop','@8'],['hmm','@10']]}],
+  draw(k,t){bgDesk();const off=k(0,'@4',.1)>0;wire([[120,440],[960,440]],'#2b8a3e',8);[0,1,2,3,4].forEach(i=>lampuV(200+i*170,500,!off,off&&i===2,1));bunyi('MATI SEMUA!',540,300,k(0,'@6',2),'#ff8787',72);
+   const h=k(1,0,.5);if(h>0){g.save();g.globalAlpha=h;frect(150,780,780,420,30,'#fff4e6','#e8590c',6);const br=k(1,'@4',.1)>0;[0,1,2].forEach(i=>lampuV(300+i*240,960,!(br&&i===1),br&&i===1,1));txt('di rumah',540,1170,44,'#e8590c',1,'center',900);g.restore()}qmark(900,320,110,k(1,'@10',.5),t,'#e8590c')}},
+ {label:'Jalan tertutup',beats:[
+  {say:'Listrik mengalir kalau jalannya [tertutup]: dari baterai, lewat lampu, kembali ke baterai.',uli:'eksperimen',min:7.5,fx:[['ding','@4']]},
+  {say:'Kalau kabelnya [putus], aliran berhenti. Lampu [padam].',uli:'ide',min:5,fx:[['erase','@3'],['pop','@7']]}],
+  draw(k,t){bgDesk();const cut=k(1,'@3',.1)>0;const P=LS.A;if(cut){wire([[840,700],[840,1000],[240,1000],[240,500],[840,500],[840,620]])}else wire(P);elek(P,t,!cut,k(0,'@4',.5));bateraiV(240,750,1);lampuV(540,500,!cut,0,1);
+   if(cut){bunyi('PUTUS!',940,660,k(1,'@3',2),'#ff8787',60,0)}chip(540,1150,'jalan tertutup = mengalir',C.g,k(0,'@4',.5)*(1-k(1,0,.3)),50);chip(540,1150,'putus = berhenti',C.p,k(1,'@7',.5),52)}},
+ {label:'Rangkaian seri',beats:[
+  {say:'Rangkaian [seri]: semua lampu berada di [satu jalan].',uli:'baca',min:5.5,fx:[['pop','@0'],['ding','@6']]},
+  {say:'Satu lampu putus, jalannya [terputus]. Semua lampu [padam]!',uli:'hmm',min:5.5,fx:[['erase','@2'],['pop','@7']]}],
+  draw(k,t){bgDesk();stampV(540,290,'SERI','#1c7ed6',k(0,0,.5),84);const br=k(1,'@2',.1)>0;wire(LS.A);elek(LS.A,t,!br,1);bateraiV(240,750,1);lampuV(420,500,!br,0,1);lampuV(660,500,!br,br,1);chip(540,1150,'1 jalan',C.b,k(0,'@6',.5)*(1-k(1,0,.3)),54);chip(540,1150,'semua padam',C.p,k(1,'@7',.5),54)}},
+ {label:'Rangkaian paralel',beats:[
+  {say:'Rangkaian [paralel]: jalannya [bercabang]. Tiap lampu punya jalan sendiri.',uli:'baca',min:6.5,fx:[['pop','@0'],['ding','@3']]},
+  {say:'Satu lampu putus? Listrik tetap lewat cabang lain. Lampu lain [tetap nyala]!',uli:'sorak',min:7,fx:[['erase','@2'],['tada','@11']]},
+  {say:'Itulah sebabnya lampu di rumah dipasang secara [paralel].',uli:'ide',min:4.5,fx:[['ding','@7']]}],
+  draw(k,t){bgDesk();stampV(540,290,'PARALEL','#2b8a3e',k(0,0,.5),84);const br=k(1,'@2',.1)>0;const P1=[[240,1000],[240,500],[540,500],[540,1000],[240,1000]],P2=[[240,1000],[240,500],[840,500],[840,1000],[240,1000]];
+   wire(P2);wire([[540,500],[540,1000]]);elek(P1,t,!br,1);elek([[240,1000],[240,500],[840,500],[840,1000],[540,1000]],t,true,k(0,'@3',.5),190);bateraiV(240,750,1);lampuV(540,750,!br,br,1);lampuV(840,750,true,0,1);
+   chip(540,1150,'bercabang',C.g,k(0,'@3',.5)*(1-k(1,0,.3)),54);chip(540,1150,'yang lain tetap nyala',C.g,k(1,'@11',.5)*(1-k(2,0,.3)),50);chip(540,1150,'rumah = paralel',C.o,k(2,'@7',.5),54)}},
+ {label:'Bonus: hukum Ohm',beats:[
+  {say:'Bonus! Bayangkan listrik seperti [air] dalam pipa.',uli:'ide',min:4.5,fx:[['bubble','@5']]},
+  {say:'Pompa adalah [tegangan], V. Aliran air adalah [arus], I. Pipa sempit adalah [hambatan], R.',uli:'baca',min:8,fx:[['pop','@3'],['pop','@8'],['pop','@13']]},
+  {say:'Hubungannya: V sama dengan [I kali R]. Hukum Ohm!',uli:'tulis',min:5,fx:[['tada','@4']]}],
+  draw(k,t){bgDesk();const P=[[200,980],[200,520],[880,520],[880,980],[200,980]];wire([[460,520],[200,520],[200,980],[880,980],[880,520],[620,520]],'#1864ab',58);wire([[460,520],[200,520],[200,980],[880,980],[880,520],[620,520]],'#74c0fc',44);frect(440,480,40,80,8,'#1864ab',null);frect(600,480,40,80,8,'#1864ab',null);wire([[470,520],[610,520]],'#1864ab',26);wire([[470,520],[610,520]],'#a5d8ff',14);elek(P,t,true,k(0,'@5',.5),120);
+   popAt(k(1,'@3',.5),200,750,()=>{fcirc(0,0,80,'#ff922b','#1f2a44',6);g.save();g.rotate(t*3);[0,1,2].forEach(i=>{g.rotate(TAU/3);frect(-8,-70,16,60,6,'#fff',null)});g.restore()});chip(200,610,'V tegangan',C.o,k(1,'@3',.5),42);chip(540,860,'I arus',C.b,k(1,'@8',.5),46);chip(540,430,'R hambatan',C.p,k(1,'@13',.5),46);
+   const r=k(2,'@4',.5);if(r>0){frect(240,1080,600,150,36,'#fff','#e8590c',8);txt('V = I × R',540,1180,80,'#e8590c',r,'center',900)}}},
+ {label:'Ringkasan',beats:[{say:'Ingat: [seri] satu jalan, satu putus semua padam. [Paralel] bercabang, yang lain tetap nyala.',uli:'baca',min:8,fx:[['pop','@1'],['pop','@8']]}],
+  draw(k,t){bgDesk();kartuV(540,440,860,'SERI','1 jalan → semua padam','#1c7ed6',k(0,'@1',.5));kartuV(540,760,860,'PARALEL','bercabang → tetap nyala','#2b8a3e',k(0,'@8',.5));kartuV(540,1060,860,'V = I × R','hukum Ohm','#e8590c',k(0,'@8+1',.5))}},
+ {label:'Tantangan',beats:[{say:'Tantangan! Tegangan dua belas volt, hambatan empat ohm. Berapa arusnya? Jawab di soal berikutnya.',uli:'sorak',min:7,fx:[['pop',0]]}],
+  draw(k,t){bgDesk();frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(0,0,.5),'center',900);txt('V = 12 V, R = 4 Ω → I = … ?',540,750,52,NV,k(0,'@4',.5),'center',800)}}]};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
