@@ -308,7 +308,17 @@ VIDS.kpk5.note=(si,k)=>{const L=['KPK = kelipatan','sama terkecil'],X=['FPB = fa
 /* ===== Wujud zat dan perubahannya · IPAS Kelas 4 (vektor/sains) ===== */
 const ZN={padat:[230,1000],cair:[850,1000],gas:[540,520]};
 function znode(nm,p,t){const [x,y]=ZN[nm];popAt(p,x,y,()=>{fcirc(0,0,115,'#fff',C.w,6);parts(nm,-80,-80,160,160,t,1,nm==='gas'?'#adb5bd':'#4dabf7',nm==='padat'?13:14);txt(nm[0].toUpperCase()+nm.slice(1),0,nm==='gas'?-140:170,48,C.w)})}
-VIDS.zat4={title:'Wujud Zat',sub:'IPAS · Kelas 4',uli:'eksperimen',music:'sains',theme:'vector',audio:'vid/zat4/',unit:{c:'k4',s:'ipas',t:'Wujud zat dan perubahannya'},scenes:[
+function zatBox(kind){const T=V3D.THREE,G=new T.Group(),s=1.6,h=s/2;G.add(new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(s,s,s)),new T.LineBasicMaterial({color:0x495057})));
+ const gl=new T.Mesh(new T.BoxGeometry(s,s,s),new T.MeshStandardMaterial({color:0xd0ebff,transparent:true,opacity:.14,depthWrite:false}));G.add(gl);
+ const P=[];if(kind==='padat'){for(let x=0;x<4;x++)for(let y=0;y<4;y++)for(let z=0;z<4;z++)P.push([(x-1.5)*.36,(y-1.5)*.36,(z-1.5)*.36])}
+ else{const R=((s0)=>()=>(s0=(s0*16807)%2147483647)/2147483647)(kind==='cair'?11:23);const n=kind==='cair'?40:14;for(let i=0;i<n;i++)P.push([(R()-.5)*1.2,kind==='cair'?-h+.16+R()*.6:(R()-.5)*1.2,(R()-.5)*1.2,R()*6.28,R()*6.28,R()*6.28])}
+ const col=kind==='gas'?0xadb5bd:0x4dabf7,M=new T.InstancedMesh(new T.SphereGeometry(.15,16,12),new T.MeshStandardMaterial({color:col,roughness:.35}),P.length);G.add(M);const m4=new T.Matrix4();
+ const step=t=>{P.forEach((p,i)=>{let x=p[0],y=p[1],z=p[2];if(kind==='padat'){x+=Math.sin(t*14+i)*.02;y+=Math.cos(t*13+i*1.7)*.02}
+  else if(kind==='cair'){x+=Math.sin(t*.9+p[3])*.12;z+=Math.cos(t*.8+p[4])*.12;y+=Math.sin(t*1.3+p[5])*.04}
+  else{const b=v=>{const L=1.28,w=v+L/2,q=((w%(2*L))+2*L)%(2*L);return(q<L?q:2*L-q)-L/2};x=b(p[0]+t*.9*Math.cos(p[3]));y=b(p[1]+t*.8*Math.sin(p[4]));z=b(p[2]+t*.7*Math.cos(p[5]))}
+  m4.makeTranslation(Math.max(-.64,Math.min(.64,x)),Math.max(-.64,Math.min(.64,y)),Math.max(-.64,Math.min(.64,z)));M.setMatrixAt(i,m4)});M.instanceMatrix.needsUpdate=true};step(0);return{G,step}}
+function zat3(){return V3D.get('zat3',S=>{const B=['padat','cair','gas'].map(zatBox);B.forEach(b=>S.scene.add(b.G));return{B}})}
+VIDS.zat4={need3d:true,title:'Wujud Zat',sub:'IPAS · Kelas 4',uli:'eksperimen',music:'sains',theme:'vector',audio:'vid/zat4/',unit:{c:'k4',s:'ipas',t:'Wujud zat dan perubahannya'},scenes:[
  {label:'Tebak dulu',beats:[
   {say:'Pernahkah kamu melihat es batu yang lama-lama [hilang]?',uli:'ide',min:3.6,fx:[['pop','@3'],['drip','@6+.6'],['drip','@6+1.4'],['drip','@6+2.2']]},
   {say:'Ke mana perginya es itu? Ayo kita [selidiki]!',uli:'teropong',min:2.6,fx:[['hmm','@4'],['pop','@6']]}],
@@ -321,11 +331,9 @@ VIDS.zat4={title:'Wujud Zat',sub:'IPAS · Kelas 4',uli:'eksperimen',music:'sains
   {say:'Pada benda [padat], partikelnya rapat dan hanya bergetar.',uli:'eksperimen',min:3,fx:[['pop','@2'],['click','@4'],['click','@4+.25'],['click','@4+.5']]},
   {say:'Pada benda [cair], partikelnya agak renggang dan bisa bergeser.',uli:'eksperimen',min:3,fx:[['pop','@2'],['bubble','@6']]},
   {say:'Pada [gas], partikelnya renggang dan bergerak bebas ke mana-mana.',uli:'ide',min:3.2,fx:[['pop','@1'],['whoosh','@5']]}],
-  draw(k,t){const z=k(0,'@3',.6);popAt(z,540,520,()=>{fcirc(0,0,215,'#fff',C.w,8);parts('padat',-150,-150,300,300,t,1,'#4dabf7',22)});
-   arrow(860,400,720,470,k(0,'@7',.4),C.p,7,.2);txt('partikel',860,370,50,C.p,k(0,'@7',.4));
-   [['padat',60,1],['cair',390,2],['gas',720,3]].forEach(([nm,x,b])=>{const p=k(b,'@'+(b===3?1:2),.5);if(p<=0)return;popAt(p,x+150,1030,()=>{frect(-150,-150,300,300,30,'#fff',C.w,6);parts(nm,-150,-150,300,300,t,1,nm==='gas'?'#adb5bd':'#4dabf7')});
-    txt(nm[0].toUpperCase()+nm.slice(1),x+150,860,54,C.w,p)});
-   txt('rapat',210,1240,40,C.b,k(1,'@4',.4));txt('renggang',540,1240,40,C.b,k(2,'@4',.4))}},
+  draw(k,t){const S=zat3(),z=k(0,'@3',.6),m=easeIO(k(1,0,1));const sc=[lerp(1.6,1,m),k(2,'@2',.5),k(3,'@1',.5)];S.B.forEach((b,i)=>{b.step(t);b.G.position.set(i===0?lerp(0,-.9,m):-.9,i===0?lerp(0,2.15,m):i===1?0:-2.15,0);const v=i?ease(sc[i]):sc[0]*ease(z);b.G.scale.setScalar(Math.max(.001,v));b.G.visible=v>0.01});
+   V3D.orbit(S,24+Math.sin(t*.3)*6,18,13.5);d3(S);if(m<1){g.save();g.globalAlpha=1-m;arrow(880,420,700,560,k(0,'@7',.4),C.p,7,.2);txt('partikel',860,390,54,C.p,k(0,'@7',.4));g.restore()}
+   [['Padat',0,1,'rapat, bergetar'],['Cair',1,2,'renggang, bergeser'],['Gas',2,3,'bebas ke mana-mana']].forEach(([nm,i,b,d])=>{if(i===0&&m<.5)return;const p=i?sc[i]:m;const[x,y]=V3D.proj(S,[.55,S.B[i].G.position.y,0],R3);txt(nm,x,y-6,62,'#2b3550',p,'left',900);txt(d,x,y+50,38,C.b,k(b,'@4',.4),'left',800)})}},
  {label:'Perubahan wujud',beats:[
   {say:'Kalau dipanaskan, es [mencair] menjadi air.',uli:'eksperimen',min:2.8,fx:[['pop',0],['pop',.2],['pop',.4],['heat','@1',1],['slide','@3',.5]]},
   {say:'Dipanaskan lagi, air [menguap] menjadi uap.',uli:'eksperimen',min:2.8,fx:[['heat','@0',1],['bubble','@3']]},
@@ -1069,7 +1077,13 @@ function walker(fx,fy,ph,u=Q){const D=(x,y,w,h,c)=>pr(fx+x*u,fy+y*u,w*u,h*u,c),s
  D(-1,-22,2,1,sk);D(-3,-27,6,5,sk);D(-2,-28,4,1,sk);D(-3,-29,6,2,'#1a1a1a');D(-3,-27,2,2,'#1a1a1a');D(-2,-30,4,1,'#1a1a1a')}
 function roots(x,y,col,p){if(p<=0)return;[[-60,50],[-30,90],[0,110],[35,85],[65,45],[-45,20],[50,20]].forEach(([dx,dy],i)=>{const n=8;for(let j=0;j<=n*clamp(p*1.4-i*.06);j++){const f=j/n;pr(x+dx*f+Math.sin(f*6+i)*6,y+dy*f,Q*2,Q*2,col)}})}
 function ptree(x,y,s,p){if(p<=0)return;const yy=y-(1-ease(clamp(p)))*0;pr(x-4,yy-60*s,8,60*s,'#5b3a22');pdisk(x,yy-70*s-28*s,36*s*pop(clamp(p)),'#2f7d32');pdisk(x-8,yy-70*s-36*s,24*s*pop(clamp(p)),'#3f9b3f');pdisk(x-14,yy-70*s-44*s,10*s*pop(clamp(p)),'#57b84a')}
-VIDS.bumi5={title:'Berkenalan dengan Bumi',sub:'IPAS · Kelas 5',uli:'teropong',music:'chip',theme:'pixel',audio:'vid/bumi5/',unit:{c:'k5',s:'ipas',t:'Berkenalan dengan bumi'},scenes:[
+let PXC=null;function px3(S,x,y,w,h,f=4){const c=V3D.render(S);if(!PXC){PXC=document.createElement('canvas')}const cw=Math.round(w/f),ch=Math.round(h/f);if(PXC.width!==cw||PXC.height!==ch){PXC.width=cw;PXC.height=ch}const s=PXC.getContext('2d');s.imageSmoothingEnabled=true;s.clearRect(0,0,cw,ch);s.drawImage(c,0,0,cw,ch);g.save();g.imageSmoothingEnabled=false;g.drawImage(PXC,x,y,w,h);g.restore()}
+const B5R=[0,820-648,1080,1296];
+function b5cut(){return V3D.get('b5cut',S=>{const T=V3D.THREE,P=Math.PI,tex=V3D.planetTex('bumi');const mat=new T.MeshStandardMaterial({map:tex,roughness:1,side:T.DoubleSide});
+  const G=new T.Group();G.add(new T.Mesh(new T.SphereGeometry(1,48,32,P,1.5*P),mat));const wedge=new T.Mesh(new T.SphereGeometry(1,24,16,P/2,P/2),mat.clone());wedge.material.transparent=true;G.add(wedge);
+  const R=[1,.9,.55,.3],C=[0x7a5230,0xff9f43,0xffc93c,0xfff3b0];const faces=new T.Group();R.forEach((r,i)=>{const m=new T.MeshBasicMaterial({color:C[i],side:T.DoubleSide});const a=new T.Mesh(new T.CircleGeometry(r,48,-P/2,P),m);a.position.z=.002*i;faces.add(a);const b=new T.Mesh(new T.CircleGeometry(r,48,-P/2,P),m);b.rotation.y=-P/2;b.position.x=.002*i;faces.add(b)});
+  G.add(faces);S.scene.add(G);return{G,wedge,faces}})}
+VIDS.bumi5={need3d:true,title:'Berkenalan dengan Bumi',sub:'IPAS · Kelas 5',uli:'teropong',music:'chip',theme:'pixel',audio:'vid/bumi5/',unit:{c:'k5',s:'ipas',t:'Berkenalan dengan bumi'},scenes:[
  {label:'Tebak dulu',nocam:1,beats:[
   {say:'Setiap hari kita berjalan di atas tanah. Apa yang ada jauh di bawahnya?',uli:'teropong',min:4.4,fx:[['blip','@6'],['hmm','@8']]},
   {say:'Ayo kita selami ke dalam bumi!',uli:'eksperimen',min:3,fx:[['whoosh','@2',1.4]]}],
@@ -1092,9 +1106,11 @@ VIDS.bumi5={title:'Berkenalan dengan Bumi',sub:'IPAS · Kelas 5',uli:'teropong',
   {say:'Di bawahnya ada [mantel], batuan sangat panas yang bergerak pelan.',uli:'baca',min:4,fx:[['blip','@3']]},
   {say:'Paling dalam ada [inti bumi]. Inti luar cair, inti dalam padat.',uli:'eksperimen',min:4.6,fx:[['blip','@3'],['blip','@6'],['blip','@9']]},
   {say:'Suhu intinya sangat panas, lebih dari [lima ribu] derajat Celsius!',uli:'eksperimen',min:4,fx:[['heat','@6',1.2]]}],
-  draw(k,t){pxStars(t);splitEarth(k,t,0,'@5',1);
-   callout(276,556,60,300,'KERAK BUMI',k(1,'@3',.6),'#7bed9f');callout(752,608,760,300,'MANTEL',k(2,'@3',.6),'#ff9f43');const fi=1-k(4,'@5',.3);
-   callout(661,890,700,1230,'INTI LUAR',k(3,'@6',.6)*fi,'#ffd43b');callout(520,850,80,1230,'INTI DALAM',k(3,'@9',.6)*fi,'#fff3b0');
+  draw(k,t){pxStars(t);const S=b5cut(),o=easeIO(k(0,'@5',2.2));S.faces.visible=o>0;S.wedge.visible=o<1;S.wedge.position.set(o*2.2,o*.6,o*2.2);S.wedge.rotation.y=o*.8;S.wedge.material.opacity=1-o;S.G.rotation.y=t*.12*(1-o);
+   V3D.orbit(S,lerp(10,62,o)+Math.sin(t*.4)*4*o,lerp(12,26,o),6.4);px3(S,...B5R,4);const pp=(r,an)=>V3D.proj(S,[.01,r*Math.sin(an),r*Math.cos(an)],B5R);
+   const[x1,y1]=pp(.95,.7),[x2,y2]=pp(.74,.45),[x3,y3]=pp(.43,-.5),[x4,y4]=pp(.12,-.2);
+   callout(x1,y1,190,300,'KERAK BUMI',k(1,'@3',.6),'#7bed9f');callout(x2,y2,760,300,'MANTEL',k(2,'@3',.6),'#ff9f43');const fi=1-k(4,'@5',.3);
+   callout(x3,y3,700,1230,'INTI LUAR',k(3,'@6',.6)*fi,'#ffd43b');callout(x4,y4,200,1230,'INTI DALAM',k(3,'@9',.6)*fi,'#fff3b0');
    const h=k(4,'@6',.6);if(h>0){hud(()=>pxText('LEBIH DARI 5000°C',540,1230,6,Math.sin(t*8)>0?'#ff6b9d':'#ffd43b','center',h));callout(540,840,240,1230,'',h,'#ff6b9d')}}},
  {label:'Tenaga endogen',beats:[
   {say:'Tenaga dari [dalam bumi] disebut tenaga [endogen].',uli:'eksperimen',min:3.6,fx:[['blip','@6']]},
@@ -1742,7 +1758,13 @@ function isoTown(t,lab){/* kota kecil isometrik: sekolah, pasar, masjid, sungai,
  isoBox(-3.6,2.6,0,1.6,1.2,.9,'#ffc9c9',1,{lw:2});isoBox(-3.6,2.6,.9,1.6,1.2,.12,'#fa5252',1,{lw:2});
  isoBox(4.3,-2.6,0,1.4,1.4,1.1,'#e9fac8',1,{lw:2});isoCone(circPts(5,-1.9,.65,16),1.1,[5,-1.9,1.9],'#37b24d',1,{sideEdge:0,lw:2});
  [[-3.5,-3.5],[.6,-3.4],[1.5,3.5],[5,3],[-1,4.3]].forEach(([a,b])=>isoTree(a,b,.9))}
-VIDS.lokasi7={title:'Lokasi dan Konektivitas',sub:'IPS · Kelas 7',uli:'teropong',music:'sains',theme:'iso',audio:'vid/lokasi7/',unit:{c:'k7',s:'ips',t:'Lokasi dan konektivitas'},scenes:[
+function lk7g(){return V3D.get('lk7',S=>{const T=V3D.THREE,P=Math.PI,G=new T.Group();G.add(V3D.planetMesh('bumi',1.4));const tube=(pts,col,r)=>{const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,true),120,r,6,true),new T.MeshBasicMaterial({color:col}));m.userData.n=m.geometry.index.count;G.add(m);return m};
+  const ring=(f)=>{const p=[];for(let i=0;i<96;i++)p.push(f(i/96*2*P));return p};const lat=[-60,-40,-20,0,20,40,60].map(d=>{const r=1.425*Math.cos(d*P/180),y=1.425*Math.sin(d*P/180);return tube(ring(a=>new T.Vector3(Math.cos(a)*r,y,Math.sin(a)*r)),d?0xff922b:0xe8590c,d?.012:.03)});
+  const lon=[0,30,60,90,120,150].map(o=>{const c=Math.cos(o*P/180),s=Math.sin(o*P/180);return tube(ring(a=>new T.Vector3(1.425*Math.sin(a)*c,1.425*Math.cos(a),1.425*Math.sin(a)*s)),0x1c7ed6,.012)});
+  const cl=Math.cos(P/9),sl=Math.sin(P/9);const hl1=tube(ring(a=>new T.Vector3(Math.cos(a)*1.43*cl,1.43*sl,Math.sin(a)*1.43*cl)),0xe03131,.03),hl2=tube(ring(a=>new T.Vector3(1.43*Math.sin(a)*.5,1.43*Math.cos(a),1.43*Math.sin(a)*.866)),0x1864ab,.03);
+  const pin=new T.Mesh(new T.SphereGeometry(.09,16,12),new T.MeshBasicMaterial({color:0xe03131}));pin.position.set(1.44*cl*.5,1.44*sl,1.44*cl*.866);G.add(pin);S.scene.add(G);return{G,lat,lon,hl:[hl1,hl2],pin}})}
+function revealT(arr,p){arr.forEach((m,i)=>{const q=clamp(p*arr.length-i);m.visible=q>0;m.geometry.setDrawRange(0,Math.floor(q*m.userData.n/3)*3)})}
+VIDS.lokasi7={need3d:true,title:'Lokasi dan Konektivitas',sub:'IPS · Kelas 7',uli:'teropong',music:'sains',theme:'iso',audio:'vid/lokasi7/',unit:{c:'k7',s:'ips',t:'Lokasi dan konektivitas'},scenes:[
  {label:'Di mana sekolahmu?',beats:[
   {say:'Kalau ada yang bertanya, di mana [sekolahmu]?',uli:'lambai',min:3.2,fx:[['whoosh','@5'],['pop','@5+.5']]},
   {say:'Ada dua cara menjawab: lokasi [relatif] dan lokasi [absolut].',uli:'ide',min:4,fx:[['pop','@4'],['pop','@7']]}],
@@ -1757,13 +1779,13 @@ VIDS.lokasi7={title:'Lokasi dan Konektivitas',sub:'IPS · Kelas 7',uli:'teropong
  {label:'Lintang dan bujur',beats:[
   {say:'Bumi diberi garis khayal. Garis [lintang] mendatar, sejajar khatulistiwa.',uli:'tulis',min:4.6,fx:[['chalk','@5',1.2],['ding','@8']]},
   {say:'Garis [bujur] membentang dari utara ke selatan.',uli:'tulis',min:3.4,fx:[['chalk','@1',1.2]]}],
-  draw(k,t){globeLines(540,720,340,k(0,'@5',1.2),k(1,'@1',1.2),t);chip(540,300,'lintang: mendatar',C.o,k(0,'@5',.5)*(1-k(1,0,.3)),48);chip(540,300,'bujur: utara–selatan',C.b,k(1,'@1',.5),48);
-   chip(980,720,'khatulistiwa',C.o,k(0,'@8',.5),36);txt('U',540,360,52,'#2b3550',k(1,'@4',.4),'center',700);txt('S',540,1120,52,'#2b3550',k(1,'@6',.4),'center',700)}},
+  draw(k,t){const S=lk7g();revealT(S.lat,k(0,'@5',1.6));revealT(S.lon,k(1,'@1',1.6));S.hl.forEach(m=>m.visible=false);S.pin.visible=false;S.G.rotation.y=t*.25;V3D.orbit(S,0,12,9.5);d3(S);chip(540,300,'lintang: mendatar',C.o,k(0,'@5',.5)*(1-k(1,0,.3)),48);chip(540,300,'bujur: utara–selatan',C.b,k(1,'@1',.5),48);
+   chip(540,1150,'khatulistiwa (0°)',C.o,k(0,'@8',.5)*(1-k(1,0,.3)),46);txt('U',540,385,60,'#2b3550',k(1,'@4',.4),'center',900);txt('S',540,1085,60,'#2b3550',k(1,'@6',.4),'center',900)}},
  {label:'Lokasi absolut',beats:[
   {say:'Titik pertemuan lintang dan bujur adalah lokasi [absolut].',uli:'ide',min:4,fx:[['pop','@6']]},
   {say:'Indonesia terletak antara enam derajat lintang utara dan sebelas derajat lintang selatan.',uli:'baca',min:5,fx:[['pop','@1'],['slide','@3'],['slide','@8']]}],
-  draw(k,t){const sw=easeIO(k(1,0,.8));if(sw<1){g.save();g.globalAlpha=1-sw;g.save();rr(g,140,320,800,800,30);g.clip();g.fillStyle='#e7f5ff';g.fillRect(140,320,800,800);for(let i=0;i<=8;i++){line(140,320+i*100,940,320+i*100,1,'#a5d8ff',3);line(140+i*100,320,140+i*100,1120,1,'#a5d8ff',3)}g.restore();frect(140,320,800,800,30,null,'#2b3550',5);
-    const q=k(0,'@6',.8);line(140,720,940,720,q,'#e8590c',8);line(540,320,540,1120,q,'#1c7ed6',8);if(q>=1){fcirc(540,720,18,'#e03131','#fff',5)}chip(540,1200,'lokasi absolut',C.p,k(0,'@6',.5),50);g.restore()}
+  draw(k,t){const sw=easeIO(k(1,0,.8));if(sw<1){g.save();g.globalAlpha=1-sw;const S=lk7g();revealT(S.lat,1);revealT(S.lon,1);const q=k(0,'@6',.8);revealT(S.hl,q);S.pin.visible=q>=1;const r0=(t*.25)%(2*Math.PI);S.G.rotation.y=lerp(r0,-Math.PI/6,easeIO(k(0,0,1.6)));V3D.orbit(S,0,lerp(12,22,easeIO(k(0,0,1.6))),lerp(9.5,7.2,easeIO(k(0,'@6',1))));d3(S);
+    if(q>=1){const v=new V3D.THREE.Vector3();S.scene.updateMatrixWorld(true);S.pin.getWorldPosition(v);const[x,y]=V3D.proj(S,[v.x,v.y,v.z],R3);bunyi('DI SINI!',x,y-90,k(0,'@6+.8',2),'#ff8787',60,0)}chip(540,1200,'lokasi absolut',C.p,k(0,'@6',.5),50);chip(540,300,'lintang × bujur',C.o,k(0,'@6',.5),48);g.restore()}
    if(sw>0){g.save();g.globalAlpha=sw;const m=idMap(80,500,920,1,0,t);const y6=m.Y(6),y11=m.Y(-11);line(60,y6,1020,y6,k(1,'@3',.7),'#e8590c',5,[16,10]);line(60,y11,1020,y11,k(1,'@8',.7),'#e8590c',5,[16,10]);
     chip(860,y6-40,'6° LU',C.o,k(1,'@3',.5),40);chip(860,y11+44,'11° LS',C.o,k(1,'@8',.5),40);g.restore()}}},
  {label:'Zona waktu',beats:[
