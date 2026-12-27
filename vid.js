@@ -3443,6 +3443,40 @@ VIDS.hakwajib9={title:'Kok Bisa Hak dan Kewajiban Harus Seimbang?',sub:'Pendidik
   draw(k,t){bgDesk();kartuV(540,400,820,'HAK','boleh kita terima','#1c7ed6',k(0,'@1',.5));kartuV(540,680,820,'KEWAJIBAN','harus kita lakukan','#e8590c',k(0,'@4',.5),{ts:62});kartuV(540,960,820,'SEIMBANG','supaya adil','#2b8a3e',k(0,'@10',.5))}},
  {label:'Tantangan',beats:[{say:'Tantangan! Membayar pajak itu termasuk hak atau [kewajiban]? Jawab di soal berikutnya.',uli:'sorak',min:6.5,fx:[['pop',0]]}],
   draw(k,t){bgDesk();frect(130,480,820,360,30,'#fff','#e8590c',8);txt('TANTANGAN!',540,610,90,'#e8590c',k(0,0,.5),'center',900);txt('bayar pajak = … ?',540,750,56,NV,k(0,'@4',.5),'center',800)}}]};
+/* ===== parity9: kok bisa komputer tahu datanya rusak? (parity bit genap) ===== */
+function bitRow(x0,y,bits,o={}){const w=o.w||104,gap=o.gap||14,n=bits.length,X=x0-(n*(w+gap)-gap)/2;bits.forEach((b,i)=>{const p=o.p?o.p(i):1;if(p<=0)return;const x=X+i*(w+gap)+w/2,par=o.par!=null&&i===o.par,hl=o.hl?o.hl(i):0,fl=o.flip===i;
+ popAt(p,x,y,()=>{const col=fl?'#e03131':par?'#7048e8':b?'#1c7ed6':'#adb5bd';frect(-w/2,-w*.62,w,w*1.24,18,par?'#f3f0ff':'#fff',col,7);if(hl>0){g.save();g.globalAlpha=hl;frect(-w/2,-w*.62,w,w*1.24,18,'rgba(255,212,59,.55)',null);g.restore()}txt(String(b),0,w*.3,w*.82,col,1,'center',900);if(o.num&&o.num(i))numTag(0,-w*.95,o.num(i),1,'#e8590c',40)})});return X}
+function petir(x,y,s,p){if(p<=0)return;g.save();g.globalAlpha*=clamp(p*2);g.translate(x,y);g.scale(s,s);g.fillStyle='#ffd43b';g.strokeStyle='#e67700';g.lineWidth=5;g.beginPath();g.moveTo(10,-90);g.lineTo(-40,10);g.lineTo(0,10);g.lineTo(-20,90);g.lineTo(45,-15);g.lineTo(5,-15);g.lineTo(30,-90);g.closePath();g.fill();g.stroke();g.restore()}
+const PB=[1,0,1,1,0,0,1];
+VIDS.parity9={title:'Kok Bisa Komputer Tahu Datanya Rusak?',sub:'Informatika · Kelas 9',uli:'ide',music:'ceria',theme:'vector',cap:'chunk',audio:'vid/parity9/',unit:{c:'k9',s:'informatika',t:'Jaringan, data, dan pemrograman'},scenes:[
+ {label:'Data berjalan',beats:[
+  {say:'Pesan dari HP dikirim sebagai deretan [nol] dan [satu], namanya [bit].',uli:'baca',min:6,fx:[['pop','@4'],['pop','@6'],['ding','@8']]},
+  {say:'Di perjalanan, ada [gangguan]. Satu bit bisa [berubah]!',uli:'hmm',min:5,fx:[['whoosh','@4'],['pop','@7']]},
+  {say:'Kok bisa komputer penerima [tahu] datanya rusak?',uli:'hmm',min:4.5,fx:[['hmm','@5']]}],
+  draw(k,t){bgDesk();phoneV(170,420,.9,()=>{txt('kirim',0,10,40,'#1c7ed6',1,'center',900)},1);phoneV(910,420,.9,()=>{txt('terima',0,10,38,'#2b8a3e',1,'center',900)},1);dashFlow([[260,420],[820,420]],t,'#74c0fc',k(0,'@8',.5),10);
+   const fl=k(1,'@7',.1)>0?3:-1;bitRow(540,820,PB.map((b,i)=>i===fl?1-b:b),{w:112,p:i=>k(0,'@4+'+(i*.12),.4),flip:fl});petir(540-0*126+0,640,1,k(1,'@4',.5));bunyi('ZZT!',380,640,k(1,'@4',2),'#ffd43b',80);qmark(860,1080,120,k(2,'@5',.5),t,'#e8590c')}},
+ {label:'Hitung angka 1',beats:[
+  {say:'Triknya: sebelum dikirim, hitung angka [satu]. Satu, dua, tiga, [empat].',uli:'hitung',min:7,fx:[['pop','@5'],['pop','@6'],['pop','@7'],['pop','@8']]},
+  {say:'Empat itu [genap]. Jadi tambahkan satu bit lagi: [nol].',uli:'tulis',min:5.5,fx:[['ding','@2'],['pop','@7']]},
+  {say:'Bit tambahan ini namanya [parity bit]. Tugasnya menjaga jumlah angka satu selalu [genap].',uli:'ide',min:7,fx:[['tada','@4'],['pop','@12']]}],
+  draw(k,t){bgDesk();const ones=[0,2,3,6],cnt=i=>{const j=ones.indexOf(i);return j>=0&&k(0,'@'+(5+j),.1)>0?String(j+1):null};const pb=k(1,'@7',.5);const bits=pb>0?[...PB,0]:PB;
+   bitRow(540,700,bits,{w:pb>0?98:112,num:cnt,par:pb>0?7:null,p:i=>i===7?pb:1});stampV(540,300,'4 = GENAP','#2b8a3e',k(1,'@2',.5)*(1-k(2,0,.3)),70);stampV(540,300,'PARITY BIT','#7048e8',k(2,'@4',.5),74);
+   if(pb>0){const x=540+(3.5)*112;arrow(x,1000,x,860,k(2,'@4',.5),'#7048e8',10)}chip(540,1100,'jumlah angka 1 selalu genap',C.p,k(2,'@12',.5),50)}},
+ {label:'Kalau ganjil',beats:[
+  {say:'Kalau angka satunya [ganjil], misalnya tiga, parity bit-nya [satu]. Jadi empat, genap lagi!',uli:'hitung',min:8,fx:[['pop','@4'],['pop','@9'],['ding','@11']]}],
+  draw(k,t){bgDesk();const B=[1,1,0,0,0,1,0],pb=k(0,'@9',.5);bitRow(540,700,pb>0?[...B,1]:B,{w:pb>0?98:112,par:pb>0?7:null,p:i=>i===7?pb:1,hl:i=>B[i]===1||i===7?.6*k(0,'@4',.4):0});
+   stampV(540,300,'3 = GANJIL','#e8590c',k(0,'@4',.5)*(1-k(0,'@11',.3)),70);stampV(540,300,'4 = GENAP','#2b8a3e',k(0,'@11',.5),70)}},
+ {label:'Gangguan',beats:[
+  {say:'Sekarang kirim delapan bit tadi. [Zzt]! Gangguan mengubah satu bit.',uli:'hmm',min:6,fx:[['whoosh','@0'],['pop','@5']]},
+  {say:'Penerima menghitung angka satu: [lima]. Ganjil! Berarti ada yang [rusak].',uli:'teropong',min:7,fx:[['tick','@4',1.5],['erase','@9']]},
+  {say:'Penerima pun [minta dikirim ulang]. Datanya selamat!',uli:'sorak',min:5,fx:[['whoosh','@2'],['tada','@6']]}],
+  draw(k,t){bgDesk();const f=k(0,'@5',.1)>0?4:-1,B=[...PB,0].map((b,i)=>i===f?1-b:b);bitRow(540,640,B,{w:98,par:7,flip:f});petir(540+(4-3.5)*112,450,.9,k(0,'@5',.5)*(1-k(1,0,.3)));
+   const c=k(1,'@4',.1)>0;if(c){const n=Math.min(5,Math.floor(k(1,'@4',1.5)*5+.999));txt('angka 1 = '+n,540,950,72,n%2?'#e03131':NV,1,'center',900)}stampV(540,300,'RUSAK!','#e03131',k(1,'@9',.5)*(1-k(2,0,.3)),84);
+   if(k(2,0,.1)>0){phoneV(200,1120,.6,()=>{},1);phoneV(880,1120,.6,()=>{},1);dashFlow([[800,1120],[280,1120]],t,'#e8590c',k(2,'@2',.5),10);chip(540,1040,'kirim ulang, ya!',C.o,k(2,'@2',.5),46);stampV(540,300,'SELAMAT','#2b8a3e',k(2,'@6',.5),80)}}},
+ {label:'Ringkasan',beats:[{say:'Ingat: [parity bit] adalah bit tambahan untuk [mendeteksi] kesalahan data.',uli:'baca',min:6.5,fx:[['pop','@1'],['pop','@6']]}],
+  draw(k,t){bgDesk();kartuV(540,480,860,'PARITY BIT','bit tambahan','#7048e8',k(0,'@1',.5));kartuV(540,800,860,'DETEKSI','jumlah 1 harus genap','#2b8a3e',k(0,'@6',.5))}},
+ {label:'Tantangan',beats:[{say:'Tantangan! Data satu nol satu nol nol nol nol. Parity bit-nya nol atau [satu]? Jawab di soal berikutnya.',uli:'sorak',min:8,fx:[['pop',0]]}],
+  draw(k,t){bgDesk();txt('TANTANGAN!',540,420,90,'#e8590c',k(0,0,.5),'center',900);bitRow(540,700,[1,0,1,0,0,0,0,'?'],{w:98,par:7,p:i=>k(0,'@2+'+(i*.15),.4)})}}]};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
