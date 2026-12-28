@@ -3600,6 +3600,70 @@ VIDS.huruftk={title:'Huruf Awal A sampai E',sub:'Huruf · TK',uli:'baca',music:'
   draw(k,t){bgPagi();emberV(540,640,1.6,1);[['A',290],['E',540],['C',790]].forEach(([h,x])=>{const ok=h==='E'&&k(1,'@1',.1)>0;popAt(k(0,'@6',.5),x,1080,()=>{frect(-100,-100,200,200,36,ok?'#7048e8':'#fff','#7048e8',8);txt(h,0,52,140,ok?'#fff':'#7048e8',1,'center',900)})})}},
  {label:'Coba di rumah',beats:[{say:'Coba cari benda di rumah, lalu sebutkan huruf awalnya bersama [ayah] atau [ibu]!',uli:'sorak',min:6,fx:[['tada',0]]}],
   draw(k,t){bgPagi();frect(170,420,740,220,40,'#fff','#e8590c',8);txt('Huruf apa ya?',540,560,74,'#e8590c',k(0,0,.5),'center',900);apelV(380,900,1.6,k(0,'@3',.5));emberV(700,920,1.2,k(0,'@5',.5))}}]};
+/* ===== bentuktk: mengenal bentuk (TK) — bentuk berubah mulus (morph) ===== */
+const BT_N=180,BT={},BT_POLY={segitiga:[[0,-1.12],[.97,.56],[-.97,.56]],persegi:[[-.82,-.82],[.82,-.82],[.82,.82],[-.82,.82]],ketupat:[[0,-1.12],[.86,0],[0,1.12],[-.86,0]],
+ bintang:Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,r=i%2?.47:1.1;return[Math.cos(a)*r,Math.sin(a)*r]}),
+ hati:Array.from({length:80},(_,i)=>{const u=i*TAU/80;return[Math.pow(Math.sin(u),3)*1.02,-(13*Math.cos(u)-5*Math.cos(2*u)-2*Math.cos(3*u)-Math.cos(4*u))/15.5]})};
+function btR(n){if(BT[n])return BT[n];if(n==='lingkaran')return BT[n]=Array(BT_N).fill(1);const P=BT_POLY[n];
+ return BT[n]=Array.from({length:BT_N},(_,i)=>{const a=-Math.PI/2+i*TAU/BT_N,dx=Math.cos(a),dy=Math.sin(a);let best=0;for(let j=0;j<P.length;j++){const A=P[j],B=P[(j+1)%P.length],ex=B[0]-A[0],ey=B[1]-A[1],d=dx*ey-dy*ex;if(Math.abs(d)<1e-9)continue;const s=(A[0]*ey-A[1]*ex)/d,u=(A[0]*dy-A[1]*dx)/d;if(s>best&&u>=-1e-6&&u<=1+1e-6)best=s}return best})}
+const btMix=(c1,c2,p)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),a=h(c1),b=h(c2);return'#'+a.map((v,i)=>Math.round(lerp(v,b[i],p)).toString(16).padStart(2,'0')).join('')};
+const BT_C={lingkaran:'#339af0',segitiga:'#f03e3e',persegi:'#f59f00',bintang:'#fab005',hati:'#e64980',ketupat:'#7048e8'};
+function btPath(a,b,m,R,dy=0){const A=btR(a),B=btR(b);g.beginPath();for(let i=0;i<BT_N;i++){const an=-Math.PI/2+i*TAU/BT_N,r=lerp(A[i],B[i],m)*R;g.lineTo(Math.cos(an)*r,Math.sin(an)*r+dy)}g.closePath()}
+/* bentuk tebal seperti mainan kayu: sisi gelap, muka bergradasi, kilap */
+function bentukV(x,y,R,a,b=a,m=0,p=1,rot=0){popAt(p,x,y,()=>{m=easeIO(m);const w=Math.sin(Math.PI*m),c=btMix(BT_C[a],BT_C[b],m);g.scale(1+w*.08,1-w*.08);
+ g.save();g.globalAlpha*=.16;g.fillStyle='#5f3b00';g.beginPath();g.ellipse(0,R*1.22,R*.85,R*.13,0,0,TAU);g.fill();g.restore();
+ g.lineJoin='round';const T=R*.11;g.save();g.translate(0,T);g.rotate(rot);btPath(a,b,m,R);g.fillStyle=g.strokeStyle=btMix(c,'#000000',.32);g.lineWidth=R*.12;g.fill();g.stroke();g.restore();
+ g.save();g.rotate(rot);btPath(a,b,m,R);g.fillStyle=c;g.strokeStyle=c;g.lineWidth=R*.12;g.fill();g.stroke();g.clip();g.rotate(-rot);g.fillStyle=LGa(0,-R,0,R,[[0,'rgba(255,255,255,.42)'],[.5,'rgba(255,255,255,.05)'],[1,'rgba(0,0,0,.1)']]);g.fillRect(-R*1.3,-R*1.3,R*2.6,R*2.6);g.restore()})}
+/* titik cahaya yang menelusuri tepi bentuk */
+function telusurV(x,y,R,n,p){if(p<=0)return;const A=btR(n),q=easeIO(p),L=q*BT_N;g.save();g.translate(x,y);g.lineCap=g.lineJoin='round';g.strokeStyle='#fff';g.lineWidth=14;g.beginPath();let X=0,Y=0;for(let i=0;i<=L;i++){const an=-Math.PI/2+i*TAU/BT_N,r=A[i%BT_N]*R;X=Math.cos(an)*r;Y=Math.sin(an)*r;g.lineTo(X,Y)}g.stroke();if(p<1){fcirc(X,Y,34,'rgba(255,255,255,.45)',null);fcirc(X,Y,18,'#fff','#ffd43b',7)}g.restore()}
+function sudutV(x,y,R,n,ps){BT_POLY[n].forEach(([a,b],i)=>{const p=ps(i);if(p<=0)return;const X=x+a*R,Y=y+b*R,q=clamp(p);g.save();g.globalAlpha*=1-q;fcirc(X,Y,40+q*80,null,'#fff',12);g.restore();const d=Math.hypot(a,b);numTag(X+a/d*42,Y+b/d*42,String(i+1),p,NV,62)})}
+function alasV(y=1010){g.save();g.fillStyle=LGa(0,y,0,y+330,[[0,'#e8a867'],[1,'#c98543']]);g.fillRect(0,y,1080,1920-y);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(0,y,1080,8);g.restore()}
+function jamV(x,y,R,t,p){popAt(p,x,y,()=>{fcirc(0,R*.08,R,'rgba(60,40,0,.18)',null);fcirc(0,0,R,'#fff','#339af0',R*.14);for(let i=0;i<12;i++){const a=i*TAU/12;stroke(NV,i%3?5:10);g.beginPath();g.moveTo(Math.cos(a)*R*.72,Math.sin(a)*R*.72);g.lineTo(Math.cos(a)*R*.82,Math.sin(a)*R*.82);g.stroke()}stroke(NV,14);g.beginPath();g.moveTo(0,0);g.lineTo(-R*.35,-R*.22);g.stroke();stroke('#e03131',9);const a=-Math.PI/2+Math.floor(t)*TAU/60;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*R*.62,Math.sin(a)*R*.62);g.stroke();fcirc(0,0,13,NV,null)})}
+function piringV(x,y,R,p){popAt(p,x,y,()=>{fcirc(0,R*.08,R,'rgba(60,40,0,.18)',null);fcirc(0,0,R,'#f8f9fa','#ced4da',6);fcirc(0,0,R*.86,null,'#74c0fc',10);g.fillStyle=LGa(0,-R*.6,0,R*.6,[[0,'#dee2e6'],[1,'#ffffff']]);g.beginPath();g.arc(0,0,R*.6,0,TAU);g.fill()})}
+function semangkaV(x,y,s,p){popAt(p,x,y,()=>{g.scale(s,s);g.lineJoin='round';const tri=(h,w,c)=>{g.beginPath();g.moveTo(0,-h);g.lineTo(w,100);g.lineTo(-w,100);g.closePath();g.fillStyle=g.strokeStyle=c;g.lineWidth=14;g.fill();g.stroke()};tri(120,130,'#2b8a3e');g.save();g.beginPath();g.rect(-200,-200,400,282);g.clip();tri(120,130,'#d8f5a2');g.restore();g.save();g.beginPath();g.rect(-200,-200,400,262);g.clip();tri(120,130,'#ff6b6b');g.restore();[[0,-50],[-32,0],[34,2],[-66,42],[0,40],[68,42]].forEach(([a,b])=>{g.fillStyle='#212529';g.beginPath();g.ellipse(a,b,6,11,0,0,TAU);g.fill()})})}
+function rumahV(x,y,s,p,hl=0){popAt(p,x,y,()=>{g.scale(s,s);frect(-95,0,190,130,8,'#fff3bf','#e67700',5);frect(-26,48,52,82,6,'#a0522d',null);g.lineJoin='round';g.beginPath();g.moveTo(0,-120);g.lineTo(140,6);g.lineTo(-140,6);g.closePath();g.fillStyle=LGa(0,-120,0,6,[[0,'#ff8787'],[1,'#e03131']]);g.fill();stroke(hl>0?'#ffd43b':'#c92a2a',6+hl*8);g.stroke()})}
+function jendelaV(x,y,s,p){popAt(p,x,y,()=>{g.scale(s,s);frect(-130,-122,260,260,16,'rgba(60,40,0,.18)',null);frect(-130,-130,260,260,16,'#e8890c',null);frect(-108,-108,216,216,8,LGa(0,-108,0,108,[[0,'#74c0fc'],[1,'#e7f5ff']]),null);g.fillStyle='#fff';[[-50,-40,26],[-20,-50,32],[14,-38,24]].forEach(([a,b,r])=>fcirc(a,b,r,'#fff',null));g.fillStyle='#e8890c';g.fillRect(-9,-108,18,216);g.fillRect(-108,-9,216,18)})}
+function ubinV(x,y,s,p){popAt(p,x,y,()=>{g.scale(s,s);frect(-130,-122,260,260,10,'rgba(60,40,0,.18)',null);frect(-130,-130,260,260,10,'#fff4e6','#d9a066',8);g.save();g.rotate(Math.PI/4);frect(-52,-52,104,104,8,'#ffa94d','#e8590c',6);g.restore();[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,b])=>fcirc(a*96,b*96,16,'#4dabf7',null))})}
+const btName=(s,c,p)=>popAt(p,540,300,()=>{txt(s,0,34,112,c,1,'center',900)});
+VIDS.bentuktk={title:'Mengenal Bentuk',sub:'Bentuk · TK',uli:'ide',music:'ceria',theme:'vector',cap:'chunk',audio:'vid/bentuktk/',unit:{c:'tk',s:'bentuk',t:'Mengenal bentuk'},scenes:[
+ {label:'Halo',beats:[{say:'Halo! Bentuk ini bisa [berubah-ubah]. Ayo kita kenalan!',uli:'lambai',min:6,fx:[['pop',0],['whoosh','@3'],['whoosh','@5']]}],
+  draw(k,t){bgPagi();alasV();const a=k(0,'@3',.9),b=k(0,'@5',.9);b>0?bentukV(540,700,230,'segitiga','persegi',b):bentukV(540,700,230,'lingkaran','segitiga',a,k(0,0,.5))}},
+ {label:'Lingkaran',beats:[
+  {say:'Ini [lingkaran]. Tepinya melengkung, bulat sekali!',uli:'baca',min:5.5,fx:[['ding','@1'],['slide','@2',1.6]]},
+  {say:'Lingkaran tidak punya sudut, jadi bisa [menggelinding]!',uli:'ide',min:5.5,fx:[['slide','@6',1]]},
+  {say:'Jam dinding dan piring berbentuk [lingkaran].',uli:'teropong',min:5,fx:[['pop',0],['pop','@3']]}],
+  draw(k,t){bgPagi();const c=k(2,0,.4);if(c<=0)alasV();btName('Lingkaran',BT_C.lingkaran,k(0,'@1',.5));
+   if(c<=0){const r=easeIO(k(1,'@4',2.2)),x=540+Math.sin(r*TAU)*260;const a=(x-540)/210;bentukV(x,752,210,'lingkaran','lingkaran',0,k(0,0,.5),a);if(k(1,0,.4)>0){g.save();g.translate(x,752);g.rotate(a);g.globalAlpha=k(1,0,.4);[0,1,2].forEach(i=>{g.rotate(TAU/3);fcirc(0,-120,34,'#fff',null)});g.restore()}else telusurV(540,752,210,'lingkaran',k(0,'@2',1.8))}
+   else{jamV(310,780,190,t,c);piringV(770,780,190,k(2,'@3',.5))}}},
+ {label:'Segitiga',beats:[
+  {say:'Lihat, lingkarannya berubah jadi [segitiga]!',uli:'ide',min:4.5,fx:[['whoosh','@2'],['ding','@4']]},
+  {say:'Ayo hitung sudutnya! Satu, dua, [tiga].',uli:'hitung',min:5.5,fx:[['pop','@3'],['pop','@4'],['ding','@5']]},
+  {say:'Potongan semangka dan atap rumah mirip [segitiga].',uli:'teropong',min:5.5,fx:[['pop',0],['pop','@3']]}],
+  draw(k,t){bgPagi();const c=k(2,0,.4);if(c<=0)alasV();btName('Segitiga',BT_C.segitiga,k(0,'@4',.5));
+   if(c<=0){bentukV(540,790,230,'lingkaran','segitiga',k(0,'@2',1));sudutV(540,790,230,'segitiga',i=>k(1,'@'+(3+i),.45))}
+   else{semangkaV(300,800,1.45,c);rumahV(770,800,1.4,k(2,'@3',.5),k(2,'@6',.4))}}},
+ {label:'Persegi',beats:[
+  {say:'Sekarang segitiganya berubah jadi [persegi]!',uli:'ide',min:4.5,fx:[['whoosh','@2'],['ding','@4']]},
+  {say:'Hitung sudutnya! Satu, dua, tiga, [empat].',uli:'hitung',min:6,fx:[['pop','@2'],['pop','@3'],['pop','@4'],['ding','@5']]},
+  {say:'Keempat sisinya [sama panjang].',uli:'ide',min:4.5,fx:[['slide','@0',1.6]]},
+  {say:'Jendela dan ubin ini berbentuk [persegi].',uli:'teropong',min:5,fx:[['pop',0],['pop','@2']]}],
+  draw(k,t){bgPagi();const c=k(3,0,.4);if(c<=0)alasV();btName('Persegi',BT_C.persegi,k(0,'@4',.5));
+   if(c<=0){bentukV(540,750,230,'segitiga','persegi',k(0,'@2',1));const h=k(2,0,.3);if(h<=0)sudutV(540,750,230,'persegi',i=>k(1,'@'+(2+i),.45));
+    if(h>0){const s=.82*230,P=BT_POLY.persegi;for(let i=0;i<4;i++){const A=P[i],B=P[(i+1)%4];line(540+A[0]*230,750+A[1]*230,540+B[0]*230,750+B[1]*230,k(2,.1+i*.35,.4),'#fff',16)}}}
+   else{jendelaV(300,780,1.4,c);ubinV(780,780,1.4,k(3,'@2',.5))}}},
+ {label:'Teman lain',beats:[
+  {say:'Masih ada teman lain. Ini [bintang]!',uli:'ide',min:4,fx:[['whoosh','@3'],['ding','@5']]},
+  {say:'Ini [hati]!',uli:'ide',min:3,fx:[['whoosh',0],['ding','@1']]},
+  {say:'Dan ini [belah ketupat]!',uli:'ide',min:3.6,fx:[['whoosh',0],['ding','@2']]}],
+  draw(k,t){bgPagi();alasV();const a=k(0,'@3',.9),b=k(1,0,.9),c=k(2,0,.9);if(c>0)bentukV(540,730,230,'hati','ketupat',c);else if(b>0)bentukV(540,730,230,'bintang','hati',b);else bentukV(540,730,230,'persegi','bintang',a);
+   const n=c>.5?['Belah ketupat','ketupat',k(2,'@2',.4)]:b>.5?['Hati','hati',k(1,'@1',.4)]:b<=0?['Bintang','bintang',k(0,'@5',.4)]:null;if(n)btName(n[0],n[1]==='bintang'?'#e67700':BT_C[n[1]],n[2])}},
+ {label:'Ayo tebak',beats:[
+  {say:'Ayo tebak! Aku punya tiga sudut. Bentuk [apa] aku?',uli:'hmm',min:7,fx:[['hmm','@7']]},
+  {say:'Aku [segitiga]! Kamu hebat!',uli:'sorak',min:4.5,fx:[['tada','@1']]}],
+  draw(k,t){bgPagi();const w=k(1,0,.6);[['lingkaran',210],['segitiga',540],['persegi',870]].forEach(([n,x],i)=>{const ok=n==='segitiga';g.save();if(!ok)g.globalAlpha=1-.65*w;const z=ok?1+.35*ease(w):1;bentukV(x,820+(ok?-40*w:0),125*z,n,n,0,k(0,.2+i*.2,.5),ok?0:0);g.restore()});
+   qmark(540,420,170,k(0,'@7',.5)*(1-w),t,'#e8590c');btName('Segitiga!',BT_C.segitiga,k(1,'@1',.5));if(w>=1)[[250,520],[830,520],[330,1120],[760,1120]].forEach(([x,y],i)=>bintangV(x,y,.9,k(1,.6+i*.12,.4)))}},
+ {label:'Coba di rumah',beats:[{say:'Coba cari benda berbentuk lingkaran di rumah bersama [ayah] atau [ibu], ya!',uli:'sorak',min:6.5,fx:[['tada',0]]}],
+  draw(k,t){bgPagi();frect(130,330,820,200,40,'#fff','#e8590c',8);txt('Ayo cari bentuk!',540,458,82,'#e8590c',k(0,0,.5),'center',900);piringV(290,830,150,k(0,'@3',.5));jamV(790,830,150,t,k(0,'@5',.5));bentukV(540,1090,90,'segitiga','persegi',.5-.5*Math.cos(t*1.2),k(0,.3,.5))}}]};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
