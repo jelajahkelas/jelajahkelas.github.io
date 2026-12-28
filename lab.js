@@ -22,11 +22,12 @@ const css=`#jlab{position:fixed;inset:0;z-index:9990;background:linear-gradient(
 #jlab text{font-family:inherit;font-weight:800;pointer-events:none}
 #jlab .drag{cursor:grab}#jlab .drag.on{cursor:grabbing}
 #jlab .lhtml{width:100%;max-width:640px;height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px 2px 8px;touch-action:pan-y}
-#jlab .pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:52px}
+#jlab .pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:52px;flex:none}
+#jlab .lhtml>*{flex-shrink:0}@media(max-height:720px){#jlab .pool .cd{font-size:14px;padding:7px 10px}#jlab .pool{gap:6px}}
 #jlab .cd{background:#fff;border:3px solid #c9d2dd;border-radius:14px;padding:10px 13px;font-weight:800;font-size:16px;line-height:1.25;box-shadow:0 3px 0 #d5dbe3;cursor:pointer;text-align:left;font-family:inherit;color:#1f2a44}
 #jlab .cd.sel{border-color:#1cb0f6;background:#ddf4ff;box-shadow:0 3px 0 #1cb0f6;transform:translateY(-2px)}
 #jlab .cd .no{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:#1cb0f6;color:#fff;font-size:14px;margin-right:8px}
-#jlab .bins{display:flex;gap:8px;flex:1;min-height:170px}#jlab .bin{flex:1;min-width:0;border:3px dashed var(--c);border-radius:18px;background:var(--b);padding:6px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+#jlab .bins{display:flex;gap:8px;flex:1 0 auto;min-height:150px}#jlab .bin{flex:1;min-width:0;border:3px dashed var(--c);border-radius:18px;background:var(--b);padding:6px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
 #jlab .bin h4{margin:2px 0 4px;text-align:center;color:var(--c);font-size:clamp(11px,3.3vw,15px);font-weight:900;overflow-wrap:anywhere;hyphens:auto}#jlab .bin .cd{font-size:14px;padding:7px 9px}
 #jlab .olist{display:flex;flex-direction:column;gap:8px}#jlab .olist .cd{width:100%}
 #jlab .sent{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;min-height:62px;border-bottom:4px solid #c9d2dd;padding:8px;font-size:20px;font-weight:800}
@@ -64,7 +65,7 @@ function end(){const r=S.root,L=S.L;r.querySelector('.lbar i').style.width='100%
  r.insertAdjacentHTML('beforeend',`<div class="lend"><div style="font-size:72px">🎉</div><b>Hebat!</b><p>${L.done||'Kamu sudah mencoba sendiri. Sekarang lanjut ke soal latihan.'}</p><button class="lbtn" style="min-width:240px">Lanjut</button></div>`);
  snd(true);const o=S.opt;r.querySelector('.lend .lbtn').onclick=()=>{close();o.onDone&&o.onDone()}}
 function close(){if(!S)return;removeEventListener('popstate',S.pop);S.root.remove();S=null}
-const V3D_V=5;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
+const V3D_V=6;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
 function open3(id,opt={}){const X=LABS[id];if(!X||!X.need3d||window.V3D)return open(id,opt);const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f211bd9;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 20px system-ui';w.textContent='Menyiapkan animasi 3D…';document.body.appendChild(w);
  load3d().then(()=>{w.remove();open(id,opt)},()=>{w.textContent='Animasi 3D perlu internet sekali untuk diunduh. Coba lagi saat online, ya.';setTimeout(()=>{w.remove();opt.onClose&&opt.onClose()},2600)});return true}
 window.JLAB={open:open3,load3d,close,list:()=>Object.keys(LABS),_task:i=>{if(S){S.i=i;task()}}};
@@ -560,5 +561,17 @@ LABS.reaksi9={need3d:true,title:'Reaksi kimia',done:'Asam pH < 7, basa pH > 7. A
  {q:'Asam atau basa?',setup:sortTask([['Cuka',0],['Air sabun',1],['Jeruk nipis',0],['Soda kue',1],['Cairan lambung',0],['Obat maag',1]],[['Asam (pH < 7)','#e03131'],['Basa (pH > 7)','#5f3dc4']],{why:'Rasa asam menandakan asam. Sabun, soda kue, dan obat maag bersifat basa.',hint:'Obat maag dipakai untuk melawan asam.'})},
  {q:'Kapan reaksi lebih cepat? Coba beberapa suhu!',setup:suhuTask()},
  {q:'Eksoterm (melepas kalor) atau endoterm (menyerap kalor)?',setup:sortTask([['Kayu terbakar',0],['Fotosintesis',1],['Lilin menyala',0],['Soda kue + cuka',1],['Kapur tohor + air',0]],[['Eksoterm','#e03131'],['Endoterm','#1c7ed6']],{why:'Eksoterm membuat sekitarnya hangat. Endoterm mengambil kalor dari sekitarnya.',hint:'Apakah sekitarnya jadi hangat?'})}]};
+/* dunia9: ketuk negara ASEAN di peta asli, pasangkan badan PBB, pilah isu global */
+function aseanTask(targets){const f=api=>{const B=api.box,W=document.createElement('div'),X=x=>(x-91)*10,Y=y=>(29-y)*10;let i=0,salah=0;const C=['#ffd8a8','#ffec99','#b2f2bb','#a5d8ff','#d0bfff','#fcc2d7'];
+ W.innerHTML=`<svg viewBox="0 0 510 410" style="width:100%;height:auto;display:block;border-radius:18px;background:#d0ebff">`+V3D.ASEAN.map(([n,P],q)=>{const c=V3D.ACEN[n],kc=['Singapura','Brunei','Timor-Leste'].includes(n);return `<g class="ng" data-n="${n}" role="button" aria-label="negara" style="cursor:pointer"><path d="${P.map(r=>'M'+r.map(([x,y])=>X(x).toFixed(1)+' '+Y(y).toFixed(1)).join('L')+'Z').join('')}" fill="${C[q%6]}" stroke="#495057" stroke-width="1.2" stroke-linejoin="round"/>${kc?`<circle cx="${X(c[0])}" cy="${Y(c[1])}" r="${n==='Singapura'?8:11}" fill="${C[q%6]}" stroke="#495057" stroke-width="1.6"/>`:''}</g>`}).join('')+`</svg>`;B.appendChild(W);const inf=infoEl(B);
+ const ask=()=>{inf.innerHTML=i<targets.length?`Ketuk: <span style="color:#1c7ed6">${targets[i]}</span> (${i+1}/${targets.length})`:'Semua ketemu!'};ask();const svg=W.querySelector('svg');
+ W.querySelectorAll('.ng').forEach(e=>e.onclick=()=>{if(S.lock||i>=targets.length)return;const n=e.dataset.n,c=V3D.ACEN[n];const tx=document.createElementNS('http://www.w3.org/2000/svg','text');tx.setAttribute('x',Math.min(450,Math.max(50,X(c[0]))));tx.setAttribute('y',Y(c[1])+5);tx.setAttribute('text-anchor','middle');tx.setAttribute('style','font:900 16px Nunito,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none');tx.textContent=n;
+   if(n===targets[i]){e.querySelectorAll('path,circle').forEach(q=>q.setAttribute('fill','#51cf66'));svg.appendChild(tx);i++;ask()}else{salah++;tx.setAttribute('fill','#e03131');svg.appendChild(tx);setTimeout(()=>tx.remove(),1100);inf.innerHTML=`Itu ${n}. Cari <span style="color:#1c7ed6">${targets[i]}</span>`}});
+ return{check:()=>i<targets.length?{ok:false,msg:`Masih ada ${targets.length-i} negara lagi.`}:{ok:true,msg:salah?'Ketemu semua! ASEAN punya 11 anggota.':'Sempurna tanpa salah! ASEAN punya 11 anggota.'}}};f.html=true;f.tip='Ini peta asli Asia Tenggara. Ketuk negara yang diminta.';return f}
+LABS.dunia9={need3d:true,title:'Kerja sama dunia',done:'ASEAN 11 negara, PBB 193 negara. UNICEF anak-anak, UNESCO pendidikan dan kebudayaan, WHO kesehatan.',tasks:[
+ {q:'Temukan lima negara pendiri ASEAN!',setup:aseanTask(['Indonesia','Malaysia','Thailand','Filipina','Singapura'])},
+ {q:'Sekarang temukan anggota lainnya!',setup:aseanTask(['Vietnam','Myanmar','Kamboja','Laos','Brunei','Timor-Leste'])},
+ {q:'Badan PBB mana yang mengurusnya?',setup:sortTask([['Imunisasi dan gizi anak',0],['Melindungi Candi Borobudur',1],['Memantau wabah penyakit',2],['Bantuan untuk anak korban bencana',0],['Pendidikan untuk semua',1],['Panduan kesehatan dunia',2]],[['UNICEF','#1098ad'],['UNESCO','#1c7ed6'],['WHO','#2b8a3e']],{why:'UNICEF: anak-anak. UNESCO: pendidikan dan kebudayaan. WHO: kesehatan.',hint:'Lihat siapa yang dibantu: anak, budaya, atau kesehatan?'})},
+ {q:'Isu global atau masalah setempat?',setup:sortTask([['Perubahan iklim',0],['Lampu jalan RT mati',1],['Sampah plastik di laut',0],['Selokan kampung mampet',1],['Pandemi',0],['Papan nama jalan rusak',1]],[['Isu global','#e03131'],['Masalah setempat','#1c7ed6']],{why:'Isu global dampaknya melintasi batas negara, jadi perlu kerja sama dunia.',hint:'Apakah negara lain juga terkena dampaknya?'})}]};
 function lerp(a,b,t){return a+(b-a)*t}
 })();
