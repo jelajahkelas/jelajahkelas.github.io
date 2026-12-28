@@ -257,3 +257,13 @@ Video 46 detik, 3D terang, satu pertanyaan, satu mekanisme. Teknik yang dipakai 
 8. **Kamera** maju pelan ke bagian yang dibahas, lalu mundur lagi; tidak ada guncangan.
 9. **Bonus fungsi** di akhir: air yang tertahan ternyata menahan bau dari septic tank (jawaban "untuk apa").
 10. Tempo cepat (±1 ide per 3–5 detik), teks 2–3 kata per potong. **Untuk JELAS tetap pakai kalimat lengkap** (keputusan pemilik "kejelasan di atas efek"), kecuali pemilik memutuskan lain.
+
+## Zona aman media sosial (permintaan pemilik, 28 Des 2026)
+- Video akan diunggah ke Facebook Reels, jadi teks dan objek penting tidak boleh tertutup nama profil, keterangan, suka, komentar, bagikan, dan simpan.
+- Area aman pada 1080×1920: atas 14% (270 px), bawah 35% (672 px), kiri-kanan 6% (65 px) dikosongkan.
+- Di aplikasi tata letak tetap (isi y 180–1300, teks y≈1665). Untuk media sosial pakai `JVID.open(id,{rec:true,sos:true})`: isi diperkecil 80% dan teks naik ke y≈1212 secara otomatis.
+- Akibatnya isi adegan harus berhenti di y ≤ 1290 supaya tidak menyentuh teks pada versi media sosial.
+- Skrip: `.github/scripts/sosmed/` (render + narasi, efek, campur musik).
+
+## Kapan memakai 3D (three.js)
+Inisiatif sendiri, tidak perlu menunggu diminta: pakai 3D bila bendanya memang berwujud ruang atau perlu dilihat dari dalam (bumi, bangun ruang, molekul, partikel, organ tubuh, pembuluh darah, gelas percobaan). Tetap 2D untuk konsep datar: grafik, alur, kalimat, bangun datar, bidang koordinat.

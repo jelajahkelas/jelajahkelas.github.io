@@ -149,6 +149,28 @@ function wadah(kind, r = 1, h = 2, col = 0x4dabf7) {
     else { const s = Math.cbrt(Math.max(1e-4, f)); water.scale.set(s, h * s, s); water.position.y = -h / 2 + h * s / 2; } };
   fill(0); return { root, fill, water };
 }
+// ===== tubuh manusia: otak berlekuk, sel darah merah =====
+function otak() {
+  const root = new THREE.Group(), parts = {}, sm = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const mk = (seg, fn, c0, c1) => { const geo = new THREE.SphereGeometry(1, seg, Math.round(seg * .7)), P = geo.attributes.position, col = [], A = new THREE.Color(c0), B = new THREE.Color(c1), v = new THREE.Vector3(), c = new THREE.Color();
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); const g = fn(v); P.setXYZ(i, v.x, v.y, v.z); c.copy(A).lerp(B, g); col.push(c.r, c.g, c.b); }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals(); return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .42, metalness: .02, emissive: 0xffc94d, emissiveIntensity: 0 })); };
+  const besar = new THREE.Group();
+  [-1, 1].forEach(sd => { const m = mk(150, v => { const x = v.x, y = v.y, z = v.z;
+      const w = Math.sin(7.5 * z + 2.1 * Math.sin(3.7 * y + sd) + 1.4 * Math.sin(4.3 * x)) + .75 * Math.sin(8.2 * y + 2.4 * Math.sin(3.1 * z + 1.3) + 1.1 * x);
+      const gr = 1 - sm(0, .62, Math.abs(w)); let k = 1 - .085 * gr; v.multiplyScalar(k); v.x *= .52; v.y *= .66; v.z *= .98; if (v.y < -.12) v.y = -.12 + (v.y + .12) * .62; if (v.x * sd < 0) v.x *= .42; v.x += sd * .27; return gr; }, '#f7a8bd', '#a8455f'); besar.add(m); });
+  root.add(besar); parts.besar = besar;
+  const kecil = mk(80, v => { const gr = Math.pow(Math.abs(Math.sin(v.y * 17 + Math.abs(v.x) * 2)), 6); v.multiplyScalar(1 - .05 * gr); v.x *= .5; v.y *= .29; v.z *= .36; return gr; }, '#e07a98', '#8a2f4a'); kecil.position.set(0, -.42, -.62); root.add(kecil); parts.kecil = kecil;
+  const bm = new THREE.MeshStandardMaterial({ color: 0xe59aa8, roughness: .5, emissive: 0xffc94d, emissiveIntensity: 0 }); const bt = new THREE.Mesh(new THREE.CylinderGeometry(.19, .11, .66, 28), bm); bt.position.set(0, -.68, -.24); bt.rotation.x = .18; root.add(bt); parts.batang = bt;
+  const glow = (n, e) => parts[n].traverse(o => { if (o.material) o.material.emissiveIntensity = e; });
+  return { root, parts, glow };
+}
+function darahGeo(r = 1) { const p = [[0, .1], [.25, .11], [.5, .2], [.72, .28], [.9, .24], [1, .1], [1, -.1], [.9, -.24], [.72, -.28], [.5, -.2], [.25, -.11], [0, -.1]].map(([a, b]) => new THREE.Vector2(a * r, b * r)); return new THREE.LatheGeometry(new THREE.SplineCurve(p).getPoints(28).map(q => new THREE.Vector2(Math.max(0, q.x), q.y)), 32); }
+// molekul bola: atoms = [[unsur, x, y, z], ...]
+const ATOM = { H: ['#ffffff', .3], O: ['#f03e3e', .44], C: ['#343a40', .46], N: ['#4263eb', .44], Cl: ['#40c057', .5], Na: ['#ae3ec9', .52], X: ['#fab005', .42] };
+const AGEO = {}, AMAT = {};
+function atom(u, k = 1) { const [c, r] = ATOM[u]; AGEO[u] = AGEO[u] || new THREE.SphereGeometry(r, 32, 22); AMAT[u] = AMAT[u] || new THREE.MeshPhysicalMaterial({ color: c, roughness: .28, clearcoat: .7, clearcoatRoughness: .25 }); const m = new THREE.Mesh(AGEO[u], AMAT[u]); m.scale.setScalar(k); return m; }
+function molekul(list, k = 1) { const G = new THREE.Group(); G.userData.atoms = list.map(([u, x, y, z]) => { const a = atom(u, k); a.position.set(x * k, y * k, z * k); G.add(a); return a; }); return G; }
 function get(key, build, mk = rig) { if (!CACHE[key]) { const r = mk(); CACHE[key] = Object.assign(r, build(r) || {}); } return CACHE[key]; }
 function render(S) { const r = ren(); r.render(S.scene, S.cam); return r.domElement; }
 // posisi titik 3D di layar, untuk label 2D. rect = [x, y, w, h] tempat gambar 3D ditempel
@@ -157,4 +179,4 @@ function proj(S, v, rect) { const p = new THREE.Vector3(...v); p.project(S.cam);
 function orbit(S, az, el, d, tgt = [0, 0, 0]) { const a = az * Math.PI / 180, e = el * Math.PI / 180; S.cam.position.set(tgt[0] + d * Math.cos(e) * Math.sin(a), tgt[1] + d * Math.sin(e), tgt[2] + d * Math.cos(e) * Math.cos(a)); S.cam.lookAt(...tgt); }
 // renderer khusus untuk percobaan (kanvas sendiri, ukuran mengikuti layar)
 function live(canvas) { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); r.outputColorSpace = THREE.SRGBColorSpace; r.setClearColor(0, 0); return r; }
-window.V3D = { THREE, W, H, lonlat, tabungNet, wadah, labelTex, planetTex, planetMesh, orbitLine, spaceRig, galaxy, dotTex, get, render, proj, orbit, faceTex, mat, cubeNet, cubes, pyramids, rig, live, COLS };
+window.V3D = { THREE, W, H, lonlat, tabungNet, wadah, labelTex, planetTex, planetMesh, orbitLine, spaceRig, galaxy, dotTex, get, render, proj, orbit, faceTex, mat, cubeNet, cubes, pyramids, rig, live, COLS, otak, darahGeo, atom, molekul, ATOM };
