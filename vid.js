@@ -3623,9 +3623,10 @@ function open(id,opt={}){const V=VIDS[id];if(!V)return false;close();const th=['
 #jvid .vcov button{border:0;border-radius:999px;padding:14px 30px;font:700 20px ${FONT};background:#ffd84d;color:#1d3b31;cursor:pointer;box-shadow:0 4px 0 #c9a520}
 #jvid .vcov button.sec{background:#ffffff26;color:#fff;box-shadow:none}
 @keyframes jvb{50%{transform:translateY(-10px)}}
-</style><canvas></canvas><button class="vx" aria-label="Tutup">✕</button>
+#jvid .vyt{position:absolute;top:max(14px,env(safe-area-inset-top));left:10px;z-index:2;display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;background:#ff0000;color:#fff;font:800 15px system-ui;text-decoration:none;box-shadow:0 3px 10px #0005}
+</style><canvas></canvas><button class="vx" aria-label="Tutup">✕</button>${(!opt.rec&&window.VID_YT&&window.VID_YT[id])?`<a class="vyt" href="https://youtu.be/${window.VID_YT[id]}" target="_blank" rel="noopener" aria-label="Tonton di YouTube">▶ YouTube</a>`:''}
 <div class="vbar"><button data-a="prev" aria-label="Bagian sebelumnya">⏮</button><button class="big" data-a="play" aria-label="Jeda">⏸</button><button data-a="next" aria-label="Bagian berikutnya">⏭</button><button data-a="mute" aria-label="Suara">🔊</button></div>`;
-  document.body.appendChild(el);const cv=el.querySelector('canvas');
+  document.body.appendChild(el);const cv=el.querySelector('canvas');{const y=el.querySelector('.vyt');if(y)y.addEventListener('click',()=>{try{if(S&&S.play)el.querySelector('[data-a=play]').click()}catch(e){}})}
   const lay=document.createElement('canvas'),bg=document.createElement('canvas'),gr=document.createElement('canvas');
   S={V,id,el,cv,ctx:cv.getContext('2d'),lay,lg:lay.getContext('2d'),bg,gr,si:0,bi:0,lt:-.7,play:false,ended:false,muted:false,spk:null,bnd:-1,cps:14.5,rec:!!opt.rec,onDone:opt.onDone,onEnd:opt.onEnd,startSi:opt.si||0,th,fxd:new Set(),fxk:'',clock:0,uliPose:V.scenes[0].beats[0].uli,uliT:9,wipe:null};
   mkGrain(gr);
