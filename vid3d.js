@@ -75,10 +75,13 @@ function pyramids(size = 1, cols = ['#ff8787', '#74c0fc', '#8ce99a']) {
 }
 
 // ===== antariksa =====
+// Peta bumi asli (Natural Earth, domain publik) dalam proyeksi equirectangular: lon -180..180 kiri-kanan.
+const EARTH = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = new URL('./lib/bumi.jpg?v=1', import.meta.url).href; });
 function rnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
 function planetTex(kind) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'); const R = rnd(kind.length * 977 + 13);
   const band = (cols) => { cols.forEach((col, i) => { g.fillStyle = col; g.fillRect(0, i * 256 / cols.length, 512, 256 / cols.length + 1); }); g.globalAlpha = .25; for (let i = 0; i < 40; i++) { g.fillStyle = R() > .5 ? '#fff' : '#000'; g.fillRect(0, R() * 256, 512, 1 + R() * 3); } g.globalAlpha = 1; };
+  if (kind === 'bumi' && EARTH) { const t = new THREE.Texture(EARTH); t.needsUpdate = true; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
   if (kind === 'bumi') {
     const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#1c5fa8'); gr.addColorStop(.5, '#1971c2'); gr.addColorStop(1, '#1c5fa8'); g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
     const blob = (x, y, w, h, col) => { g.fillStyle = col; g.beginPath(); for (let i = 0; i <= 24; i++) { const a = i / 24 * Math.PI * 2, r = .75 + R() * .35; g.lineTo(x + Math.cos(a) * w * r, y + Math.sin(a) * h * r); } g.fill(); };
@@ -93,6 +96,7 @@ function planetTex(kind) {
     for (let i = 0; i < 160; i++) { g.globalAlpha = .12 + R() * .18; g.fillStyle = R() > .5 ? '#000' : '#fff'; g.beginPath(); g.arc(R() * 512, R() * 256, 2 + R() * (kind === 'matahari' ? 18 : 10), 0, Math.PI * 2); g.fill(); } g.globalAlpha = 1; }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
+function lonlat(lon, lat, r) { const L = lon * Math.PI / 180, B = lat * Math.PI / 180; return new THREE.Vector3(Math.cos(L) * Math.cos(B) * r, Math.sin(B) * r, -Math.sin(L) * Math.cos(B) * r); }
 function planetMesh(kind, r) { const m = kind === 'matahari' ? new THREE.MeshBasicMaterial({ map: planetTex(kind) }) : new THREE.MeshStandardMaterial({ map: planetTex(kind), roughness: 1, metalness: 0 });
   const p = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), m);
   if (kind === 'saturnus') { const rg = new THREE.Mesh(new THREE.RingGeometry(r * 1.3, r * 1.9, 64), new THREE.MeshBasicMaterial({ color: 0xd8c690, side: THREE.DoubleSide, transparent: true, opacity: .75 })); rg.rotation.x = Math.PI / 2 - .4; p.add(rg); }
@@ -153,4 +157,4 @@ function proj(S, v, rect) { const p = new THREE.Vector3(...v); p.project(S.cam);
 function orbit(S, az, el, d, tgt = [0, 0, 0]) { const a = az * Math.PI / 180, e = el * Math.PI / 180; S.cam.position.set(tgt[0] + d * Math.cos(e) * Math.sin(a), tgt[1] + d * Math.sin(e), tgt[2] + d * Math.cos(e) * Math.cos(a)); S.cam.lookAt(...tgt); }
 // renderer khusus untuk percobaan (kanvas sendiri, ukuran mengikuti layar)
 function live(canvas) { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); r.outputColorSpace = THREE.SRGBColorSpace; r.setClearColor(0, 0); return r; }
-window.V3D = { THREE, W, H, tabungNet, wadah, labelTex, planetTex, planetMesh, orbitLine, spaceRig, galaxy, dotTex, get, render, proj, orbit, faceTex, mat, cubeNet, cubes, pyramids, rig, live, COLS };
+window.V3D = { THREE, W, H, lonlat, tabungNet, wadah, labelTex, planetTex, planetMesh, orbitLine, spaceRig, galaxy, dotTex, get, render, proj, orbit, faceTex, mat, cubeNet, cubes, pyramids, rig, live, COLS };
