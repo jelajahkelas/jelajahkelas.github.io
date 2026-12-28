@@ -34,7 +34,7 @@ function nz(t,dur,f0,f1,q,g0,type='bandpass',out){const a=AU.ac,s=a.createBuffer
 function ton(t,f0,f1,dur,g0,type='sine',out){const a=AU.ac,o=a.createOscillator(),gn=a.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
   gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(g0,t+.012);gn.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(gn);gn.connect(out||AU.fx);o.start(t);o.stop(t+dur+.05)}
 const mf=m=>440*Math.pow(2,(m-69)/12);
-function sfx(name,dur){if(!AU.ac||!S||S.muted)return;const t=AU.ac.currentTime+.01,r=Math.random;try{switch(name){
+function sfx(name,dur){if(AU.log)AU.log.push([name,dur||0]);if(!AU.ac||!S||S.muted)return;const t=AU.ac.currentTime+.01,r=Math.random;try{switch(name){
   case'chalk':{const n=Math.max(2,Math.round((dur||.8)/.11));for(let i=0;i<n;i++)nz(t+i*.11+r()*.03,.07+r()*.03,2200+r()*1800,3600,1.4,.09+r()*.05);break}
   case'pop':ton(t,320,900,.13,.32);ton(t,700,1500,.07,.1,'triangle');break;
   case'ding':ton(t,mf(84),mf(84),.7,.22);ton(t+.09,mf(91),mf(91),.8,.16);break;
@@ -3623,10 +3623,9 @@ function open(id,opt={}){const V=VIDS[id];if(!V)return false;close();const th=['
 #jvid .vcov button{border:0;border-radius:999px;padding:14px 30px;font:700 20px ${FONT};background:#ffd84d;color:#1d3b31;cursor:pointer;box-shadow:0 4px 0 #c9a520}
 #jvid .vcov button.sec{background:#ffffff26;color:#fff;box-shadow:none}
 @keyframes jvb{50%{transform:translateY(-10px)}}
-#jvid .vyt{position:absolute;top:max(14px,env(safe-area-inset-top));left:10px;z-index:2;display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;background:#ff0000;color:#fff;font:800 15px system-ui;text-decoration:none;box-shadow:0 3px 10px #0005}
-</style><canvas></canvas><button class="vx" aria-label="Tutup">✕</button>${(!opt.rec&&window.VID_YT&&window.VID_YT[id])?`<a class="vyt" href="https://youtu.be/${window.VID_YT[id]}" target="_blank" rel="noopener" aria-label="Tonton di YouTube">▶ YouTube</a>`:''}
+</style><canvas></canvas><button class="vx" aria-label="Tutup">✕</button>
 <div class="vbar"><button data-a="prev" aria-label="Bagian sebelumnya">⏮</button><button class="big" data-a="play" aria-label="Jeda">⏸</button><button data-a="next" aria-label="Bagian berikutnya">⏭</button><button data-a="mute" aria-label="Suara">🔊</button></div>`;
-  document.body.appendChild(el);const cv=el.querySelector('canvas');{const y=el.querySelector('.vyt');if(y)y.addEventListener('click',()=>{try{if(S&&S.play)el.querySelector('[data-a=play]').click()}catch(e){}})}
+  document.body.appendChild(el);const cv=el.querySelector('canvas');
   const lay=document.createElement('canvas'),bg=document.createElement('canvas'),gr=document.createElement('canvas');
   S={V,id,el,cv,ctx:cv.getContext('2d'),lay,lg:lay.getContext('2d'),bg,gr,si:0,bi:0,lt:-.7,play:false,ended:false,muted:false,spk:null,bnd:-1,cps:14.5,rec:!!opt.rec,onDone:opt.onDone,onEnd:opt.onEnd,startSi:opt.si||0,th,fxd:new Set(),fxk:'',clock:0,uliPose:V.scenes[0].beats[0].uli,uliT:9,wipe:null};
   mkGrain(gr);
@@ -3781,5 +3780,5 @@ function seek(sec){if(!S)return;S.play=true;const dt=1/30;for(let t=0;t<sec&&!S.
 const V3D_V=4;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
 function open3(id,opt={}){const X=VIDS[id];if(!X||!X.need3d||window.V3D)return open(id,opt);const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f211bd9;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 20px system-ui';w.textContent='Menyiapkan animasi 3D…';document.body.appendChild(w);
  load3d().then(()=>{w.remove();open(id,opt)},()=>{w.textContent='Animasi 3D perlu internet sekali untuk diunduh. Coba lagi saat online, ya.';setTimeout(()=>{w.remove();opt.onClose&&opt.onClose()},2600)});return true}
-window.JVID={open:open3,load3d,close,list:()=>Object.keys(VIDS),meta:()=>Object.entries(VIDS).map(([id,V])=>({id,title:V.title,sub:V.sub,unit:V.unit,audio:V.audio,promo:!!V.promo,n:beatCount(V)})),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,preview:V.preview||null,times:V.times||null,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
+window.JVID={_au:()=>({AU,sfx,musTick,S}),open:open3,load3d,close,list:()=>Object.keys(VIDS),meta:()=>Object.entries(VIDS).map(([id,V])=>({id,title:V.title,sub:V.sub,unit:V.unit,audio:V.audio,promo:!!V.promo,n:beatCount(V)})),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,preview:V.preview||null,times:V.times||null,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
 })();
