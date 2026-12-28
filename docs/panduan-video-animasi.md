@@ -267,3 +267,12 @@ Video 46 detik, 3D terang, satu pertanyaan, satu mekanisme. Teknik yang dipakai 
 
 ## Kapan memakai 3D (three.js)
 Inisiatif sendiri, tidak perlu menunggu diminta: pakai 3D bila bendanya memang berwujud ruang atau perlu dilihat dari dalam (bumi, bangun ruang, molekul, partikel, organ tubuh, pembuluh darah, gelas percobaan). Tetap 2D untuk konsep datar: grafik, alur, kalimat, bangun datar, bidang koordinat.
+
+
+## Aset Blender (28 Des 2026)
+- Blender (bpy, `pip install bpy`) dipakai membuat **bentuk alami dan tekstur**: tanah, daun, kulit kayu, lingkaran batang, sarang, pohon. three.js yang memainkannya. Jangan merender seluruh video di Blender (±1 menit per gambar).
+- Skrip: `.github/scripts/blender/aset.py` (buat) lalu `pak.py lib/<nama>.bin` (gabung). Target ≤ 600 KB per paket. Video/lab yang memakainya diberi `aset:['nama']`; berkas baru diunduh saat dibuka. Naikkan `ver` di `muat()` bila isi paket berubah.
+- Gambar 3D layar penuh: `d3p(S)`; beri `cermin:true` pada VIDS supaya tepi versi Reels disambung dengan pantulan.
+
+## Penutup video Facebook (permintaan pemilik 28 Des 2026)
+Setiap video yang diunggah ke Facebook WAJIB diakhiri kartu 5 detik "Unduh gratis di Google Play". `sosmed/ajak.py` membuat kartunya, `sosmed/semua.sh` menempelkannya otomatis. Kartu ini tidak ada di dalam aplikasi.

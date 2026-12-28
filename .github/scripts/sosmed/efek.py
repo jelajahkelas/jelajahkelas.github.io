@@ -27,7 +27,8 @@ async def main():
       for e in d[0]:ev.append([e[0],e[1],n/fps])
       n+=1
       if d[1] or n>fps*400:break
-    dur=n/fps;print('frames',n,'dur',dur,'fx',len(ev),flush=True)
+    dur=n/fps;ev+=[['tada',None,dur+.05],['pop',None,dur+1],['pop',None,dur+1.3],['ding',None,dur+1.7]];dur+=5 # kartu ajakan unduh JELAS (ajak.mp4)
+    print('frames',n,'dur',dur,'fx',len(ev),flush=True)
     r=await pg.evaluate(SYN,{'ev':ev,'dur':dur})
     open(f'/home/claude/yt/{vid}_fx.wav','wb').write(base64.b64decode(r['fx']))
     if r['mus']:open(f'/home/claude/yt/{vid}_mus.wav','wb').write(base64.b64decode(r['mus']))
