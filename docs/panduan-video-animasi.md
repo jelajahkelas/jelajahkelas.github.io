@@ -343,3 +343,9 @@ Bentuk (clay) → kerapatan rangka → bahan (PBR) → noda/usia → tekstur (ba
 - Urutan bangun: asli.py → simkain.py → muka.py → gabung.py → paklemari.py → tekstur.py → tekstur_n.py.
 - Keputusan pemilik: TIDAK memakai video AI berbayar. Maksimalkan Claude + Blender + three.js. Adegan uji gunung berapi: `gunung2.py` (MODE=pelat|data|asap), lalu disusun di three.js.
 - Penutup kepala (topi 6 panel, kupluk rajut, peci beludru, sorban): `topi.py` dijalankan SETELAH gabung.py, lalu `tekstur_topi.py lib/av`. Relief jahitan dihitung langsung dari fungsi tinggi.
+
+## Gerakan olahraga 3D (29 Des 2026)
+- Tokoh olahraga = avatar pengguna (`AVATAR3D.olahraga`), cadangan: figur lama bila avatar gagal dimuat.
+- Tumpuan tidak ditebak: `kalibrasi()` di gerak3d.js mengukur tebal tangan, siku, lutut, perut, punggung dari badan dan pakaian yang sedang dipakai, lalu pose disusun dari ukuran itu.
+- Setiap mengubah gerakan: `.github/scripts/uji/ukur.py id 20 LP` (tinggi tiap bagian terhadap lantai, cm; tumpuan harus sekitar 0) dan `sisi.py id 8 L` (tampak samping).
+- Patokan teknik: push-up tangan di bawah bahu, badan lurus, siku ±45°; plank siku di bawah bahu; angkat panggul bahu dan kepala tetap di lantai; mountain climber lutut tidak menyentuh lantai; lunges lutut depan ±90°.
