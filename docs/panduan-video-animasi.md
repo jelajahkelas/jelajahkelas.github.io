@@ -311,3 +311,7 @@ Kita memakai Blender untuk bentuk dan tekstur, lalu three.js memutarnya di HP. J
 - **Kamera:** focal length 50–85 mm untuk benda tunggal; DoF hanya untuk melembutkan latar, objek yang dijelaskan selalu tajam.
 - **Render gambar diam (poster, tekstur):** Cycles, adaptive sampling, OpenImageDenoise, AgX.
 - **Tidak dipakai di video pelajaran:** handheld shake, motion blur kuat, chromatic aberration, lens distortion, glare berlebihan (mengganggu kejelasan). Volumetric, cloth, dan path tracing langsung di HP terlalu berat.
+
+## Virus (K10) dan peta
+- `virus.py` → `lib/virus.bin`: kapsid terbuka, genom, virus bersampul, bakteriofag (kepala/ekor/serabut), bakteri + 11 pecahan, permukaan sel. Di vid3d.js: `rimMat` (cahaya tepi, pakai untuk objek di latar gelap), `litik()` dan `selLiso()` dipakai bersama oleh video dan lab. `virusJauh` = latar kabur murah (gambar 30 px diperbesar).
+- Materi peta (IPS): Natural Earth untuk Indonesia/dunia, OpenStreetMap untuk satu kota (wajib tulis "© OpenStreetMap contributors"), data elevasi terpisah untuk gunung 3D. Data dipanggang jadi berkas kecil, bukan memuat ubin peta langsung.

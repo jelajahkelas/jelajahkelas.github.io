@@ -2,7 +2,7 @@
 import numpy as np,json,struct,io,sys
 from PIL import Image
 # python pak.py keluar.bin sumber.npz geo1,geo2 tex:lebar:tinggi:mutu,...
-Z=np.load(sys.argv[2]);GL=sys.argv[3].split(',');TL=[t.split(':') for t in sys.argv[4].split(',')];H={'g':{},'t':{}};B=b''
+Z=np.load(sys.argv[2]);GL=sys.argv[3].split(',');TL=[t.split(':') for t in sys.argv[4].split(',') if t!='-'];H={'g':{},'t':{}};B=b''
 def add(b):
     global B
     B+=b'\0'*((-len(B))%4);o=len(B);B+=b;return o
