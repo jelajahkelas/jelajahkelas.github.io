@@ -6430,6 +6430,29 @@ function qSpecial(q){const box=$('#opts');if(!box||!game||game.qs[game.i]!==q)re
       if(+b.dataset.r===selL){[lb,b].forEach(x=>{x.classList.remove('on');x.classList.add('ok');x.disabled=true});done++;try{sfx.ok()}catch(e){}selL=null;
         if(done===q.match.length)setTimeout(()=>{game.sel=miss<=1?0:1;if(miss>1)q.exp=`Kamu ${miss} kali salah memasangkan. Ayo teliti lagi!`;answer(game.sel)},350)}
       else{miss++;[lb,b].forEach(x=>{x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),450)});try{sfx.bad()}catch(e){}}})}}
+/* ===== Panggung kuis: tokoh murid melompat dari pulau ke pulau menuju peti (gambar Blender, tanpa WebGL supaya ringan) ===== */
+const TG={el:null,g:null,n:0,pos:0,h:0,raf:0,t:0,im:''};
+const tgBoleh=()=>!!(game&&game.mode==='kuis'&&!game.group&&!CUR&&!(game.lesson&&game.lesson.kind==='eval')&&!$('#vPlay').hidden);
+const tgTarget=()=>Math.max(1,Math.min(20,(game.lesson&&game.lesson.target)||game.qs.length));
+function tgBuat(){let el=TG.el;if(!el){el=TG.el=document.createElement('div');el.id='tgPanggung';el.className='tgp';el.hidden=true;el.setAttribute('aria-hidden','true');$('#qcard').append(el)}
+  TG.g=game;TG.n=tgTarget();TG.pos=-1;let w='';for(let i=0;i<=TG.n;i++){const z=i===TG.n;w+=`<div class="tgi${z?' tgz':''}" data-i="${i}" style="--i:${i}"><img src="tangga/pulau${z?3:1+i%2}.webp?v=1" alt="">${z?'<img class="tgc" src="props/chest-closed.webp?v=3" alt="">':i?'<img class="tgs" src="nav/t-star.webp?v=3" alt="">':''}</div>`}
+  el.innerHTML=`<img class="tga a1" src="tangga/awan.webp?v=1" alt=""><img class="tga a2" src="tangga/awan.webp?v=1" alt=""><img class="tga a3" src="tangga/awan.webp?v=1" alt=""><div class="tgw">${w}</div><div class="tgo"><i></i><img class="diam" alt=""><img class="sorak" alt=""></div><span class="tgb" hidden></span>`;TG.im='';el.classList.remove('adasorak','menang');tgTokoh(0)}
+function tgTokoh(k){if(!TG.el)return;const im=avTokoh(),h=TG.el.querySelector('.tgo .diam');if(im&&im.src!==TG.im){TG.im=im.src;h.src=im.src}try{const so=avatarSVG(Object.assign(avNorm((P&&P.avatar)||{}),{pose:'sorak'}),{nobg:true,potong:'penuh'});if(!/data-a3=/.test(so)){const u='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(so.replace('<svg ','<svg width="320" height="320" '));const b=TG.el.querySelector('.tgo .sorak');if(b.src!==u){b.src=u;b.decode?b.decode().then(()=>TG.el.classList.add('adasorak')).catch(()=>{}):TG.el.classList.add('adasorak')}}}catch(e){}if(k<6)setTimeout(()=>{if(TG.g===game&&game)tgTokoh(k+1)},900)}
+function tgUkur(){const el=TG.el;if(!el||!game||TG.g!==game)return;const o=$('#opts'),cb=$('#checkBar');let h=0;
+  if(tgBoleh()&&!o.hidden){const fb=$('#feedback');if(game.locked&&TG.h&&!el.hidden)return;const dasar=game.lesson?(cb.hidden?innerHeight-84:Math.min(innerHeight-60,innerHeight-cb.offsetHeight)):innerHeight-(fb&&!fb.hidden?90:24);let y=o.offsetHeight;for(let e=o;e;e=e.offsetParent)y+=e.offsetTop;h=Math.min(innerWidth<700?230:270,Math.floor(dasar-y-42));if(h<128)h=0}
+  if(h!==TG.h||el.hidden!==!h){TG.h=h;el.hidden=!h;document.body.classList.toggle('tgon',!!h);if(h){el.style.height=h+'px';el.style.setProperty('--s',(h/200).toFixed(3))}}}
+function tgNanti(){clearTimeout(TG.u);TG.u=setTimeout(()=>{try{tgUkur()}catch(e){}},420);cancelAnimationFrame(TG.raf);TG.raf=requestAnimationFrame(()=>{try{tgUkur()}catch(e){}})}
+function tgMaju(){if(!game||!tgBoleh()){document.body.classList.remove('tgon');if(TG.el)TG.el.hidden=true;return}
+  if(TG.g!==game||TG.n!==tgTarget())tgBuat();const p=Math.max(0,Math.min(TG.n,game.correct||0)),el=TG.el;
+  if(p!==TG.pos){const maju=p>TG.pos&&TG.pos>=0;TG.pos=p;el.style.setProperty('--p',p);el.querySelectorAll('.tgi').forEach(d=>d.classList.toggle('sudah',+d.dataset.i<=p));
+    const c=el.querySelector('.tgc');if(p>=TG.n&&c)setTimeout(()=>{c.src='props/chest-full.webp?v=3';c.classList.add('buka');el.classList.add('menang')},maju?520:0);
+    if(maju)tgGerak('lompat')}
+  tgNanti()}
+function tgGerak(k,t){const o=TG.el&&TG.el.querySelector('.tgo');if(!o)return;o.classList.remove('lompat','sedih');void o.offsetWidth;o.classList.add(k);clearTimeout(TG.t);TG.t=setTimeout(()=>o.classList.remove(k),k==='sedih'?2200:700)}
+{const _h=renderHUD;renderHUD=function(){const r=_h.apply(this,arguments);try{tgMaju()}catch(e){console.warn('panggung',e)}return r};
+ const _m=mascot;mascot=function(mood,text){_m.apply(this,arguments);try{if(TG.el&&TG.g===game&&game&&!TG.el.hidden){if(mood==='sad')tgGerak('sedih');const b=TG.el.querySelector('.tgb');if(text){b.textContent=text;b.hidden=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');clearTimeout(TG.b);TG.b=setTimeout(()=>{b.hidden=true},2400)}}}catch(e){}};
+ addEventListener('resize',tgNanti);if(window.visualViewport)visualViewport.addEventListener('resize',tgNanti);
+ if(window.ResizeObserver){const ro=new ResizeObserver(tgNanti);ro.observe($('#opts'));ro.observe($('#qtext'))}}
 /* ===== TK: membaca kata dengan suara ===== */
 function bacaNorm(t){return String(t||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'')}
 function bacaMirip(a,b){if(!a||!b)return 0;const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
@@ -8471,7 +8494,7 @@ const ICONS={
  home:`<svg viewBox="0 0 48 48"><path d="M8 22 L24 9 L40 22 V41 H8Z" fill="#FFB65C" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M4 23 L24 6 L44 23" fill="none" stroke="#F2394B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="27" width="12" height="14" rx="3" fill="#3D8BFF" stroke="${K}" stroke-width="3"/></svg>`,
  team:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/g-team.webp?v=3" width="100%" height="100%"/></svg>`,
  league:`<svg viewBox="0 0 48 48"><path d="M24 4 L41 10 V22 C41 33 33 40 24 44 C15 40 7 33 7 22 V10Z" fill="#FFC23D" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M24 14 l3 6.5 7 .8 -5.2 4.8 1.4 7 -6.2-3.5 -6.2 3.5 1.4-7 -5.2-4.8 7-.8z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/></svg>`,
- quest:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3"><circle cx="24" cy="24" r="19" fill="#F2394B"/><circle cx="24" cy="24" r="12.5" fill="#fff"/><circle cx="24" cy="24" r="6" fill="#F2394B"/></g><path d="M24 24 L42 6" stroke="${K}" stroke-width="3" stroke-linecap="round"/><path d="M38 4 l6 0 0 6" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ quest:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/quest.webp?v=3" width="100%" height="100%"/></svg>`,
  shop:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3" stroke-linejoin="round"><path d="M17 16 v-3 a7 7 0 0 1 14 0 v3" fill="none"/><path d="M7 16 H41 L38 43 H10Z" fill="#FF5C9E"/><circle cx="24" cy="29" r="6" fill="#FFC23D"/></g></svg>`,
  user:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3"><circle cx="24" cy="24" r="20" fill="#9B6BFF"/><circle cx="24" cy="19" r="7" fill="#FFD7B0"/><path d="M11 37 c3-7 8-9 13-9 s10 2 13 9" fill="#FFD7B0" stroke-linejoin="round"/></g></svg>`,
  flame:`<svg viewBox="0 0 40 48" class="i3"><image href="nav/i-flame.webp?v=3" width="100%" height="100%"/></svg>`,
@@ -13784,6 +13807,9 @@ function kidParModal(){const m=FBX.me||{},pn=m.pnames||{},ps=m.parents||[];
   $('#modal').querySelectorAll('[data-unp]').forEach(b=>b.onclick=async()=>{const u=b.dataset.unp;b.disabled=true;try{await FB.db.doc('users/'+FBX.user.uid).update({parents:firebase.firestore.FieldValue.arrayRemove(u),['pnames.'+u]:firebase.firestore.FieldValue.delete()});
     FBX.me=Object.assign({},FBX.me,{parents:(FBX.me.parents||[]).filter(x=>x!==u)});b.closest('div').remove();toast('check','Tautan diputus.');renderProfile()}catch(e){b.disabled=false;toast('lock','Gagal. Periksa koneksi.')}})}
 }
+/* Pustaka Firebase gagal dimuat (sinyal putus saat pertama dibuka): pelajaran tetap harus bisa diselesaikan */
+if(!FB){['parLogLesson','tourAsk','repairAsk','freezeAsk','advSave'].forEach(n=>{if(typeof window[n]!=='function')window[n]=()=>{}});
+ ['ajakWizard','puChallenge','roomJoin'].forEach(n=>{if(typeof window[n]!=='function')window[n]=()=>toast('lock','Fitur ini butuh internet. Sambungkan internet lalu buka ulang aplikasi.')})}
 
 /* ===================================================================
    RUNTUNAN TEMAN & LENCANA BULANAN

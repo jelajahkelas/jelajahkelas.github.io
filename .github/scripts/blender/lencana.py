@@ -239,6 +239,28 @@ def guru(n):
         f.__call__();
         for o in bpy.data.objects:
             if o.type=='MESH' and o.name.startswith('Torus'):o.rotation_euler=(P2,0,0)
+def pulau(v=0,b=0):
+    R_=1.0 if not b else 1.5
+    tab((0,0,0),R_,.3,'#6CCB4E',bev=.1);tab((0,0,-.2),R_*.97,.16,'#4FAE3B',bev=.05)
+    tab((0,0,-.62),R_*.5,.72,'#A8693C',bev=.04,r2=R_*.92,v=14);tab((.05,0,-1.1),R_*.2,.42,'#8E5530',bev=.03,r2=R_*.52,v=12)
+    for a,z,q in((3.9,-.5,.13),(4.9,-.62,.16),(5.6,-.42,.11)):bola((C(a)*R_*.74,Sn(a)*R_*.74,z),q,'#C98A58',.8)
+    if v==1:
+        for x,y,h in((-.68,-.35,'#FF7AB6'),(.72,-.2,'#FFD23F'),(.6,.45,'#FF7AB6')):
+            tab((x,y,.25),.025,.24,GD,bev=0)
+            for i in range(5):a=i*TAU/5;bola((x+C(a)*.085,y-.02,.4+Sn(a)*.085),.06,h)
+            bola((x,y-.06,.4),.05,W if h!='#FFD23F' else '#FF9A1F')
+    if v==2:
+        for x,y,q in((-.7,.25,.26),(-.48,.42,.2),(.75,.3,.22)):bola((x,y,.24),q,'#3E9C48',.8)
+    if b:
+        for x,y,q in((-1.15,.5,.75),(1.2,.55,.62)):tab((x,y,.15+q*.5),.09*q+.02,q,'#8A5A34',bev=0);tab((x,y,.25+q*1.1),.5*q,.8*q,'#3E9C48',bev=.05,r2=.12);tab((x,y,.25+q*1.55),.38*q,.7*q,'#55B83F',bev=.04,r2=.02)
+def tg(n):
+    if n=='pulau1':pulau(1)
+    if n=='pulau2':pulau(2)
+    if n=='pulau3':pulau(0,1)
+    if n=='awan':[bola((x,y,z),q,W,1) for x,y,z,q in((0,0,0,.8),(.85,.05,-.12,.6),(-.85,.05,-.14,.58),(.38,.1,.36,.55),(-.38,.1,.3,.5),(1.35,.1,-.3,.36),(-1.35,.1,-.32,.34))]
+    if n=='silang':
+        cak((0,0,0),1,.34,'#FF4B5C',.1)
+        for a in(1,-1):kubus((0,-.24-.004*a,0),(1.25,.2,.26),W,.09,(0,a*math.pi/4,0))
 GR='dash cal tv teach report team anak gear exit quiz key'.split()
 SEMUA=[f'capai/{n}{k}' for n in('api','xp','perfect','game','test','team','chest','star') for k in(1,2,3)]+[f'lencana/m{k}' for k in range(1,13)]+['lencana/pendukung']+[f'liga/medal{k}' for k in(1,2,3)]+[f'liga/tier{k}' for k in range(10)]+[f'nav/g-{n}' for n in GR]+[f'nav/i-{n}' for n in('flame','gem','heart','bolt','check','clock','ice')]
 def buat2(n):
@@ -248,6 +270,7 @@ def buat2(n):
         elif d_=='lencana':globals()[b]()
         elif b.startswith('medal'):medal(int(b[-1]))
         elif b.startswith('tier'):tier(int(b[-1]))
+        elif d_=='tg':tg(b)
         elif b[:2]=='g-':guru(b[2:])
         else:ic(b[2:])
     if not lencana:I['_']=f;buat('_');os.replace('/tmp/w/ikon/_.png',f'/tmp/w/lc/{d_}-{b}.png');return
