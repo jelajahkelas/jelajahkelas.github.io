@@ -349,3 +349,8 @@ Bentuk (clay) → kerapatan rangka → bahan (PBR) → noda/usia → tekstur (ba
 - Tumpuan tidak ditebak: `kalibrasi()` di gerak3d.js mengukur tebal tangan, siku, lutut, perut, punggung dari badan dan pakaian yang sedang dipakai, lalu pose disusun dari ukuran itu.
 - Setiap mengubah gerakan: `.github/scripts/uji/ukur.py id 20 LP` (tinggi tiap bagian terhadap lantai, cm; tumpuan harus sekitar 0) dan `sisi.py id 8 L` (tampak samping).
 - Patokan teknik: push-up tangan di bawah bahu, badan lurus, siku ±45°; plank siku di bawah bahu; angkat panggul bahu dan kepala tetap di lantai; mountain climber lutut tidak menyentuh lantai; lunges lutut depan ±90°.
+
+## Tanpa hewan (keputusan pemilik, 29 Des 2026)
+- Tidak ada peliharaan, maskot, lencana, kartu, atau tokoh game berupa hewan. Pendamping = avatar murid; sebelum masuk = logo JELAS.
+- Pengganti: katak → anak tampak atas (Lompat Teratai), cacing → kereta (Kereta Jawaban), ikan → botol pesan (Pancing Botol), kumbang → robot roda, tokoh Petualangan Berdua → robot berkaca helm (Roka, Kubo, Nana, Lumi). Kode mode lama (`katak`, `ular`, `pancing`, `oyen` dst.) tetap supaya data dan main bareng tidak rusak.
+- Materi pelajaran tentang hewan tetap ada.
