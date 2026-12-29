@@ -328,3 +328,11 @@ Kita memakai Blender untuk bentuk dan tekstur, lalu three.js memutarnya di HP. J
 - Proporsi (masukan pemilik): remaja ±7 kepala, jadi `HEAD` jangan lebih dari ±1,05. Telinga-bahu-pinggul-mata kaki segaris, lutut lurus, pergelangan tangan setinggi pangkal paha, telapak menghadap paha, jari sedikit melengkung.
 - Naikkan `VER` di app.js bila tampilan avatar berubah (foto lama di HP dibuat ulang), dan `?v=` avatar3d.js.
 - Uji: avshot.py, avprop.py (proporsi), avraga.py (bentuk tubuh), avapp.py dan avakhir.py (alur aplikasi, termasuk HP tanpa WebGL).
+
+### Avatar versi 2: pakaian nyata (29 Des 2026)
+- Sumber: MakeHuman system assets (CC0) lewat GLB CC0 di github.com/kblood/CharacterCreator `output/` (hanya berkas datanya, bukan kodenya). Bisa diwarnai bebas karena teksturnya abu-abu.
+- Urutan: `asli.py` (paskan ke tubuh L/P, kepala tanpa wajah) → `simkain.py` (JK=L NAMA=_L dan JK=P NAMA=_P; simulasi kain + panggang peta relief) → `gabung.py` → `paklemari.py lib lemari|asli` → `tekstur.py lib/av` → `tekstur_n.py lib/av`.
+- Wajah dan bagian badan yang tertutup sudah dihapus dari tekstur kulit. Jangan memasang tekstur kulit mentah.
+
+### 8 lapisan 3D realistis (dari video yang dikirim pemilik)
+Bentuk (clay) → kerapatan rangka → bahan (PBR) → noda/usia → tekstur (batu, rumput, lantai) → tumbuhan tersebar → langit HDRI/awan → cahaya sore rendah. Untuk video pelajaran: adegan penting dirender penuh di Blender (Cycles) lalu dipasang sebagai klip video, karena HP tidak sanggup menghitungnya langsung. Yang tampil langsung di HP (avatar, lab): tekstur + peta relief + cahaya lingkungan.

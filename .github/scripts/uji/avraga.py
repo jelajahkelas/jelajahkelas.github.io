@@ -5,6 +5,6 @@ with P() as p:
     n=0;R=('kurus','sedang','atletis','berisi','gemuk','tinggi','mungil')
     for jk,az,x in(('L',.16,{}),('L',1.4,{}),('P',.16,{}),('P',1.4,{'hair':'h_panjang','bw':'rok'})):
         for i,h in enumerate(R):
-            o=dict(jk=jk,body=h,hair='belah' if jk=='L' else 'hijab',shirt=['kaos','kemeja','olahraga','garis','hoodie','jas','koko'][i],bw=['celana','rok','olah'][i%3],acc='',mt='polos',pose=['santai','pinggang','santai'][i%3],cRambut='#2C1B18' if jk=='L' else '#F4F1F1',cBaju='#3D8BFF',cBawah='#2b3350',cKulit='#EDB98A',gfx='roket',serong=az);o.update(x)
+            o=dict(jk=jk,body=h,hair='pendek' if jk=='L' else 'hijab',shirt=['kaos','kemeja','olahraga','garis','hoodie','jas','koko'][i],bw=['jins','rok','olah'][i%3],acc='',mt='polos',pose=['santai','pinggang','santai'][i%3],cRambut='#2C1B18' if jk=='L' else '#F4F1F1',cBaju='#3D8BFF',cBawah='#2b3350',cKulit='#EDB98A',gfx='roket',serong=az);o.update(x)
             d=pg.evaluate("([o])=>AVATAR3D.foto(o,{w:280,h:400,potong:'penuh'})",[o]);open(f'/tmp/w/rg_{n:02d}.webp','wb').write(base64.b64decode(d.split(',')[1]));n+=1
     print(er[:4])
