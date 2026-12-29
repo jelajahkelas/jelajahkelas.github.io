@@ -9106,6 +9106,15 @@ const SP_EX={
  pl:{n:'Plank',g:'inti',t:'time',b:8,s:2,m:60,tip:'Bertumpu pada siku dan ujung kaki. Badan lurus, perut dikencangkan, jangan menahan napas.'},
  cr:{n:'Sit-up',g:'inti',t:'rep',b:3,s:1,m:20,tip:'Berbaring, lutut ditekuk, telapak kaki menapak. Bangun pelan sampai duduk sambil mengencangkan perut, lalu turunkan pelan.'},
  mc:{n:'Mountain climber',g:'inti',t:'time',b:8,s:2,m:40,tip:'Posisi push-up, lalu tarik lutut ke dada bergantian dengan cepat tapi terkendali.'},
+ jalan:{n:'Jalan di tempat',g:'pemanasan',t:'time',b:15,s:2,m:60,tip:'Berjalan di tempat dengan badan tegak. Angkat kaki bergantian dan ayunkan tangan berlawanan dengan kaki.'},
+ lengan:{n:'Putar lengan',g:'pemanasan',t:'time',b:12,s:1,m:40,tip:'Putar kedua lengan membentuk lingkaran besar dari depan ke atas lalu ke belakang. Pelan dan penuh.'},
+ pinggang:{n:'Putar badan',g:'pemanasan',t:'time',b:12,s:1,m:40,tip:'Tekuk tangan di depan dada, lalu putar badan ke kiri dan ke kanan. Telapak kaki tetap menempel di lantai.'},
+ jinjit:{n:'Jinjit',g:'kaki',t:'rep',b:5,s:1,m:30,tip:'Berdiri tegak, angkat tumit setinggi mungkin, tahan sebentar, lalu turunkan pelan-pelan.'},
+ tap:{n:'Tepuk bahu',g:'atas',t:'rep',b:4,s:2,m:30,tip:'Posisi push-up dengan kaki agak lebar. Tepuk bahu kiri dengan tangan kanan, lalu bergantian. Pinggul jangan bergoyang.'},
+ sup:{n:'Superman',g:'inti',t:'rep',b:3,s:1,m:20,tip:'Tengkurap dengan tangan lurus ke depan. Angkat tangan, dada, dan kaki bersamaan, tahan sebentar, lalu turunkan.'},
+ bd:{n:'Tangan-kaki silang',g:'inti',t:'rep',b:4,s:2,m:24,tip:'Posisi merangkak. Luruskan tangan kanan ke depan dan kaki kiri ke belakang, tahan sebentar, lalu ganti sisi.'},
+ bur:{n:'Burpee ringan',g:'seluruh',t:'rep',b:2,s:1,m:15,tip:'Jongkok dan letakkan tangan di lantai, luruskan kaki ke belakang, tarik kaki kembali, lalu berdiri sambil mengangkat tangan.'},
+ sisi:{n:'Peregangan samping',g:'pendinginan',t:'time',b:16,s:0,m:32,tip:'Satu tangan di pinggang, tangan lain ke atas. Condongkan badan ke samping pelan-pelan, tahan sambil bernapas, lalu ganti sisi.'},
  st:{n:'Peregangan',g:'pendinginan',t:'time',b:20,s:0,m:20,tip:'Angkat tangan tinggi-tinggi, lalu bungkukkan badan pelan-pelan dan sentuh lutut atau ujung kaki. Tarik napas dalam.'}};
 function spFit(){P.fit=P.fit||{lv:{},days:{},n:0,last:0,intro:false};P.fit.lv=P.fit.lv||{};P.fit.days=P.fit.days||{};
   /* push-up dinding & lutut dihapus: level lama dipindah ke tahapan push-up biasa */
@@ -9115,8 +9124,15 @@ function spAmount(id,mini){const e=SP_EX[id],lv=spFit().lv[id]||0;let name=e.n,a
   if(id==='pu'){amt=Math.min(e.m,3+lv);if(P&&P.gender==='P')name='Push-up lutut'}
   else amt=Math.min(e.m,e.b+e.s*lv);
   if(mini)amt=Math.max(e.t==='time'?5:1,Math.round(amt/2));amt=spAdjAmt(id,amt);return {id,name,amt,t:e.t,per:e.per||'',tip:e.tip}}
-/* Level olahraga di jalur belajar: push-up saja (bisa dihitung otomatis dengan kamera) */
-function spPlan(mini){return [spAmount('pu',mini)]}
+/* Level olahraga di jalur belajar: program berganti setiap hari dan setiap sesi. Urutan: pemanasan, 3 gerakan inti, pendinginan */
+const SP_PROG=[{n:'Dada dan lengan',i:'💪',p:['jj','pu','tap','sup','st']},{n:'Kaki kuat',i:'🦵',p:['hk','sq','lg','jinjit','st']},{n:'Perut dan punggung',i:'🎯',p:['jalan','cr','bd','pl','sisi']},
+ {n:'Lincah',i:'⚡',p:['skip','sq','mc','pu','st']},{n:'Keseimbangan',i:'🧘',p:['pinggang','bd','lg','br','sisi']},{n:'Seluruh badan',i:'🔥',p:['lengan','bur','pu','cr','st']}];
+let SP_GESER=0;
+function spProg(){const d=new Date(),h=Math.floor((Date.now()-d.getTimezoneOffset()*6e4)/864e5);return SP_PROG[(h+spToday()+SP_GESER)%SP_PROG.length]}
+function spPlan(mini){return spProg().p.map(id=>spAmount(id,mini))}
+/* lama satu hitungan (detik) = satu putaran animasi di gerak3d.js */
+const SP_DUR={sq:3,lg:3.6,jinjit:2.4,br:3.4,cr:3.4,pu:2.7,tap:1.3,sup:3.6,bd:3.2,bur:5.2};
+function spMenit(pl){const d=pl.reduce((a,x)=>a+3+(x.t==='time'?x.amt:x.amt*(SP_DUR[x.id]||3)*(x.id==='lg'?2:1)),0)+(pl.length-1)*8;return Math.max(1,Math.round(d/60))}
 function spKey(ui){return `${P.cls}/${SUBJ().id}/${ui}`}
 function spDone(ui){const pr=progOf(),base=ui*NODES.length;return !!((P.sportDone||{})[spKey(ui)])||pr.done>base+1}
 function spPending(ui){const pr=progOf(),base=ui*NODES.length;return pr.done===base+1&&!spDone(ui)}
@@ -9184,6 +9200,15 @@ const SPC={skin:'#F6C9A0',shirt:'#1CB0F6',shirt2:'#1590CC',pants:'#3C4A6B',pants
 /* ===== Teknik benar vs salah (rujukan: NFPT "12 Common Exercise Form Mistakes", Garage Gym Reviews "Push-up mistakes",
    Philadelphia Inquirer "Fix your form: plank, glute bridge") ===== */
 const SP_FORM={
+ jalan:{cues:['Badan tegak, pandangan ke depan','Tangan mengayun berlawanan dengan kaki','Telapak kaki mendarat pelan']},
+ lengan:{cues:['Kaki selebar bahu, badan tegak','Lengan lurus, putarannya besar dan pelan','Berhenti kalau bahu terasa sakit']},
+ pinggang:{cues:['Kaki selebar bahu, telapak kaki tetap menempel','Yang berputar badan bagian atas','Gerakan pelan, jangan dihentakkan']},
+ jinjit:{cues:['Berdiri tegak, perut dikencangkan','Angkat tumit setinggi mungkin, tahan sebentar','Turun pelan. Boleh berpegangan pada dinding']},
+ tap:{cues:['Tangan tepat di bawah bahu, kaki agak lebar','Tepuk bahu seberang bergantian','Pinggul diam, jangan bergoyang']},
+ sup:{cues:['Pandangan ke lantai supaya leher tidak tertekuk','Angkat tangan, dada, dan kaki bersamaan','Turun pelan, jangan menahan napas']},
+ bd:{cues:['Tangan di bawah bahu, lutut di bawah pinggul','Tangan dan kaki yang berlawanan diluruskan bersamaan','Punggung tetap rata, tahan sebentar']},
+ bur:{cues:['Jongkok dulu, tangan menapak kuat di lantai','Kaki lurus ke belakang, badan seperti papan','Berdiri tegak sambil mengangkat tangan. Tidak perlu melompat']},
+ sisi:{cues:['Condong ke samping, bukan ke depan','Tahan sambil bernapas pelan','Lakukan sama lama di kedua sisi']},
  sq:{guide:'kneeToe',cues:['Kaki selebar bahu, tumit tetap menempel lantai','Pinggul mundur seperti mau duduk, dada tetap tegak','Lutut searah jari kaki, tidak jauh melewati ujung kaki'],bad:'Tumit terangkat, lutut maju terlalu jauh, punggung membungkuk',
   badKeys:[[{H:[47,14],N:[46,27],P:[45,52],E1:[55,30],W1:[65,31],E2:[55,30],W2:[65,31],K1:[47,71],A1:[45,90],T1:[53,91],K2:[48,71],A2:[46,90],T2:[54,91]},.5],
    [{H:[64,46],N:[56,52],P:[41,70],E1:[62,58],W1:[68,66],E2:[62,58],W2:[68,66],K1:[64,72],A1:[46,86],T1:[54,91],K2:[65,72],A2:[47,86],T2:[55,91]},.9]]},
@@ -9228,7 +9253,7 @@ function spGuides(type,p){if(type==='kneeToe')return [[p.T1[0],91,p.T1[0],p.K1[1
   if(type==='bodyNK'){const dx=p.K1[0]-p.N[0],dy=p.K1[1]-p.N[1];return [[p.N[0]-dx*.08,p.N[1]-dy*.08-4,p.K1[0]+dx*.06,p.K1[1]+dy*.06-4]]}
   if(type==='hip')return [[30,p.P[1],80,p.P[1]]];return []}
 
-function spAnimKey(id,v){if(id==='pu'&&v==='wall')return 'pu_wall';if(id==='pu'&&v==='knee')return 'pu_knee';return SPK[id]?id:'jj'}
+function spAnimKey(id,v){if(id==='pu'&&v==='wall')return 'pu_wall';if(id==='pu'&&v==='knee')return 'pu_knee';return SPK[id]||SP_FORM[id]?id:'jj'}
 /* animasi hasil rekaman gerak (Mixamo) untuk gerakan yang tersedia */
 const SP_SPR={"jj": {"n": 21, "cols": 8, "fps": 19.69, "floor": 203}, "skip": {"n": 40, "cols": 8, "fps": 15.58, "floor": 202}, "sq": {"n": 37, "cols": 8, "fps": 19.82, "floor": 203}, "pu": {"n": 31, "cols": 8, "fps": 20.22, "floor": 146}, "pl": {"n": 40, "cols": 8, "fps": 13.33, "floor": 144}, "cr": {"n": 40, "cols": 8, "fps": 17.91, "floor": 162}, "lg": {"n": 40, "cols": 8, "fps": 12.5, "floor": 202}, "br": {"n": 40, "cols": 8, "fps": 11.76, "floor": 146}, "mc": {"n": 26, "cols": 8, "fps": 23.64, "floor": 146}, "hk": {"n": 24, "cols": 8, "fps": 26.67, "floor": 204}, "st": {"n": 48, "cols": 8, "fps": 8, "floor": 205}, "pu_knee": {"n": 40, "cols": 8, "fps": 16.67, "floor": 152}, "pu_wall": {"n": 40, "cols": 8, "fps": 16.67, "floor": 203}}
 function spMountSprite(box,id){const m=SP_SPR[id],rows=Math.ceil(m.n/m.cols),fl=(m.floor/220*100).toFixed(1);
@@ -9242,7 +9267,12 @@ function spColors(){const a=(typeof avNorm==='function'&&P)?avNorm(P.avatar):{};
   const hijab=/hijab|jilbab|kerudung/i.test(String(a.hair||''))?(g==='P'?'#9B6BFF':shade(shirt,.75)):null;
   const tail=!hijab&&g==='P'&&!/none|peci|sides/.test(String(a.hair||''));
   const pants=g==='P'?'#3F3F55':'#2B2B33';return {skin,skin2:shade(skin,.88),shirt,shirt2:shade(shirt,.82),pants,pants2:shade(pants,.8),legs:hijab?pants:skin,shoe:'#5A5A64',hair,hijab,tail,uarm:hijab?shirt:skin,arm:hijab?shirt:skin,arm2:hijab?shade(shirt,.82):shade(skin,.88)}}
-function spMount(box){if(box.dataset.bad!=='1'&&!box.dataset.fix){const sid=spAnimKey(box.dataset.ex,box.dataset.v);if(SP_SPR[sid]){spMountSprite(box,sid);return}}const SPC=spColors();
+/* peraga 3D (gerak3d.js): model dari Blender, gerak dihitung langsung. Kalau HP tidak mendukung, kembali ke gambar lama */
+let G3P=null;function g3Muat(){return G3P||(G3P=(async()=>{const c=document.createElement('canvas');if(!(c.getContext('webgl2')))throw Error('webgl');await import('./gerak3d.js?v=1');return window.GERAK3D})().catch(e=>{setTimeout(()=>{G3P=null},15e3);throw e}))}
+function g3Warna(){const c=spColors(),P_=P&&P.gender==='P',gelap=h=>{const n=parseInt(String(h).slice(1),16);return '#'+[16,8,0].map(k=>Math.round(((n>>k)&255)*.68).toString(16).padStart(2,'0')).join('')};return {jk:P_?'P':'L',warna:{kulit:c.skin,baju:c.shirt,baju2:gelap(c.shirt),celana:P_?'#3a2f55':'#2b3350',rambut:c.hair,hijab:P_&&c.hijab&&c.hijab!=='#9B6BFF'?c.hijab:'#F3ECFF'}}}
+function spMount(box){if(box.dataset.bad==='1'||box.dataset.fix)return spMountLama(box);box.classList.add('muat3');
+  g3Muat().then(G=>box.isConnected?G.pasang(box,Object.assign({id:spAnimKey(box.dataset.ex,box.dataset.v)},g3Warna())):null).then(()=>box.classList.remove('muat3')).catch(()=>{box.classList.remove('muat3');if(!box.isConnected)return;const id=spAnimKey(box.dataset.ex,box.dataset.v);if(SPK[id])spMountLama(box);else if(box.clientWidth>120)box.innerHTML=`<ol class="spsteps">${((SP_FORM[id]||{}).cues||[]).map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`;else box.innerHTML='<b class="spikon">🏃</b>'})}
+function spMountLama(box){if(box.dataset.bad!=='1'&&!box.dataset.fix){const sid=spAnimKey(box.dataset.ex,box.dataset.v);if(SP_SPR[sid]){spMountSprite(box,sid);return}}const SPC=spColors();
 const id=spAnimKey(box.dataset.ex,box.dataset.v),base=SPK[id],bad=box.dataset.bad==='1',form=SP_FORM[id]||{};const def=bad&&form.badKeys?Object.assign({},base,{keys:form.badKeys}):base;const NS='http://www.w3.org/2000/svg';
   const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('class','spsvg');
   const mk=(tag,at)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);svg.appendChild(e);return e};
@@ -9291,8 +9321,8 @@ function spAnimAll(root){root.querySelectorAll('.spanim:not([data-on])').forEach
 /* DETAIL GERAKAN: otot, cara, manfaat, atur durasi */
 const SP_ADJ={};
 const MUS_NM={bahu:'Bahu',dada:'Dada',bisep:'Lengan depan',trisep:'Lengan belakang',perut:'Perut',oblik:'Samping perut',quad:'Paha depan',adduktor:'Paha dalam',glutes:'Bokong',hamstring:'Paha belakang',betis:'Betis',punggung:'Punggung',pbawah:'Punggung bawah'};
-const SP_MUSCLE={skip:[['betis'],['bahu','quad','glutes']],jj:[['bahu','quad','adduktor'],['dada','glutes','betis']],hk:[['quad','betis'],['perut','glutes','bahu']],sq:[['quad','glutes'],['hamstring','betis','perut']],lg:[['quad','glutes'],['hamstring','adduktor','betis']],br:[['glutes','hamstring'],['pbawah','perut']],pu:[['dada','trisep'],['bahu','perut']],pl:[['perut'],['bahu','pbawah','glutes','quad']],cr:[['perut'],['oblik']],mc:[['perut','quad'],['bahu','oblik','dada']],st:[['hamstring','pbawah'],['betis','bahu']]};
-const SP_BENEFIT={skip:'Melatih kelincahan kaki dan membuat jantung lebih kuat. Cocok untuk pemanasan.',jj:'Gerakan seluruh badan yang membuat jantung berdetak lebih cepat, menghangatkan otot, dan melatih koordinasi tangan dan kaki.',hk:'Menaikkan detak jantung dengan cepat dan menguatkan otot kaki tanpa butuh tempat luas.',sq:'Menguatkan paha dan bokong sehingga kamu lebih kuat saat berlari, melompat, dan naik tangga.',lg:'Menguatkan kaki satu per satu dan melatih keseimbangan badan.',br:'Menguatkan bokong dan punggung bawah, bagus untuk anak yang banyak duduk saat belajar.',pu:'Menguatkan dada, lengan, dan bahu. Badan yang lurus juga melatih otot perut.',pl:'Menguatkan otot inti (perut dan punggung) yang membantu badan tetap tegak saat duduk dan berdiri.',cr:'Menguatkan otot perut agar badan lebih stabil.',mc:'Melatih perut, bahu, dan kaki sekaligus sambil menaikkan detak jantung.',st:'Melemaskan otot setelah bergerak, membuat badan lebih lentur dan napas kembali tenang.'};
+const SP_MUSCLE={jalan:[['quad','betis'],['glutes','bahu']],lengan:[['bahu'],['punggung','dada']],pinggang:[['oblik'],['perut','pbawah']],jinjit:[['betis'],['quad','perut']],tap:[['bahu','perut'],['dada','trisep','oblik']],sup:[['pbawah','glutes'],['punggung','bahu','hamstring']],bd:[['pbawah','perut'],['glutes','bahu']],bur:[['quad','dada'],['bahu','perut','glutes']],sisi:[['oblik'],['punggung','bahu']],skip:[['betis'],['bahu','quad','glutes']],jj:[['bahu','quad','adduktor'],['dada','glutes','betis']],hk:[['quad','betis'],['perut','glutes','bahu']],sq:[['quad','glutes'],['hamstring','betis','perut']],lg:[['quad','glutes'],['hamstring','adduktor','betis']],br:[['glutes','hamstring'],['pbawah','perut']],pu:[['dada','trisep'],['bahu','perut']],pl:[['perut'],['bahu','pbawah','glutes','quad']],cr:[['perut'],['oblik']],mc:[['perut','quad'],['bahu','oblik','dada']],st:[['hamstring','pbawah'],['betis','bahu']]};
+const SP_BENEFIT={jalan:'Menghangatkan badan dengan ringan sebelum gerakan yang lebih berat.',lengan:'Melemaskan sendi bahu, bagus sebelum push-up dan setelah lama menulis.',pinggang:'Melemaskan punggung dan pinggang yang kaku karena lama duduk.',jinjit:'Menguatkan betis dan pergelangan kaki, membantu saat melompat dan berlari.',tap:'Menguatkan bahu dan perut sekaligus melatih badan tetap stabil.',sup:'Menguatkan punggung sehingga duduk dan berdiri lebih tegak.',bd:'Melatih keseimbangan dan menguatkan punggung bawah.',bur:'Melatih seluruh badan dalam satu rangkaian gerakan dan menguatkan jantung.',sisi:'Melemaskan samping badan dan membuat napas kembali tenang.',skip:'Melatih kelincahan kaki dan membuat jantung lebih kuat. Cocok untuk pemanasan.',jj:'Gerakan seluruh badan yang membuat jantung berdetak lebih cepat, menghangatkan otot, dan melatih koordinasi tangan dan kaki.',hk:'Menaikkan detak jantung dengan cepat dan menguatkan otot kaki tanpa butuh tempat luas.',sq:'Menguatkan paha dan bokong sehingga kamu lebih kuat saat berlari, melompat, dan naik tangga.',lg:'Menguatkan kaki satu per satu dan melatih keseimbangan badan.',br:'Menguatkan bokong dan punggung bawah, bagus untuk anak yang banyak duduk saat belajar.',pu:'Menguatkan dada, lengan, dan bahu. Badan yang lurus juga melatih otot perut.',pl:'Menguatkan otot inti (perut dan punggung) yang membantu badan tetap tegak saat duduk dan berdiri.',cr:'Menguatkan otot perut agar badan lebih stabil.',mc:'Melatih perut, bahu, dan kaki sekaligus sambil menaikkan detak jantung.',st:'Melemaskan otot setelah bergerak, membuat badan lebih lentur dan napas kembali tenang.'};
 /* bagian otot: [sisi f/b, bentuk, dx, y, rx, ry] — dicerminkan kiri-kanan */
 const MUS_REG={bahu:[['f','e',15,23,4.2,4],['b','e',15,23,4.2,4]],dada:[['f','e',5.6,29,5.4,4.4]],bisep:[['f','e',17,33,2.6,6.5]],trisep:[['b','e',17,33,2.6,6.5]],perut:[['f','r',0,36,10,22]],oblik:[['f','e',9,46,2.3,8]],quad:[['f','e',6,77,4.4,12]],adduktor:[['f','e',2.2,73,1.6,7]],glutes:[['b','e',5,66,5,5.5]],hamstring:[['b','e',6,82,4.3,10]],betis:[['b','e',6,104,3.4,8]],punggung:[['b','e',6,33,5,9]],pbawah:[['b','r',0,46,9,13]]};
 function spMap(id){const m=SP_MUSCLE[id]||[[],[]],pri=new Set(m[0]),sec=new Set(m[1]);const fig=cx=>`<g fill="#D9DCE1"><circle cx="${cx}" cy="10" r="6.2"/><rect x="${cx-2.5}" y="15" width="5" height="5"/><rect x="${cx-13}" y="19" width="26" height="44" rx="8"/><rect x="${cx-19}" y="20" width="6.5" height="23" rx="3.2"/><rect x="${cx+12.5}" y="20" width="6.5" height="23" rx="3.2"/><rect x="${cx-20.5}" y="42" width="5.6" height="21" rx="2.8"/><rect x="${cx+14.9}" y="42" width="5.6" height="21" rx="2.8"/><rect x="${cx-11}" y="60" width="10" height="34" rx="4.5"/><rect x="${cx+1}" y="60" width="10" height="34" rx="4.5"/><rect x="${cx-10}" y="93" width="8" height="28" rx="3.8"/><rect x="${cx+2}" y="93" width="8" height="28" rx="3.8"/></g>`;
@@ -9321,7 +9351,7 @@ function spFigureOld(id){const ps=SP_POSE[id]||SP_POSE.jj;const L=(p,a,b)=>`<lin
   return `<svg viewBox="0 0 100 100" class="spfig sp-${id}" stroke="#58CC02" stroke-width="5.5" stroke-linecap="round" fill="none" aria-hidden="true">${floor}${fr(ps[0],0)}${fr(ps[1],1)}</svg>`}
 function sportPop(ui,row){const pend=spPending(ui),done=spDone(ui),rest=spRestLeft(),cap=spToday()>=3;let p,btn='';
   if(!pend&&!done){p='Selesaikan level di atasnya untuk membuka level olahraga.'}
-  else{const plan=spPlan(false);p=`Gerak badan sebentar, kira-kira 1 menit: ${plan.map(x=>x.name).join(', ')}.`;btn=done?'Olahraga lagi':'Mulai olahraga +10 XP'}
+  else{const plan=spPlan(false);p=`Program hari ini: ${spProg().n}, sekitar ${spMenit(plan)} menit. ${plan.map(x=>x.name).join(', ')}.`;btn=done?'Olahraga lagi':'Mulai olahraga +10 XP'}
   if(pend)p+=' Wajib diselesaikan untuk membuka level berikutnya.';
   row.insertAdjacentHTML('beforeend',`<div class="npop ${!pend&&!done?'lock':''}"><b>Level Olahraga</b><p>${esc(p)}</p>${btn?`<button class="primary press" id="nodeGo">${btn}</button>`:''}</div>`);row.classList.add('popopen');
   const g=$('#nodeGo');if(g)g.onclick=e=>{e.stopPropagation();closePop();openSport(ui)};
@@ -9588,43 +9618,51 @@ function openSport(ui){if(!P)return;const f=spFit();let el=$('#sportOv');if(!el)
   const yest=dayKey(new Date(Date.now()-864e5)),missed=f.n>0&&!f.days[yest]&&!f.days[dayKey()];
   const week=()=>{const out=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*864e5),k=dayKey(d);out.push(`<span class="spday ${f.days[k]?'on':''}"><i>${f.days[k]?'✓':''}</i>${['Min','Sen','Sel','Rab','Kam','Jum','Sab'][d.getDay()]}</span>`)}return out.join('')};
   const render=()=>{const ex=st.plan&&st.plan[st.k];let body='';
-   if(st.phase==='intro'){const plan=spPlan(false);body=`<div class="sphead"><span class="spbadge">🏃 Level Olahraga</span><h2>Waktunya gerak badan!</h2><p class="note">Sekitar 1 menit.</p></div>
+   if(st.phase==='intro'){const plan=spPlan(false),pg=spProg();body=`<div class="sphead"><span class="spbadge">🏃 Level Olahraga</span><h2>${pg.i} ${esc(pg.n)}</h2><p class="note">${plan.length} gerakan, sekitar ${spMenit(plan)} menit</p></div>
      ${!f.intro?`<div class="spsafe"><b>Sebelum mulai</b><ul><li>Cari tempat lapang dan lantai yang tidak licin.</li><li>Berhenti kalau terasa sakit atau pusing.</li><li>Minum air putih setelahnya.</li></ul></div>`:''}
-     ${missed?`<div class="spnote">Kemarin kamu belum olahraga. Tidak apa-apa, yang penting jangan bolos dua kali. Ayo mulai lagi hari ini!</div>`:''}
+     ${missed?`<div class="spnote">Kemarin kamu belum olahraga. Tidak apa-apa, yang penting jangan bolos dua kali.</div>`:''}
+     <div class="splist baru">${plan.map((x,i)=>`<div class="spitem" role="button" tabindex="0" data-spi="${i}">${spFigure(x.id,spVar(x))}<span><b>${esc(x.name)}</b><small>${x.t==='time'?x.amt+' detik':x.amt+' kali'+(x.per?' '+x.per:'')}</small></span><em>›</em></div>`).join('')}</div>
+     <div class="sppil"><button class="ghost" id="spGanti">🔀 Ganti program</button><button class="ghost" id="spSemua">Semua gerakan</button></div>
      <div class="spweek">${week()}</div>
-     <p class="sphint">Ketuk gerakan untuk lihat otot & caranya</p><div class="splist">${plan.map((x,i)=>`<div class="spitem" role="button" tabindex="0" data-spi="${i}">${spFigure(x.id,spVar(x))}<span><b>${esc(x.name)}</b><small>${x.t==='time'?x.amt+' detik':x.amt+' kali'+(x.per?' '+x.per:'')}</small></span></div>`).join('')}</div>
-     <button class="primary press" id="spGo">Mulai</button><button class="ghost" id="spMini">Lagi kurang semangat? Versi mini (setengahnya)</button>`}
-   else if(st.phase==='ex'||st.phase==='ready'){const timeEx=ex.t==='time';const pct=timeEx?Math.max(0,st.left/ex.amt):0;
+     <div class="spbwh"><button class="primary press" id="spGo">Mulai</button><button class="ghost" id="spMini">Versi mini (setengahnya)</button></div>`}
+   else if(st.phase==='ex'||st.phase==='ready'){const timeEx=ex.t==='time',jalan=st.phase==='ex',cues=(SP_FORM[spAnimKey(ex.id,spVar(ex))]||{}).cues||[ex.tip];
      body=`<div class="spprog">${st.plan.map((x,i)=>`<i class="${i<st.k?'d':i===st.k?'c':''}"></i>`).join('')}</div>
-     ${(()=>{const fm=SP_FORM[spAnimKey(ex.id,spVar(ex))]||{};return `<div class="spduo"><div class="spok"><span class="sptag ok">✓ Gerakan benar</span>${spFigure(ex.id,spVar(ex))}</div></div>`})()}<h2 class="spname">${esc(ex.name)}</h2><button class="splink" id="spInfo">Lihat otot & cara ›</button>
-     <div class="spamt">${timeEx?(st.phase==='ready'?ex.amt+' detik':`<span class="sptime">${st.left}</span> detik`):ex.amt+' kali'+(ex.per?` <small>${ex.per}</small>`:'')}</div>
-     ${timeEx&&st.phase==='ex'?`<div class="spbar"><i style="width:${pct*100}%"></i></div>`:''}
-     ${timeEx?(st.phase==='ready'?`<button class="primary press" id="spStart">Mulai ${ex.amt} detik</button>`:`<button class="ghost" id="spSkip">Lewati gerakan ini</button>`):`${ex.id==='pu'?`<button class="primary press spcam" id="spCam">📷 Mulai push-up (dihitung kamera)</button><p class="note" style="text-align:center;margin:4px 0 0">Wajib selesai ${ex.amt} kali untuk lanjut ke level berikutnya.</p>`:`<button class="primary press" id="spDone">Selesai ✓</button><button class="ghost" id="spSkip">Lewati gerakan ini</button>`}`}
-     ${(()=>{const fm=SP_FORM[spAnimKey(ex.id,spVar(ex))]||{};return fm.cues?`<ul class="spcues">${fm.cues.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:`<p class="sptip">${esc(ex.tip)}</p>`})()}`}
+     <div class="spok">${spFigure(ex.id,spVar(ex))}<span class="spputar">↔ Geser untuk memutar</span></div><h2 class="spname">${esc(ex.name)}</h2>
+     <div class="spamt">${jalan?'<span class="sptime">Siap…</span>':timeEx?ex.amt+' detik':ex.amt+' kali'+(ex.per?` <small>${ex.per}</small>`:'')}</div>
+     ${jalan?`<div class="spbar"><i style="width:${timeEx?100:0}%"></i></div><p class="spcue1">${esc(cues[0])}</p><button class="ghost" id="spSkip">Lewati gerakan ini</button>`
+      :`${ex.id==='pu'?`<button class="primary press spcam" id="spCam">📷 Mulai (dihitung kamera)</button><button class="ghost" id="spStart">Tanpa kamera, ikuti gerakannya</button>`:`<button class="primary press" id="spStart">Mulai</button>`}<ul class="spcues">${cues.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><button class="splink" id="spInfo">Lihat otot & cara ›</button>`}`}
    else if(st.phase==='rest'){const nx=st.plan[st.k];body=`<div class="sphead"><span class="spbadge">Istirahat</span><h2 class="sptime big">${st.left}</h2><p class="note">Tarik napas dalam. Berikutnya: <b>${esc(nx.name)}</b> ${nx.t==='time'?nx.amt+' detik':nx.amt+' kali'}</p></div><div class="spfigbig small">${spFigure(nx.id,spVar(nx))}</div><button class="primary press" id="spNext">Lanjut sekarang</button>`}
    else if(st.phase==='feel'){body=`<div class="sphead"><span class="spbadge">🎉 Selesai!</span><h2>Bagaimana rasanya?</h2></div>
      <div class="spfeel"><button data-f="easy">😎<b>Terlalu mudah</b><small>Tambah lebih banyak</small></button><button data-f="ok">🙂<b>Pas</b><small>Naik sedikit</small></button><button data-f="hard">😮‍💨<b>Berat</b><small>Kurangi dulu</small></button></div>`}
    else if(st.phase==='end'){body=`<div class="sphead"><div class="mascot" data-mascot data-mood="happy" style="width:120px;margin:0 auto"></div><h2>Kamu anak yang aktif!</h2><p class="note">Setiap hari 1% lebih baik.</p></div>
      <div class="spweek">${week()}</div><div class="sprew"><span>+10 XP</span><span>+5 permata</span></div><button class="primary press" id="spEnd">Lanjut belajar</button>`}
-   const _r=1;el.innerHTML=`<div class="onbin spin"><div class="aved-top"><button class="back" id="spX" aria-label="Tutup">✕</button><span style="flex:1"></span></div>${body}</div>`;hydrate(el);spAnimAll(el);
+   const _r=1;el.innerHTML=`<div class="onbin spin"><div class="aved-top"><button class="back" id="spX" aria-label="Tutup">✕</button><span style="flex:1"></span></div>${body}</div>`;hydrate(el);spAnimAll(el);if(st._f!==st.phase+st.k){st._f=st.phase+st.k;el.scrollTop=0}
    $('#spX').onclick=()=>{if(st.phase==='end'||st.phase==='intro'){close();return}openModal(`<h3>Berhenti olahraga?</h3><p>Sedikit lagi selesai. Kalau berhenti, level ini belum dihitung.</p><div class="acts"><button class="primary" id="mNo">Lanjut olahraga</button><button class="ghost" id="mYes">Berhenti</button></div>`);$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{closeModal();close()}};
    const go=$('#spGo');if(go)go.onclick=()=>{st.plan=spPlan(false);st.k=0;begin()};const mi=$('#spMini');if(mi)mi.onclick=()=>{st.mini=true;st.plan=spPlan(true);st.k=0;begin()};
    el.querySelectorAll('[data-spi]').forEach(b=>b.onclick=()=>{const pl=spPlan(false);spDetail(pl.map(x=>x.id),+b.dataset.spi,false,()=>render())});
+   const gG=$('#spGanti');if(gG)gG.onclick=()=>{SP_GESER++;render()};const gS=$('#spSemua');if(gS)gS.onclick=()=>spDetail(Object.keys(SP_EX),0,false,()=>render());
    const sI=$('#spInfo');if(sI)sI.onclick=()=>spDetail(st.plan.map(x=>x.id),st.k,st.mini,()=>{st.plan=st.plan.map((x,i)=>(i===st.k&&SPT.timer)?x:spAmount(x.id,st.mini));if(!SPT.timer)render()});
-   const sS=$('#spStart');if(sS)sS.onclick=()=>runTimer(ex.amt,()=>next());
-   const sD=$('#spDone');if(sD)sD.onclick=()=>{tone([660,990],.06);try{haptic([30,40,30])}catch(e){}next()};
+   const sS=$('#spStart');if(sS)sS.onclick=()=>jalankan();
    const sC=$('#spCam');if(sC)sC.onclick=()=>pushCam({target:ex.amt,title:ex.name,knee:spVar(ex)==='knee',onDone:n=>{if(n>=ex.amt)next()}});
    const sK=$('#spSkip');if(sK)sK.onclick=()=>{stop();next()};
-   const sN=$('#spNext');if(sN)sN.onclick=()=>{stop();st.phase=st.plan[st.k].t==='time'?'ready':'ex';render();sayEx()};
+   const sN=$('#spNext');if(sN)sN.onclick=()=>mulaiEx();
    el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>feel(b.dataset.f));
    const sE=$('#spEnd');if(sE)sE.onclick=()=>{close();renderPath();renderTop();setTimeout(scrollToCurrent,200)}};
   const sayEx=()=>{const ex=st.plan[st.k];try{if(soundOn)say(`${ex.name}, ${ex.t==='time'?ex.amt+' detik':ex.amt+' kali'}`)}catch(e){}};
-  const begin=()=>{f.intro=true;st.phase=st.plan[0].t==='time'?'ready':'ex';render();sayEx()};
-  const runTimer=(sec,done)=>{stop();st.phase='ex';st.left=sec;render();let pre=3;const amt=el.querySelector('.spamt');amt.innerHTML=`<span class="sptime">Siap… 3</span>`;tone([520],.03);
-   SPT.timer=setInterval(()=>{if(pre>0){pre--;if(pre>0){amt.innerHTML=`<span class="sptime">Siap… ${pre}</span>`;tone([520],.03)}else{amt.innerHTML=`<span class="sptime">${st.left}</span> detik`;tone([880],.06)}return}
-    st.left--;const t=el.querySelector('.sptime'),bb=el.querySelector('.spbar i');if(t)t.textContent=Math.max(0,st.left);if(bb)bb.style.width=(Math.max(0,st.left)/sec*100)+'%';if(st.left<=3&&st.left>0)tone([600],.03);
-    if(st.left<=0){stop();tone([660,990,1320],.06);try{haptic([60,40,60])}catch(e){}done()}},1000)};
-  const next=()=>{st.k++;if(st.k>=st.plan.length){st.phase='feel';render();return}stop();st.phase='rest';st.left=10;render();SPT.timer=setInterval(()=>{st.left--;const t=el.querySelector('.sptime');if(t)t.textContent=Math.max(0,st.left);if(st.left<=0){stop();st.phase=st.plan[st.k].t==='time'?'ready':'ex';render();sayEx()}},1000)};
+  const begin=()=>{f.intro=true;st.phase='ready';render();sayEx()};
+  /* setelah istirahat langsung jalan sendiri (tangan bebas), kecuali push-up yang memilih kamera */
+  const mulaiEx=()=>{stop();if(st.plan[st.k].id==='pu'){st.phase='ready';render();sayEx()}else{sayEx();jalankan(true)}};
+  const ANGKA=['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas','dua belas','tiga belas','empat belas','lima belas','enam belas','tujuh belas','delapan belas','sembilan belas','dua puluh'];
+  const jalankan=lama=>{stop();st.phase='ex';render();const ex=st.plan[st.k],timeEx=ex.t==='time',d=SP_DUR[ex.id]||3,tot=timeEx?ex.amt:ex.amt*(ex.id==='lg'?2:1),box=el.querySelector('.spok .spanim'),t=el.querySelector('.sptime'),bb=el.querySelector('.spbar i'),cue=el.querySelector('.spcue1'),cues=(SP_FORM[spAnimKey(ex.id,spVar(ex))]||{}).cues||[ex.tip];
+   let siap=(lama?5:3)*1000,main=0,akhir=performance.now(),dt0=-1,lalu=-1,mulai=false;
+   SPT.timer=setInterval(()=>{const now=performance.now(),dt=now-akhir;akhir=now;const g=box&&box._g3;if(!t.isConnected){stop();return}if(document.hidden||!$('#modal')?.hidden&&$('#modal'))return;
+    if(siap>0){siap-=dt;const k=Math.ceil(siap/1000);if(g){g.t=0;g.henti=true}if(k!==dt0&&k>0){dt0=k;t.textContent='Siap… '+k;tone([520],.03)}return}
+    if(!mulai){mulai=true;if(g)g.mulai();tone([880],.06)}main+=dt/1000;
+    if(timeEx){const s_=Math.max(0,Math.ceil(tot-main));if(s_!==lalu){lalu=s_;t.textContent=s_+' detik';if(s_<=3&&s_>0)tone([600],.03)}if(bb)bb.style.width=Math.max(0,100-main/tot*100)+'%'}
+    else{const n=Math.min(tot,Math.floor(main/d+.12));if(n!==lalu){lalu=n;t.innerHTML=`${n} <small>dari ${tot}</small>`;if(n){tone([700+n*12],.04);try{haptic(20)}catch(e){}if(d>1.8&&n<=20)try{if(soundOn)say(ANGKA[n])}catch(e){}}}if(bb)bb.style.width=Math.min(100,main/(tot*d)*100)+'%'}
+    if(cue){const c=cues[Math.floor(main/5)%cues.length];if(cue.textContent!==c)cue.textContent=c}
+    if(main>=(timeEx?tot:tot*d)){stop();tone([660,990,1320],.06);try{haptic([60,40,60])}catch(e){}next()}},50)};
+  const next=()=>{stop();st.k++;if(st.k>=st.plan.length){st.phase='feel';render();return}st.phase='rest';st.left=8;render();SPT.timer=setInterval(()=>{st.left--;const t=el.querySelector('.sptime');if(t)t.textContent=Math.max(0,st.left);if(st.left<=0)mulaiEx()},1000)};
   const feel=fx=>{const main=st.plan.map(x=>x.id);
    main.forEach(id=>{const cur=f.lv[id]||0;let d=fx==='easy'?2:fx==='ok'?1:-1;if(st.mini&&d>0)d=0;f.lv[id]=Math.max(0,cur+d)});
    f.n=(f.n||0)+1;f.last=Date.now();try{ensureQuests();bump('sport',1)}catch(e){}f.days[dayKey()]=spToday()+1;P.sportDone=P.sportDone||{};P.sportDone[spKey(st.ui)]=1;

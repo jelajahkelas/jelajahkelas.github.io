@@ -295,3 +295,10 @@ Tidak fokus satu kelas. Urutan awal: K8 IPA sel, K10 IPA virus, K1 MTK penjumlah
 - Tangan 👆 mencontohkan otomatis (`contohkan`/`tangan`); tugas geser khusus mengembalikan `contoh`.
 - Gambar SVG: pakai `gradS`, `emS`, `btnS`, `meterS`, isi panggung penuh, hindari kotak garis polos.
 - Uji: `.github/scripts/uji/labmain.py` (main otomatis semua tugas), `labfoto.py` (foto semua tugas), `geser.py`.
+
+## Olahraga 3D (Des 2026)
+- Model murid L/P dibuat di Blender: `.github/scripts/blender/atlet.py` lalu `pakatlet.py lib` → `lib/atletL.bin`, `lib/atletP.bin` (+gz). Dasar tubuh MakeHuman (CC0), pakaian tertutup, tanpa wajah, P berhijab.
+- Gerakan ada di `gerak3d.js` (objek `F`): fungsi waktu u 0..1 → titik tumpu tangan/kaki dan putaran badan; siku dan lutut dihitung otomatis. Tambah gerakan = tambah di `F`, `SP_EX`, `SP_FORM`, `SP_MUSCLE`, `SP_BENEFIT`, dan `SP_DUR` (detik per hitungan) di app.js.
+- Program harian: `SP_PROG` (pemanasan, 3 inti, pendinginan), berganti tiap hari dan tiap sesi. Push-up dihitung kamera atau diikuti tanpa kamera.
+- Ubah model/gerak → naikkan `gerak3d.js?v=` di app.js dan `ver` di fungsi `ambil`.
+- Periksa: `.github/scripts/uji/gerak.py semua 6 L|P` (lembar gambar) dan `olahraga.py P 360 640 0` (main satu program penuh).
