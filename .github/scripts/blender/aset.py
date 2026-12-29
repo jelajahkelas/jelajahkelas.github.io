@@ -125,7 +125,7 @@ def geo():
             q=p+rng.normal(size=3)*.21;s=.095+.06*rng.random();nrm=(q-cen);nrm/=np.linalg.norm(nrm)+1e-6;nrm=nrm*.8+rng.normal(size=3)*.45+np.array((0,0,.35));nrm/=np.linalg.norm(nrm);a=np.cross(nrm,rng.normal(size=3));a/=np.linalg.norm(a);b=np.cross(nrm,a);k=len(V);V+= [q-a*s,q+b*s*.5,q+a*s,q-b*s*.5];F.append((k,k+1,k+2,k+3));g=rng.random();col=np.array((.16,.50,.07))*(1-g)+np.array((.42,.78,.14))*g;C+=[col]*4
     o=mesh('pohon',V,F,np.array(C),None,False);simpan('pohon',o,None,True)
     np.savez('/tmp/bl/o/geo.npz',**OUT)
-W=sys.argv[1:] or['depan','atas','daun','kulit','lingkar','geo']
+W=[a for a in sys.argv[1:] if a!='none'] if 'none' in sys.argv else sys.argv[1:] or['depan','atas','daun','kulit','lingkar','geo']
 if'depan'in W:soil('/tmp/bl/o/depan.png',760,4.5,11,85,1024,.62)
 if'atas'in W:soil('/tmp/bl/o/atas.png',560,3.2,31,30,512,.85)
 if'daun'in W:daun()

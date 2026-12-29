@@ -276,3 +276,9 @@ Inisiatif sendiri, tidak perlu menunggu diminta: pakai 3D bila bendanya memang b
 
 ## Penutup video Facebook (permintaan pemilik 28 Des 2026)
 Setiap video yang diunggah ke Facebook WAJIB diakhiri kartu 5 detik "Unduh gratis di Google Play". `sosmed/ajak.py` membuat kartunya, `sosmed/semua.sh` menempelkannya otomatis. Kartu ini tidak ada di dalam aplikasi.
+
+- `sel.py` membuat paket `sel` (sel hewan/tumbuhan, organel, jantung). Setiap paket disimpan dua versi: `gzip -9nk lib/<nama>.bin` (yang .gz dipakai HP modern).
+- Versi Reels video `cermin:true`: pinggiran diisi adegan 3D yang lebih luas (otomatis lewat `d3p`), bukan pantulan.
+
+## Giliran kelas (keputusan pemilik 29 Des 2026)
+Tidak fokus satu kelas. Urutan awal: K8 IPA sel, K10 IPA virus, K1 MTK penjumlahan, K11 Fisika fluida, K2 MTK, K12 Fisika kemagnetan, lalu K3, K4, K5, K6, TK. Kelas 7 dan 9 menyusul. Lengkapi juga lab untuk video SD.
