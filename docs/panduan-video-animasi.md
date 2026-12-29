@@ -321,3 +321,10 @@ Kita memakai Blender untuk bentuk dan tekstur, lalu three.js memutarnya di HP. J
 - Jatah gratis terbatas per hari (laporan pengguna: sekitar 10). Jangan sambungkan kunci berbayar. Jangan kirim data murid. Tidak dipasang sebagai fitur di aplikasi (ketentuan Google: bukan untuk aplikasi yang dipakai anak di bawah 18 tahun).
 - `python3 .github/scripts/naskah.py <id> > naskah.txt` → `pecah_suara.py <wav> naskah.txt <folder>` → `video_suara.py <folder> vid/<id> <id>`. Sesudahnya turunkan `min` tiap beat (narasi AI lebih cepat, sekitar 3–5 detik per beat), naikkan VID_V.
 - Video yang sudah direkam pemilik (pecahan2, pecahan4, kalipecahan6) tidak diganti.
+
+## Avatar 3D tanpa wajah (29 Des 2026)
+- Mesin: `avatar3d.js` (memakai `gerak3d.js`). Model `lib/atlet*.bin`, isi lemari `lib/lemari*.bin` dibuat dengan `.github/scripts/blender/lemari.py` lalu `paklemari.py lib`.
+- Menambah baju: cukup satu gambar Canvas2D di `BAJU` + satu baris di `AV_PARTS.shirt` (app.js). Bentuk tubuh: `RAGA` (satu lengkungan ruang untuk badan dan semua pakaian).
+- Proporsi (masukan pemilik): remaja ±7 kepala, jadi `HEAD` jangan lebih dari ±1,05. Telinga-bahu-pinggul-mata kaki segaris, lutut lurus, pergelangan tangan setinggi pangkal paha, telapak menghadap paha, jari sedikit melengkung.
+- Naikkan `VER` di app.js bila tampilan avatar berubah (foto lama di HP dibuat ulang), dan `?v=` avatar3d.js.
+- Uji: avshot.py, avprop.py (proporsi), avraga.py (bentuk tubuh), avapp.py dan avakhir.py (alur aplikasi, termasuk HP tanpa WebGL).

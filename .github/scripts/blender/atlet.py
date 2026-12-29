@@ -133,7 +133,7 @@ def buat(jk):
     if jk=='L':
         m=te[np.hypot(U[te,0],U[te,2]-n[2])<.11];m=m[U[m,1]>n[1]-.09]
         for i in m:U[i]=KR(math.atan2(U[i,0],U[i,2]-n[2]+.002));Wb[i]=0;Wb[i,2]=.8;Wb[i,3]=.2
-    P['badan']=pakai(U,Wb,fb);bc=BVHTree.FromPolygons(P['celana'][0].tolist(),P['celana'][2])
+    Ubaju=U.copy();P['badan']=pakai(U,Wb,fb);bc=BVHTree.FromPolygons(P['celana'][0].tolist(),P['celana'][2])
     bv=BVHTree.FromPolygons(U.tolist(),fb)
     def jari(y,th,sm=1,mx=.17):
         o=ax+np.array([0,y,0]);d=np.array([math.sin(th),0,math.cos(th)]);h=bv.ray_cast(mathutils.Vector(o),mathutils.Vector(d));return min(h[3],mx) if h[0] is not None else None
@@ -228,6 +228,7 @@ def buat(jk):
         hvv=HV2.reshape(-1,3);m1=nt+1;hff=[[i*m1+j,(i+1)*m1+j,(i+1)*m1+j+1,i*m1+j+1] for i in range(ny) for j in range(nt)]
         w=np.zeros((len(hvv),len(JN)));a=ss(n[1]-.0,yk+.03,hvv[:,1]);b=ss(n[1]-.08,n[1]+.01,hvv[:,1]);w[:,4]=a;w[:,3]=(1-a)*b*.8;w[:,2]=1-w[:,4]-w[:,3];P['hijab']=pakai(hvv,w,hff)
         bv_,bw_,bf_=P['badan'];P['badan']=pakai(bv_,bw_,[f for f in bf_ if not(abs(bv_[f][:,0].mean())<.105 and bv_[f][:,1].mean()>hemf(math.atan2(bv_[f][:,0].mean(),bv_[f][:,2].mean()-ax[2]))+.042)])
+    if 'CTX' in globals():CTX[jk]=dict(locals());CTX[jk]['P']=dict(P)
     # panggang bayangan antar bagian (AO) lalu simpan
     S,_=reset();O={};mt=vmat()
     for k,(v,w,f) in P.items():O[k]=mesh(k,np.c_[v[:,0],-v[:,2],v[:,1]],f,np.ones((len(v),3)),mt)

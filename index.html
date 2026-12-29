@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=596">
+<link rel="preload" as="script" href="app.js?v=597">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1321,7 +1321,7 @@ body[data-world="sma"] .doodle{color:color-mix(in srgb,var(--subj,#ffffff) 40%,r
 .aved{z-index:95}
 .aved-top{display:flex;align-items:center;gap:12px}
 .aved-gems{display:flex;align-items:center;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-family:var(--display);font-weight:800;color:#1C9BE8}
-.aved-prev{align-self:center;width:min(220px,56vw);aspect-ratio:1;border:2px solid var(--line);border-radius:32px;overflow:hidden;box-shadow:0 4px 0 var(--line2);background:var(--av)}.aved-prev svg{width:100%;height:100%;display:block}
+.aved-prev{align-self:center;width:min(300px,72vw);height:clamp(190px,34vh,300px);border:2px solid var(--line);border-radius:32px;overflow:hidden;box-shadow:0 4px 0 var(--line2);background:var(--av)}.aved-prev svg{width:100%;height:100%;display:block}
 .aved-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px}
 .aved-tabs::-webkit-scrollbar{display:none}
 .aved-tabs button{flex:none;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-family:var(--display);font-weight:800;font-size:15px;color:var(--ink)}
@@ -1331,7 +1331,9 @@ body[data-world="sma"] .doodle{color:color-mix(in srgb,var(--subj,#ffffff) 40%,r
 .aved-it.on{background:var(--tb);outline:4px solid var(--blue);outline-offset:1px}
 .aved-it b{font-size:13.5px;line-height:1.15;text-align:center}
 .aved-it small{display:flex;align-items:center;gap:2px;font-weight:800;font-size:13px;color:#1C9BE8}
-.aved-mini{width:66px;height:66px;border-radius:14px;overflow:hidden;background:#F1F3FA;display:block}.aved-mini svg{width:100%;height:100%;display:block}
+.aved-mini{width:66px;height:66px;border-radius:14px;overflow:hidden;background:#F1F3FA;display:block}.aved-mini svg{width:100%;height:100%;display:block}.aved-mini.tinggi{height:92px;width:92px}
+.pban-av,.upav,.aved-prev{position:relative}.av3cv{cursor:grab}.aved-foto{position:absolute;inset:0}
+.aved-atas{position:sticky;top:0;z-index:3;display:flex;flex-direction:column;gap:10px;background:var(--bg,#fff);margin:0 -16px;padding:0 16px 2px}
 .aved-sw{width:52px;height:52px;margin:7px 0;border-radius:50%;border:2px solid var(--line);display:block}
 .aved-foot{position:sticky;bottom:0;background:linear-gradient(transparent,rgba(255,255,255,.9) 30%);padding-top:14px}
 .aved-foot .primary{width:100%;font-size:20px;padding:12px}
@@ -4704,9 +4706,8 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="av.js?v=544"></script>
-<script src="vid-unit.js?v=596"></script>
-<script src="app.js?v=596"></script>
+<script src="vid-unit.js?v=597"></script>
+<script src="app.js?v=597"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}})</script>
 </body>
