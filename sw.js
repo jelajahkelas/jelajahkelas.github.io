@@ -1,7 +1,7 @@
 // Cepat dibuka: aplikasi langsung tampil dari salinan di HP, versi terbaru diunduh diam-diam dan dipakai saat dibuka berikutnya.
 // Nama cache tetap (tidak ikut versi) supaya pembaruan tidak menghapus semua salinan dan memaksa unduh ulang seluruh aplikasi.
 const CACHE = 'jelas-app';
-const SW_V = 562;
+const SW_V = 563;
 // Suara (hewan, hijaiyah, narasi video) disimpan terpisah supaya bisa diputar tanpa internet.
 // Narasi video: hanya video yang pernah ditonton, maksimal 20 video terakhir (±10–12 MB); yang paling lama dihapus otomatis.
 const SND = 'jelas-suara', VID_MAX = 20; // naikkan hanya jika sw.js sendiri berubah

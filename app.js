@@ -14664,9 +14664,9 @@ const GART={
   <rect x="88" y="34" width="14" height="18" fill="#ff9636"/><rect x="88" y="30" width="14" height="4" fill="#d9661c"/><rect x="90" y="34" width="10" height="6" fill="#f2c39b"/><rect x="88" y="52" width="4" height="4" fill="#2b2140"/><rect x="98" y="52" width="4" height="4" fill="#2b2140"/>
   <rect x="150" y="18" width="40" height="34" fill="#9b4fd0" stroke="#2b2140" stroke-width="2"/><rect x="156" y="14" width="28" height="6" fill="#c08af0"/><rect x="160" y="26" width="6" height="6" fill="#fff8e7"/><rect x="174" y="26" width="6" height="6" fill="#fff8e7"/><rect x="162" y="28" width="3" height="3" fill="#2b2140"/><rect x="176" y="28" width="3" height="3" fill="#2b2140"/><rect x="162" y="40" width="16" height="4" fill="#8f1f17"/><rect x="156" y="20" width="4" height="4" fill="#f7c548"/><rect x="178" y="16" width="4" height="4" fill="#f7c548"/>
   <rect x="204" y="22" width="26" height="34" fill="#8d8fa8" stroke="#2b2140" stroke-width="2"/><rect x="209" y="28" width="16" height="28" fill="#8a5a3b"/><rect x="214" y="18" width="6" height="6" fill="#f7c548"/><rect x="118" y="44" width="10" height="8" fill="#f7c548"/><rect x="122" y="40" width="2" height="4" fill="#2b2140"/></g>`};
-const GIMG=new Set(['ular','lompat','zona','tembak','lari','balap','pancing','katak','basket','buah','memori','benarsalah','susun','kelompok','urut','kuis','adv']);
+const GIMG=new Set(['ular','lompat','zona','tembak','lari','balap','pancing','katak','basket','buah','memori','benarsalah','susun','kelompok','urut','kuis','adv','pushup','pulang']);
 /* gambar kartu dari Canva (games/*.webp); cadangan vektor bila gambar belum ada */
-const gArt=(id,wide)=>GIMG.has(id)?`<img src="games/${id}.webp?v=2" alt="" loading="lazy" decoding="async">`:`<svg viewBox="0 0 ${wide?240:120} 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${GART[id]||GART.kuis}</svg>`;
+const gArt=(id,wide)=>GIMG.has(id)?`<img src="games/${id}.webp?v=3" alt="" loading="lazy" decoding="async">`:`<svg viewBox="0 0 ${wide?240:120} 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${GART[id]||GART.kuis}</svg>`;
 
 /* ====== menu Bermain: galeri game → pilih cara main ====== */
 var GPRE=null;
@@ -14682,7 +14682,8 @@ function gDesc(id){return id==='adv'?'Teka-teki kerja sama 2–4 pemain: naik ke
 function gTags(id,full){const m=gModes(id);return `<span class="gtags${full?'':' sm'}">${['solo','duo','grp'].filter(k=>m[k]).map(k=>`<i title="${GTAG[k].split(' ')[1]}">${full?GTAG[k]:GTAG[k].split(' ')[0]}</i>`).join('')}</span>`}
 function plGallery(){const last=store.get('mode',null);const ids=gList();
   const card=id=>`<button class="gcard press" data-g="${id}" style="--gc:${MCOL[id]||'#9B6BFF'}"><span class="gart">${gArt(id)}</span>${last===id?'<span class="glast">Terakhir</span>':''}<b>${esc(gName(id))}</b>${gTags(id)}</button>`;
-  return `<div class="ggrid">${['adv'].concat(ids.filter(x=>x!=='adv')).map(card).join('')}</div>`}
+  const khusus=(at,g,nm,tg)=>`<button class="gcard press" ${at}><span class="gart">${gArt(g)}</span><b>${nm}</b><span class="gtags sm">${tg.map(x=>`<i>${x}</i>`).join('')}</span></button>`;
+  return `<div class="ggrid">${khusus('data-pud','pushup','Adu Push-up',['👤','👥'])}${khusus('data-uh','pulang','Antar Pulang',['👤'])}${['adv'].concat(ids.filter(x=>x!=='adv')).map(card).join('')}</div>`}
 function gSubj(){try{return SUBJ()}catch(e){return CLS().subjects[0]}}
 function gSolo(id,sb){const c=CLS(),s=sb||gSubj();PLAY='solo';L=lvOf();setLvColor(L);document.documentElement.style.setProperty('--lvc',s.color);
   const done=Math.max(1,Math.floor(progOf(c.id,s.id).done/NODES.length)+1);const pool=s.units.slice(0,Math.min(s.units.length,done));
@@ -15096,8 +15097,6 @@ function plRoot(){const on=typeof phOnline==='function'&&phOnline();const s=P.st
   const ic=(d,t)=>`<span class="plst"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>${t}</span>`;
   return `<div class="plstick"><div class="pltop"><h1>Bermain</h1><div class="plstats">${ic('<path d="M3 12h4l3-8 4 16 3-8h4"/>',`${s.matches||0} main`)}${ic('<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',`${s.wins||0} menang`)}</div></div>
    <div class="plmore gchips">${on?'<button class="plchip" data-pl2="acak">⚡ Lawan pemain acak</button>':''}<button class="plchip" data-ph="online">🔑 Punya kode?</button></div></div></div>
-   <button class="pudcard" data-pud><span class="pce">💪</span><span><b>Adu Push-up</b><small>Mabar push-up dengan AI · lihat gerakan lawan langsung</small></span><span class="pcn">BARU</span></button>
-   <button class="pudcard uhcard" data-uh><span class="pce">🏠</span><span><b>Antar Pulang</b><small>Geser pemandangan, temukan kejutan lucu · soal di gerbang level</small></span><span class="pcn">BARU</span></button>
    <h3 class="sect">Pilih game</h3>${plGallery()}
    <div style="height:24px"></div>`}
 function plBind(hub){gBind(hub);hub.querySelectorAll('[data-uh]').forEach(b=>b.onclick=()=>{try{tone([620],.03)}catch(e){}uhOpen()});hub.querySelectorAll('[data-pud]').forEach(b=>b.onclick=()=>{try{tone([620],.03)}catch(e){}pudHub()});hub.querySelectorAll('[data-pl2]').forEach(b=>b.onclick=()=>{if(!phOnline()){toast('lock','Masuk ke akun JELAS dulu untuk main online.');return}window.mmRandom&&mmRandom()});hub.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{PLSEL=b.dataset.pl;playHub()});
