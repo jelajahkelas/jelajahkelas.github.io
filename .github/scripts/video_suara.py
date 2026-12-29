@@ -6,6 +6,7 @@ from scipy.io import wavfile
 SRC=sys.argv[1];OUT=sys.argv[2];vid=sys.argv[3]
 nas={l.split('\t')[0]:l.split('\t')[1] for l in open(f'{SRC}/naskah.txt',encoding='utf-8').read().splitlines() if '\t' in l}
 def syl(w):
+  if re.fullmatch(r'[A-Z]{2,5}(-\w+)?\W*',w):return len(re.match('[A-Z]+',w).group())+(1 if '-' in w else 0) # singkatan dieja: DNA = de-en-a
   w=re.sub(r'[^a-z]','',w.lower());w=re.sub(r'(ai|au|oi)','A',w);n=len(re.findall(r'[aiueoA]+',w));return max(1,n)
 res={};os.makedirs(OUT,exist_ok=True)
 for cid,text in nas.items():

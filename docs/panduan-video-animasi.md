@@ -315,3 +315,9 @@ Kita memakai Blender untuk bentuk dan tekstur, lalu three.js memutarnya di HP. J
 ## Virus (K10) dan peta
 - `virus.py` → `lib/virus.bin`: kapsid terbuka, genom, virus bersampul, bakteriofag (kepala/ekor/serabut), bakteri + 11 pecahan, permukaan sel. Di vid3d.js: `rimMat` (cahaya tepi, pakai untuk objek di latar gelap), `litik()` dan `selLiso()` dipakai bersama oleh video dan lab. `virusJauh` = latar kabur murah (gambar 30 px diperbesar).
 - Materi peta (IPS): Natural Earth untuk Indonesia/dunia, OpenStreetMap untuk satu kota (wajib tulis "© OpenStreetMap contributors"), data elevasi terpisah untuk gunung 3D. Data dipanggang jadi berkas kecil, bukan memuat ubin peta langsung.
+
+## Narasi dari Google AI Studio (disetujui pemilik, 29 Des 2026)
+- aistudio.google.com/generate-speech, suara **Gero**, gaya: "Native Indonesian accent. A warm, enthusiastic science teacher talking to high school students. Clear articulation, natural medium pace. Leave a full one-second silence between paragraphs. Read the text exactly as written." Satu paragraf per beat. Pakai suara yang sama untuk semua video.
+- Jatah gratis terbatas per hari (laporan pengguna: sekitar 10). Jangan sambungkan kunci berbayar. Jangan kirim data murid. Tidak dipasang sebagai fitur di aplikasi (ketentuan Google: bukan untuk aplikasi yang dipakai anak di bawah 18 tahun).
+- `python3 .github/scripts/naskah.py <id> > naskah.txt` → `pecah_suara.py <wav> naskah.txt <folder>` → `video_suara.py <folder> vid/<id> <id>`. Sesudahnya turunkan `min` tiap beat (narasi AI lebih cepat, sekitar 3–5 detik per beat), naikkan VID_V.
+- Video yang sudah direkam pemilik (pecahan2, pecahan4, kalipecahan6) tidak diganti.
