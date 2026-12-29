@@ -302,3 +302,12 @@ Tidak fokus satu kelas. Urutan awal: K8 IPA sel, K10 IPA virus, K1 MTK penjumlah
 - Program harian: `SP_PROG` (pemanasan, 3 inti, pendinginan), berganti tiap hari dan tiap sesi. Push-up dihitung kamera atau diikuti tanpa kamera.
 - Ubah model/gerak → naikkan `gerak3d.js?v=` di app.js dan `ver` di fungsi `ambil`.
 - Periksa: `.github/scripts/uji/gerak.py semua 6 L|P` (lembar gambar) dan `olahraga.py P 360 640 0` (main satu program penuh).
+
+## Istilah Blender yang dipakai di JELAS (daftar dari pemilik, 29 Des 2026)
+Kita memakai Blender untuk bentuk dan tekstur, lalu three.js memutarnya di HP. Jadi teknik dipilih menurut tempatnya.
+- **Gerak (three.js):** ease-in/out, IK, looping. Tambahkan: anticipation dan overshoot kecil, follow-through/overlapping (bagian ujung menyusul sedikit), secondary motion (denyut, goyangan halus).
+- **Bahan (dipanggang di Blender):** AO, normal/bump, roughness dengan ketidaksempurnaan halus, displacement, bevel di sudut tajam, SSS untuk sel, daun, kulit, lilin. Skala nyata, Apply Scale.
+- **Cahaya:** three-point (key, fill, rim). Rim light memisahkan objek dari latar. HDRI kecil hanya untuk pantulan.
+- **Kamera:** focal length 50–85 mm untuk benda tunggal; DoF hanya untuk melembutkan latar, objek yang dijelaskan selalu tajam.
+- **Render gambar diam (poster, tekstur):** Cycles, adaptive sampling, OpenImageDenoise, AgX.
+- **Tidak dipakai di video pelajaran:** handheld shake, motion blur kuat, chromatic aberration, lens distortion, glare berlebihan (mengganggu kejelasan). Volumetric, cloth, dan path tracing langsung di HP terlalu berat.
