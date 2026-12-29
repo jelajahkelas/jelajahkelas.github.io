@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://jelajahkelas.github.io/icons/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Uli si burung hantu, maskot JELAS">
+<meta property="og:image:alt" content="Logo JELAS, Jelajah Kelas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://jelajahkelas.github.io/icons/og.png?v=2">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
@@ -25,14 +25,14 @@
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
-<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/icons/icon-192.png?v=2">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=601">
+<link rel="preload" as="script" href="app.js?v=602">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -656,7 +656,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   body{padding-left:0;padding-right:0}
   .app{grid-template-columns:250px minmax(0,1fr) 340px;grid-template-areas:"side main stats" "side main rail";grid-template-rows:auto 1fr;column-gap:28px;max-width:1300px;margin:0 auto;--stickTop:14px;padding-right:20px}
   .side{grid-area:side;grid-row:1/3;position:sticky;top:0;height:100vh;flex-direction:column;justify-content:flex-start;gap:6px;border-top:0;border-right:2px solid var(--line);background:rgba(255,255,255,.94);padding:22px 14px}
-  .side .sbrand{display:flex;align-items:center;gap:8px;padding:0 6px 14px;font-family:var(--title);font-size:26px;color:var(--purple);line-height:1}
+  .side .sbrand{display:flex;align-items:center;gap:8px;padding:0 6px 14px;font-family:var(--title);font-size:26px;color:#2F6BFF;line-height:1}
   .side .sbrand .logo{width:52px}
   .nav{flex:none;flex-direction:row;gap:14px;font-size:17px;padding:9px 14px;justify-content:flex-start;letter-spacing:.02em}
   .nav i{width:36px;height:36px}
@@ -1452,13 +1452,7 @@ input:focus,select:focus,textarea:focus{border-color:#84D8FF!important;outline:n
 .ajhead{border-bottom:0}
 .ajbar h2,.ajv{color:#fff}
 .mascot svg{filter:none}
-.petgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;max-height:58vh;overflow:auto;padding:4px 2px 8px}
-.petit{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:2px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--line);font:inherit;color:var(--ink);cursor:pointer;text-align:center}
-.petit.on{background:var(--tb);border-color:#84D8FF;box-shadow:0 4px 0 #84D8FF}
-.petit[data-poor]{opacity:.6}
-.petit .petpic{width:74px;display:block}
-.petit b{font-size:14px;line-height:1.15}.petit small{font-size:12px;color:var(--muted)}.petit em{font-style:normal;font-size:13px;font-weight:800;color:#1899D6}
-.pban{position:relative}.pban-pet{position:absolute;left:12px;bottom:8px;width:64px;padding:0;border:0;background:transparent;cursor:pointer}
+.pban{position:relative}
 .pban-set{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;background:var(--card);border:2px solid var(--line);box-shadow:0 4px 0 var(--line2);display:grid;place-items:center;color:var(--ink2);padding:0;cursor:pointer}
 .pban .pban-edit{top:auto;bottom:12px}
 .setsheet .sethead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
@@ -1479,7 +1473,6 @@ input:focus,select:focus,textarea:focus{border-color:#84D8FF!important;outline:n
 .upban{position:relative;background:var(--av);border-radius:18px;height:150px;display:flex;justify-content:center;align-items:flex-end;overflow:hidden;margin:-4px -4px 0}
 .upban .back{position:absolute;top:10px;right:10px;z-index:2}
 .upav{width:150px;margin-bottom:-6px}.upav svg{display:block;width:100%}
-.uppet{position:absolute;left:10px;bottom:6px;width:62px}
 .upvs{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 4px}
 .upvs>div{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;max-width:40%}.upvs b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .upmini{width:54px;height:54px;border-radius:50%;overflow:hidden;border:2px solid var(--line);display:block}.upmini svg{width:100%;height:100%;display:block}
@@ -1502,14 +1495,14 @@ input:focus,select:focus,textarea:focus{border-color:#84D8FF!important;outline:n
 /* ===== Interaksi gaya JELAS: tombol 3D yang "tenggelam" saat dipencet ===== */
 *{-webkit-tap-highlight-color:transparent}
 html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overscroll-behavior:none}button{touch-action:manipulation}
-.primary,.ghost,.smallbtn,.opt,.popover .row,.aved-it,.petit,.item .buy,.ajinv,.ajg,.ajopt,.stile,.back,.iconbtn,.pban-set,.pban-edit,.keypad button,.seg button,.lrow.tap,.pick,.tcard button{transition:transform .07s ease,box-shadow .07s ease,background-color .15s,filter .15s,border-color .15s}
+.primary,.ghost,.smallbtn,.opt,.popover .row,.aved-it,.item .buy,.ajinv,.ajg,.ajopt,.stile,.back,.iconbtn,.pban-set,.pban-edit,.keypad button,.seg button,.lrow.tap,.pick,.tcard button{transition:transform .07s ease,box-shadow .07s ease,background-color .15s,filter .15s,border-color .15s}
 .primary:active:not(:disabled){box-shadow:none!important}
-.ghost:active:not(:disabled),.smallbtn:active:not(:disabled),.aved-it:active,.petit:active,.ajopt:active,.stile:active,.back:active,.iconbtn:active,.pban-set:active,.pban-edit:active,.keypad button:active,.item .buy:active:not(:disabled){transform:translateY(4px)!important;box-shadow:0 0 0 transparent!important}
+.ghost:active:not(:disabled),.smallbtn:active:not(:disabled),.aved-it:active,.ajopt:active,.stile:active,.back:active,.iconbtn:active,.pban-set:active,.pban-edit:active,.keypad button:active,.item .buy:active:not(:disabled){transform:translateY(4px)!important;box-shadow:0 0 0 transparent!important}
 .opt:active:not(:disabled){transform:translateY(4px)!important;box-shadow:0 0 0 transparent!important}
 .popover .row{box-shadow:0 3px 0 var(--line)}.popover .row:active{transform:translateY(3px);box-shadow:none}
 .popover .row:hover{border-color:#84D8FF;background:#F4FBFF}
 .popover .row[aria-current="true"]{border-color:#84D8FF;background:var(--tb);box-shadow:0 3px 0 #84D8FF}
-@media (hover:hover){.ghost:hover:not(:disabled),.smallbtn:hover:not(:disabled),.aved-it:hover,.petit:hover,.ajopt:hover{background:var(--tg)}.primary:hover:not(:disabled){filter:brightness(1.07)}}
+@media (hover:hover){.ghost:hover:not(:disabled),.smallbtn:hover:not(:disabled),.aved-it:hover,.ajopt:hover{background:var(--tg)}.primary:hover:not(:disabled){filter:brightness(1.07)}}
 /* jalur belajar */
 .node{transition:transform .08s ease,box-shadow .08s ease,filter .15s}
 .node:not(.lock):active{transform:translateY(7px)!important;box-shadow:0 0 0 transparent!important}
@@ -1711,7 +1704,7 @@ body.sporting #practiceFab,body.sporting .jumpcur{display:none!important}
  body.teacher .main.wrap{padding-top:calc(72px + env(safe-area-inset-top,0px))!important;padding-bottom:40px!important}
  body.teacher .side{top:0!important;bottom:0!important;left:0!important;right:auto!important;width:min(82vw,300px);height:auto;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:4px!important;border-top:0!important;border-right:2px solid var(--line)!important;background:var(--card)!important;padding:calc(14px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))!important;overflow-y:auto!important;overflow-x:hidden!important;transform:translateX(-105%);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;z-index:70!important;visibility:hidden}
  body.teacher.tnav-open .side{transform:none;visibility:visible;box-shadow:10px 0 30px rgba(20,24,40,.2)}
- body.teacher .side .sbrand{display:flex!important;align-items:center;gap:8px;padding:2px 6px 10px;font-family:var(--title);font-size:24px;color:var(--purple);line-height:1}
+ body.teacher .side .sbrand{display:flex!important;align-items:center;gap:8px;padding:2px 6px 10px;font-family:var(--title);font-size:24px;color:#2F6BFF;line-height:1}
  body.teacher .side .sbrand .logo{width:44px}
  body.teacher .side .tbadge{display:inline-block!important;align-self:flex-start;margin:0 8px 6px}
  body.teacher .side .nav{flex:none!important;flex-direction:row!important;align-items:center;gap:14px;padding:10px 14px!important;justify-content:flex-start;min-width:0}
@@ -1888,7 +1881,6 @@ body.wzon{overflow:hidden}
 .upgbar b{text-align:center;font-family:var(--display);font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.upgback{background:none;border:0;color:var(--muted);padding:8px;cursor:pointer;display:grid;place-items:center}
 .upgpro{justify-self:end;font-family:var(--display);font-weight:900;font-style:italic;font-size:15px;color:#fff;background:linear-gradient(100deg,#FF4FD8,#7B5CFF 55%,#1CB0F6);padding:4px 10px;border-radius:10px;transform:skew(-8deg)}
 .upgban{position:relative;background:var(--av);height:230px;display:flex;justify-content:center;align-items:flex-end;overflow:hidden}.upgban .upav{width:206px;height:auto;margin:0 0 -10px;overflow:visible}.upgban .upav svg{width:100%;height:auto;display:block;overflow:visible}
-.upgban .uppet{position:absolute;left:14px;bottom:8px;width:76px;height:76px}.upgban .uppet svg{width:100%;height:100%}
 .upgbody{padding:18px 20px 0}.upgmeta{color:var(--muted);font-family:var(--display);font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin:0 0 4px;font-size:15px}
 .upgcnt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 18px}.upgcnt>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.upgcnt b{font-family:var(--display);font-size:22px;line-height:32px}.upgcnt small{color:var(--muted);font-size:15px}
 .upgcls{display:inline-block;line-height:32px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-align:center;min-width:40px;height:32px;padding:0 8px;border-radius:10px;background:var(--uc);color:#fff;font-family:var(--display);font-weight:800;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
@@ -2187,7 +2179,7 @@ body.lessonmode .feedback{animation:sheetUp .28s cubic-bezier(.2,.9,.3,1)}
 #auth .dwel{min-height:100%;box-sizing:border-box;justify-content:space-between;text-align:center;padding:16px 4px calc(16px + env(safe-area-inset-bottom,0px));gap:12px}
 .dwel .dmid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .dmas{width:130px}.dmas.big{width:170px}
-.dlogo{font-family:"Nunito",sans-serif;font-weight:900;font-size:clamp(44px,12vw,58px);color:var(--green);letter-spacing:-.01em;margin:6px 0 0;line-height:1}
+.dlogo{font-family:"Nunito",sans-serif;font-weight:900;font-size:clamp(44px,12vw,58px);color:#2F6BFF;letter-spacing:-.01em;margin:6px 0 0;line-height:1}
 .dtag{color:var(--muted2,#AFAFAF);font-size:19px;font-weight:600;margin:0}
 .dbtns{display:flex;flex-direction:column;gap:14px;width:100%;max-width:440px;margin:0 auto}
 .dbig{width:100%;min-height:54px;font-size:17px!important;letter-spacing:.06em}
@@ -2985,7 +2977,7 @@ p.vpara{margin:0;font-size:16.5px;line-height:1.55;font-weight:600}
 @media (min-width:900px){.xscene{max-width:1100px;width:calc(100% - 40px);margin:0 auto}.xch{width:120px}.xch-bimo{width:112px}.xask{left:18%;right:18%}}
 html[data-theme=malam] .xbig,html[data-theme=malam] .xask,html[data-theme=malam] .xbub{background:#fff}
 /* gulir di panel/jendela tidak ikut menggulir halaman di belakangnya */
-.mbox,.gb,.tbpop,.tbpb,.tsres,.tdpmenu,.ajlist,.onb,.onbin,.sheet,.petgrid,.lgx-list,.xstage,.vbody,.vcap,.xbub,#pop{overscroll-behavior-y:contain}
+.mbox,.gb,.tbpop,.tbpb,.tsres,.tdpmenu,.ajlist,.onb,.onbin,.sheet,.lgx-list,.xstage,.vbody,.vcap,.xbub,#pop{overscroll-behavior-y:contain}
 /* liga gaya JELAS: tanpa kartu, penuh kiri-kanan */
 #leagueCard{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;overflow:visible!important}
 #leagueCard .lgx-head{background:var(--bg,#fff)!important;border-radius:0!important;border-bottom:2px solid var(--line)!important;padding:14px 18px 6px}
@@ -3079,8 +3071,8 @@ body:not(.teacher) .view.enter:not(#vPlay):not(#vDuel){animation:fadeUp .22s eas
 @keyframes fadeUp{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){body:not(.teacher) .node.cur::after,body:not(.teacher) #nodeGo::after,body:not(.teacher) .nrow::before{animation:none!important;display:none}}
 /* ---- semua tombol tenggelam saat dipencet ---- */
-:where(button,[role=button],.opt,.phopt,.item.box,.lrow.tap,.stile,.aved-it,.petit,.ajopt,.ajg,.ajinv,.pick,.popover .row){transition:transform .05s ease,box-shadow .05s ease,filter .05s}
-html body:not(#_x) :is(button,[role=button],.opt,.phopt,.item.box,.lrow.tap,.stile,.aved-it,.petit,.ajopt,.ajg,.ajinv,.pick,.popover .row):not(:disabled):not(.node):active{transform:translateY(4px)!important;translate:none!important;box-shadow:none!important;filter:brightness(.97)}
+:where(button,[role=button],.opt,.phopt,.item.box,.lrow.tap,.stile,.aved-it,.ajopt,.ajg,.ajinv,.pick,.popover .row){transition:transform .05s ease,box-shadow .05s ease,filter .05s}
+html body:not(#_x) :is(button,[role=button],.opt,.phopt,.item.box,.lrow.tap,.stile,.aved-it,.ajopt,.ajg,.ajinv,.pick,.popover .row):not(:disabled):not(.node):active{transform:translateY(4px)!important;translate:none!important;box-shadow:none!important;filter:brightness(.97)}
 /* kartu bertepi bawah tebal: turun 2px, tepi bawah menipis, alas tetap */
 html body:not(#_x) :is(.phopt,.item.box,.roomcard,.friendcard,.duocard):not(:disabled):active{transform:translateY(2px)!important;border-bottom-width:2px!important;box-shadow:none!important}
 /* level: tombol turun setinggi bayangannya, bayangan tetap di tempat */
@@ -3287,28 +3279,27 @@ html[data-theme=malam] .skcalic{background:#1f2937}html[data-theme=malam] .skd.l
 .aved-prev.cheer svg .avb{animation:avPop .55s cubic-bezier(.3,1.5,.5,1)}
 @keyframes avPop{0%{transform:scale(1,1)}30%{transform:scale(1.05,.94)}60%{transform:scale(.97,1.05)}100%{transform:scale(1,1)}}
 @media (prefers-reduced-motion:reduce){svg .avb,svg .avh,svg .ave{animation:none!important}}
-/* hewan bergambar: bernapas + memiringkan kepala, diketuk melompat */
+/* gambar pendamping: bernapas pelan, diketuk melompat */
+.mascot svg svg.msc{stroke:none;overflow:hidden}
 .mascot:not([data-mood=happy]):not([data-mood=sad]) .mbody.pimg{animation:mPet 4.2s cubic-bezier(.45,0,.55,1) infinite}
 @keyframes mPet{0%,100%{transform:translateY(0) scale(1,1) rotate(0)}22%{transform:translateY(-2px) scale(.985,1.035) rotate(-2.5deg)}50%{transform:translateY(0) scale(1.015,.985) rotate(0)}72%{transform:translateY(-2px) scale(.985,1.035) rotate(2.5deg)}}
 .mascot[data-mood=sad] .mbody.pimg{filter:saturate(.75) brightness(.97)}
 .mascot[data-mascot]{cursor:pointer;-webkit-tap-highlight-color:transparent}
-/* pose & properti Canva di jalur */
-.pzu .pzbody,.pzc .pzbody{animation:none!important;transform:none!important}
-.pzu .mascot{width:118%;margin-left:-9%}
-.pzi{position:absolute;z-index:2;pointer-events:none;display:block}.pzi img{width:100%;height:auto;display:block}
-.pzi-front{left:20%;width:60%;bottom:-8%}
-.pzi-top{left:22%;width:56%;bottom:90%}
-.pzi-side{left:auto;right:-36%;width:50%;bottom:-2%}
-.pzi b{position:absolute;left:0;right:0;top:18%;text-align:center;font:900 15px/1 var(--display,sans-serif);color:#1C1E3D}
+/* hiasan benda di jalur */
+.pzo{display:grid;place-items:center;padding:6px 0 10px}
+.pzo-g{position:relative;z-index:1;display:block;width:88%}.pzo-g img{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 5px rgba(27,30,61,.16))}
+.pzo-b{position:absolute;left:18%;right:18%;bottom:2px;height:10px;border-radius:50%;background:rgba(27,30,61,.12)}
+.pzo-g b{position:absolute;left:0;right:0;top:18%;text-align:center;font:900 18px/1 var(--display,sans-serif);color:#1C1E3D}
+.pzo-g{animation:pzFloat 3.4s ease-in-out infinite}
 .pzx-hello b,.pzx-halo b{top:28%}.pzx-lambai b{top:16%;font-size:14px;color:#5A3A12}
 .pzx-bola{animation:pzBounce .9s cubic-bezier(.3,0,.7,1) infinite alternate}
 .pzx-balon,.pzx-musik,.pzx-awan,.pzx-koin,.pzx-ops,.pzx-bulan,.pzx-planet,.pzx-halo,.pzx-hello,.pzx-tidur,.pzx-petir{animation:pzFloat 2.6s ease-in-out infinite}
 .pzx-lampu,.pzx-mahkota,.pzx-medali,.pzx-trofi,.pzx-lentera{animation:pziGlow 2.2s ease-in-out infinite}
-.pzx-atom img,.pzx-planet img{animation:pzSpin 9s linear infinite}
+.pzx-atom img{animation:pzSpin 14s linear infinite}
 .pzx-bendera,.pzx-lambai{animation:pzSway 2.4s ease-in-out infinite;transform-origin:20% 100%}
 .pzx-sorak{animation:pzPop 2.6s ease-in-out infinite}
 @keyframes pziGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,200,0,0));translate:0 0}50%{filter:drop-shadow(0 0 7px rgba(255,200,0,.9));translate:0 -3px}}
-@media (prefers-reduced-motion:reduce){.pzi,.pzi img{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.pzo-g,.pzo-g img{animation:none!important}}
 /* peti Canva */
 .node.k-chest i svg{width:100%;height:100%}
 .node.k-chest.cur i{animation:chGlow 1.6s ease-in-out infinite}
@@ -4426,7 +4417,7 @@ html[data-theme=malam] .gqtheme,html[data-theme=malam] .tguide{background:var(--
 .uhal span{font-size:30px;line-height:1}.uhal small{font-weight:800;font-size:11px;color:var(--ink);line-height:1.2}.uhal.off{opacity:.5}
 .uhfail{align-items:center;text-align:center}.uhfe{font-size:64px;line-height:1;animation:popIn .35s}.uhfail b{font-family:var(--title);font-size:22px;color:var(--ink)}.uhft{margin:0;font-weight:800;font-size:18px;color:var(--ink)}
 @media (max-width:420px){.uhalb{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* ===== Antar Uli Pulang ===== */
+/* ===== Antar Pulang ===== */
 .uhcard{background:linear-gradient(135deg,#7C5CFF,#1CB0F6)!important}
 .uhov{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);overflow:hidden;padding-top:env(safe-area-inset-top)}
 .uhov[hidden]{display:none}
@@ -4481,11 +4472,9 @@ html[data-theme=malam] body.teacher .tbot button[aria-current="page"]{background
 </style>
 </head>
 <body>
-<div class="onb" id="boot" aria-live="polite"><div class="onbin" style="justify-content:center;align-items:center;text-align:center"><div class="mascot" style="width:150px"><img id="bootPet" src="pets/uli.webp?v=2" alt="" style="width:100%;height:auto;display:block"></div><h2 id="bootH" style="color:var(--ink);font-size:34px;font-variant-numeric:tabular-nums">Memuat… 0%</h2><div class="ldbar"><i id="bootBar"></i></div><p style="font-weight:700">Menyambungkan akunmu</p></div></div>
+<div class="onb" id="boot" aria-live="polite"><div class="onbin" style="justify-content:center;align-items:center;text-align:center"><div class="mascot" style="width:150px"><img src="icons/logo.svg?v=1" width="150" height="150" alt="" style="width:100%;height:auto;display:block"></div><h2 id="bootH" style="color:var(--ink);font-size:34px;font-variant-numeric:tabular-nums">Memuat… 0%</h2><div class="ldbar"><i id="bootBar"></i></div><p style="font-weight:700">Menyambungkan akunmu</p></div></div>
 <script>/* satu layar memuat sejak detik pertama: bentuknya sama dengan layar memuat aplikasi, angkanya diteruskan, tidak berganti layar */
-(function(){var P=['uli','komodo','orangutan','gajah','jalak','harimau','badak','anoa','tarsius','babirusa','bekantan','kukang','kakatua','maleo','beruang','kuskus','owa','macan','banteng','pesut','elang','rangkong','kasuari','merak','cenderawasih'],id='uli';
-try{id=localStorage.getItem('jk_pet')||'uli'}catch(e){}if(P.indexOf(id)<0)id='uli';document.getElementById('bootPet').src='pets/'+id+'.webp?v=2';
-var h=document.getElementById('bootH'),bar=document.getElementById('bootBar');window.__bootP=0;
+(function(){var h=document.getElementById('bootH'),bar=document.getElementById('bootBar');window.__bootP=0;
 window.__bootT=setInterval(function(){var p=window.__bootP;p+=Math.max(.12,(60-p)*.04);if(p>60)p=60;window.__bootP=p;var v=Math.floor(p);h.textContent='Memuat\u2026 '+v+'%';bar.style.width=v+'%'},80);
 setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clearInterval(window.__bootT)},20000)})();</script>
 <noscript><main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif"><h1>JELAS: belajar gratis sambil main, dari TK sampai SMA/SMK</h1><p>JELAS (Jelajah Kelas) adalah aplikasi belajar Kurikulum Merdeka berbentuk game. Aktifkan JavaScript untuk memakai aplikasinya.</p><p><a href="tentang.html">Tentang JELAS</a> · <a href="belajar/">Materi per kelas</a> · <a href="latihan/">Latihan soal</a> · <a href="alat/penghitung-push-up.html">Penghitung push-up</a> · <a href="guru/modul-ajar-kurikulum-merdeka.html">Modul ajar untuk guru</a></p><ul><li><a href="belajar/tk.html">Materi TK</a></li><li><a href="belajar/sd-kelas-1.html">Materi SD Kelas 1</a></li><li><a href="belajar/sd-kelas-2.html">Materi SD Kelas 2</a></li><li><a href="belajar/sd-kelas-3.html">Materi SD Kelas 3</a></li><li><a href="belajar/sd-kelas-4.html">Materi SD Kelas 4</a></li><li><a href="belajar/sd-kelas-5.html">Materi SD Kelas 5</a></li><li><a href="belajar/sd-kelas-6.html">Materi SD Kelas 6</a></li><li><a href="belajar/smp-kelas-7.html">Materi SMP Kelas 7</a></li><li><a href="belajar/smp-kelas-8.html">Materi SMP Kelas 8</a></li><li><a href="belajar/smp-kelas-9.html">Materi SMP Kelas 9</a></li><li><a href="belajar/sma-smk-kelas-10.html">Materi SMA/SMK Kelas 10</a></li><li><a href="belajar/sma-smk-kelas-11.html">Materi SMA/SMK Kelas 11</a></li><li><a href="belajar/sma-smk-kelas-12.html">Materi SMA/SMK Kelas 12</a></li></ul></main></noscript>
@@ -4706,8 +4695,8 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="vid-unit.js?v=601"></script>
-<script src="app.js?v=601"></script>
+<script src="vid-unit.js?v=602"></script>
+<script src="app.js?v=602"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}})</script>
 </body>
