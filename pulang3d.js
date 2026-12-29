@@ -1,5 +1,5 @@
 /* Diorama 3D untuk game Antar Pulang. Setiap kotak pemandangan digambar three.js; tulisan, barang, tokoh, dan aturan main tetap di app.js */
-import { Panggung, B, terang, gelap, V3, klem, acak, latarBukit, pohon, awan, bunga, langit2D, robot, LAJU, ukurLaju, tulisan } from './game3d.js?v=2';
+import { Panggung, B, terang, gelap, V3, klem, acak, latarBukit, pohon, awan, bunga, langit2D, robot, LAJU, ukurLaju, tulisan } from './game3d.js?v=3';
 const PI = Math.PI; let PS = null, RM = null;
 /* satuan bentuk: 1 = lebar kotak (pw); titik (0,0) = permukaan jalan */
 const batuan = h => () => [B.bola(h, [.5, 1, .4], [0, 0, 0], null, 12), B.bola(gelap(h, .85), [.4, .6, .35], [.35, 0, .1], null, 10), B.bola(gelap(h, .92), [.36, .7, .3], [-.32, 0, .1], null, 10)];

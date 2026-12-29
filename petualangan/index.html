@@ -590,7 +590,7 @@ function camStep(snap){const t=camTarget();if(snap||CAM.zt==null)CAM.zt=t.z;else
   tx=Math.max(0,Math.min(VW-vw,tx));ty=Math.max(0,Math.min(VH-vh,ty));
   if(snap||!CAM.init){CAM.x=tx;CAM.y=ty;CAM.init=true}else{CAM.x+=(tx-CAM.x)*.07;CAM.y+=(ty-CAM.y)*.05}CAM.x=Math.max(0,Math.min(VW-vw,CAM.x));CAM.y=Math.max(0,Math.min(VH-vh,CAM.y))}
 /* dunia 3D (three.js); bila HP tidak mendukung, gambar 2D di bawah yang dipakai */
-let D3M=0;setTimeout(()=>{try{if(document.createElement('canvas').getContext('webgl2'))import('./dunia3d.js?v=1').then(()=>{D3M=1;try{if(!$('pPets').hidden)drawPets();if(!$('pCos').hidden)drawCos()}catch(e){}}).catch(()=>{})}catch(e){}},50);
+let D3M=0;setTimeout(()=>{try{if(document.createElement('canvas').getContext('webgl2'))import('./dunia3d.js?v=2').then(()=>{D3M=1;try{if(!$('pPets').hidden)drawPets();if(!$('pCos').hidden)drawCos()}catch(e){}}).catch(()=>{})}catch(e){}},50);
 function dunia3(now,Z){if(!D3M||!LEVELS[LV])return false;
   const pemain=[];P.map((p,i)=>i).forEach(i=>{const p=P[i];if(p.ent||(p.dead&&dying>0&&Math.floor(now*20)%2))return;const t=now+i*.37,mv=Math.abs(p.vx)>5&&p.ground,pb=p.remote?(p.net&&p.net.pb):p.pb,joy=p.joyU>now,ld=P.some(q=>q!==p&&!q.ent&&Math.abs(q.y+PH-p.y)<=2.5&&Math.min(p.x+PW,q.x+PW)-Math.max(p.x,q.x)>=4);
     const st=p.dead&&dying>0?'dead':joy?'joy':!p.ground?(p.vy<0?'jump':'fall'):ld?'load':pb?'push':mv?'run':'idle',sq=p.sq||0;

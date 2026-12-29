@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=606">
+<link rel="preload" as="script" href="app.js?v=607">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1591,6 +1591,28 @@ body.arcfs .qcard{border:0!important;border-radius:0!important;box-shadow:none!i
 body.arcfs .qcard>.timer{border-radius:50%!important;height:42px;width:42px}
 body.arcfs .qcard>#qtext{padding:6px 12px!important;margin:0!important}
 body.arcfs .stage{border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+/* jam tidak menutupi soal; soal lebih besar di HP tegak */
+body.arcfs .qcard:has(>.timer:not([hidden]))>#qtext{padding-right:62px!important}
+@media (orientation:portrait) and (max-width:599px){body.arcfs:not(.lprotate):not(.tkmode) .qcard>#qtext{font-size:clamp(16px,4.5vw,19px)!important;max-height:5.4em}}
+@media (min-width:600px) and (min-height:600px){body.arcfs .qcard>#qtext{font-size:22px!important;max-height:5.4em}}
+@media (orientation:landscape) and (max-height:520px){body.arcfs .playbar{padding:3px 10px!important;min-height:0}body.arcfs .playbar button{min-height:34px!important;height:34px;padding:0 12px!important}body.arcfs .qcard>#qtext{min-height:36px!important;padding:3px 58px 3px 12px!important;font-size:16px!important;max-height:2.8em}body.arcfs .qcard>.timer{height:34px;width:34px;top:2px;right:10px}}
+body.arcfs.lprotate .playbar{padding:3px 10px!important;min-height:0}body.arcfs.lprotate .playbar button{min-height:34px!important;height:34px;padding:0 12px!important}body.arcfs.lprotate .qcard>#qtext{min-height:36px!important;padding:3px 58px 3px 12px!important;font-size:16px!important;max-height:2.8em}body.arcfs.lprotate .qcard>.timer{height:34px;width:34px;top:2px;right:10px}
+.dstage canvas{display:block}
+/* HP mendatar: main berdua & Antar Pulang muat satu layar */
+@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){
+body:not(.duelland) #vDuel{gap:4px!important;padding-top:4px!important}#vDuel .duelbar .eyebrow{font-size:10px}#vDuel .duelbar .back{min-height:32px!important;padding:2px 12px!important}
+body:not(.duelland) .dside{padding:6px 8px!important;gap:4px!important;border-top-width:6px!important}
+body:not(.duelland) .dside .dq{font-size:14px!important;min-height:0!important;max-height:2.6em;overflow:auto}body:not(.duelland) .dside .dscore{font-size:16px!important;padding:2px 12px!important;min-width:0!important}
+body:not(.duelland) .dside>.hint,body:not(.duelland) .dside>.dfb:empty{display:none!important}
+.uhbar{padding:4px 12px!important}.uhbar .uhx{height:34px!important;width:38px!important;min-height:0!important}.uhhint{display:none}.uhstage{gap:6px!important;padding-bottom:6px!important}.uhstage .uhwalk{min-height:42px!important;padding:6px 24px!important}}
+/* kuis di HP mendatar: semua pilihan terlihat tanpa menggulir */
+@media (orientation:landscape) and (max-height:520px){body.playing:not(.arcfs) #vPlay #mascotPlay,body.playing:not(.arcfs) #vPlay #mBubble{display:none!important}
+body.playing:not(.arcfs) #vPlay{padding-top:4px!important;gap:4px!important;padding-bottom:70px!important}
+body.playing:not(.arcfs) #vPlay .playbar{padding:3px 8px!important}body.playing:not(.arcfs) #vPlay .qwrap{margin-top:0!important;padding-top:0!important}
+body.playing:not(.arcfs) #vPlay .qcard:not(.arcade){padding:8px 12px!important;gap:8px!important;margin-top:0!important}
+body.playing:not(.arcfs) #vPlay .qcard:not(.arcade) .q{font-size:18px!important;line-height:1.25}
+body.playing:not(.arcfs) #vPlay .qcard:not(.arcade) .opts{gap:8px!important}
+body.playing:not(.arcfs) #vPlay .qcard:not(.arcade) .opt{min-height:46px!important;padding:6px 12px!important;font-size:16px!important}}
 body.arcfs .qwrap{padding:0!important}
 body.arcfs{padding:0!important;margin:0!important}body.arcfs .app,body.arcfs .main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;box-sizing:border-box}
 .ajmat3{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ajmat3 select{width:100%;min-width:0}.ajmat3 #ajUnit{grid-column:1/3}.ajmat3 .seg{grid-column:1/3;justify-self:start}
@@ -3750,6 +3772,7 @@ body.arcfs.tkmode .qcard>#qtext .objs,body.arcfs.tkmode .qcard>#qtext .big{font-
 /* Petualangan Blok: otomatis mendatar walau HP tegak (tampilan diputar 90°) */
 body.lprotate #vPlay{position:fixed!important;top:var(--rw,100vh)!important;left:0!important;right:auto!important;bottom:auto!important;width:var(--rw,100vh)!important;height:var(--rh,100vw)!important;max-width:none!important;margin:0!important;transform-origin:0 0;transform:rotate(-90deg);z-index:60;background:var(--bg,#fff);overflow:hidden}
 body.lprotate{overflow:hidden}
+body.lprotate #vPlay{animation:none!important;transition:none!important}
 body.lprotate.lprotR #vPlay{top:0!important;left:var(--rh,100vw)!important;transform:rotate(90deg)}
 /* jendela (keluar, jeda) dan pesan singkat ikut diputar saat game mendatar */
 body.lprotate #modal,body.lprotate #pauseOv{inset:auto!important;top:var(--rw,100vh)!important;left:0!important;width:var(--rw,100vh)!important;height:var(--rh,100vw)!important;transform-origin:0 0;transform:rotate(-90deg)}
@@ -4691,8 +4714,8 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="vid-unit.js?v=606"></script>
-<script src="app.js?v=606"></script>
+<script src="vid-unit.js?v=607"></script>
+<script src="app.js?v=607"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}})</script>
 </body>

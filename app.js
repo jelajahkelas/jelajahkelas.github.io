@@ -6920,15 +6920,19 @@ const lvHex=()=>CUR?CUR.color:getComputedStyle(document.documentElement).getProp
 
 /* ---------- layar penuh saat main game di HP + posisi layar sesuai game ---------- */
 /* posisi layar tiap game di HP: mendatar untuk game yang bergerak ke samping/arena lebar, tegak untuk game yang jatuh/naik atau berbentuk kartu */
-const GAME_ORI={lompat:'landscape',katak:'portrait',tembak:'landscape',ular:'portrait',penalti:'landscape',labirin:'landscape',zona:'landscape',
-  lari:'portrait',pacu:'portrait',balon:'portrait',tikus:'portrait',balap:'portrait',pancing:'portrait',basket:'portrait',buah:'portrait',layang:'portrait',
-  memori:'portrait',benarsalah:'portrait',susun:'portrait',kelompok:'portrait',urut:'portrait',kuis:'portrait'};
+/* Hanya Petualangan Blok yang mendatar (jalannya panjang ke samping). Game lain tegak: dipegang satu tangan, soal di atas, jawaban dekat jempol.
+   Tablet bebas: mengikuti posisi yang sedang dipegang. Kalau HP tetap mendatar, setiap game menata ulang diri lewat datar(). */
+const GAME_ORI={lompat:'landscape',penalti:'landscape',labirin:'landscape'};
+const isTablet=()=>Math.min(innerWidth,innerHeight)>=600;
+const datar=()=>arc.W>arc.H*1.45&&arc.W>520;
+const hpDatar=()=>isTouchDev()&&innerWidth>innerHeight&&innerHeight<=520;
 const GFS={on:false,mine:false};
 function isTouchDev(){try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}}
 /* posisi layar game di HP mengikuti GAME_ORI */
 function gameFS(mode){if(!isTouchDev()||DUEL)return;const ori=GAME_ORI[mode]||'portrait';try{window.scrollTo(0,0)}catch(e){}
   document.body.classList.add('arcfs');document.body.dataset.ori=ori;GFS.on=true;
   const hint=()=>{if(mode==='lompat')return;if(ori==='landscape'&&innerHeight>innerWidth&&!GFS.hinted){GFS.hinted=true;toast('bolt','Putar HP ke posisi mendatar agar layar game lebih luas')}};
+  if(isTablet()&&mode!=='lompat'){setTimeout(gameFit,350);setTimeout(gameFit,900);return}
   const lock=()=>{try{const so=screen.orientation;if(so&&so.lock){const r=so.lock(ori);if(r&&r.then)r.then(()=>setTimeout(gameFit,300),()=>hint());}else hint()}catch(e){hint()}};
   /* Semua game tidak memakai layar penuh browser (muncul pesan 'Untuk keluar dari layar penuh…' yang menutupi tombol); posisi mendatar dibuat dengan memutar tampilan */
   /* seperti game Android (Mobile Legends): kunci 'landscape' mengikuti sensor dan tetap jalan walau kunci rotasi HP aktif. Di aplikasi terpasang (PWA) ini bisa tanpa layar penuh; kalau ditolak browser, tampilan diputar lewat CSS. */
@@ -6939,7 +6943,7 @@ function gameFS(mode){if(!isTouchDev()||DUEL)return;const ori=GAME_ORI[mode]||'p
 function gameFSOff(){document.body.classList.remove('lprotate');if(!GFS.on)return;GFS.on=false;document.body.classList.remove('arcfs');delete document.body.dataset.ori;
   try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}
   if(GFS.mine){GFS.mine=false;try{if(document.fullscreenElement&&document.exitFullscreen){const r=document.exitFullscreen();r&&r.catch&&r.catch(()=>{})}}catch(e){}}}
-function gameFit(){if(!GFS.on||!arc.running||!M)return;const w=$('#stage').clientWidth;if(Math.abs(w-arc.lastW)>2||Math.abs(arc.H-gameH())>4){arcSize();M.setup()}}
+function gameFit(){if(!GFS.on||!arc.running||!M)return;const w=$('#stage').clientWidth;const h0=arc.H,w0=arc.W;if(Math.abs(w-arc.lastW)>2||Math.abs(arc.H-gameH())>4){arcSize();if(arc.H!==h0||arc.W!==w0)M.setup()}}
 function gameH(){const st=$('#stage');const z=arc.z||1;if(lpRotOn())return Math.max(200,Math.floor((lpRotR()?st.getBoundingClientRect().right-1:innerWidth-st.getBoundingClientRect().left-1)/z));return Math.max(200,Math.floor((window.innerHeight-st.getBoundingClientRect().top-1)/z))}
 window.addEventListener('orientationchange',()=>setTimeout(gameFit,400));
 document.addEventListener('fullscreenchange',()=>setTimeout(gameFit,300));
@@ -6977,7 +6981,7 @@ function arcBegin(){
   $('#arcFb').hidden=true;
   arcSize();arc.parts=[];arc.banner=null;arc.keys={};arc.running=true;arc.state='intro';arc.last=0;
   arcShowQ();
-  {const h0=arc.H;arcSize();if(arc.H!==h0){try{M.setup()}catch(e){}}}/* ukuran ulang setelah teks soal tampil, supaya arena pas di layar */
+  {const h0=arc.H,w0=arc.W;arcSize();if(arc.H!==h0||arc.W!==w0){try{M.setup()}catch(e){}}}/* ukuran ulang setelah teks soal tampil, supaya arena pas di layar */
   arcIntro(true);
   cancelAnimationFrame(arc.raf);arc.raf=requestAnimationFrame(arcLoop);
   setTimeout(()=>$('#asGo').focus({preventScroll:true}),50);
@@ -7011,6 +7015,7 @@ function arcLoop(ts){
   }
   stepParts(dt);if(arc.banner)arc.banner.t+=dt;
   if(!arc.running)return;
+  if(GFS.on&&ts-(GFS.cek||0)>600){GFS.cek=ts;gameFit()}/* ukuran arena selalu mengikuti layar, juga di HP lambat */
   const c=arc.ctx;c.clearRect(0,0,arc.W,arc.H);M.draw(c);drawParts(c);drawBanner(c);
   arc.raf=requestAnimationFrame(arcLoop);
 }
@@ -7045,7 +7050,7 @@ function arcStop(){arc.running=false;cancelAnimationFrame(arc.raf);$('#arcFb').h
 
 /* ---- game 1: Tembak Jawaban ---- */
 const Tembak={
- setup(){const{W,H,ctx}=arc,n=arc.labels.length;const bandH=(H*.5)/n;this.tw=Math.min(W*.3,170);this.th=Math.max(26,Math.min(54,bandH-10));
+ setup(){const{W,H,ctx}=arc,n=arc.labels.length;const bandH=(H*.5)/n;this.tw=Math.min(W*(datar()?.26:.42),190);this.th=Math.max(26,Math.min(58,bandH-(datar()?7:20)));
   const bands=shuffle([...Array(n).keys()]);
   this.targets=arc.labels.map((lab,i)=>{const f=fit(ctx,lab,this.tw-20,this.th-10,22,10);ctx.font=`700 ${f.s}px ${FONT}`;const w=clamp(Math.max(...f.lines.map(l=>ctx.measureText(l).width))+28,64,this.tw);return {i,w,x:Math.random()*(W-w),y0:10+bands[i]*bandH+(bandH-this.th)/2,y:0,vx:(Math.random()<.5?-1:1)*(35+Math.random()*45)*arc.speed,f,hit:false}});
   this.targets.forEach(t=>t.y=t.y0);
@@ -7110,7 +7115,7 @@ const LARI_AI=[['Rina','#FF4B4B'],['Bayu','#1CB0F6'],['Sari','#9B6BFF']];
 const Lari={extra:0,
  room(){return !!(game.lesson&&game.lesson.room&&ROOM.doc&&window.roomPlayers)},
  setup(){const{W,H,ctx}=arc;if(!game.lari||game.lari.qs!==game.qs){game.lari={qs:game.qs,me:0,ai:LARI_AI.map(a=>({p:0,sk:.5+Math.random()*.3})),cam:0,rp:{},ph:0}}this.st=game.lari;
-  this.rh=Math.round(H*.56);const bw=(W-36)/2,bh=Math.min(150,(H-this.rh-30)/2-6);this.btns=arc.labels.map((l,k)=>({k,x:12+(k%2)*(bw+12),y:this.rh+14+Math.floor(k/2)*(bh+10),w:bw,h:bh,f:fit(ctx,l,bw-30,bh-10,22,10)}));this.picked=null;this.done=false},
+  const kl=datar()?arc.labels.length:2;this.rh=Math.round(datar()?H-Math.min(92,H*.27):H*.56);const bw=(W-12-12*kl)/kl,bh=Math.min(150,datar()?H-this.rh-20:(H-this.rh-30)/2-6);this.btns=arc.labels.map((l,k)=>({k,x:12+(k%kl)*(bw+12),y:this.rh+(datar()?9:14)+Math.floor(k/kl)*(bh+10),w:bw,h:bh,f:fit(ctx,l,bw-30,bh-10,22,10)}));this.picked=null;this.done=false},
  lanes(){const st=this.st;if(this.room()){const acc=ROOM.acc||{correct:0,done:0},pre=Math.max(0,acc.correct-.5*(acc.done-acc.correct));return roomPlayers().slice(0,8).map(p=>{const t=p.me?pre+st.me:Math.max(0,p.c-.5*Math.max(0,p.i-p.c));return {id:p.uid,name:p.me?'KAMU':p.name.split(' ')[0].slice(0,9)+(p.left?' (keluar)':''),col:p.left?'#B8BECC':p.col,me:p.me,t}})}
   return [{id:'me',name:'KAMU',col:'#FFC800',me:true,t:st.me}].concat(st.ai.map((a,k)=>({id:'ai'+k,name:LARI_AI[k][0],col:LARI_AI[k][1],me:false,t:a.p})))},
  settle(ok){if(this.done)return;this.done=true;const st=this.st;st.me=ok?st.me+1:Math.max(0,st.me-.5);
@@ -7329,7 +7334,7 @@ const Katak={
  players(){if(!(game.lesson&&game.lesson.room&&window.roomPlayers))return [];try{return roomPlayers().filter(p=>!p.left)}catch(e){return []}},
  setup(){const{W,H,ctx}=arc,n=arc.labels.length;
   const np=Math.max(1,this.players().length);this.np=np;const z=np<=1?1:np===2?.86:np<=4?.76:.68;this.z=z;
-  this.cg=W*.33*z;this.r=Math.round(clamp(Math.min(W*.155,H*.085),40,74)*z);this.rg=Math.max(this.r*2.15,H*.15*z);const r=this.r;
+  this.r=Math.round(clamp(Math.min(W*.155,H*(datar()?.13:.085)),40,74)*z);this.cg=Math.min(W*.33*z,this.r*(datar()?3.4:2.7));this.rg=Math.max(this.r*2.15,H*.15*z);const r=this.r;
   this.bx=W/2;this.by=H-Math.max(r+12,H*.13);
   if(!game.kat||game.kat.qs!==game.qs){game.kat={qs:game.qs,step:0,c:0,row:0,camX:0,camY:0,sunk:{}};this.gp={};this.myOff=null}const K=game.kat;
   if(K.back){K.back=false;K.pop=1;K.rise=0}this.toDone=false;
@@ -7510,12 +7515,12 @@ const Ular={
  setup(){const{W,H,ctx}=arc,n=arc.labels.length;const LC=W>=600&&W>H?Math.min(4,n):2;this.LC=LC;const bw=(W-8-LC*8)/LC;
   this.leg=arc.labels.map((l,k)=>({k,f:fit(ctx,l,bw-40,36,16,10)}));
   const rowsL=Math.ceil(n/LC);this.bh=Math.max(32,Math.max(...this.leg.map(g=>g.f.lines.length*g.f.s*1.08))+10);this.top=8+rowsL*(this.bh+6)+6;
-  this.r=Math.max(11,Math.min(16,W/34));this.orbR=Math.max(15,Math.min(22,Math.min(W,H)/24));this.space=this.r*.62;
+  this.r=Math.max(12,Math.min(17,Math.min(W/30,H/20)));this.orbR=Math.max(15,Math.min(22,Math.min(W,H)/24));this.space=this.r*.62;
   const ax0=8,ay0=this.top,ax1=W-8,ay1=H-8;this.box=[ax0,ay0,ax1,ay1];
   if(!this.w||this.wW!==W||this.wH!==H){this.w={x:W/2,y:(ay0+ay1)/2,a:-Math.PI/2,len:12,path:[]};this.wW=W;this.wH=H;this.energy=1;this.pellets=[];this.wait=true}this.grace=.8;
   const w=this.w;w.len=12+game.correct*4;w.x=Math.min(Math.max(w.x,ax0+this.r),ax1-this.r);w.y=Math.min(Math.max(w.y,ay0+this.r),ay1-this.r);
   if(!w.path.length)for(let k=0;k<w.len*3;k++)w.path.push({x:w.x-Math.cos(w.a)*k*this.space*.5,y:w.y-Math.sin(w.a)*k*this.space*.5});
-  this.joy=null;this.boostId=null;this.mouseDown=false;this.mouse=null;this.touch=this.touch||isPhone();this.fx=[];
+  this.joy=null;this.boostId=null;this.mouseDown=false;this.mouse=null;this.touch=this.touch||isPhone()||isTouchDev();this.fx=[];
   /* buah jawaban: jauh dari kepala dan tidak saling menempel */
   const R=this.orbR,spots=[];let tries=0;
   while(spots.length<n&&tries<600){tries++;const x=ax0+R+Math.random()*(ax1-ax0-2*R),y=ay0+R+Math.random()*(ay1-ay0-2*R);
@@ -7650,9 +7655,9 @@ const Penalti={
 
 /* ---- game 10: Lempar Basket ---- */
 const Basket={
- setup(){const{W,H,ctx}=arc,n=arc.labels.length;const cols=n>2?2:n,rows=Math.ceil(n/cols);this.bw=Math.min(W*.42,210);
+ setup(){const{W,H,ctx}=arc,n=arc.labels.length;const cols=datar()||H<260?n:n>2?2:n,rows=Math.ceil(n/cols);this.bw=Math.min(W/cols*.84,210);
   const fits=arc.labels.map(l=>fit(ctx,l,this.bw-20,54,20,10));this.bh=Math.max(40,Math.max(...fits.map(f=>f.lines.length*f.s*1.08))+16);
-  const top=12,span=H*.62;const order=shuffle([...Array(n).keys()]);
+  const top=cols===n&&n>2?H*.1:14,span=H*.6;const order=shuffle([...Array(n).keys()]);
   this.hoops=order.map((ai,k)=>{const col=k%cols,row=Math.floor(k/cols);const x=W*(col+.5)/cols,y=top+row*(span/rows);return {i:ai,f:fits[ai],x0:x,x,y,ph:Math.random()*6,amp:(8+Math.random()*10)*arc.speed}});
   this.br=clamp(W/22,12,20);this.ball={x:W/2,y:H-this.br*2.4,shot:null};this.start=null;this.last=null},
  rim(h){return {x:h.x,y:h.y+this.bh+10,w:this.bw*.42}},
@@ -7683,7 +7688,7 @@ const Basket={
    c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=1.5;for(let k=-3;k<=3;k++){c.beginPath();c.moveTo(r.x+k*r.w/3.5,r.y);c.lineTo(r.x+k*r.w/5.5,r.y+22);c.stroke()}
    c.strokeStyle='#FF3B30';c.lineWidth=4;c.beginPath();c.ellipse(r.x,r.y,r.w/2,5,0,0,7);c.stroke()}
   if(!(s&&s.phase===1))drawBall();
-  if(!s&&arc.state==='play'){c.fillStyle='rgba(255,255,255,.85)';c.font=`800 13px ${FONT}`;c.textAlign='center';c.fillText('Lempar ke ring yang benar: ketuk atau geser',W/2,H-6)}}
+  if(!s&&arc.state==='play'&&arc.t<4)hint(c,'Lempar ke ring yang benar: ketuk atau geser',H*.7)}
 };
 
 /* ---- game 11: Potong Buah ---- */
@@ -7694,7 +7699,7 @@ const Buah={
   const kinds=shuffle(FRUITS.slice());
   this.fr=arc.labels.map((l,i)=>{const f=fit(ctx,l,this.tw-16,48,20,10);return {i,f,th:f.lines.length*f.s*1.08+12,k:kinds[i%kinds.length],t:-i*this.T/n,x0:0,vx:0,cut:null}});
   this.fr.forEach(f=>this.launch(f,true));this.trail=[];this.cuts=[]},
- launch(f,first){const{W}=arc;const m=this.tw/2+6;f.x0=m+Math.random()*(W-2*m);f.vx=(Math.random()-.5)*Math.min(60,W*.08);if(!first)f.t=0},
+ launch(f,first){const{W}=arc;const m=this.tw/2+6,n=Math.max(2,Math.min(this.fr.length,Math.floor((W-12)/(this.tw+8))||2));/* tiap buah memakai jalur sendiri supaya papan jawabannya tidak bertumpuk */let jl=[...Array(n).keys()].filter(j=>!this.fr.some(q=>q!==f&&q.jl===j&&!q.cut&&q.t<this.T*.55&&q.t>-this.T*.3));if(!jl.length)jl=[(f.i+(f.jl||0)+1)%n];f.jl=pick(jl);f.x0=m+(n>1?f.jl/(n-1):.5)*(W-2*m);f.vx=0;if(!first)f.t=0},
  pos(f){const{H}=arc;const t=Math.max(0,f.t);return {x:clamp(f.x0+f.vx*t,this.tw/2,arc.W-this.tw/2),y:H+this.R-(this.vy*t-.5*this.g*t*t)}},
  hitF(f,x,y){if(f.cut||f.t<0)return false;const p=this.pos(f);return Math.hypot(x-p.x,y-p.y)<this.R+6||(Math.abs(x-p.x)<this.tw/2&&y>p.y+this.R*.5&&y<p.y+this.R*.5+f.th+6)},
  slice(f){if(f.cut||arc.state!=='play')return;const p=this.pos(f);f.cut={x:p.x,y:p.y,t:0};burst(p.x,p.y,f.k.in,26);tone([900,600],.05);arcResolve(f.i)},
@@ -7720,7 +7725,7 @@ const Buah={
    c.lapis&&c.lapis(1);const ty=p.y+R*.55;rr(c,p.x-this.tw/2,ty,this.tw,f.th,8);c.fillStyle=fill;c.fill();c.lineWidth=2.5;c.strokeStyle=edge;c.stroke();drawFit(c,f.f,p.x,ty+f.th/2,txt);
    c.fillStyle='#1E1E24';c.beginPath();c.arc(p.x-this.tw/2+2,ty+2,8,0,7);c.fill();c.fillStyle='#fff';c.font=`800 11px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText(f.i+1,p.x-this.tw/2+2,ty+3);c.lapis&&c.lapis(0);}
   c.lapis&&c.lapis(1);if(this.trail.length>1){c.strokeStyle='rgba(255,255,255,.9)';c.lineCap='round';for(let k=1;k<this.trail.length;k++){c.lineWidth=2+k*.6;c.beginPath();c.moveTo(this.trail[k-1].x,this.trail[k-1].y);c.lineTo(this.trail[k].x,this.trail[k].y);c.stroke()}}
-  if(arc.state==='play'&&arc.t<2.5){c.fillStyle='rgba(255,255,255,.85)';c.font=`800 13px ${FONT}`;c.textAlign='center';c.fillText('Sayat buah yang jawabannya benar!',W/2,H-8)}}
+  if(arc.state==='play'&&arc.t<2.5)hint(c,'Sayat buah yang jawabannya benar!')}
 };
 
 /* ---- game 12: Kejar Labirin ---- */
@@ -7774,12 +7779,12 @@ function gBtn(c,x,y,w,h,f,opt){opt=opt||{};rr(c,x,y,w,h,opt.r||12);c.fillStyle=o
   if(opt.num!=null){c.fillStyle='#1E1E24';c.beginPath();c.arc(x+12,y+12,9,0,7);c.fill();c.fillStyle='#fff';c.font=`800 11px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText(opt.num,x+12,y+13)}}
 const inR=(x,y,b)=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h;
 const wrongIdx=()=>{for(let k=0;k<arc.labels.length;k++)if(k!==arc.ci)return k;return -1};
-function hint(c,txt){const{W,H}=arc;c.fillStyle='rgba(0,0,0,.35)';c.font=`800 13px ${FONT}`;const w=c.measureText(txt).width+20;rr(c,W/2-w/2,H-26,w,22,11);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,W/2,H-15)}
+function hint(c,txt,yy){const{W}=arc,H=yy||arc.H;c.fillStyle='rgba(0,0,0,.35)';c.font=`800 13px ${FONT}`;const w=c.measureText(txt).width+20;rr(c,W/2-w/2,H-26,w,22,11);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,W/2,H-15)}
 
 /* ---- game 13: Kartu Memori ---- */
 const Memori={
- setup(){const{W,H,ctx}=arc,n=arc.labels.length;const cols=2,rows=Math.ceil(n/2);this.cw=(W-36)/2;this.ch=Math.min((H-50)/rows-14,this.cw*.8);
-  const oy=(H-30-(rows*(this.ch+14)-14))/2;this.slots=[...Array(n).keys()].map(k=>({x:12+(k%2)*(this.cw+12),y:oy+Math.floor(k/2)*(this.ch+14)}));
+ setup(){const{W,H,ctx}=arc,n=arc.labels.length;const cols=datar()?n:2,rows=Math.ceil(n/cols);this.ch=(H-50)/rows-14;this.cw=Math.min((W-12-12*cols)/cols,this.ch*(datar()?.95:1.5),300);this.ch=Math.min(this.ch,this.cw*(datar()?1.2:1.12));const ox=(W-cols*(this.cw+12)+12)/2;
+  const oy=(H-30-(rows*(this.ch+14)-14))/2;this.slots=[...Array(n).keys()].map(k=>({x:ox+(k%cols)*(this.cw+12),y:oy+Math.floor(k/cols)*(this.ch+14)}));
   this.cards=arc.labels.map((l,i)=>({i,slot:i,from:i,f:fit(ctx,l,this.cw-24,this.ch-20,22,10),open:1}));
   const len=Math.max(...arc.labels.map(l=>l.length));this.showT=clamp(1.6+len*.06,1.8,4)/Math.max(.7,arc.speed);this.swaps=Math.round(2+arc.speed*2);this.swapT=.5/Math.max(.7,arc.speed);
   this.phase='show';this.pt=0;this.sw=0;this.pick=null;this.extra=this.showT+.4+this.swaps*this.swapT},
@@ -7802,15 +7807,15 @@ const Memori={
    else{rr(c,-this.cw/2,-this.ch/2,this.cw,this.ch,14);c.fillStyle='#FFC800';c.fill();c.lineWidth=3;c.strokeStyle='#E5A800';c.stroke();
     c.fillStyle='rgba(255,255,255,.35)';for(let k=0;k<6;k++){c.beginPath();c.arc(-this.cw/2+20+k*this.cw/6,-this.ch/2+14,5,0,7);c.fill()}
     c.fillStyle='#fff';c.font=`900 ${Math.round(this.ch*.42)}px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText('?',0,4);
-    c.fillStyle='#1E1E24';c.font=`900 14px ${FONT}`;c.fillText(cd.slot+1,-this.cw/2+16,-this.ch/2+18)}
+    c.fillStyle=c.lapis?'#fff':'#1E1E24';c.font=`900 15px ${FONT}`;c.fillText(cd.slot+1,-this.cw/2+16,-this.ch/2+18)}
    c.restore()}
   if(this.phase==='show'){hint(c,`Ingat posisinya! ${Math.ceil(this.showT-this.pt)}`)}else if(this.phase==='shuffle'||this.phase==='flip')hint(c,'Perhatikan kartu yang diacak…');else if(this.phase==='pick'&&arc.state==='play')hint(c,'Ketuk kartu jawaban yang benar')}
 };
 
 /* ---- game 14: Benar atau Salah ---- */
 const BenarSalah={
- setup(){const{W,H,ctx}=arc;this.order=shuffle([...Array(arc.labels.length).keys()]);this.k=0;this.cw=Math.min(W*.78,360);this.chh=Math.min(H*.42,220);
-  this.fs=arc.labels.map(l=>fit(ctx,l,this.cw-40,this.chh-70,30,12));this.dx=0;this.drag=null;this.fly=null;this.btnH=56;this.extra=0},
+ setup(){const{W,H,ctx}=arc;this.order=shuffle([...Array(arc.labels.length).keys()]);this.k=0;this.cw=Math.min(W*.8,420);this.chh=Math.min(H*.46,280);
+  this.fs=arc.labels.map(l=>fit(ctx,l,this.cw-40,this.chh-70,40,12));this.dx=0;this.drag=null;this.fly=null;this.btnH=56;this.extra=0},
  cur(){return this.order[this.k%this.order.length]},
  judge(dir){if(arc.state!=='play'||this.fly)return;const i=this.cur(),ok=i===arc.ci;this.fly={dir,t:0,i};
   if(dir>0){tone(ok?[880,1320]:[300],.05);if(ok){arcResolve(i)}else arcResolve(i)}
@@ -7836,14 +7841,14 @@ const BenarSalah={
 /* ---- game 15: Susun Kata ---- */
 const Susun={
  setup(){const{W,H,ctx}=arc;const ans=arc.labels[arc.ci].trim();const words=ans.split(/\s+/);
-  this.mode=(!/\s/.test(ans)&&ans.length<=12)?'huruf':(words.length<=6?'kata':'pilih');
+  this.mode=ans.length<2?'pilih':(!/\s/.test(ans)&&ans.length<=12)?'huruf':(words.length<=6?'kata':'pilih');/* satu tanda/angka saja: langsung pilih */
   this.need=this.mode==='huruf'?[...ans.toUpperCase()]:this.mode==='kata'?words:[];this.got=0;this.miss=0;this.shake=0;
-  let toks=this.need.slice();if(this.mode==='huruf'){const AB='ABCDEFGHIJKLMNOPRSTU';for(let k=0;k<2;k++)toks.push(AB[Math.floor(Math.random()*AB.length)])}
+  let toks=this.need.slice();if(this.mode==='huruf'){const angka=/\d/.test(ans)&&!/[a-z]/i.test(ans),AB=angka?'0123456789':'ABCDEFGHIJKLMNOPRSTU';for(let k=0;k<2;k++)toks.push(AB[Math.floor(Math.random()*AB.length)])}
   else if(this.mode==='kata'){const extra=arc.labels.filter((l,k)=>k!==arc.ci).flatMap(l=>l.split(/\s+/)).filter(w=>!this.need.includes(w));shuffle(extra).slice(0,2).forEach(w=>toks.push(w))}
   if(this.mode==='pilih')toks=arc.labels.slice();
   toks=this.mode==='pilih'?toks.map((t,k)=>({t,k})):shuffle(toks.map(t=>({t})));
-  const cols=this.mode==='huruf'?Math.min(5,toks.length):2;const tw=(W-24-(cols-1)*8)/cols,th=this.mode==='huruf'?Math.min(56,tw):48;const rows=Math.ceil(toks.length/cols);const y0=H-16-rows*(th+8);
-  this.tiles=toks.map((o,k)=>({t:o.t,k:o.k,used:false,x:12+(k%cols)*(tw+8),y:y0+Math.floor(k/cols)*(th+8),w:tw,h:th,f:fit(ctx,String(o.t),tw-14,th-10,this.mode==='huruf'?28:20,10)}));
+  const hr=this.mode==='huruf',lb=datar(),cols=hr?Math.min(lb?12:toks.length>8?5:4,toks.length):lb&&this.mode==='pilih'?toks.length:2;const tw=Math.min((W-24-(cols-1)*8)/cols,hr?78:lb?320:400),th=hr?Math.min(lb?58:78,tw):Math.min(lb?64:72,H*.12);const rows=Math.ceil(toks.length/cols),x00=(W-cols*(tw+8)+8)/2;const nb=this.need.length,atas=hr?96:this.mode==='kata'?Math.min(H*.5,24+nb*46)+24:44;const y0=Math.min(H-16-rows*(th+8),Math.max(atas+20,(H+atas)/2-rows*(th+8)/2-H*.02));this.sy=hr&&!lb?Math.max(0,Math.min(70,(y0-96)/2)):0;
+  this.tiles=toks.map((o,k)=>({t:o.t,k:o.k,used:false,x:x00+(k%cols)*(tw+8),y:y0+Math.floor(k/cols)*(th+8),w:tw,h:th,f:fit(ctx,String(o.t),tw-14,th-10,this.mode==='huruf'?28:20,10)}));
   this.slotF=this.need.map(t=>fit(ctx,t,this.mode==='huruf'?40:W-60,40,this.mode==='huruf'?26:20,10));this.extra=0},
  tap(tl){if(arc.state!=='play'||tl.used)return;
   if(this.mode==='pilih'){arcResolve(tl.k);return}
@@ -7855,21 +7860,21 @@ const Susun={
  draw(c){const{W,H}=arc;c.fillStyle='#FFF7E2';c.fillRect(0,0,W,H);const done=arc.state==='resolved';
   if(this.mode!=='pilih'){const n=this.need.length,huruf=this.mode==='huruf';const sw=huruf?Math.min(44,(W-24)/n-6):W-24,sh=huruf?50:40;
    const sx=Math.sin(this.shake*40)*this.shake*16;
-   if(huruf){const tot=n*(sw+6)-6;let x=(W-tot)/2+sx;for(let k=0;k<n;k++){const filled=k<this.got||done;rr(c,x,30,sw,sh,10);c.fillStyle=filled?(done&&this.got<n?'#FFDFE0':'#D7FFB8'):'#fff';c.fill();c.lineWidth=2.5;c.strokeStyle=filled?'#58CC02':'#E5E5E5';c.stroke();if(filled)drawFit(c,this.slotF[k],x+sw/2,30+sh/2,'#14213D');x+=sw+6}}
+   if(huruf){const tot=n*(sw+6)-6;let x=(W-tot)/2+sx;for(let k=0;k<n;k++){const filled=k<this.got||done;const Y=30+this.sy;rr(c,x,Y,sw,sh,10);c.fillStyle=filled?(done&&this.got<n?'#FFDFE0':'#D7FFB8'):'#fff';c.fill();c.lineWidth=2.5;c.strokeStyle=filled?'#58CC02':'#E5E5E5';c.stroke();if(filled)drawFit(c,this.slotF[k],x+sw/2,Y+sh/2,'#14213D');x+=sw+6}}
    else{let y=24;for(let k=0;k<n;k++){const filled=k<this.got||done;rr(c,12+sx,y,sw,sh,10);c.fillStyle=filled?'#D7FFB8':'#fff';c.fill();c.lineWidth=2.5;c.strokeStyle=filled?'#58CC02':'#E5E5E5';c.stroke();
      c.fillStyle='#AFAFAF';c.font=`800 12px ${FONT}`;c.textAlign='left';c.textBaseline='middle';c.fillText(k+1,22+sx,y+sh/2);if(filled)drawFit(c,this.slotF[k],W/2+sx,y+sh/2,'#14213D');y+=sh+6;if(y>H*.5)break}}
-   c.fillStyle='#777';c.font=`800 13px ${FONT}`;c.textAlign='center';c.fillText(huruf?'Susun huruf jawabannya':'Susun kata jawabannya berurutan',W/2,14);
-   c.fillStyle='#FF4B4B';c.font=`800 13px ${FONT}`;c.fillText('❤'.repeat(Math.max(0,3-this.miss)),W/2,huruf?96:H*.5+14)}
-  else{c.fillStyle='#777';c.font=`800 13px ${FONT}`;c.textAlign='center';c.fillText('Jawabannya panjang, pilih yang benar',W/2,20)}
+   c.fillStyle='#777';c.font=`800 13px ${FONT}`;c.textAlign='center';c.fillText(huruf?(/\d/.test(this.need.join(''))?'Susun angka jawabannya':'Susun huruf jawabannya'):'Susun kata jawabannya berurutan',W/2,14+this.sy);
+   c.fillStyle='#FF4B4B';c.font=`800 13px ${FONT}`;c.fillText('❤'.repeat(Math.max(0,3-this.miss)),W/2,huruf?96+this.sy:H*.5+14)}
+  else{c.fillStyle='#777';c.font=`800 13px ${FONT}`;c.textAlign='center';c.fillText('Pilih jawaban yang benar',W/2,20)}
   for(const t of this.tiles){if(t.used)continue;let fill='#fff',txt='#14213D',edge='#E5E5E5';if(done&&this.mode==='pilih'&&t.k===arc.ci){fill='#1C8A57';txt='#fff'}
    rr(c,t.x,t.y+4,t.w,t.h,12);c.fillStyle=edge;c.fill();gBtn(c,t.x,t.y,t.w,t.h,t.f,{fill,txt,edge,r:12,num:this.mode==='pilih'?t.k+1:null})}}
 };
 
 /* ---- game 16: Kelompokkan ---- */
 const Kelompok={
- setup(){const{W,H,ctx}=arc,n=arc.labels.length;this.bh=Math.min(110,H*.22);this.bw=(W-36)/2;this.bins=[{ok:false,x:12,y:H-this.bh-10,w:this.bw,h:this.bh},{ok:true,x:24+this.bw,y:H-this.bh-10,w:this.bw,h:this.bh}];
-  const cw=(W-36)/2,ch=Math.min(70,(H-this.bh-40)/2-12);const order=shuffle([...Array(n).keys()]);
-  this.cards=order.map((i,k)=>{const x=12+(k%2)*(cw+12),y=16+Math.floor(k/2)*(ch+12);return {i,x,y,hx:x,hy:y,w:cw,h:ch,f:fit(ctx,arc.labels[i],cw-20,ch-12,20,10),bin:null}});
+ setup(){const{W,H,ctx}=arc,n=arc.labels.length;this.bh=Math.min(datar()?110:160,H*(datar()?.32:.25));this.bw=(W-36)/2;this.bins=[{ok:false,x:12,y:H-this.bh-10,w:this.bw,h:this.bh},{ok:true,x:24+this.bw,y:H-this.bh-10,w:this.bw,h:this.bh}];
+  const kl=datar()?n:2,br=Math.ceil(n/kl),cw=Math.min((W-12-12*kl)/kl,360),ch=Math.min(110,(H-this.bh-60)/br-12),ox=(W-kl*(cw+12)+12)/2,oy=Math.max(16,(H-this.bh-34-br*(ch+12))/2);const order=shuffle([...Array(n).keys()]);
+  this.cards=order.map((i,k)=>{const x=ox+(k%kl)*(cw+12),y=oy+Math.floor(k/kl)*(ch+12);return {i,x,y,hx:x,hy:y,w:cw,h:ch,f:fit(ctx,arc.labels[i],cw-20,ch-12,20,10),bin:null}});
   this.drag=null;this.sel=null;this.extra=arc.limit*.4},
  place(cd,bin){if(arc.state!=='play')return;const right=(cd.i===arc.ci)===bin.ok;
   if(!right){cd.bin=bin;cd.bad=true;burst(cd.x+cd.w/2,cd.y+cd.h/2,'#FF6B5B',16);arcResolve(cd.i===arc.ci?wrongIdx():cd.i);return}
@@ -7889,7 +7894,7 @@ const Kelompok={
   for(const cd of this.cards){let fill='#fff',txt='#14213D',edge=this.sel===cd?'#1CB0F6':'#E5E5E5';if(cd.bad){fill='#C9362A';txt='#fff'}else if(done&&cd.i===arc.ci){fill='#1C8A57';txt='#fff'}
    const w=cd.bin?cd.bin.w-12:cd.w,h=cd.bin?Math.min(cd.h,40):cd.h,f=cd.bin?null:cd.f;rr(c,cd.x,cd.y+3,w,h,12);c.fillStyle='rgba(0,0,0,.08)';c.fill();gBtn(c,cd.x,cd.y,w,h,f,{fill,txt,edge,lw:this.sel===cd?4:2.5,num:cd.bin?null:cd.i+1});
    if(cd.bin){c.font=`800 12px ${FONT}`;c.fillStyle=txt;c.textAlign='center';c.textBaseline='middle';const s=arc.labels[cd.i];c.fillText(s.length>22?s.slice(0,21)+'…':s,cd.x+w/2,cd.y+h/2)}}
-  if(arc.state==='play'&&arc.t<3)hint(c,'Seret setiap kartu ke keranjang yang tepat')}
+  if(arc.state==='play'&&arc.t<3)hint(c,'Seret setiap kartu ke keranjang yang tepat',this.bins[0].y-2)}
 };
 
 /* ---- game 17: Urutkan ---- */
@@ -7931,7 +7936,7 @@ function urutQ(old){const t=urutTask();const right=t.items.join(' → ');const p
   const opts=shuffle([...perms]);return {q:t.q,ans:right,opts,exp:`Urutan yang benar: ${right}.`,order:t.items,urut:true,subj:old&&old.subj}}
 const Urut={
  setup(){const{W,H,ctx}=arc;const q=arc.q;this.items=(q.order||arc.labels[arc.ci].split(' → '));const n=this.items.length;this.got=0;this.miss=0;this.shake=0;
-  const ih=Math.min(64,(H-70)/n-8);const order=shuffle([...Array(n).keys()]);this.cards=order.map((k,j)=>({k,x:12,y:50+j*(ih+8),w:W-24,h:ih,f:fit(ctx,this.items[k],W-90,ih-10,22,10),n:0}));this.extra=arc.limit*.5},
+  const ih=Math.min(datar()?64:92,(H-70)/n-8),iw=Math.min(W-24,620),y0=Math.max(50,(H+30-n*(ih+8))/2-H*.03);const order=shuffle([...Array(n).keys()]);this.cards=order.map((k,j)=>({k,x:(W-iw)/2,y:y0+j*(ih+8),w:iw,h:ih,f:fit(ctx,this.items[k],iw-90,ih-10,22,10),n:0}));this.extra=arc.limit*.5},
  tap(cd){if(arc.state!=='play'||cd.n)return;if(cd.k===this.got){this.got++;cd.n=this.got;tone([600+this.got*70],.04);if(this.got>=this.items.length){burst(arc.W/2,arc.H/2,'#FFD54A',28);arcResolve(arc.ci)}}
   else{this.miss++;this.shake=.4;cd.bad=.6;tone([220],.08);try{haptic([40,40,40])}catch(e){}if(this.miss>=2)arcResolve(wrongIdx())}},
  down(x,y){const cd=this.cards.find(c=>inR(x,y,c));if(cd)this.tap(cd)},
@@ -8328,7 +8333,7 @@ function duelRaceDraw(dt){const D=DUEL;if(!D||!D.race||!D.rctx)return;if(D.race=
   else{c.fillStyle='#7FB77E';c.fillRect(0,0,W,H);c.fillStyle='#C8553D';c.fillRect(0,6,W,H-12);const off=(D.rph*8)%40;c.fillStyle='rgba(255,255,255,.25)';for(let x=-off;x<W;x+=40)c.fillRect(x,lh-1,20,2)}
   c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2;c.beginPath();c.moveTo(0,lh);c.lineTo(W,lh);c.stroke();
   for(let y=4;y<H-4;y+=8){c.fillStyle=(y/8|0)%2?'#1E1E24':'#fff';c.fillRect(fx,y,6,8);c.fillStyle=(y/8|0)%2?'#fff':'#1E1E24';c.fillRect(fx+6,y,6,8)}
-  D.sides.forEach((sd,k)=>{const x0=document.body.classList.contains('duelland')?110:28,y=lh*k+lh/2,x=x0+(fx-x0-42)*Math.min(1,D.rpos[k]/tot),s=clamp(lh/62,.55,1.1);c.save();c.translate(x,y);
+  D.sides.forEach((sd,k)=>{const x0=document.body.classList.contains('duelland')?176:28,y=lh*k+lh/2,x=x0+(fx-x0-42)*Math.min(1,D.rpos[k]/tot),s=clamp(lh/62,.55,1.9);c.save();c.translate(x,y);
     if(D.race==='boat'){c.scale(s,s);c.fillStyle=sd.color;c.beginPath();c.moveTo(-34,-6);c.lineTo(34,-6);c.quadraticCurveTo(46,-2,40,6);c.lineTo(-30,6);c.quadraticCurveTo(-40,0,-34,-6);c.fill();c.strokeStyle='#1E1E24';c.lineWidth=2;c.stroke();
       for(let r=0;r<4;r++){const rx=-20+r*14,sw=Math.sin(D.rph+r+k)*4;c.fillStyle='#F6C9A0';c.beginPath();c.arc(rx,-11,4,0,7);c.fill();c.strokeStyle='#8B5A2B';c.lineWidth=2;c.beginPath();c.moveTo(rx,-8);c.lineTo(rx-6+sw,8);c.stroke()}}
     else if(D.race==='car'){c.scale(s,s);c.fillStyle=sd.color;rr(c,-30,-12,60,22,8);c.fill();c.strokeStyle='#1E1E24';c.lineWidth=2;c.stroke();c.fillStyle='#BFE6FF';rr(c,-6,-9,18,16,4);c.fill();c.fillStyle='#1E1E24';[-18,18].forEach(wx=>{c.beginPath();c.arc(wx,11,6,0,7);c.fill()});c.fillStyle='rgba(255,255,255,.5)';for(let k2=0;k2<3;k2++)c.fillRect(-46-k2*10,-6+k2*6,8,2)}
@@ -8339,6 +8344,8 @@ window.addEventListener('resize',()=>{if(DUEL&&DUEL.race)setTimeout(duelRaceSize
 function duelSize(sd){const z=document.body.classList.contains('tv')?1.3:1;arc.z=z;const cw=sd.el.stage.clientWidth;const W=cw/z;
   let H;
   if(isPhone()){const side=sd.root;H=Math.round(clamp((side.clientHeight-sd.el.stage.offsetTop-14)/z,140,600))}
+  else if(hpDatar())H=Math.max(150,Math.round((innerHeight-sd.el.stage.getBoundingClientRect().top-10)/z));
+  else if(isTouchDev()&&isTablet())H=Math.round(clamp((innerHeight-sd.el.stage.getBoundingClientRect().top-90)/z,300,W*1.6));
   else{H=Math.round(clamp(Math.min((window.innerHeight-(z>1?330:300))/z,W*.85),300,520));if(DUEL.mode==='tikus'&&W<520)H=Math.max(H,430)}
   arc.W=W;arc.H=H;arc.lastW=cw;const dpr=Math.min(2,window.devicePixelRatio||1)*z;const cv=sd.el.cv;
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=(H*z)+'px';arc.ctx=cv.getContext('2d');arc.ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -8996,7 +9003,7 @@ function spColors(){const a=(typeof avNorm==='function'&&P)?avNorm(P.avatar):{};
   if(a.shirt==='pramuka')shirt='#B98A56';const pants=pick('bc',a.bc)||'#2B3350';return {skin,skin2:shade(skin,.88),shirt,shirt2:shade(shirt,.82),pants,pants2:shade(pants,.8),legs:hijab?pants:skin,shoe:'#5A5A64',hair,hijab,tail,uarm:hijab?shirt:skin,arm:hijab?shirt:skin,arm2:hijab?shade(shirt,.82):shade(skin,.88)}}
 /* peraga 3D (gerak3d.js): model dari Blender, gerak dihitung langsung. Kalau HP tidak mendukung, kembali ke gambar lama */
 /* dunia game 3D: dimuat saat game pertama dibuka; HP tanpa WebGL2 tetap memakai gambar 2D */
-let GD3=null;function gd3Muat(){return GD3||(GD3=(async()=>{const c=document.createElement('canvas');if(!c.getContext('webgl2'))throw Error('webgl');await import('./game3d.js?v=2');await import('./pulang3d.js?v=1').catch(()=>{});return window.GAME3D})().catch(e=>{setTimeout(()=>{GD3=null},15e3);return null}))}
+let GD3=null;function gd3Muat(){return GD3||(GD3=(async()=>{const c=document.createElement('canvas');if(!c.getContext('webgl2'))throw Error('webgl');await import('./game3d.js?v=3');await import('./pulang3d.js?v=2').catch(()=>{});return window.GAME3D})().catch(e=>{setTimeout(()=>{GD3=null},15e3);return null}))}
 let G3P=null;function g3Muat(){return G3P||(G3P=(async()=>{const c=document.createElement('canvas');if(!(c.getContext('webgl2')))throw Error('webgl');await import('./gerak3d.js?v=4');return window.GERAK3D})().catch(e=>{setTimeout(()=>{G3P=null},15e3);throw e}))}
 /* peraga memakai avatar murid sendiri; kalau modelnya gagal dimuat, kembali ke peraga biasa dengan warna yang sama */
 function g3Figur(){const c=av3Cfg(P&&P.avatar);return Promise.race([av3Muat().then(A=>A.olahraga(c)).then(()=>({figur:()=>window.AVATAR3D.olahraga(c)})),new Promise(r=>setTimeout(()=>r({}),12e3))]).catch(()=>({}))}
@@ -14848,7 +14855,7 @@ function uhLevel(li){uhStop();const L=UH_LEVELS[li],ov=$('#uhOv'),d=uhData();con
   uhSize();G.raf=requestAnimationFrame(uhLoop)}
 function uhShift(G,i,dir,k0){const n=G.L.c[i].length;const from=G.sel[i];G.sel[i]=(from+dir+n)%n;G.sl[i]={from,t:performance.now(),dir,k0:Math.min(.95,k0||0)};G.hop=performance.now();try{uhSnd('whoosh');navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
 function uhReset(G){if(UHG!==G)return;G.st='edit';G.gate=false;G.fly=null;G.x=.06;G.inv=null;G.drops=[];G.ok={};G.fail=null;G.anim=0;G.fired=new Set();G.v=0;G.wp=0;G.dust=[];G.conf=[];const g=$('#uhGate');if(g)g.remove();const w=$('#uhW');if(w)w.hidden=false}
-function uhSize(){const G=UHG;if(!G||!G.c)return;const ov=$('#uhOv'),c=G.c;const W=Math.min(ov.clientWidth-24,960),H=Math.max(220,Math.min(W/3*3.4,ov.clientHeight-190,620));
+function uhSize(){const G=UHG;if(!G||!G.c)return;const ov=$('#uhOv'),c=G.c;const W=Math.min(ov.clientWidth-24,960),H=hpDatar()?Math.max(170,ov.clientHeight-128):Math.max(220,Math.min(W/3*3.4,ov.clientHeight-190,620));
   /* HP kelas bawah / layar yang mulai patah-patah: kurangi ketajaman supaya gerakan tetap mulus */
   const low=G.lowq||(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
   const dpr=Math.min(G.lowq?1.25:low?1.5:2,window.devicePixelRatio||1);c.style.width=W+'px';c.style.height=H+'px';c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);G.W=W;G.H=H;G.dpr=dpr;G.gp=null}
