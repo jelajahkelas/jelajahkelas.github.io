@@ -8474,9 +8474,9 @@ const ICONS={
  quest:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3"><circle cx="24" cy="24" r="19" fill="#F2394B"/><circle cx="24" cy="24" r="12.5" fill="#fff"/><circle cx="24" cy="24" r="6" fill="#F2394B"/></g><path d="M24 24 L42 6" stroke="${K}" stroke-width="3" stroke-linecap="round"/><path d="M38 4 l6 0 0 6" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
  shop:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3" stroke-linejoin="round"><path d="M17 16 v-3 a7 7 0 0 1 14 0 v3" fill="none"/><path d="M7 16 H41 L38 43 H10Z" fill="#FF5C9E"/><circle cx="24" cy="29" r="6" fill="#FFC23D"/></g></svg>`,
  user:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3"><circle cx="24" cy="24" r="20" fill="#9B6BFF"/><circle cx="24" cy="19" r="7" fill="#FFD7B0"/><path d="M11 37 c3-7 8-9 13-9 s10 2 13 9" fill="#FFD7B0" stroke-linejoin="round"/></g></svg>`,
- flame:`<svg viewBox="0 0 40 48"><path d="M20 3 C26 12 34 17 34 30 C34 39 28 45 20 45 C12 45 6 39 6 30 C6 22 11 18 13 12 C15 18 17 20 19 20 C19 13 18 8 20 3Z" fill="currentColor" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M20 27 C23 31 26 33 26 37 C26 41 23 43 20 43 C17 43 14 41 14 37 C14 33 18 31 20 27Z" fill="#FFD84D"/></svg>`,
- gem:`<svg viewBox="0 0 48 48"><path d="M12 7 H36 L44 18 L24 43 L4 18Z" fill="currentColor" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M4 18 H44 M17 7 L13 18 L24 43 L35 18 L31 7" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2"/></svg>`,
- heart:`<svg viewBox="0 0 24 22"><path d="M12 20.5 C5 15 1.5 11 1.5 6.8 A5.2 5.2 0 0 1 12 4.6 A5.2 5.2 0 0 1 22.5 6.8 C22.5 11 19 15 12 20.5Z" fill="currentColor" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+ flame:`<svg viewBox="0 0 40 48" class="i3"><image href="nav/i-flame.webp?v=3" width="100%" height="100%"/></svg>`,
+ gem:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/i-gem.webp?v=3" width="100%" height="100%"/></svg>`,
+ heart:`<svg viewBox="0 0 24 24" class="i3"><image href="nav/i-heart.webp?v=3" width="100%" height="100%"/></svg>`,
  star:`<svg viewBox="0 0 48 48"><path d="M24 4 l6 12.5 13.6 1.6 -10.1 9.4 2.8 13.5 -12.3-6.9 -12.3 6.9 2.8-13.5 -10.1-9.4 13.6-1.6z" fill="currentColor" stroke-linejoin="round"/></svg>`,
  game:`<svg viewBox="0 0 48 48"><path d="M10 14 h28 a9 9 0 0 1 9 10 l-2 10 a6 6 0 0 1 -10 3 l-4-5 h-14 l-4 5 a6 6 0 0 1 -10-3 l-2-10 a9 9 0 0 1 9-10z" fill="currentColor"/><g fill="rgba(27,30,61,.55)"><rect x="12" y="21" width="10" height="4" rx="1.5"/><rect x="15" y="18" width="4" height="10" rx="1.5"/><circle cx="33" cy="20" r="2.6"/><circle cx="37" cy="25" r="2.6"/></g></svg>`,
  trophy:`<svg viewBox="0 0 48 48"><path d="M14 6 H34 V18 a10 10 0 0 1 -20 0Z" fill="currentColor"/><path d="M14 10 H6 v4 a8 8 0 0 0 8 8 M34 10 H42 v4 a8 8 0 0 1 -8 8" fill="none" stroke="currentColor" stroke-width="4"/><rect x="21" y="27" width="6" height="8" fill="currentColor"/><rect x="13" y="35" width="22" height="7" rx="2" fill="currentColor"/></svg>`,
@@ -8486,11 +8486,11 @@ const ICONS={
  dumbbell:`<svg viewBox="0 0 48 48"><g fill="currentColor"><rect x="4" y="18" width="6" height="12" rx="2"/><rect x="10" y="12" width="7" height="24" rx="2"/><rect x="31" y="12" width="7" height="24" rx="2"/><rect x="38" y="18" width="6" height="12" rx="2"/><rect x="17" y="21" width="14" height="6"/></g></svg>`,
  lock:`<svg viewBox="0 0 48 48"><rect x="10" y="21" width="28" height="22" rx="5" fill="currentColor"/><path d="M16 21 v-5 a8 8 0 0 1 16 0 v5" fill="none" stroke="currentColor" stroke-width="5"/></svg>`,
  book:`<svg viewBox="0 0 48 48"><path d="M24 10 C18 6 10 6 4 8 V40 C10 38 18 38 24 42 C30 38 38 38 44 40 V8 C38 6 30 6 24 10Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 10 V42" stroke="currentColor" stroke-width="3.5"/></svg>`,
- bolt:`<svg viewBox="0 0 48 48"><path d="M27 3 L9 27 H22 L19 45 L39 19 H26Z" fill="#FFC23D" stroke="${K}" stroke-width="3" stroke-linejoin="round"/></svg>`,
+ bolt:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/i-bolt.webp?v=3" width="100%" height="100%"/></svg>`,
  target:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3"><circle cx="24" cy="24" r="19" fill="#26BF66"/><circle cx="24" cy="24" r="12" fill="#fff"/><circle cx="24" cy="24" r="5" fill="#26BF66"/></g></svg>`,
- clock:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#3D8BFF" stroke="${K}" stroke-width="3"/><circle cx="24" cy="24" r="13" fill="#fff"/><path d="M24 15 V24 L30 28" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/></svg>`,
- check:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#26BF66" stroke="${K}" stroke-width="3"/><path d="M14 25 l7 7 13-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
- ice:`<svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="8" fill="#9EE3FF" stroke="${K}" stroke-width="3"/><path d="M24 13 V35 M14 18 L34 30 M34 18 L14 30" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+ clock:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/i-clock.webp?v=3" width="100%" height="100%"/></svg>`,
+ check:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/i-check.webp?v=3" width="100%" height="100%"/></svg>`,
+ ice:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/i-ice.webp?v=3" width="100%" height="100%"/></svg>`,
  heartbig:`<svg viewBox="0 0 24 22"><path d="M12 20.5 C5 15 1.5 11 1.5 6.8 A5.2 5.2 0 0 1 12 4.6 A5.2 5.2 0 0 1 22.5 6.8 C22.5 11 19 15 12 20.5Z" fill="#FF5A5F" stroke="${K}" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
  practice:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#fff" opacity=".25"/><g fill="#fff"><rect x="5" y="19" width="5" height="10" rx="2"/><rect x="10" y="13" width="6" height="22" rx="2"/><rect x="32" y="13" width="6" height="22" rx="2"/><rect x="38" y="19" width="5" height="10" rx="2"/><rect x="16" y="21" width="16" height="6"/></g></svg>`};
 const NODE_ICON={lesson:'t_star',game:'t_game',chest:'chest',test:'t_test'};
@@ -8616,18 +8616,19 @@ const qprog=q=>Math.min(q.goal,P.today[qdef(q.id).key]||0);
 function bump(key,n){const before=P.quests.list.map(q=>qprog(q)>=q.goal);if(key==='best')P.today.best=Math.max(P.today.best||0,n);else if(key==='subj'){P.today.subjL=P.today.subjL||[];if(n&&!P.today.subjL.includes(n))P.today.subjL.push(n);P.today.subj=P.today.subjL.length}else P.today[key]=(P.today[key]||0)+n;
   P.quests.list.forEach((q,i)=>{if(!before[i]&&qprog(q)>=q.goal){monthTick();setTimeout(()=>toast('quest',`Misi selesai: ${qdef(q.id).t(q.goal)}`),300)}})}
 const BADGES=[
- {id:'api',ic:'flame',name:'Napas Naga Komodo',color:'#FF8A00',val:p=>p.bestStreak||0,lv:[3,7,30],d:n=>`Belajar ${n} hari berturut-turut`},
+ {id:'api',ic:'flame',name:'Api Tak Padam',color:'#FF8A00',val:p=>p.bestStreak||0,lv:[3,7,30],d:n=>`Belajar ${n} hari berturut-turut`},
  {id:'xp',ic:'bolt',name:'Penunggang Petir',color:'#FFC23D',val:p=>p.xp,lv:[100,500,2000],d:n=>`Kumpulkan ${n} XP`},
- {id:'perfect',ic:'target',name:'Mata Tarsius Tak Pernah Meleset',color:'#26BF66',val:p=>p.stats.perfect,lv:[1,10,30],d:n=>`${n} level tanpa salah`},
- {id:'game',ic:'game',name:'Jempol Sakti Orangutan',color:'#3D8BFF',val:p=>p.stats.games.length,lv:[2,5,8],d:n=>`Mainkan ${n} jenis game`},
- {id:'test',ic:'trophy',name:'Auman Sang Juara',color:'#9B6BFF',val:p=>p.stats.tests,lv:[1,5,15],d:n=>`Lulus ${n} ujian unit`},
- {id:'team',ic:'team',name:'Kawanan Gajah Kompak',color:'#FF5C9E',val:p=>p.stats.matches,lv:[1,5,15],d:n=>`Ikut ${n} pertandingan Main Bareng`},
- {id:'chest',ic:'chest',name:'Hidung Pelacak Madu',color:'#C9772B',val:p=>p.stats.chests,lv:[1,5,20],d:n=>`Buka ${n} peti`}];
+ {id:'perfect',ic:'target',name:'Bidikan Tak Pernah Meleset',color:'#26BF66',val:p=>p.stats.perfect,lv:[1,10,30],d:n=>`${n} level tanpa salah`},
+ {id:'game',ic:'game',name:'Jempol Sakti',color:'#3D8BFF',val:p=>p.stats.games.length,lv:[2,5,8],d:n=>`Mainkan ${n} jenis game`},
+ {id:'test',ic:'trophy',name:'Sang Juara',color:'#9B6BFF',val:p=>p.stats.tests,lv:[1,5,15],d:n=>`Lulus ${n} ujian unit`},
+ {id:'team',ic:'team',name:'Kawan Kompak',color:'#FF5C9E',val:p=>p.stats.matches,lv:[1,5,15],d:n=>`Ikut ${n} pertandingan Main Bareng`},
+ {id:'chest',ic:'chest',name:'Pelacak Harta Karun',color:'#C9772B',val:p=>p.stats.chests,lv:[1,5,20],d:n=>`Buka ${n} peti`}];
 const blevel=(b,p)=>b.lv.filter(v=>b.val(p||P)>=v).length;
-const badgeSVG=(b,l)=>`<svg viewBox="0 0 100 100" class="bimg bl${l||0}"><image href="capai/${b.id}${Math.max(1,Math.min(3,l||1))}.webp?v=2" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/></svg>`;
+const badgeSVG=(b,l)=>`<svg viewBox="0 0 100 100" class="bimg bl${l||0}"><image href="capai/${b.id}${Math.max(1,Math.min(3,l||1))}.webp?v=3" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/></svg>`;
 const badgeSVG0=(b,l)=>`<svg viewBox="0 0 60 66"><path d="M30 3 L55 17 V49 L30 63 L5 49 V17Z" fill="${l?b.color:'#D8DCEC'}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M30 12 L47 22 V44 L30 54 L13 44 V22Z" fill="rgba(255,255,255,.3)"/>${ICONS[b.ic].replace('<svg ','<svg x="15" y="17" width="30" height="32" style="color:#fff" ')}</svg>`;
 const TIERS=[['Perunggu',0,'#D98A4E'],['Perak',0,'#8FA6C8'],['Emas',0,'#FFC23D'],['Safir',0,'#3D7BFF'],['Rubi',0,'#F23B5B'],['Zamrud',0,'#1FBF6A'],['Kecubung',0,'#A25CF5'],['Mutiara',0,'#F59BCF'],['Obsidian',0,'#4E5465'],['Berlian',0,'#38C9EE']];
 const tierOf=p=>TIERS[Math.min(TIERS.length-1,(p&&p.rk?p.rk.t:(p&&p.lg&&p.lg.t))||0)];
+window.lgBadge=function(i,lock){return `<svg viewBox="0 0 100 112" aria-hidden="true" class="lgimg${lock?' lk':''}"><image href="liga/tier${Math.max(0,Math.min(9,i))}.webp?v=3" x="0" y="0" width="100" height="108" preserveAspectRatio="xMidYMax meet"${lock?' opacity=".55" filter="grayscale(1)"':''}/>${lock?`<g transform="translate(50 60)"><circle r="15" fill="#fff" stroke="#AFAFAF" stroke-width="2.5"/><rect x="-7" y="-3" width="14" height="11" rx="2.5" fill="#AFAFAF"/><path d="M-4 -3 V-6 A4 4 0 0 1 4 -6 V-3" fill="none" stroke="#AFAFAF" stroke-width="2.6"/></g>`:''}</svg>`};
 const shield=c=>{const ti=TIERS.findIndex(x=>x[2]===c);if(ti>=0&&window.lgBadge)return window.lgBadge(ti);return shield0(c)};
 const shield0=c=>`<svg viewBox="0 0 48 48"><path d="M24 4 L41 10 V22 C41 33 33 40 24 44 C15 40 7 33 7 22 V10Z" fill="${c}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M24 14 l3 6.5 7 .8 -5.2 4.8 1.4 7 -6.2-3.5 -6.2 3.5 1.4-7 -5.2-4.8 7-.8z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/></svg>`;
 
@@ -8720,7 +8721,7 @@ const bdFmt=t=>t?new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'sh
 function bdOv(html,cls){let el=$('#bdOv');if(!el){document.body.insertAdjacentHTML('beforeend','<div class="bdov" id="bdOv" hidden></div>');el=$('#bdOv')}el.className='bdov '+(cls||'');el.innerHTML=html;el.hidden=false;el.scrollTop=0;hydrate(el);return el}
 function bdPage(){recNote();save();const R=P.rec||{},recs=[
   ['league','Liga Tertinggi',v=>`<span class="rcart">${lgBadge(Math.max(0,Math.min(9,v-1)))}</span>${bdNum(TIERS[Math.max(0,Math.min(9,v-1))][0])}`],
-  ['perfect','Pelajaran Sempurna',v=>`<span class="rcart"><img src="liga/medal1.webp?v=1" alt=""></span>${bdNum(v)}`],
+  ['perfect','Pelajaran Sempurna',v=>`<span class="rcart"><img src="liga/medal1.webp?v=3" alt=""></span>${bdNum(v)}`],
   ['xpday','XP Terbanyak',v=>`<span class="rcart"><img src="props/petir.webp?v=3" alt=""></span>${bdNum(v)}`],
   ['streak','Rekor Runtunan',v=>`<span class="rcart rcfl">${ICONS.flame}</span>${bdNum(v)}`]];
   const el=bdOv(`<div class="bdtop"><button class="back" id="bdBack" aria-label="Kembali">←</button><b>Pencapaian</b><span></span></div>
@@ -8734,7 +8735,7 @@ function bdDetail(b,fromPage){recNote();save();const l=blevel(b),nx=b.lv[Math.mi
    <div class="bddet"><div class="bdbig">${bdArt(b,l)}</div>${l?`<span class="bddate">${bdFmt(at).toUpperCase()}</span>`:'<span class="bddate lk">BELUM DIRAIH</span>'}<p class="bdtxt">${txt}</p>
    ${l<b.lv.length?`<div class="bdnext"><small>Level berikutnya: ${esc(b.d(nx))}</small><div class="qbar"><i style="width:${Math.min(100,v/nx*100)}%"></i><span>${Math.min(v,nx)} / ${nx}</span></div></div>`:'<p class="bdmax">Level tertinggi tercapai!</p>'}</div>`,'det');
   $('#bdX').onclick=()=>{if(fromPage)bdPage();else el.hidden=true};
-  $('#bdShare').onclick=()=>{if(!l){toast('lock','Raih pencapaian ini dulu untuk membagikannya.');return}shareCard({img:`capai/${b.id}${l}.webp?v=2`,num:b.lv[l-1],theme:['bronze','bronze','silver','legend'][l],line:`Aku meraih pencapaian ${l===b.lv.length?'tertinggi ':''}${b.name}!`,head:'BAGIKAN PENCAPAIAN',file:`jelas-${b.id}-${l}`})}}
+  $('#bdShare').onclick=()=>{if(!l){toast('lock','Raih pencapaian ini dulu untuk membagikannya.');return}shareCard({img:`capai/${b.id}${l}.webp?v=3`,num:b.lv[l-1],theme:['bronze','bronze','silver','legend'][l],line:`Aku meraih pencapaian ${l===b.lv.length?'tertinggi ':''}${b.name}!`,head:'BAGIKAN PENCAPAIAN',file:`jelas-${b.id}-${l}`})}}
 const SHARE_SVG='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5"/><path d="M7.5 8L12 3.5 16.5 8"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 17.5 11H16"/></svg>';
 window.SHARE_SVG=SHARE_SVG;
 const SC_TH={bronze:['#FFF4E3','#FFFFFF','#2B2B2B'],silver:['#E3EEFF','#B9F1FF','#0E2A5C'],legend:['#3B1466','#C98A00','#FFF6D8'],gold:['#FFF1CC','#FFFFFF','#3C2A00']};
@@ -8745,10 +8746,10 @@ async function shareCardBlob(o){const S=1080,cv=document.createElement('canvas')
   const star=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(x,y-r);g.quadraticCurveTo(x,y,x+r,y);g.quadraticCurveTo(x,y,x,y+r);g.quadraticCurveTo(x,y,x-r,y);g.quadraticCurveTo(x,y,x,y-r);g.fill()};
   const sc=o.theme==='legend'?'#FFE27A':'#FFFFFF';star(820,230,34,sc);star(230,560,24,sc);star(880,650,18,sc);star(170,190,14,sc);
   const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
-  const im=await load(o.img==='svg:flame'?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ICONS.flame.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" ').replace(/currentColor/g,'#FF9600')):o.img);
+  const im=await load(o.img==='svg:flame'?'nav/i-flame.webp?v=3':o.img);
   if(im){const box=520,r=Math.min(box/im.width,box/im.height),w=im.width*r,h=im.height*r;g.drawImage(im,(S-w)/2,90+(box-h),w,h)}
-  if(o.num!=null&&o.num!==''){const t=String(o.num);g.font='900 110px Fredoka, Nunito, sans-serif';g.textAlign='center';g.lineJoin='round';
-    const stc=o.theme==='legend'?'#8A5A00':o.theme==='silver'?'#1C6CF6':o.theme==='gold'?'#C26A00':'#9A5A18';g.lineWidth=26;g.strokeStyle=stc;g.strokeText(t,S/2,690);g.fillStyle=o.theme==='legend'||o.theme==='gold'?'#FFF2A8':'#FFFFFF';g.fillText(t,S/2,690)}
+  if(o.num!=null&&o.num!==''){const t=String(o.num),ny=/^capai.*[23]\.webp/.test(o.img)?592:690;g.font='900 110px Fredoka, Nunito, sans-serif';g.textAlign='center';g.lineJoin='round';
+    const stc=o.theme==='legend'?'#8A5A00':o.theme==='silver'?'#1C6CF6':o.theme==='gold'?'#C26A00':'#9A5A18';g.lineWidth=26;g.strokeStyle=stc;g.strokeText(t,S/2,ny);g.fillStyle=o.theme==='legend'||o.theme==='gold'?'#FFF2A8':'#FFFFFF';g.fillText(t,S/2,ny)}
   g.fillStyle=th[2];g.font='800 54px Fredoka, Nunito, sans-serif';g.textAlign='center';
   const words=o.line.split(' '),lines=[];let cur='';words.forEach(w=>{const tt=cur?cur+' '+w:w;if(g.measureText(tt).width>880&&cur){lines.push(cur);cur=w}else cur=tt});lines.push(cur);
   lines.slice(0,3).forEach((ln,i)=>g.fillText(ln,S/2,800+i*70));
@@ -8779,13 +8780,13 @@ const RC_NONE={league:'Kumpulkan XP minggu ini untuk masuk liga dan mencatat rek
 function rcDetail(k,title,art,r){const el=bdOv(`<div class="bdtop"><button class="back" id="bdX" aria-label="Tutup">✕</button><span></span><button class="back" id="bdShare" aria-label="Bagikan">${SHARE_SVG}</button></div>
   <div class="bddet"><div class="bdbig rcbig ${r?'':'none'}"><div class="rcbox">${art}</div></div><h2 class="rct">${esc(title)}</h2>${r?`<span class="bddate">${bdFmt(r.at).toUpperCase()}</span>`:'<span class="bddate lk">BELUM ADA</span>'}<p class="bdtxt">${r?RC_WHY[k](r):RC_NONE[k]}</p></div>`,'det');
   $('#bdX').onclick=()=>bdPage();
-  $('#bdShare').onclick=()=>{if(!r){toast('lock','Catat rekornya dulu untuk membagikannya.');return}const img={league:`liga/tier${Math.max(0,Math.min(9,r.v-1))}.webp?v=2`,perfect:'liga/medal1.webp?v=1',xpday:'props/petir.webp?v=3',streak:'svg:flame'}[k];
+  $('#bdShare').onclick=()=>{if(!r){toast('lock','Catat rekornya dulu untuk membagikannya.');return}const img={league:`liga/tier${Math.max(0,Math.min(9,r.v-1))}.webp?v=3`,perfect:'liga/medal1.webp?v=3',xpday:'props/petir.webp?v=3',streak:'svg:flame'}[k];
     shareCard({img,num:k==='league'?TIERS[Math.max(0,Math.min(9,r.v-1))][0]:r.v,theme:'gold',line:{league:`Rekor liga tertinggiku: Liga ${TIERS[Math.max(0,Math.min(9,r.v-1))][0]}!`,perfect:`Aku sudah ${r.v} kali menyelesaikan level tanpa salah!`,xpday:`Rekorku: ${r.v} XP dalam sehari!`,streak:`Rekor runtunanku: ${r.v} hari berturut-turut!`}[k],head:'BAGIKAN REKOR',file:`jelas-rekor-${k}`})}}
 window.bdPage=bdPage;
 function gemPop(){openPop($('#gemBtn'),`<h4>${P.gems} permata</h4><p style="margin:0 0 10px;font-size:14px">Dapatkan permata dari peti, level sempurna, ujian, dan misi harian.</p><button class="primary" style="width:100%" id="popShop">Buka Toko</button>`);$('#popShop').onclick=()=>{closePop();go('shop')}}
 function heartTimer(){if(P.hearts>=5||!P.heartsAt)return '';const ms=HEART_MS-(Date.now()-P.heartsAt);const m=Math.max(0,Math.ceil(ms/60000));return `Nyawa berikutnya dalam ${m} menit.`}
 function heartsPanel(){return HUNL()?`<p style="margin:0">Nyawa tidak terbatas. Belajar sepuasnya!</p>`:
-  `<div style="display:flex;gap:4px;margin-bottom:8px">${Array.from({length:5},(_,i)=>`<span style="width:30px;color:${i<P.hearts?'var(--red)':'#D8DCEC'}">${ICONS.heart}</span>`).join('')}</div><p style="margin:0 0 10px;font-size:14px">${P.hearts>=5?'Nyawamu penuh.':heartTimer()} Setiap jawaban salah di pelajaran mengurangi 1 nyawa.</p>
+  `<div style="display:flex;gap:4px;margin-bottom:8px">${Array.from({length:5},(_,i)=>`<span class="${i<P.hearts?'':'i3off'}" style="width:30px">${ICONS.heart}</span>`).join('')}</div><p style="margin:0 0 10px;font-size:14px">${P.hearts>=5?'Nyawamu penuh.':heartTimer()} Setiap jawaban salah di pelajaran mengurangi 1 nyawa.</p>
    <div style="display:flex;flex-direction:column;gap:8px"><button class="primary" data-act="refill" ${P.hearts>=5||P.gems<PRICE.heart?'disabled':''}>Isi penuh · ${PRICE.heart} permata</button><button class="ghost" data-act="practice">Latihan untuk +1 nyawa</button></div>`}
 /* konfirmasi sebelum membeli dengan permata, supaya tidak salah pencet */
 function buyAsk(what,price,onYes,pic){let el=$('#buyAsk');if(!el){document.body.insertAdjacentHTML('beforeend','<div class="buyask" id="buyAsk" hidden></div>');el=$('#buyAsk')}
@@ -10002,7 +10003,7 @@ function openSettings(){if(!P)return;openModal(`<div class="setsheet"><div class
 function renderProfile(){const t=tierOf(P);
   if(!P.avatar){P.avatar=avNorm(null);P.color=avBgColor(P.avatar)}
   $('#profileTop').innerHTML=`<div class="pban" style="--av:${avLatar(P.avatar)}"><div class="pban-av">${avatarSVG(P.avatar,{nobg:true})}</div><button class="pban-edit press" id="avEdit" aria-label="Ubah avatar" title="Ubah avatar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20 L5 15 L16 4 L20 8 L9 19Z M14 6 L18 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></button><button class="pban-set press" id="setOpen" aria-label="Pengaturan" title="Pengaturan"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7Z M10.3 2.5h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9-2.6-.5v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
-   <div class="pinfo"><input id="pName" maxlength="20" value="${esc(P.name)}" aria-label="Nama"><p class="pmeta">${P.user?'@'+esc(P.user)+' · ':''}Bergabung sejak ${new Date(P.created).getFullYear()}</p>${(()=>{try{const f=rkFrame(),ss=(P.rk&&P.rk.seasons)||[];return (typeof FBX!=="undefined"&&FBX.me&&FBX.me.supporter&&!isT()?`<span class="pjuara psup"><img src="lencana/pendukung.webp?v=2" alt="">Pendukung JELAS</span>`:'')+(f?`<span class="pjuara">👑 ${esc(f.t)}</span>`:'')+ss.slice(-3).map(x=>`<span class="pjuara" style="background:rgba(124,58,237,.12);color:#7C3AED">🎖️ Musim ${esc(x.n)} · ${TIERS[x.t][0]}</span>`).join(' ')}catch(e){return ''}})()}</div>`;
+   <div class="pinfo"><input id="pName" maxlength="20" value="${esc(P.name)}" aria-label="Nama"><p class="pmeta">${P.user?'@'+esc(P.user)+' · ':''}Bergabung sejak ${new Date(P.created).getFullYear()}</p>${(()=>{try{const f=rkFrame(),ss=(P.rk&&P.rk.seasons)||[];return (typeof FBX!=="undefined"&&FBX.me&&FBX.me.supporter&&!isT()?`<span class="pjuara psup"><img src="lencana/pendukung.webp?v=3" alt="">Pendukung JELAS</span>`:'')+(f?`<span class="pjuara">👑 ${esc(f.t)}</span>`:'')+ss.slice(-3).map(x=>`<span class="pjuara" style="background:rgba(124,58,237,.12);color:#7C3AED">🎖️ Musim ${esc(x.n)} · ${TIERS[x.t][0]}</span>`).join(' ')}catch(e){return ''}})()}</div>`;
   av3Hidup($('#profileTop .pban-av'),P.avatar,{potong:'badan',dari:'bust',hemat:1,guna:'profil'});
   $('#avEdit').onclick=openAvatarEditor;$('#setOpen').onclick=openSettings;
   $('#pName').onchange=e=>{const v=e.target.value.trim();if(v){P.name=v;save();renderProfile()}};
@@ -12125,8 +12126,7 @@ const lgState=()=>{P.lg=P.lg||{t:0,w:null,g:null};return P.lg};
 function lgZones(t,n){let up=t>=TIERS.length-1||n<2?0:Math.max(1,Math.round(n*(t===0?10:7)/LG_SIZE));let dn=t===0||n<6?0:Math.max(1,Math.round(n*5/LG_SIZE));up=Math.min(up,n-1);dn=Math.min(dn,n-up-1);return {up,dn:Math.max(0,dn)}}
 function lgLeft(){const d=new Date(),day=(d.getDay()+6)%7,end=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7-day);const ms=end-d,h=Math.floor(ms/3600000);return h>=24?`${Math.floor(h/24)} HARI`:h>=1?`${h} JAM`:`${Math.max(1,Math.ceil(ms/60000))} MENIT`}
 const lgShade=(hex,a)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.round(a<0?v*(1+a):v+(255-v)*a);return '#'+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('')};
-function lgBadge(i,lock){return `<svg viewBox="0 0 100 112" aria-hidden="true" class="lgimg${lock?' lk':''}"><image href="liga/tier${Math.max(0,Math.min(9,i))}.webp?v=2" x="0" y="0" width="100" height="108" preserveAspectRatio="xMidYMax meet"${lock?' opacity=".55" filter="grayscale(1)"':''}/>${lock?`<g transform="translate(50 60)"><circle r="15" fill="#fff" stroke="#AFAFAF" stroke-width="2.5"/><rect x="-7" y="-3" width="14" height="11" rx="2.5" fill="#AFAFAF"/><path d="M-4 -3 V-6 A4 4 0 0 1 4 -6 V-3" fill="none" stroke="#AFAFAF" stroke-width="2.6"/></g>`:''}</svg>`}
-function lgMedal(r){return `<img class="lgx-medal" src="liga/medal${r}.webp?v=1" alt="Peringkat ${r}">`}
+function lgMedal(r){return `<img class="lgx-medal" src="liga/medal${r}.webp?v=3" alt="Peringkat ${r}">`}
 function lgClsLabel(id){const c=COURSE.find(x=>x.id===id);return c?esc(c.full):''}
 async function lgSettle(){const s=lgState();if(!s.w||s.w===weekKey())return;const old=Object.assign({},s);let rows=[];
   try{if(s.g){const q=await FB.db.collection('lge').where('g','==',s.g).get();rows=q.docs.map(d=>d.data())}}catch(e){return}
@@ -12172,7 +12172,7 @@ renderLeague=function(){const card=$('#leagueCard');if(!card||!P)return;APP.prof
     const me=box.querySelector('.lgx-row.me');if(me&&LG.scrollMe){LG.scrollMe=false;me.scrollIntoView({block:'center'})}};
   if(joined){if(LG.rows&&LG.g===s.g)paint(LG.rows);if(Date.now()-LG.at>20000||LG.g!==s.g)lgLoad().then(paint).catch(e=>{const box=$('#lgxList');if(box&&!LG.rows)box.innerHTML=`<p class="note lgx-note">${esc(fbErr(e))}</p>`})}
   lgSync().then(()=>{if(curTab==='league'&&!joined&&lgState().g&&lgState().w===weekKey())renderLeague();lgResult()})};
-window.lgSync=lgSync;window.lgState=lgState;window.lgBadge=lgBadge;
+window.lgSync=lgSync;window.lgState=lgState;
 /* ---------- PERINGKAT (menggantikan liga grup acak) ----------
    1) Peringkat pribadi: Perunggu … Berlian, tiap tingkat 3 bintang. Bintang didapat dari target mingguan
       (XP, hari belajar, jumlah pelajaran). Bintang hanya berkurang kalau seminggu penuh tidak belajar sama sekali.
@@ -12263,7 +12263,7 @@ function rkTargets(){const r=rkState(),tg=RK_TGT(r.t),d=rkWeekDays(),it=[['⚡',
    <p class="rk2-hint">Tiap target tercapai = 1 bintang ⭐</p></div>`}
 function rkPodium(list,m){const p=list.slice(0,3).filter(r=>r.v>0);if(p.length<1)return '';const me=FBX.user&&FBX.user.uid,ord=[1,0,2].filter(i=>p[i]);
   return `<div class="rk2-pod">${ord.map(i=>{const r=p[i];const kls=m==='kls';return `<div class="rk2-pc p${i+1} ${(!kls&&r.u===me)||(kls&&r.cid===(FBX.me||{}).classId)?'me':''} ${kls||r.bot?'':'tap'}" data-u="${esc(r.u||'')}">
-    <div class="rk2-pav">${kls?'<span class="rk2-sch">🏫</span>':rkAv(r)}<img class="rk2-pm" src="liga/medal${i+1}.webp?v=1" alt=""></div>
+    <div class="rk2-pav">${kls?'<span class="rk2-sch">🏫</span>':rkAv(r)}<img class="rk2-pm" src="liga/medal${i+1}.webp?v=3" alt=""></div>
     <b>${esc(r.n||'')}${r.bot?' 🤖':''}</b><small>${rkVal(m,r.v)}</small><div class="rk2-step">${i+1}</div></div>`}).join('')}</div>`}
 renderLeague=function(){const card=$('#leagueCard');if(!card||!P)return;APP.profiles.forEach(p=>ensureDay(p));rkState();
   const online=!!(FBX.user&&!isT());
@@ -12331,10 +12331,10 @@ function donOpen(){const link=FBX.cfg&&FBX.cfg.donate;if(!donDirect()){if(link)w
     catch(e){g.disabled=false;upd();er.textContent=/fetch|network/i.test(String(e.message))?'Tidak tersambung. Periksa internet, lalu coba lagi.':e.message}}}
 window.donOpen=donOpen;
 {const q=new URLSearchParams(location.search),v=q.get('dukung');if(v){q.delete('dukung');['order_id','status_code','transaction_status'].forEach(k=>q.delete(k));try{history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}catch(e){}
-  setTimeout(()=>{if(v==='ok'){openModal(`<div style="text-align:center"><img src="lencana/pendukung.webp?v=2" alt="Lencana Pendukung JELAS" style="width:128px;filter:drop-shadow(0 6px 10px rgba(124,77,255,.35))"><h3>Terima kasih! ❤️</h3><p>Dukunganmu sangat berarti untuk JELAS. Setelah pembayaran terkonfirmasi, kamu mendapat lencana <b>Pendukung JELAS</b> di profil.</p><button class="primary" id="mClose" style="width:100%">Sama-sama!</button></div>`);$('#mClose').onclick=closeModal;try{burstConfetti()}catch(e){}}else toast('lock','Dukungan dibatalkan. Tidak ada biaya yang ditarik.')},1500)}}
+  setTimeout(()=>{if(v==='ok'){openModal(`<div style="text-align:center"><img src="lencana/pendukung.webp?v=3" alt="Lencana Pendukung JELAS" style="width:128px;filter:drop-shadow(0 6px 10px rgba(124,77,255,.35))"><h3>Terima kasih! ❤️</h3><p>Dukunganmu sangat berarti untuk JELAS. Setelah pembayaran terkonfirmasi, kamu mendapat lencana <b>Pendukung JELAS</b> di profil.</p><button class="primary" id="mClose" style="width:100%">Sama-sama!</button></div>`);$('#mClose').onclick=closeModal;try{burstConfetti()}catch(e){}}else toast('lock','Dukungan dibatalkan. Tidak ada biaya yang ditarik.')},1500)}}
 {const _rPD=renderProfile;renderProfile=function(){_rPD();try{const v=$('#vProfile');if(!v)return;const o=v.querySelector('#donCard');if(o)o.remove();const u=FBX.cfg&&FBX.cfg.donate;
   if(window.IS_PLAY||isT()||!(donDirect()||(u&&/^https:\/\//.test(u))))return;const sup=FBX.me&&FBX.me.supporter;
-  v.insertAdjacentHTML('beforeend',`<div class="doncard" id="donCard"><img src="${sup?'lencana/pendukung.webp?v=2':'props/teman.webp?v=3'}" alt="${sup?'Lencana Pendukung JELAS':''}" class="${sup?'donbadge':''}"><div><b>${sup?'Kamu Pendukung JELAS 💜':'Dukung JELAS ❤️'}</b><p>${sup?'Terima kasih sudah mendukung JELAS. Dukunganmu membuat JELAS tetap gratis dan tanpa iklan.':'JELAS gratis dan tanpa iklan untuk semua murid. Dukunganmu membantu kami terus menambah pelajaran dan game baru.'}</p><button class="primary" id="donBtn">${sup?'Dukung lagi':'Dukung JELAS'}</button><small>${donDirect()?'Bisa bayar lewat QRIS, e-wallet, atau transfer bank. ':''}Dukungan bersifat sukarela dan tidak membuka fitur apa pun.</small></div></div>`);
+  v.insertAdjacentHTML('beforeend',`<div class="doncard" id="donCard"><img src="${sup?'lencana/pendukung.webp?v=3':'props/teman.webp?v=3'}" alt="${sup?'Lencana Pendukung JELAS':''}" class="${sup?'donbadge':''}"><div><b>${sup?'Kamu Pendukung JELAS 💜':'Dukung JELAS ❤️'}</b><p>${sup?'Terima kasih sudah mendukung JELAS. Dukunganmu membuat JELAS tetap gratis dan tanpa iklan.':'JELAS gratis dan tanpa iklan untuk semua murid. Dukunganmu membantu kami terus menambah pelajaran dan game baru.'}</p><button class="primary" id="donBtn">${sup?'Dukung lagi':'Dukung JELAS'}</button><small>${donDirect()?'Bisa bayar lewat QRIS, e-wallet, atau transfer bank. ':''}Dukungan bersifat sukarela dan tidak membuka fitur apa pun.</small></div></div>`);
   $('#donBtn').onclick=donOpen}catch(e){}}}
 Object.assign(window,{rkNudge,rkCert,rkSync,rkResult,rkTeacherCard,RKV,RKC});
 /* ---------- guru: juara kelas di dasbor ---------- */
@@ -13789,7 +13789,7 @@ function kidParModal(){const m=FBX.me||{},pn=m.pnames||{},ps=m.parents||[];
    RUNTUNAN TEMAN & LENCANA BULANAN
    =================================================================== */
 /* ---------- lencana bulanan: gambar khas tiap bulan ---------- */
-const MB_INFO=[['Kembang Api','Tahun baru, semangat baru'],['Lampion Imlek','Bulan Tahun Baru Imlek'],['Sahabat Air','Hari Air Sedunia, 22 Maret'],['Semangat Kartini','Hari Kartini, 21 April'],['Pelajar Sejati','Hari Pendidikan Nasional, 2 Mei'],['Garuda Pancasila','Hari Lahir Pancasila, 1 Juni'],['Hari Anak','Hari Anak Nasional, 23 Juli'],['Merah Putih','Bulan Kemerdekaan, 17 Agustus'],['Juara Olahraga','Hari Olahraga Nasional, 9 September'],['Batik Nusantara','Hari Batik Nasional, 2 Oktober'],['Pahlawan','Hari Pahlawan, 10 November'],['Sayang Ibu','Hari Ibu, 22 Desember']];
+const MB_INFO=[['Kembang Api','Tahun baru, semangat baru'],['Lampion Imlek','Bulan Tahun Baru Imlek'],['Sahabat Air','Hari Air Sedunia, 22 Maret'],['Semangat Kartini','Hari Kartini, 21 April'],['Pelajar Sejati','Hari Pendidikan Nasional, 2 Mei'],['Semangat Pancasila','Hari Lahir Pancasila, 1 Juni'],['Hari Anak','Hari Anak Nasional, 23 Juli'],['Merah Putih','Bulan Kemerdekaan, 17 Agustus'],['Juara Olahraga','Hari Olahraga Nasional, 9 September'],['Batik Nusantara','Hari Batik Nasional, 2 Oktober'],['Pahlawan','Hari Pahlawan, 10 November'],['Sayang Ibu','Hari Ibu, 22 Desember']];
 const MBK='#1B1E3D';
 const MB_ART=[
  /*Jan*/`<g stroke="${MBK}" stroke-width="3" stroke-linecap="round"><path d="M50 38V24M50 62v14M38 50H24M62 50h14M41 41l-9-9M59 59l9 9M41 59l-9 9M59 41l9-9" stroke="#FFE066"/></g><circle cx="50" cy="50" r="7" fill="#FF6B6B" stroke="${MBK}" stroke-width="3"/><circle cx="30" cy="28" r="3" fill="#fff"/><circle cx="72" cy="70" r="3" fill="#fff"/><circle cx="73" cy="30" r="2.5" fill="#fff"/>`,
@@ -13805,7 +13805,7 @@ const MB_ART=[
  /*Nov*/`<path d="M40 22h20l-4 16h-12Z" fill="#FF4B4B" stroke="${MBK}" stroke-width="3" stroke-linejoin="round"/><path d="M45 22h10l-2 16h-6Z" fill="#fff"/><circle cx="50" cy="56" r="17" fill="#FFC800" stroke="${MBK}" stroke-width="3.5"/><path d="M50 45l3.5 7 7.5 1-5.5 5 1.5 7.5L50 62l-7 3.5 1.5-7.5-5.5-5 7.5-1Z" fill="#fff" stroke="${MBK}" stroke-width="2.2" stroke-linejoin="round"/>`,
  /*Des*/`<path d="M50 24l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z" fill="#FFD84D" stroke="${MBK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M26 70l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z M74 66l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5Z" fill="#fff"/>`];
 monthBadge=function(k,dim){const [y,m]=k.split('-').map(Number),i=(m-1)%12,t=monthName(k).slice(0,3).toUpperCase();
-  return `<svg viewBox="0 0 100 100" class="mbadge${dim?' dim':''}" aria-label="Lencana ${esc(monthName(k))} ${y}: ${esc(MB_INFO[i][0])}" role="img"><image href="lencana/m${i+1}.webp?v=2" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/><text x="50" y="92.5" text-anchor="middle" font-size="10.5" font-weight="900" fill="#6B4300" font-family="Fredoka,system-ui,sans-serif" letter-spacing=".6">${t} ${String(y).slice(2)}</text></svg>`};
+  return `<svg viewBox="0 0 100 100" class="mbadge${dim?' dim':''}" aria-label="Lencana ${esc(monthName(k))} ${y}: ${esc(MB_INFO[i][0])}" role="img"><image href="lencana/m${i+1}.webp?v=3" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/><text x="50" y="92.5" text-anchor="middle" font-size="10.5" font-weight="900" fill="#6B4300" font-family="Fredoka,system-ui,sans-serif" letter-spacing=".6">${t} ${String(y).slice(2)}</text></svg>`};
 function mbState(k){ensureMonth();const cur=monthKey();if((P.mbadges||[]).includes(k))return 'got';if(k===cur)return 'now';if(k>cur)return 'next';
   const jm=monthKey(new Date(P.created||Date.now()));return k<jm?'pre':'miss'}
 function mbRender(){const el=$('#mbRow');if(!el||!P)return;ensureMonth();const now=new Date();const ks=[];for(let i=3;i>=0;i--)ks.push(monthKey(new Date(now.getFullYear(),now.getMonth()-i,1)));
