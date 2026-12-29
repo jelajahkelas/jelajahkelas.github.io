@@ -2,7 +2,7 @@
 
 Semua bahan sudah disiapkan di folder ini:
 
-- `ss2-belajar.png`, `ss3-soal.png`, `ss4-liga.png`, `ss5-profil.png` — tangkapan layar HP (1082×1922)
+- `foto1-kuis.jpg` … `foto8-lencana.jpg` — tangkapan layar HP (1080×1920), diunggah berurutan
 - `feature-1024x500.png` — gambar unggulan (feature graphic)
 - Ikon 512×512: `ikon-play-512.png`
 - Kebijakan privasi: https://jelajahkelas.github.io/privacy.html
