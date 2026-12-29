@@ -264,10 +264,11 @@ def tg(n):
 GR='dash cal tv teach report team anak gear exit quiz key'.split()
 SEMUA=[f'capai/{n}{k}' for n in('api','xp','perfect','game','test','team','chest','star') for k in(1,2,3)]+[f'lencana/m{k}' for k in range(1,13)]+['lencana/pendukung']+[f'liga/medal{k}' for k in(1,2,3)]+[f'liga/tier{k}' for k in range(10)]+[f'nav/g-{n}' for n in GR]+[f'nav/i-{n}' for n in('flame','gem','heart','bolt','check','clock','ice')]
 def buat2(n):
-    d_,b=n.split('/');lencana=d_ in('capai','lencana')
+    d_,b=n.split('/');lencana=d_ in('capai','lencana','putar')
     def f():
         if d_=='capai':capai(b[:-1],int(b[-1]))
         elif d_=='lencana':globals()[b]()
+        elif d_=='putar':grup(lambda:bintang((0,0,0),1,Y,tb=.17,q=.56),(0,0,0),(0,0,math.pi*int(b)/32))
         elif b.startswith('medal'):medal(int(b[-1]))
         elif b.startswith('tier'):tier(int(b[-1]))
         elif d_=='tg':tg(b)
@@ -277,7 +278,7 @@ def buat2(n):
     for o in list(bpy.data.objects):
         if o not in(so,co):bpy.data.objects.remove(o)
     random.seed(4);sl.energy=2.7;sl.angle=.25;so.rotation_euler=(math.radians(42),math.radians(-10),math.radians(28));N['Background'].inputs[1].default_value=.75;f()
-    c=Vector((0,0,.0));d=Vector((.0,-1,.10)).normalized();co.location=c+d*20;co.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler();cam.type='ORTHO';cam.ortho_scale=2.9 if d_=='lencana' else 3.05;lampu((-4,-4,4),(0,0,0),4,260)
+    c=Vector((0,0,.0));d=Vector((.0,-1,.10)).normalized();co.location=c+d*20;co.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler();cam.type='ORTHO';cam.ortho_scale=2.9 if d_=='lencana' else 2.3 if d_=='putar' else 3.05;lampu((-4,-4,4),(0,0,0),4,260)
     S.render.filepath=f'/tmp/w/lc/{d_}-{b}.png';bpy.ops.render.render(write_still=True)
 S.render.engine='CYCLES';S.cycles.samples=40;S.cycles.use_denoising=True;S.render.resolution_x=S.render.resolution_y=300;S.render.film_transparent=True;S.render.image_settings.color_mode='RGBA';S.view_settings.view_transform='Standard';S.view_settings.exposure=-.12
 os.makedirs('/tmp/w/lc',exist_ok=True);os.makedirs('/tmp/w/ikon',exist_ok=True)

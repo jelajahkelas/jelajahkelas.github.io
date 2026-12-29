@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=614">
+<link rel="preload" as="script" href="app.js?v=615">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4527,8 +4527,15 @@ html[data-theme=malam] body.teacher .tbot button[aria-current="page"]{background
 .tgi{position:absolute;left:calc(var(--i)*124px*var(--s));top:calc(var(--i)*-13px*var(--s));animation:tgApung 4s ease-in-out infinite;animation-delay:calc(var(--i)*-.9s)}
 .tgk>img:first-child{width:calc(106px*var(--s));left:calc(-53px*var(--s));top:calc(-34px*var(--s))}
 .tgz .tgk>img:first-child{width:calc(168px*var(--s));left:calc(-70px*var(--s));top:calc(-90px*var(--s))}
-.tgs{width:calc(34px*var(--s));left:calc(-17px*var(--s));top:calc(-52px*var(--s));transition:transform .4s .25s,opacity .3s .35s;filter:drop-shadow(0 3px 2px rgba(20,50,90,.25))}
-.sudah .tgs{transform:translateY(-34px) scale(1.5);opacity:0}
+.tgs{position:absolute;width:calc(38px*var(--s));height:calc(38px*var(--s));left:calc(-19px*var(--s));top:calc(-84px*var(--s));animation:tgLayang 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.55s);transition:opacity .3s .16s}
+.tgs::before{content:"";position:absolute;inset:-45%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,110,.6),rgba(255,226,110,0));animation:tgSinar 2.4s ease-in-out infinite}
+.tgs b{position:absolute;inset:0;background:url(tangga/bintang.webp?v=1) 0 0/3200% 100% no-repeat;animation:tgPutar 2s steps(32) infinite;animation-delay:calc(var(--i)*-.4s);transition:transform .42s cubic-bezier(.2,.8,.4,1)}
+.tgb0{position:absolute;width:calc(30px*var(--s));height:calc(9px*var(--s));left:calc(-15px*var(--s));top:calc(-5px*var(--s));border-radius:50%;background:radial-gradient(closest-side,rgba(15,55,15,.45),rgba(15,55,15,0));animation:tgBayang 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.55s);transition:opacity .2s}
+.sudah .tgs,.sudah .tgb0{opacity:0}.sudah .tgs b{transform:translateY(-70%) scale(1.55)}
+@keyframes tgLayang{0%,100%{transform:translateY(calc(5px*var(--s)))}50%{transform:translateY(calc(-6px*var(--s)))}}
+@keyframes tgBayang{0%,100%{transform:scale(1)}50%{transform:scale(.7);opacity:.6}}
+@keyframes tgSinar{50%{transform:scale(1.18);opacity:.65}}
+@keyframes tgPutar{to{background-position:103.2258% 0}}
 .tgc{width:calc(66px*var(--s));left:calc(4px*var(--s));top:calc(-52px*var(--s))}.tgc.buka{animation:popIn .45s}
 .tgo{z-index:2}
 .tgk{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 60px}
@@ -4780,8 +4787,8 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="vid-unit.js?v=614"></script>
-<script src="app.js?v=614"></script>
+<script src="vid-unit.js?v=615"></script>
+<script src="app.js?v=615"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}})</script>
 </body>
