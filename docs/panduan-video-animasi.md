@@ -287,3 +287,11 @@ Tidak fokus satu kelas. Urutan awal: K8 IPA sel, K10 IPA virus, K1 MTK penjumlah
 - Waktu animasi, teks, dan efek suara mengikuti suara yang benar-benar berbunyi (`jamSuara`, `langkah` di vid.js), bukan jam sendiri. Tiap kalimat diucapkan terpisah sebagai patokan; kecepatan suara tiap HP dipelajari dan disimpan (`jv_laju`). Uji: `.github/scripts/uji-sinkron-suara.py`.
 - Transisi memakai foto adegan lama (`fotoAdegan`), jadi tidak menggambar dua adegan sekaligus. Video 3D disiapkan lebih dulu (`panaskan`), dan ketajaman 3D turun sendiri di HP lambat (`mutuOtomatis`).
 - Hindari ratusan ribu titik sekaligus; benda yang berulang banyak pakai foto (lihat `selLapis`).
+
+## Tampilan "Coba sendiri" (rombakan 29 Des 2026, masukan pemilik: kurang menarik dan sulit dipahami)
+- Judul pendek + satu baris cara main ada di tabel `CARA` (lab.js). Lab baru WAJIB mengisinya; elemen ketiga (opsional) = gambar emoji besar.
+- Satu langkah sekali: `sortTask` (satu kartu bergambar), `orderTask` ("mana berikutnya?"), `wordTask`, `isiTask` langsung memberi tahu benar/salah tanpa tombol Periksa (`setup.auto`).
+- Kartu harus bergambar: tambahkan kata kuncinya di `GBR`. Jangan pakai emoji berwajah atau hewan.
+- Tangan 👆 mencontohkan otomatis (`contohkan`/`tangan`); tugas geser khusus mengembalikan `contoh`.
+- Gambar SVG: pakai `gradS`, `emS`, `btnS`, `meterS`, isi panggung penuh, hindari kotak garis polos.
+- Uji: `.github/scripts/uji/labmain.py` (main otomatis semua tugas), `labfoto.py` (foto semua tugas), `geser.py`.
