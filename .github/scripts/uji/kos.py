@@ -1,0 +1,5 @@
+from playwright.sync_api import sync_playwright as P
+H="""<body style="margin:0;background:#dfeefc"><canvas id=c width=1200 height=560></canvas><script type=module>import './dunia3d.js?v=1';const g=c.getContext('2d');const H=['','caping','peci','koboi','koki','pesulap','helm','mahkota','baret','pita'],A=['','syal','dasi','lei','medali','kacamata','lonceng','sayap','jubah',''],J=['oyen','koko','kiki','piyik'];H.forEach((h,i)=>[0,1].forEach(k=>{g.setTransform(7.5,0,0,7.5,60+i*120,240+k*270);PB3D.tokoh(g,J[(i+k)%4],{hat:k?'':h,acc:k?A[i]:'',t:1,st:'idle'})}));window.ok=1</script>"""
+with P() as p:
+    b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=b.new_page(viewport={'width':1200,'height':560});pg.on('console',lambda m:print(m.text[:300]));pg.on('pageerror',lambda e:print(e))
+    pg.route('**/petualangan/kos.html',lambda r:r.fulfill(body=H,content_type='text/html'));pg.goto('http://localhost:8770/petualangan/kos.html');pg.wait_for_timeout(6000);pg.screenshot(path='/tmp/w/kos.png')
