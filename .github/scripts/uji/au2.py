@@ -1,0 +1,7 @@
+from playwright.sync_api import sync_playwright as P
+with P() as p:
+    b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader']);c=b.new_context(viewport={'width':390,'height':700},service_workers='block',has_touch=True,is_mobile=True,user_agent='Mozilla/5.0 (Linux; Android 13; Pixel) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36');pg=c.new_page();er=[];pg.on('pageerror',lambda e:er.append(str(e)[:200]))
+    pg.goto('http://localhost:8770/');pg.wait_for_timeout(2500);pg.evaluate("()=>{P=newProfile({name:'Uji',cls:'k5'});P.unlimited=true;document.querySelectorAll('.onb').forEach(e=>e.hidden=true);INST.shown=false;instOffer(true)}");pg.wait_for_timeout(900);pg.screenshot(path='/tmp/w/b1.png');pg.evaluate("document.querySelector('.instsheet').remove()")
+    pg.evaluate("()=>{const Q=unitQs(SUBJ().units[0],60).filter(q=>q.opts&&q.opts.length==4&&/disusun/.test(q.q)).slice(0,5);Q.forEach(q=>{q.opts=q.opts.filter(o=>o!==q.ans).concat(q.ans)});beginRun({kind:'game',qs:Q,mode:'kuis',title:'Uji'})}");pg.wait_for_timeout(1500)
+    pg.evaluate("document.querySelectorAll('#opts .opt')[0].click();[...document.querySelectorAll('button')].find(b=>/PERIKSA/i.test(b.textContent)).click()");pg.wait_for_timeout(1800);pg.screenshot(path='/tmp/w/b2.png')
+    pg.evaluate("[...document.querySelectorAll('button')].filter(b=>/^LANJUT/i.test(b.textContent.trim())&&b.offsetParent).pop().click()");pg.wait_for_timeout(1200);pg.screenshot(path='/tmp/w/b3.png');print(er)

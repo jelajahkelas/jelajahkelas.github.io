@@ -6863,7 +6863,7 @@ function answer(k){tmStop();
   if(game.lesson)renderHUD();
   const fb=$('#feedback');fb.hidden=false;fb.className='feedback '+(ok?'ok':'bad');placeFb();
   $('#fbTitle').textContent=ok?(team?`${team.name} benar! +${gained}`:game.lesson?pick(PRAISE):pick(PRAISE)+` +${gained}`):(k<0?(game.lesson?'Dilewati':'Waktu habis'):'Belum tepat');
-  $('#fbText').innerHTML=ok?(q.exp||''):wrongInfo(q,k);bindFbRead();
+  $('#fbText').innerHTML=ok?(q.exp||''):wrongInfo(q,k);bindFbRead();setTimeout(fbLihat,340);
   const last=game.i===game.qs.length-1||game.lives<=0;
   $('#nextBtn').textContent=game.lesson?(last?'Selesai':'Lanjut'):last?(team?'Lihat klasemen →':'Lihat rapor →'):'Lanjut →';
   try{rpBtn()}catch(e){}
@@ -6883,6 +6883,8 @@ function fbHint(q){const r=unitRef(q),M=window.MATERI;if(!r||!M||!M[r.key])retur
   let best=null,bs=0;cand.forEach(c=>{const ct=new Set(fbTok(c)),plain=c.replace(/<[^>]+>/g,'').toLowerCase();let sc=0;qt.forEach(w=>{if(ct.has(w))sc++});
     const hasA=an&&an.length>1&&plain.includes(an);if(hasA)sc+=3;else if(at.length&&at.every(w=>ct.has(w)))sc+=2;sc-=c.length/600;if(sc>bs){bs=sc;best=c}});
   if(bs<1)best=(m.sum||[])[0]||'';if(!best)return '';return `<span class="fbtip">📘 <b>Ingat:</b> ${best}</span>`}
+/* jawaban yang benar harus terlihat: kalau tertutup lembar penjelasan, pilihan lain yang sudah redup dilipat */
+function fbLihat(){const fb=$('#feedback'),r=document.querySelector('#opts .opt.right');if(!r||fb.hidden||!document.body.classList.contains('lessonmode'))return;if(r.getBoundingClientRect().bottom>fb.getBoundingClientRect().top-6)$('#opts').querySelectorAll('.opt:not(.right):not(.wrong)').forEach(b=>b.style.display='none')}
 function wrongInfo(q,k){if(q.ketik&&q._typed)return `<span class="fbpick">Kamu menulis <s>${esc(q._typed)}</s>.</span> `+wrongInfo(Object.assign({},q,{ketik:false,_typed:null,q:q.q.replace(/<span class="qtag">[^<]*<\/span>/,'')}),-1);if(q.match||q.trace||q.warna||q.baca)return q.exp||'';const pk=k>=0&&q.opts&&q.opts[k]!=null&&!q.html?`<span class="fbpick">Kamu memilih <s>${q.opts[k]}</s>.</span> `:'';
   const ans=q.html?'':`<span class="fbx">Jawaban yang benar: <b>${q.ans}</b>.</span> `;const r=unitRef(q);
   return pk+ans+(q.exp?`<span class="fbx">${q.exp}</span>`:'')+fbHint(q)+(r&&r.cur&&game&&game.lesson&&!game.group?`<button class="fbread" data-ui="${r.ui}">Baca materi unit ini</button>`:'')}
@@ -8578,7 +8580,7 @@ const QUEST_T=[
  {id:'xp',key:'xp',tier:0,icon:'bolt',goal:p=>p.goal,t:g=>`Kumpulkan ${g} XP`},
  {id:'lessons',key:'lessons',tier:0,icon:'star',goal:r=>r(1,2),t:g=>`Selesaikan ${g} level`},
  {id:'correct',key:'correct',tier:0,icon:'check',goal:r=>r(2,3)*5,t:g=>`Jawab benar ${g} soal`},
- {id:'games',key:'games',tier:0,icon:'game',goal:()=>1,t:()=>'Mainkan 1 level game'},
+ {id:'games',key:'games',tier:0,icon:'nav_game',goal:()=>1,t:()=>'Mainkan 1 level game'},
  {id:'practice',key:'practice',tier:0,icon:'heart',goal:()=>1,t:()=>'Selesaikan 1 latihan ulang'},
  {id:'sport',key:'sport',tier:0,icon:'dumbbell',goal:()=>1,ok:p=>p.fit&&p.fit.n>0,t:()=>'Olahraga 1 kali'},
  {id:'early',key:'early',tier:0,icon:'clock',goal:()=>1,t:()=>'Selesaikan 1 level sebelum jam 12'},
@@ -8589,8 +8591,8 @@ const QUEST_T=[
  {id:'best',key:'best',tier:1,icon:'flame',goal:r=>r(5,8),t:g=>`Benar ${g}× berturut-turut`},
  {id:'good',key:'good',tier:1,icon:'check',goal:()=>2,t:g=>`Nilai 90+ di ${g} level`},
  {id:'fast',key:'fast',tier:1,icon:'clock',goal:()=>1,t:()=>'Selesaikan pelajaran dalam 1 menit'},
- {id:'subj',key:'subj',tier:1,icon:'book',goal:()=>2,t:g=>`Belajar ${g} pelajaran berbeda`},
- {id:'games2',key:'games',tier:1,icon:'game',goal:()=>2,t:g=>`Mainkan ${g} level game`},
+ {id:'subj',key:'subj',tier:1,icon:'nav_modul',goal:()=>2,t:g=>`Belajar ${g} pelajaran berbeda`},
+ {id:'games2',key:'games',tier:1,icon:'nav_game',goal:()=>2,t:g=>`Mainkan ${g} level game`},
  /* sulit */
  {id:'xp3',key:'xp',tier:2,icon:'bolt',goal:r=>r(6,8)*10,t:g=>`Kumpulkan ${g} XP`},
  {id:'lessons5',key:'lessons',tier:2,icon:'star',goal:r=>r(5,6),t:g=>`Selesaikan ${g} level`},
@@ -8598,7 +8600,7 @@ const QUEST_T=[
  {id:'best10',key:'best',tier:2,icon:'flame',goal:r=>r(10,12),t:g=>`Benar ${g}× berturut-turut`},
  {id:'correct40',key:'correct',tier:2,icon:'check',goal:r=>r(7,9)*5,t:g=>`Jawab benar ${g} soal`},
  {id:'good3',key:'good',tier:2,icon:'trophy',goal:()=>3,t:g=>`Nilai 90+ di ${g} level`},
- {id:'subj3',key:'subj',tier:2,icon:'book',goal:()=>3,t:g=>`Belajar ${g} pelajaran berbeda`}];
+ {id:'subj3',key:'subj',tier:2,icon:'nav_modul',goal:()=>3,t:g=>`Belajar ${g} pelajaran berbeda`}];
 const Q_GEMS=[10,15,20];QUEST_T.forEach(q=>q.gems=Q_GEMS[q.tier]);
 function ensureQuests(){const t=dayKey();if(P.quests&&P.quests.day===t&&(P.quests.v===2||P.quests.list.some(q=>q.claimed)))return;
   let h=dayNum(t)*2654435761>>>0;String((typeof FBX!=='undefined'&&FBX.user&&FBX.user.uid)||P.name||'').split('').forEach(c=>{h=Math.imul(h^c.charCodeAt(0),16777619)>>>0});
@@ -13927,7 +13929,7 @@ function repTime(sec){if(!P||!(sec>0))return;const r=repOf(),dk=dayKey(),d=r.d[d
 function repWeek(){const r=repOf();let n=0,ok=0,sec=0,days=0;for(let i=0;i<7;i++){const d=r.d[dayKey(new Date(Date.now()-i*864e5))];if(d&&d.n){days++;n+=d.n;ok+=d.ok;sec+=d.sec||0}}return {n,ok,sec,days,acc:n?Math.round(ok/n*100):0,min:Math.round(sec/60)}}
 const repShow=()=>!!P&&(P.cls==='tk'||/^k[1-6]$/.test(P.cls||''));
 function repCard(){const old=document.getElementById('prWrap');if(old)old.remove();if(!repShow())return;const ps=$('#pStats');if(!ps)return;const w=repWeek();
-  ps.insertAdjacentHTML('afterend',`<div id="prWrap"><h3 class="sect">Laporan untuk orang tua</h3><button class="card prcard press" id="prCard"><span class="pri">📋</span><span class="grow"><b>${w.days?`${w.days} hari belajar minggu ini`:'Belum ada belajar minggu ini'}</b><small>${w.n?`${w.min} menit · ${w.n} soal · ${w.acc}% benar`:'Ayo temani anak belajar 10 menit sehari'}</small></span><span class="chev">›</span></button></div>`);
+  ps.insertAdjacentHTML('afterend',`<div id="prWrap"><h3 class="sect">Laporan untuk orang tua</h3><button class="card prcard press" id="prCard"><span class="pri">${ICONS.report}</span><span class="grow"><b>${w.days?`${w.days} hari belajar minggu ini`:'Belum ada belajar minggu ini'}</b><small>${w.n?`${w.min} menit · ${w.n} soal · ${w.acc}% benar`:'Ayo temani anak belajar 10 menit sehari'}</small></span><span class="chev">›</span></button></div>`);
   $('#prCard').onclick=repOpen}
 function repOpen(){const c=CLS(),w=repWeek(),r=repOf();const subs=(typeof subjVisible==='function'?subjVisible(c):c.subjects);
   const bars=[];for(let i=6;i>=0;i--){const dt=new Date(Date.now()-i*864e5),d=r.d[dayKey(dt)];bars.push({l:'MSSRKJS'[dt.getDay()],m:d?Math.round((d.sec||0)/60):0,n:d?d.n:0})}
@@ -14009,15 +14011,17 @@ function instHow(){
   if(INST.inapp())return `<ol class="insthow"><li>Tekan menu <span class="instk">⋮</span> di pojok kanan atas.</li><li>Pilih <b>Buka di Chrome</b> (atau "Buka di browser").</li><li>Di Chrome, tekan <span class="instk">⋮</span> lalu <b>Instal aplikasi</b> / <b>Tambahkan ke layar utama</b>.</li></ol>`;
   return `<ol class="insthow"><li>Tekan menu <span class="instk">⋮</span> di pojok kanan atas Chrome.</li><li>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</li><li>Tekan <b>Instal</b>. Ikon JELAS muncul di layar HP.</li></ol>`}
 function instOffer(force){if(INST.standalone())return;if(!force&&(INST.snoozed()||!INST.mobile()||INST.shown))return;if(!force&&instBusy()){setTimeout(()=>instOffer(),8000);return}INST.shown=true;
+  const play=!INST.ios()&&!window.IS_PLAY&&!!(window.FB_CONFIG&&FB_CONFIG.playLive)&&/Android/i.test(navigator.userAgent);
   const can=!!window.__bip;const el=document.createElement('div');el.className='instsheet';el.setAttribute('role','dialog');el.setAttribute('aria-label','Pasang aplikasi JELAS');
-  el.innerHTML=`<div class="instbg"></div><div class="instcard"><div class="insthead"><img src="icons/icon-192.png?v=2" alt="" class="instico" onerror="this.style.visibility='hidden'"><div><b>Pasang aplikasi JELAS</b><small>Gratis · ukuran kecil · tanpa Play Store</small></div><button class="instx" aria-label="Tutup">✕</button></div>
+  el.innerHTML=`<div class="instbg"></div><div class="instcard"><div class="insthead"><img src="icons/icon-192.png?v=2" alt="" class="instico" onerror="this.style.visibility='hidden'"><div><b>Pasang aplikasi JELAS</b><small>${play?'Gratis di Google Play':'Gratis · ukuran kecil'}</small></div><button class="instx" aria-label="Tutup">✕</button></div>
    <ul class="instben"><li>📱 Buka langsung dari layar utama HP</li><li>🖥️ Layar penuh tanpa bar browser</li><li>⚡ Lebih cepat dibuka</li><li>🔔 Pengingat tugas dan tantangan</li></ul>
-   <div class="insthowbox" ${can?'hidden':''}>${instHow()}</div>
-   <div class="instacts"><button class="ghost" data-inst="later">Nanti saja</button>${can?'<button class="primary" data-inst="go">Pasang</button>':'<button class="primary" data-inst="ok">Mengerti</button>'}</div></div>`;
+   <div class="insthowbox" ${can||play?'hidden':''}>${instHow()}</div>
+   <div class="instacts"><button class="ghost" data-inst="later">Nanti saja</button>${play?'<button class="primary" data-inst="play">Unduh di Google Play</button>':can?'<button class="primary" data-inst="go">Pasang</button>':'<button class="primary" data-inst="ok">Mengerti</button>'}</div></div>`;
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
   const close=d=>{if(d)INST.snooze(d);el.classList.remove('on');setTimeout(()=>el.remove(),250)};
   el.querySelector('.instx').onclick=()=>close(3);el.querySelector('.instbg').onclick=()=>close(3);
   el.querySelector('[data-inst=later]').onclick=()=>close(3);
+  const pl=el.querySelector('[data-inst=play]');if(pl)pl.onclick=()=>{close(7);window.open('https://play.google.com/store/apps/details?id=io.github.jelajahkelas.twa','_blank','noopener')};
   const ok=el.querySelector('[data-inst=ok]');if(ok)ok.onclick=()=>close(7);
   const go=el.querySelector('[data-inst=go]');if(go)go.onclick=async()=>{const e=window.__bip;if(!e){el.querySelector('.insthowbox').hidden=false;return}
     try{e.prompt();const r=await e.userChoice;window.__bip=null;if(r&&r.outcome==='accepted'){close(0);toast('check','JELAS sedang dipasang di HP-mu.')}else close(3)}catch(err){el.querySelector('.insthowbox').hidden=false}}}

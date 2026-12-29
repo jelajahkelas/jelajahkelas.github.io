@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=608">
+<link rel="preload" as="script" href="app.js?v=609">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1598,6 +1598,9 @@ body.arcfs .qcard:has(>.timer:not([hidden]))>#qtext{padding-right:62px!important
 @media (orientation:landscape) and (max-height:520px){body.arcfs .playbar{padding:3px 10px!important;min-height:0}body.arcfs .playbar button{min-height:34px!important;height:34px;padding:0 12px!important}body.arcfs .qcard>#qtext{min-height:36px!important;padding:3px 58px 3px 12px!important;font-size:16px!important;max-height:2.8em}body.arcfs .qcard>.timer{height:34px;width:34px;top:2px;right:10px}}
 body.arcfs.lprotate .playbar{padding:3px 10px!important;min-height:0}body.arcfs.lprotate .playbar button{min-height:34px!important;height:34px;padding:0 12px!important}body.arcfs.lprotate .qcard>#qtext{min-height:36px!important;padding:3px 58px 3px 12px!important;font-size:16px!important;max-height:2.8em}body.arcfs.lprotate .qcard>.timer{height:34px;width:34px;top:2px;right:10px}
 .dstage canvas{display:block}
+/* jarak tepi & jarak judul seragam */
+#leagueCard>.lhead,#leagueCard>.tiers,#leagueCard>.lhead~div:not(.tiers),#leagueCard>.note{margin-left:16px;margin-right:16px}#leagueCard>.lhead{margin-top:20px}#leagueCard>.tiers{margin-top:12px;margin-bottom:12px}
+#prWrap .sect{margin-bottom:14px}#prWrap .pri svg{width:30px;height:30px;display:block}
 /* HP mendatar: main berdua & Antar Pulang muat satu layar */
 @media (orientation:landscape) and (max-height:520px) and (pointer:coarse){
 body:not(.duelland) #vDuel{gap:4px!important;padding-top:4px!important}#vDuel .duelbar .eyebrow{font-size:10px}#vDuel .duelbar .back{min-height:32px!important;padding:2px 12px!important}
@@ -4714,8 +4717,8 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="vid-unit.js?v=608"></script>
-<script src="app.js?v=608"></script>
+<script src="vid-unit.js?v=609"></script>
+<script src="app.js?v=609"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}})</script>
 </body>
