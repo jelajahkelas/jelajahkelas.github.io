@@ -29,6 +29,6 @@ nn=np.array(N,float);o=nn*k+np.array([128,128,255.])*(1-k);simpan(Image.fromarra
 # pakaian
 t=im('clothing_tshirt','cloth_tshirt_albedo').convert('RGB');W,H=t.size;x=np.array(t,float);cx,cy,hx,hy=.575*W,.405*H,.085*W,.20*H;yy,xx=np.mgrid[0:H,0:W];m=np.clip((1.25-np.hypot((xx-cx)/hx,(yy-cy)/hy))/.25,0,1)[...,None];x=x*(1-m)+np.roll(x,int(.35*W),1)*m;simpan(Image.fromarray(x.astype('u1')),'kaos',640)
 for f,n,mx in(('shirt','kemeja',512),('hoodie','hoodie',512),('jacket','jaket',768),('jeans','jins',768),('shoes','sepatu',640),('boots','bot',512)):
-    simpan(im('clothing_'+f,f'cloth_{f}_albedo').convert('RGB'),n,mx)
+    simpan(Image.fromarray(np.maximum(np.array(im('clothing_'+f,f'cloth_{f}_albedo').convert('RGB')),112 if n=='jaket' else 0)),n,mx)
 for f,n,mx in(('jacket','jaket_n',512),('jeans','jins_n',512),('shoes','sepatu_n',512),('tshirt','kaos_n',256)):simpan(im('clothing_'+f,f'cloth_{f}_normal').convert('RGB'),n,mx,75)
 for f,n in(('short02','rb_pendek'),('short04','rb_cepak'),('afro01','rb_afro'),('long01','rb_panjang'),('ponytail01','rb_kuncir'),('bob02','rb_bob')):simpan(im('hair_'+f,'hair_'+f),n,512 if 'afro' in n else 640,60 if 'afro' in n else 74)

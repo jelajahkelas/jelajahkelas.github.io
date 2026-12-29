@@ -19,6 +19,12 @@ for b in 'LP':
     m=np.clip(A[b+'_kepala2_m']*2.5,0,1)[:,None];c=A[b+'_kepala2_c'];A[b+'_kepala2_c']=c*(1-m)+np.maximum(c,.96)*m
 Mk=np.load('/tmp/bl/o/muka.npz')
 for b in 'LP':
+    # buang permukaan lama di bawah selubung muka supaya bekas mulut tidak tembus
+    p=b+'_kepala2_';y=A[p+'v'][:,1];tp=y.max();Hh=.214 if b=='L' else .197;f=A[p+'i'].reshape(-1,3);mm=A[b+'_kepala2_m'][:len(y)];bu=(Mk[b+'_buang'][f].min(1)>.75)&(y[f].min(1)>tp-Hh+.024);A[p+'i']=f[~bu].ravel();print('buang',b,bu.sum())
+hv=A['L_rb_cepak_v'];hf=A['L_rb_cepak_i'].reshape(-1,3);kz=A['L_kepala2_v'];kz=kz[kz[:,1]>kz[:,1].max()-.2];zc=(kz[:,2].min()+kz[:,2].max())/2;tp=kz[:,1].max();ps=hv[hf].mean(1);ok=~((ps[:,2]>zc+.035)&(ps[:,1]>tp-.112))
+for x in 'vujwc':A['L_rb_bawah_'+x]=A['L_rb_cepak_'+x]
+A['L_rb_bawah_i']=hf[ok].ravel()
+for b in 'LP':
     p=b+'_kepala2_';n=len(A[p+'v']);A[p+'i']=np.r_[A[p+'i'],Mk[b+'_i']+n]
     for x in 'vujwc':A[p+x]=np.r_[A[p+x],Mk[b+'_'+x]]
 np.savez('/tmp/bl/o/asli.npz' if 0 else '/tmp/bl/o/asli2.npz',**A)

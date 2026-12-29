@@ -342,3 +342,4 @@ Bentuk (clay) → kerapatan rangka → bahan (PBR) → noda/usia → tekstur (ba
 - Latar bergambar: `latar.py <taman|kelas|pantai|pustaka>` → `lib/av/l_*.webp`. Tanpa makhluk bernyawa.
 - Urutan bangun: asli.py → simkain.py → muka.py → gabung.py → paklemari.py → tekstur.py → tekstur_n.py.
 - Keputusan pemilik: TIDAK memakai video AI berbayar. Maksimalkan Claude + Blender + three.js. Adegan uji gunung berapi: `gunung2.py` (MODE=pelat|data|asap), lalu disusun di three.js.
+- Penutup kepala (topi 6 panel, kupluk rajut, peci beludru, sorban): `topi.py` dijalankan SETELAH gabung.py, lalu `tekstur_topi.py lib/av`. Relief jahitan dihitung langsung dari fungsi tinggi.
