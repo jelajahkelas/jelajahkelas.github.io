@@ -65,7 +65,7 @@ function end(){const r=S.root,L=S.L;r.querySelector('.lbar i').style.width='100%
  r.insertAdjacentHTML('beforeend',`<div class="lend"><div style="font-size:72px">🎉</div><b>Hebat!</b><p>${L.done||'Kamu sudah mencoba sendiri. Sekarang lanjut ke soal latihan.'}</p><button class="lbtn" style="min-width:240px">Lanjut</button></div>`);
  snd(true);const o=S.opt;r.querySelector('.lend .lbtn').onclick=()=>{close();o.onDone&&o.onDone()}}
 function close(){if(!S)return;removeEventListener('popstate',S.pop);S.root.remove();S=null}
-const V3D_V=9;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
+const V3D_V=10;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
 function open3(id,opt={}){const X=LABS[id];if(!X||!X.need3d||window.V3D&&(X.aset||[]).every(V3D.siap))return open(id,opt);const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f211bd9;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 20px system-ui';w.textContent='Menyiapkan animasi 3D…';document.body.appendChild(w);
  load3d().then(()=>Promise.all((X.aset||[]).map(n=>V3D.muat(n)))).then(()=>{w.remove();open(id,opt)},()=>{w.textContent='Animasi 3D perlu internet sekali untuk diunduh. Coba lagi saat online, ya.';setTimeout(()=>{w.remove();opt.onClose&&opt.onClose()},2600)});return true}
 window.JLAB={open:open3,load3d,close,list:()=>Object.keys(LABS),_task:i=>{if(S){S.i=i;task()}}};

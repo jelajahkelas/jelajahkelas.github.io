@@ -282,3 +282,8 @@ Setiap video yang diunggah ke Facebook WAJIB diakhiri kartu 5 detik "Unduh grati
 
 ## Giliran kelas (keputusan pemilik 29 Des 2026)
 Tidak fokus satu kelas. Urutan awal: K8 IPA sel, K10 IPA virus, K1 MTK penjumlahan, K11 Fisika fluida, K2 MTK, K12 Fisika kemagnetan, lalu K3, K4, K5, K6, TK. Kelas 7 dan 9 menyusul. Lengkapi juga lab untuk video SD.
+
+## Sinkron suara dan perpindahan halus (29 Des 2026)
+- Waktu animasi, teks, dan efek suara mengikuti suara yang benar-benar berbunyi (`jamSuara`, `langkah` di vid.js), bukan jam sendiri. Tiap kalimat diucapkan terpisah sebagai patokan; kecepatan suara tiap HP dipelajari dan disimpan (`jv_laju`). Uji: `.github/scripts/uji-sinkron-suara.py`.
+- Transisi memakai foto adegan lama (`fotoAdegan`), jadi tidak menggambar dua adegan sekaligus. Video 3D disiapkan lebih dulu (`panaskan`), dan ketajaman 3D turun sendiri di HP lambat (`mutuOtomatis`).
+- Hindari ratusan ribu titik sekaligus; benda yang berulang banyak pakai foto (lihat `selLapis`).
