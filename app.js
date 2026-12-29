@@ -8467,9 +8467,9 @@ const K='#1B1E3D';
 /* Nyawa tanpa batas kecuali admin menyalakan batas di Panel Admin (config/app.hearts='limited'). */
 /* nyawa dihapus: murid bebas belajar sepuasnya */const HUNL=()=>true;window.HUNL=HUNL;
 const ICONS={
- anak:`<svg viewBox="0 0 48 48"><path d="M6 22 L24 7 L42 22 V40 a3 3 0 0 1-3 3 H9 a3 3 0 0 1-3-3Z" fill="#FF9600" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M24 37s-8-4.8-8-10a4.3 4.3 0 0 1 8-2 4.3 4.3 0 0 1 8 2c0 5.2-8 10-8 10Z" fill="#fff" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+ anak:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/g-anak.webp?v=3" width="100%" height="100%"/></svg>`,
  home:`<svg viewBox="0 0 48 48"><path d="M8 22 L24 9 L40 22 V41 H8Z" fill="#FFB65C" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M4 23 L24 6 L44 23" fill="none" stroke="#F2394B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="27" width="12" height="14" rx="3" fill="#3D8BFF" stroke="${K}" stroke-width="3"/></svg>`,
- team:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3" stroke-linejoin="round"><circle cx="16" cy="15" r="7" fill="#FFC23D"/><path d="M3 40 c0-10 6-15 13-15 s13 5 13 15z" fill="#3D8BFF"/><circle cx="33" cy="17" r="6" fill="#FFC23D"/><path d="M22 40 c0-9 5-13 11-13 s11 4 11 13z" fill="#26BF66"/></g></svg>`,
+ team:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/g-team.webp?v=3" width="100%" height="100%"/></svg>`,
  league:`<svg viewBox="0 0 48 48"><path d="M24 4 L41 10 V22 C41 33 33 40 24 44 C15 40 7 33 7 22 V10Z" fill="#FFC23D" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M24 14 l3 6.5 7 .8 -5.2 4.8 1.4 7 -6.2-3.5 -6.2 3.5 1.4-7 -5.2-4.8 7-.8z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/></svg>`,
  quest:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3"><circle cx="24" cy="24" r="19" fill="#F2394B"/><circle cx="24" cy="24" r="12.5" fill="#fff"/><circle cx="24" cy="24" r="6" fill="#F2394B"/></g><path d="M24 24 L42 6" stroke="${K}" stroke-width="3" stroke-linecap="round"/><path d="M38 4 l6 0 0 6" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
  shop:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3" stroke-linejoin="round"><path d="M17 16 v-3 a7 7 0 0 1 14 0 v3" fill="none"/><path d="M7 16 H41 L38 43 H10Z" fill="#FF5C9E"/><circle cx="24" cy="29" r="6" fill="#FFC23D"/></g></svg>`,
@@ -8487,7 +8487,7 @@ const ICONS={
  lock:`<svg viewBox="0 0 48 48"><rect x="10" y="21" width="28" height="22" rx="5" fill="currentColor"/><path d="M16 21 v-5 a8 8 0 0 1 16 0 v5" fill="none" stroke="currentColor" stroke-width="5"/></svg>`,
  book:`<svg viewBox="0 0 48 48"><path d="M24 10 C18 6 10 6 4 8 V40 C10 38 18 38 24 42 C30 38 38 38 44 40 V8 C38 6 30 6 24 10Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 10 V42" stroke="currentColor" stroke-width="3.5"/></svg>`,
  bolt:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/i-bolt.webp?v=3" width="100%" height="100%"/></svg>`,
- target:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3"><circle cx="24" cy="24" r="19" fill="#26BF66"/><circle cx="24" cy="24" r="12" fill="#fff"/><circle cx="24" cy="24" r="5" fill="#26BF66"/></g></svg>`,
+ target:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/quest.webp?v=3" width="100%" height="100%"/></svg>`,
  clock:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/i-clock.webp?v=3" width="100%" height="100%"/></svg>`,
  check:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/i-check.webp?v=3" width="100%" height="100%"/></svg>`,
  ice:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/i-ice.webp?v=3" width="100%" height="100%"/></svg>`,
@@ -10042,13 +10042,13 @@ function askGender(){if(!P||P.gender||document.body.classList.contains('teacher'
    report cards, students, settings
    ========================================================= */
 Object.assign(ICONS,{
- teach:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3" stroke-linejoin="round"><rect x="4" y="6" width="40" height="27" rx="3" fill="#26BF66"/><path d="M12 33 L8 44 M36 33 L40 44" stroke-linecap="round"/></g><path d="M11 16 h12 M11 23 h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="16" r="4" fill="#FFC23D" stroke="${K}" stroke-width="2"/></svg>`,
- dash:`<svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="8" fill="#fff" stroke="${K}" stroke-width="3"/><g stroke="${K}" stroke-width="2.5"><rect x="11" y="24" width="6" height="13" fill="#3D8BFF"/><rect x="21" y="15" width="6" height="22" fill="#26BF66"/><rect x="31" y="20" width="6" height="17" fill="#FF8A3D"/></g></svg>`,
- cal:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3" stroke-linejoin="round"><rect x="5" y="9" width="38" height="34" rx="6" fill="#fff"/><path d="M5 19 H43" /><rect x="5" y="9" width="38" height="10" rx="5" fill="#F2394B"/><path d="M15 5 v8 M33 5 v8" stroke-linecap="round"/></g><path d="M15 30 l5 5 10-10" fill="none" stroke="#26BF66" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
- tv:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3" stroke-linejoin="round"><rect x="3" y="8" width="42" height="28" rx="4" fill="#3D8BFF"/><path d="M17 44 h14 M24 36 v8" stroke-linecap="round"/></g><path d="M20 16 l10 6 -10 6z" fill="#fff"/></svg>`,
- report:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3" stroke-linejoin="round"><path d="M9 4 H32 L40 12 V44 H9Z" fill="#fff"/><path d="M32 4 V12 H40" fill="#DCE6FF"/></g><path d="M15 20 h18 M15 27 h18 M15 34 h11" stroke="#9AA0B8" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="37" r="7" fill="#FFC23D" stroke="${K}" stroke-width="2.5"/><text x="35" y="41" text-anchor="middle" font-size="10" font-weight="800" fill="${K}" font-family="sans-serif">A</text></svg>`,
- gear:`<svg viewBox="0 0 48 48"><path d="M24 4 l4 5 6-2 1 6 6 2 -2 6 5 4 -5 4 2 6 -6 2 -1 6 -6-2 -4 5 -4-5 -6 2 -1-6 -6-2 2-6 -5-4 5-4 -2-6 6-2 1-6 6 2z" fill="#9AA6C4" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="24" r="7" fill="#fff" stroke="${K}" stroke-width="3"/></svg>`,
- exit:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M26 5 H8 V43 H26" fill="#FFC23D"/><path d="M20 24 H42 M34 16 l8 8 -8 8" fill="none"/></g></svg>`});
+ teach:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/g-teach.webp?v=3" width="100%" height="100%"/></svg>`,
+ dash:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/g-dash.webp?v=3" width="100%" height="100%"/></svg>`,
+ cal:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/g-cal.webp?v=3" width="100%" height="100%"/></svg>`,
+ tv:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/g-tv.webp?v=3" width="100%" height="100%"/></svg>`,
+ report:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/g-report.webp?v=3" width="100%" height="100%"/></svg>`,
+ gear:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/g-gear.webp?v=3" width="100%" height="100%"/></svg>`,
+ exit:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/g-exit.webp?v=3" width="100%" height="100%"/></svg>`});
 const DAYN=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
 const T=()=>APP.teacher;
 if(!APP.sessions)APP.sessions=[];
@@ -10676,8 +10676,8 @@ window.addEventListener('online',()=>{if(GAS)queueSync()});
    ADMIN & LICENCE, STUDENT PASSWORDS, TEACHER QUESTION BANK
    ========================================================= */
 Object.assign(ICONS,{
- quiz:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3" stroke-linejoin="round"><rect x="6" y="5" width="30" height="38" rx="5" fill="#FFC23D"/><rect x="13" y="11" width="30" height="33" rx="5" fill="#fff"/></g><text x="28" y="35" text-anchor="middle" font-family="Lilita One, Baloo 2, sans-serif" font-size="20" fill="#9B6BFF" stroke="${K}" stroke-width="1">?</text></svg>`,
- key:`<svg viewBox="0 0 48 48"><g stroke="${K}" stroke-width="3" stroke-linejoin="round"><circle cx="16" cy="24" r="10" fill="#FFC23D"/><path d="M26 24 H44 V31 M37 24 V30" fill="none" stroke-linecap="round"/></g><circle cx="16" cy="24" r="3.5" fill="#fff" stroke="${K}" stroke-width="2"/></svg>`});
+ quiz:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/g-quiz.webp?v=3" width="100%" height="100%"/></svg>`,
+ key:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/g-key.webp?v=3" width="100%" height="100%"/></svg>`});
 
 /* ---------- licence ----------
    Ganti LIC_SECRET sebelum menjual. Kode aktivasi hanya cocok dengan rahasia yang sama. */

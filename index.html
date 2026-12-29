@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=611">
+<link rel="preload" as="script" href="app.js?v=612">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4507,6 +4507,16 @@ html[data-theme=malam] .tbot{background:rgba(10,15,30,.96)!important;border-colo
 html[data-theme=malam] body.teacher .tbot button[aria-current="page"]{background:#12304a;border-color:#2b6a92;color:#7cd0ff}
 /* ikon 3D yang padam */
 #streakBtn.off i svg,.i3off svg{filter:grayscale(1) brightness(1.15);opacity:.5}
+/* kartu akun di laci menu HP */
+@media (max-width:999px){
+ .sfoot .who{display:flex;align-items:center;gap:10px;min-width:0}
+ .sfoot .who>.avatar,.sfoot .who>span:first-child{width:44px;height:44px;flex:none}
+ .sfoot .who>span:not(:first-child){display:flex;flex-direction:column;flex:1;min-width:0}
+ .sfoot .who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--display);font-size:16px}
+ .sfoot .who small{color:var(--muted);font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .sfoot .sfout{flex:none;width:44px;height:44px;padding:7px;border:2px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 2px 0 var(--line2);display:grid;place-items:center}
+ .sfoot .sfout svg{width:28px;height:28px}
+}
 </style>
 </head>
 <body>
@@ -4733,8 +4743,8 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="vid-unit.js?v=611"></script>
-<script src="app.js?v=611"></script>
+<script src="vid-unit.js?v=612"></script>
+<script src="app.js?v=612"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}})</script>
 </body>

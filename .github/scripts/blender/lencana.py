@@ -181,7 +181,66 @@ def ic(n):
     if n=='clock':jamw(Bi);kubus((0,-.27,.2),(.08,.03,.42),D,.01);kubus((.14,-.29,-.06),(.07,.03,.34),D,.01,(0,2.0,0));cak((0,-.29,0),.07,.06,R)
     if n=='ice':
         grup(lambda:(kubus((0,0,0),(1.6,1.6,1.6),'#8FD6FF',.22),[kubus((0,-.83-.004*q,0),(1.1,.05,.13),W,.03,(0,q*math.pi/3,0)) for q in range(3)]),(0,0,0),(.2,0,.4))
-SEMUA=[f'capai/{n}{k}' for n in('api','xp','perfect','game','test','team','chest','star') for k in(1,2,3)]+[f'lencana/m{k}' for k in range(1,13)]+['lencana/pendukung']+[f'liga/medal{k}' for k in(1,2,3)]+[f'liga/tier{k}' for k in range(10)]+[f'nav/i-{n}' for n in('flame','gem','heart','bolt','check','clock','ice')]
+def papan(p,r,s=1):return grup(lambda:(kubus((0,0,0),(1.5,.14,2.0),W,.05,r=.6),),p,r,s)
+def bust(x,y,z,s,h):bola((x,y,z+.56*s),.34*s,Y);poly([(x+C(math.pi*k/24)*.6*s,z-.72*s+Sn(math.pi*k/24)*.86*s) for k in range(25)],.62*s,h,(0,y,0),.2*s)
+def guru(n):
+    if n=='dash':
+        def f():
+            kubus((0,.06,0),(2.1,.26,2.1),Bi,.12);kubus((0,-.04,0),(1.84,.2,1.84),W,.05,r=.5);kubus((0,-.16,-.68),(1.56,.06,.06),'#A9B8D6',.02)
+            for x,h_,c in((-.5,.65,Bi),(0,1.25,G_),(.5,.92,'#FF9A1F')):kubus((x,-.24,-.65+h_/2),(.34,.26,h_),c,.06)
+        grup(f,(0,0,0),(.06,0,-.3))
+    if n=='cal':
+        def f():
+            kubus((0,0,-.1),(1.9,.36,1.8),W,.1,r=.6);kubus((0,-.02,.66),(1.94,.42,.5),R,.1)
+            for x in(-.5,.5):kurva([(x,-.12,.78),(x,-.34,.9),(x,-.3,1.12),(x,0,1.14),(x,.1,.9)],.06,'#C7D2E8')
+            kurva([(-.42,-.24,-.26),(-.28,-.24,-.4),(-.1,-.24,-.58)],.1,G_);kurva([(-.1,-.24,-.58),(.2,-.24,-.24),(.48,-.24,.06)],.1,G_);[bola((x,-.24,z),.1,G_) for x,z in((-.42,-.26),(-.1,-.58),(.48,.06))]
+        grup(f,(0,0,0),(.08,0,-.3))
+    if n=='tv':
+        def f():
+            kubus((0,0,.2),(2.3,.22,1.5),'#2E3D63',.09);kubus((0,-.1,.2),(2.06,.06,1.26),Bi,.03,r=.15);poly([(-.24,-.34),(.36,0),(-.24,.34)],.14,W,(0,-.17,.2),.04)
+            tab((0,.05,-.72),.11,.45,'#9AA8C4',bev=.02);tab((0,0,-.95),.55,.1,'#C7D2E8',bev=.03)
+        grup(f,(0,0,0),(.06,0,-.25))
+    if n=='teach':
+        def f():
+            for sd in(-1,1):kurva([(sd*.55,.1,-.3),(sd*.68,.08,-.75),(sd*.82,.05,-1.2)],.07,KD)
+            kubus((0,0,.25),(2.3,.2,1.6),'#B87A45',.07);kubus((0,-.08,.25),(2.04,.1,1.34),'#1FA35B',.02,r=.7);kubus((0,-.2,-.55),(1.5,.22,.08),KD,.02)
+            for z,w,x in((.62,.9,-.4),(.36,1.1,-.3),(.1,.7,-.5)):kubus((x,-.14,z),(w,.03,.09),W,.01)
+            bintang((.62,-.16,.34),.24,Y,tb=.04);kubus((.3,-.24,-.47),(.3,.09,.09),W,.02)
+        grup(f,(0,0,0),(.06,0,-.25))
+    if n=='report':
+        def f():
+            kubus((0,.06,0),(1.6,.12,2.1),Bi,.06);kubus((0,-.04,-.05),(1.38,.1,1.8),W,.03,r=.6);kubus((0,-.1,.98),(.62,.16,.24),'#C7D2E8',.05)
+            for z,w in((.52,.95),(.24,.95),(-.04,.7)):kubus((-.475+w/2,-.1,z),(w,.03,.1),'#A9B8D6',.01)
+            cak((.42,-.18,-.62),.44,.16,Y,.05);T('A',.42,-.62,.56,W,-.28,.04)
+        grup(f,(0,0,0),(.06,0,-.25))
+    if n=='team':bust(.48,.35,.12,.92,G_);bust(-.36,-.2,-.05,1.12,Bi)
+    if n=='anak':
+        def f():
+            kubus((0,0,-.4),(1.55,1.1,1.15),'#FFF1D6',.05,r=.7);poly([(-.77,.12),(.77,.12),(0,.86)],1.08,'#FFF1D6',bev=.01,r=.7)
+            for sd in(-1,1):kubus((sd*.52,0,.56),(1.46,1.4,.18),'#FF8A1F',.06,(0,sd*math.radians(43),0))
+            hati('#FF3D6E',.44,(0,-.6,-.28),.2)
+        grup(f,(0,0,0),(.08,0,-.25))
+    if n=='gear':
+        def f():
+            tab((0,0,0),.78,.42,'#8FA0C4',(P2,0,0),.06)
+            for i in range(8):a=i*TAU/8;kubus((C(a)*.86,0,Sn(a)*.86),(.42,.42,.36),'#8FA0C4',.07,(0,-a,0))
+            cak((0,-.16,0),.6,.18,'#B9C6E0',.04);cak((0,-.25,0),.28,.06,'#3B4766',.01)
+        grup(f,(0,0,0),(.1,.2,-.35))
+    if n=='exit':
+        def f():
+            kubus((-.2,.1,0),(1.5,.2,2.2),KD,.05);kubus((-.2,.0,-.03),(1.2,.1,1.96),'#2E3D63',.02);grup(lambda:(kubus((.52,0,0),(1.04,.12,1.92),Y,.04),bola((.86,-.12,-.05),.08,YD)),(-.78,-.08,-.03),(0,0,-.65))
+            poly([(0,-.14),(.6,-.14),(.6,-.4),(1.12,0),(.6,.4),(.6,.14),(0,.14)],.2,G_,(.35,-.55,0),.04)
+        grup(f,(0,0,0),(.05,0,-.1))
+    if n=='quiz':
+        def f():kubus((-.22,.18,.12),(1.4,.14,1.9),Y,.08);kubus((.16,-.06,-.08),(1.4,.14,1.9),W,.08,r=.6);kubus((.16,-.02,-.08),(1.52,.12,2.02),U,.08);T('?',.16,-.08,1.5,U,-.16,.07)
+        grup(f,(0,0,0),(.06,0,-.25))
+    if n=='key':
+        def f():torus((-.6,0,0),.42,.17,Y);kubus((.45,0,0),(1.4,.24,.26),Y,.06);kubus((.72,0,-.26),(.2,.22,.36),Y,.05);kubus((1.05,0,-.3),(.2,.22,.44),Y,.05)
+        f.__call__();
+        for o in bpy.data.objects:
+            if o.type=='MESH' and o.name.startswith('Torus'):o.rotation_euler=(P2,0,0)
+GR='dash cal tv teach report team anak gear exit quiz key'.split()
+SEMUA=[f'capai/{n}{k}' for n in('api','xp','perfect','game','test','team','chest','star') for k in(1,2,3)]+[f'lencana/m{k}' for k in range(1,13)]+['lencana/pendukung']+[f'liga/medal{k}' for k in(1,2,3)]+[f'liga/tier{k}' for k in range(10)]+[f'nav/g-{n}' for n in GR]+[f'nav/i-{n}' for n in('flame','gem','heart','bolt','check','clock','ice')]
 def buat2(n):
     d_,b=n.split('/');lencana=d_ in('capai','lencana')
     def f():
@@ -189,6 +248,7 @@ def buat2(n):
         elif d_=='lencana':globals()[b]()
         elif b.startswith('medal'):medal(int(b[-1]))
         elif b.startswith('tier'):tier(int(b[-1]))
+        elif b[:2]=='g-':guru(b[2:])
         else:ic(b[2:])
     if not lencana:I['_']=f;buat('_');os.replace('/tmp/w/ikon/_.png',f'/tmp/w/lc/{d_}-{b}.png');return
     for o in list(bpy.data.objects):
