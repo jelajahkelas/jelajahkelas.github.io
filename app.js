@@ -6438,7 +6438,7 @@ const tgBoleh=()=>!!(game&&game.mode==='kuis'&&!game.group&&!CUR&&!(game.lesson&
 const tgTarget=()=>Math.max(1,Math.min(20,(game.lesson&&game.lesson.target)||game.qs.length));
 const tgTenang=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function tgBuat(){let el=TG.el;if(!el){el=TG.el=document.createElement('div');el.id='tgPanggung';el.className='tgp';el.hidden=true;el.setAttribute('aria-hidden','true');$('#qcard').append(el)}
-  cancelAnimationFrame(TG.jl);TG.lg=0;TG.g=game;TG.n=tgTarget();TG.pos=-1;let w='';for(let i=0;i<=TG.n;i++){const z=i===TG.n;w+=`<div class="tgi${z?' tgz':''}" data-i="${i}" style="--i:${i}"><div class="tgk"><img src="tangga/pulau${z?3:1+i%2}.webp?v=1" alt="">${z?'<img class="tgc" src="props/chest-closed.webp?v=3" alt="">':i?'<i class="tgb0"></i><span class="tgs"><b></b></span>':''}</div></div>`}
+  cancelAnimationFrame(TG.jl);TG.lg=0;TG.g=game;TG.n=tgTarget();TG.pos=-1;el.classList.remove('tamat');let w='';for(let i=0;i<=TG.n;i++){const z=i===TG.n;w+=`<div class="tgi${z?' tgz':''}" data-i="${i}" style="--i:${i}"><div class="tgk"><img src="tangga/pulau${z?3:1+i%2}.webp?v=1" alt="">${z?'<img class="tgc" src="props/chest-closed.webp?v=3" alt="">':i?'<i class="tgb0"></i><span class="tgs"><b></b></span>':''}</div></div>`}
   el.innerHTML=`<img class="tga a1" src="tangga/awan.webp?v=1" alt=""><img class="tga a2" src="tangga/awan.webp?v=1" alt=""><img class="tga a3" src="tangga/awan.webp?v=1" alt=""><div class="tgw">${w}</div><div class="tgo"><i></i><div class="tgu"><img class="diam" alt=""><canvas hidden></canvas></div></div><span class="tgb" hidden></span>`;TG.im='';TG.lj=null;tgTokoh(0);
   if(window.av3Lompat)setTimeout(()=>{const g=TG.g;if(g!==game)return;av3Lompat().then(d=>{if(!d||TG.g!==g)return;const c=TG.el.querySelector('canvas');c.width=c.height=d.w;c.style.left=`calc(${-d.kx*TGU.sel}px*var(--s))`;c.style.top=`calc(${-d.ky*TGU.sel}px*var(--s))`;TG.lj=d;tgGambar(TG.pos>=TG.n?d.sorak+2:0);c.hidden=false;TG.el.querySelector('.diam').hidden=true})},700)}
 function tgTokoh(k){if(!TG.el||TG.lj)return;const im=avTokoh(),h=TG.el.querySelector('.tgo .diam');if(im&&im.src!==TG.im){TG.im=im.src;h.src=im.src}if(k<6)setTimeout(()=>{if(TG.g===game&&game)tgTokoh(k+1)},900)}
@@ -6462,7 +6462,7 @@ function tgLompat(ke){const el=TG.el,dari=TG.p,U=TGU,u=el.querySelector('.tgu'),
     if(t<U.akhir+(z?0:.6)){TG.jl=requestAnimationFrame(lp);return}
     TG.lg=0;u.style.transform='';bay.style.cssText='';tgGambar(0);if(z)tgPeti()};TG.jl=requestAnimationFrame(lp)}
 function tgUrut(F,jeda,akhir){clearTimeout(TG.t);let k=0;const m=()=>{if(TG.g!==game||TG.lg)return;if(k>=F.length){if(akhir!=null)tgGambar(akhir);return}tgGambar(F[k++]);TG.t=setTimeout(m,jeda)};m()}
-function tgPeti(){const c=TG.el.querySelector('.tgc');if(c){const buka=()=>{c.src='props/chest-full.webp?v=3';c.classList.add('buka');tgDebu(TG.n,6,.7)};if(tgTenang())buka();else{c.animate([{transform:'none'},{transform:'rotate(-5deg)'},{transform:'rotate(5deg)'},{transform:'rotate(-4deg)'},{transform:'none'}],{duration:260}).onfinish=buka}}const d=TG.lj;if(d)tgUrut([d.sorak,d.sorak+1,d.sorak+2,d.sorak+1,d.sorak+2,d.sorak+1,d.sorak+2],150,d.sorak+2)}
+function tgPeti(){TG.el.classList.add('tamat');const c=TG.el.querySelector('.tgc');if(c){const buka=()=>{c.src='props/chest-full.webp?v=3';c.classList.add('buka');tgDebu(TG.n,6,.7)};if(tgTenang())buka();else{c.animate([{transform:'none'},{transform:'rotate(-5deg)'},{transform:'rotate(5deg)'},{transform:'rotate(-4deg)'},{transform:'none'}],{duration:260}).onfinish=buka}}const d=TG.lj;if(d)tgUrut([d.sorak,d.sorak+1,d.sorak+2,d.sorak+1,d.sorak+2,d.sorak+1,d.sorak+2],150,d.sorak+2)}
 function tgSedih(){const d=TG.lj;if(TG.lg)return;if(d)tgUrut([d.sedih,d.sedih+1,...Array(9).fill(d.sedih+2),d.sedih+1,d.sedih],130,0);tgGoyang(TG.pos,3,1.4)}
 function tgUkur(){const el=TG.el;if(!el||!game||TG.g!==game)return;const o=$('#opts'),cb=$('#checkBar');let h=0;
   if(tgBoleh()&&!o.hidden){const fb=$('#feedback');if(game.locked&&TG.h&&!el.hidden)return;const dasar=game.lesson?(cb.hidden?innerHeight-84:Math.min(innerHeight-60,innerHeight-cb.offsetHeight)):innerHeight-(fb&&!fb.hidden?90:24);let y=o.offsetHeight;for(let e=o;e;e=e.offsetParent)y+=e.offsetTop;h=Math.min(innerWidth<700?230:270,Math.floor(dasar-y-42));if(h<128)h=0}
@@ -9863,9 +9863,9 @@ function startNode(ui,ni){const s=SUBJ(),u=s.units[ui],nd=NODES[ni],idx=ui*NODES
 /* ===== Ragam soal: benar/salah, ketik jawaban, cocokkan pasangan + ulang soal lemah ===== */
 const qPlain=t=>String(t==null?'':t).replace(/<[^>]+>/g,'').trim();
 const qNorm=t=>qPlain(t).toLowerCase().replace(/\s+/g,' ').replace(/[.,!?]$/,'').replace(/,/g,'.').trim();
-function qOkPlain(q){return q&&!q.html&&!q.pic&&!q.urut&&!q.match&&Array.isArray(q.opts)&&q.opts.length>=2&&q.ans!=null&&!/<img|<svg/.test(String(q.q)+q.opts.join(''))}
+function qOkPlain(q){return q&&!q.bs&&!q.ketik&&!/class="(qtag|bsclaim)"/.test(q.q)&&!q.html&&!q.pic&&!q.urut&&!q.match&&Array.isArray(q.opts)&&q.opts.length>=2&&q.ans!=null&&!/<img|<svg/.test(String(q.q)+q.opts.join(''))}
 function toBS(q){if(!qOkPlain(q)||qPlain(q.q).length>140)return null;const truth=Math.random()<.5;const wr=q.opts.filter(o=>o!==q.ans);const c=truth||!wr.length?q.ans:pick(wr);
-  return Object.assign({},q,{q:`<span class="qtag">Benar atau salah?</span>${q.q}<div class="bsclaim">Jawabannya: <b>${c}</b></div>`,opts:['Benar','Salah'],ans:(c===q.ans)?'Benar':'Salah',bs:true,_ans:q.ans,exp:q.exp||(c===q.ans?'':`Jawaban yang benar adalah <b>${q.ans}</b>.`)})}
+  return Object.assign({},q,{q:`<span class="qtag">Benar atau salah?</span>${q.q}<div class="bsclaim">Jawabannya: <b>${c}</b></div>`,opts:['Benar','Salah'],ans:(c===q.ans)?'Benar':'Salah',bs:true,_ans:q.ans,_opts:q.opts.slice(),exp:q.exp||(c===q.ans?'':`Jawaban yang benar adalah <b>${q.ans}</b>.`)})}
 function toKetik(q){if(!qOkPlain(q))return null;const a=qPlain(q.ans);if(!a||a.length>12||!/^[-−]?\d[\d.,/ ]*(%|²|³)?$/.test(a))return null;if(/\.\.\.|…|contoh|salah satu|termasuk|manakah/i.test(qPlain(q.q)))return null;
   return Object.assign({},q,{q:`<span class="qtag">Ketik jawabannya</span>${q.q}`,ketik:true,_ans:q.ans})}
 function mkMatch(pool){const seen=new Set(),pairs=[];pool.forEach(q=>{if(pairs.length>=4||!qOkPlain(q))return;const a=qPlain(q.q).replace(/\s*=\s*\?\s*$|\?$/,'').trim(),b=qPlain(q.ans);
@@ -9877,12 +9877,12 @@ function mixTypes(qs,u){try{if(typeof L!=='undefined'&&L&&L.id==='tk')return qs;
   if(u){const m=mkMatch(unitQs(u,14));if(m){m._u=u.t;try{m._s=SUBJ().id}catch(e){}out.splice(Math.min(out.length,1+Math.floor(Math.random()*(out.length-1))),0,m)}}
   return out}catch(e){console.warn('mix',e);return qs}}
 /* ulang soal yang pernah salah (pengulangan berjarak: 1, 3, 7 hari) */
-function weakAdd(q){try{if(!P||!q||q.match||q.trace||q.warna||q.baca)return;const base=q.bs||q.ketik?Object.assign({},q,{q:q.q.replace(/<span class="qtag">[^<]*<\/span>/,'').replace(/<div class="bsclaim">[\s\S]*<\/div>$/,''),ans:q._ans!=null?q._ans:q.ans,bs:false,ketik:false}):q;
-  if(base.bs)return;const key=qNorm(base.q)+'|'+qNorm(base.ans);P.weak=(P.weak||[]).filter(w=>w.k!==key);
+function weakAdd(q){try{if(!P||!q||q.match||q.trace||q.warna||q.baca)return;const base=q.bs||q.ketik?Object.assign({},q,{q:q.q.replace(/<span class="qtag">[^<]*<\/span>/,'').replace(/<div class="bsclaim">[\s\S]*<\/div>$/,''),ans:q._ans!=null?q._ans:q.ans,opts:q._opts||q.opts,bs:false,ketik:false}):q;
+  if(base.bs||!Array.isArray(base.opts)||!base.opts.includes(base.ans))return;const key=qNorm(base.q)+'|'+qNorm(base.ans);P.weak=(P.weak||[]).filter(w=>w.k!==key);
   P.weak.unshift({k:key,q:base.q,opts:base.opts,ans:base.ans,exp:base.exp||'',html:!!base.html,_u:base._u,_s:base._s,box:0,due:Date.now()+864e5});P.weak=P.weak.slice(0,60)}catch(e){}}
-function weakHit(q,ok){try{if(!P||!P.weak||!q)return;const key=qNorm(q.q.replace(/<span class="qtag">[^<]*<\/span>/,''))+'|'+qNorm(q._ans!=null?q._ans:q.ans);const w=P.weak.find(x=>x.k===key);if(!w)return;
+function weakHit(q,ok){try{if(!P||!P.weak||!q)return;const key=qNorm(q.q.replace(/<span class="qtag">[^<]*<\/span>/,'').replace(/<div class="bsclaim">[\s\S]*<\/div>$/,''))+'|'+qNorm(q._ans!=null?q._ans:q.ans);const w=P.weak.find(x=>x.k===key);if(!w)return;
   if(ok){w.box=(w.box||0)+1;if(w.box>=3)P.weak=P.weak.filter(x=>x!==w);else w.due=Date.now()+[1,3,7][w.box]*864e5}else{w.box=0;w.due=Date.now()+864e5}}catch(e){}}
-function weakDue(sid,n){const now=Date.now();return (P.weak||[]).filter(w=>w.due<=now&&(!sid||w._s===sid)).slice(0,n).map(w=>({q:w.q,opts:shuffle(w.opts.slice()),ans:w.ans,exp:w.exp,html:w.html,_u:w._u,_s:w._s,weak:true}))}
+function weakDue(sid,n){const now=Date.now();/* buang simpanan lama yang rusak (pilihannya tinggal Benar/Salah) */if(P.weak)P.weak=P.weak.filter(w=>Array.isArray(w.opts)&&w.opts.includes(w.ans)&&!/class="(qtag|bsclaim)"/.test(w.q));return (P.weak||[]).filter(w=>w.due<=now&&(!sid||w._s===sid)).slice(0,n).map(w=>({q:w.q,opts:shuffle(w.opts.slice()),ans:w.ans,exp:w.exp,html:w.html,_u:w._u,_s:w._s,weak:true}))}
 window.weakDue=weakDue;
 function startPractice(){const s=SUBJ(),doneUnits=Math.max(1,Math.floor(progOf().done/NODES.length));const pool=s.units.slice(0,Math.min(s.units.length,doneUnits));
   const wk=weakDue(s.id,4);const fresh=Array.from({length:Math.max(2,6-wk.length)},()=>unitQs(pick(pool),1)[0]);
