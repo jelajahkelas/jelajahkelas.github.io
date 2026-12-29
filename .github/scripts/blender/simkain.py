@@ -12,8 +12,15 @@ def lengan_turun(jk,p,w,der=36):
     for s,g in(('L',1),('R',-1)):
         c=J['lengan'+s];a=math.radians(der)*g*-1;k=w[:,[JN.index(x+s) for x in('lengan','hasta','tangan')]].sum(1)[:,None];d=p-c;R=np.c_[d[:,0]*math.cos(a)-d[:,1]*math.sin(a),d[:,0]*math.sin(a)+d[:,1]*math.cos(a),d[:,2]]+c;o=o+(R-p)*k
     return o
+def rapat(jk,w,x=.092):
+    # kaki dirapatkan seperti berdiri: matriks per titik (A,t)
+    J=CTX[jk]['J'];A=np.repeat(np.eye(3)[None],len(w),0);t=np.zeros((len(w),3))
+    for s,g in(('L',1),('R',-1)):
+        c=J['paha'+s];k=J['kaki'+s];a=-g*(math.atan2(abs(k[0])-abs(c[0]),c[1]-k[1])-math.atan2(x-abs(c[0]),c[1]-k[1]));R=np.array([[math.cos(a),-math.sin(a),0],[math.sin(a),math.cos(a),0],[0,0,1]]);q=w[:,[JN.index(n+s) for n in('paha','betis','kaki','jari')]].sum(1);A+=q[:,None,None]*(R-np.eye(3));t+=q[:,None]*(c-R@c)
+    return A,t
+def pakaiM(M,v):return np.einsum('nij,nj->ni',M[0],v)+M[1]
 Bl=lambda v:np.c_[v[:,0],-v[:,2],v[:,1]];iB=lambda v:np.c_[v[:,0],v[:,2],-v[:,1]]
-def sim(jk,nm,v,f,uv,pin,kol,shrink=-.05,bend=.4,frames=46,sub=1,mass=.25,tens=12,jarak=.0035,kend=.9):
+def sim(jk,nm,v,f,uv,pin,kol,shrink=-.05,bend=.4,frames=46,sub=1,mass=.25,tens=12,jarak=.0035,kend=.9,balik=None):
     """v: titik (boleh terbelah di jahitan UV), f: segitiga, uv: per titik, pin: 0..1 per titik, kol: [(v,f)] penabrak"""
     S,_=reset();S.frame_start=1;S.frame_end=frames;a,b=las(v);vw=v[a];fw=b[f];ok=(fw[:,0]!=fw[:,1])&(fw[:,1]!=fw[:,2])&(fw[:,0]!=fw[:,2]);fw=fw[ok];fu=f[ok]
     for i,(kv,kf) in enumerate(kol):
@@ -31,10 +38,12 @@ def sim(jk,nm,v,f,uv,pin,kol,shrink=-.05,bend=.4,frames=46,sub=1,mass=.25,tens=1
     geser=np.linalg.norm(hv[:len(vw)]-Bl(vw),axis=1);me.polygons.foreach_set('use_smooth',[True]*len(me.polygons));sb=hd.modifiers.new('s','SUBSURF');sb.levels=1;sb.render_levels=1
     # titik ringan mengikuti hasil simulasi yang sedikit dihaluskan
     lv=hv[:len(vw)];lv=lv+.35*(smooth(lv,fw.tolist(),2,.5)-lv);lo=mesh('lo',lv,fw.tolist());u=lo.data.uv_layers.new(name='uv');u.data.foreach_set('uv',np.c_[uv[fu.ravel()][:,0],1-uv[fu.ravel()][:,1]].astype('f4').ravel())
-    mt=bpy.data.materials.new('n');mt.use_nodes=True;im=bpy.data.images.new('n',768,768,float_buffer=False);im.colorspace_settings.name='Non-Color';nd=mt.node_tree.nodes.new('ShaderNodeTexImage');nd.image=im;mt.node_tree.nodes.active=nd;lo.data.materials.append(mt)
+    mt=bpy.data.materials.new('n');mt.use_nodes=True;im=bpy.data.images.new('n',1024,1024,float_buffer=False);im.colorspace_settings.name='Non-Color';nd=mt.node_tree.nodes.new('ShaderNodeTexImage');nd.image=im;mt.node_tree.nodes.active=nd;lo.data.materials.append(mt)
     S.cycles.samples=4;bpy.ops.object.select_all(action='DESELECT');hd.hide_render=False;hd.select_set(True);lo.select_set(True);bpy.context.view_layer.objects.active=lo;R=S.render.bake;R.use_selected_to_active=True;R.cage_extrusion=.012;R.max_ray_distance=.03;R.margin=10;R.normal_space='TANGENT'
     bpy.ops.object.bake(type='NORMAL',use_selected_to_active=True,cage_extrusion=.012,max_ray_distance=.03,margin=10);im.filepath_raw=f'/tmp/bl/o/nm_{jk}_{nm}.png';im.file_format='PNG';im.save()
-    nv=iB(lv)[b];print('SIM',jk,nm,len(vw),'->',len(hv),'geser maks %.3f rata %.3f'%(geser.max(),geser.mean()),round(time.time()-t),'dtk',flush=True)
+    nv=iB(lv)[b]
+    if balik is not None:nv=np.einsum('nij,nj->ni',np.linalg.inv(balik[0]),nv-balik[1])
+    print('SIM',jk,nm,len(vw),'->',len(hv),'geser maks %.3f rata %.3f'%(geser.max(),geser.mean()),round(time.time()-t),'dtk',flush=True)
     HASIL[f'{jk}_{nm}_v']=nv;HASIL[f'{jk}_{nm}_u']=uv;HASIL[f'{jk}_{nm}_i']=f.ravel()
     np.savez('/tmp/bl/o/sim'+os.environ.get('NAMA','')+'.npz',**HASIL)
 def kisi(v,kol,baris,tutup,vmax=1.):
@@ -57,17 +66,17 @@ def jalan(jk):
         return o
     badan=[(V,B)];mau=lambda k:not pilih or jk+'_'+k in pilih
     P=jk=='P'
-    for k,sh,bd in((('kaos',-.045,.25),('kemeja',-.055,.35),('hoodie',-.05,.8),('jaket',-.02,2.5)) if not P else (('sweter',-.05,.4),('kemeja',-.055,.35),('hoodie',-.05,.8),('jaket',-.02,2.5))):
+    for k,sh,bd in((('kaos',-.055,.10),('kemeja',-.07,.10),('hoodie',-.065,.30),('jaket',-.025,1.5)) if not P else (('sweter',-.06,.18),('kemeja',-.07,.10),('hoodie',-.065,.30),('jaket',-.025,1.5))):
         if not mau(k):continue
         v=A_[f'{jk}_{k}_v'];pin=np.maximum(leher(v),manset(v) if k!='kaos' else 0);
         if k=='jaket':pin=np.maximum(pin,.35*ss(n[1]-.16,n[1]-.05,v[:,1]))
-        sim(jk,k,v,A_[f'{jk}_{k}_i'].reshape(-1,3),A_[f'{jk}_{k}_u'],pin,badan,sh,bd,46,2 if k=='kaos' else 1)
+        sim(jk,k,v,A_[f'{jk}_{k}_i'].reshape(-1,3),A_[f'{jk}_{k}_u'],pin,badan,sh,bd,44,3 if k=='kaos' else 2)
     if mau('jins'):
-        v=A_[f'{jk}_jins_v'];t=v[:,1].max();b_=v[:,1].min();pin=np.maximum(ss(t-.06,t-.02,v[:,1]),ss(b_+.035,b_+.01,v[:,1])*.9);sim(jk,'jins',v,A_[f'{jk}_jins_i'].reshape(-1,3),A_[f'{jk}_jins_u'],pin,badan,-.05,1.2,40,2)
+        v=A_[f'{jk}_jins_v'];t=v[:,1].max();b_=v[:,1].min();pin=np.maximum(ss(t-.06,t-.02,v[:,1]),ss(b_+.035,b_+.01,v[:,1])*.9);sim(jk,'jins',v,A_[f'{jk}_jins_i'].reshape(-1,3),A_[f'{jk}_jins_u'],pin,badan,-.06,.5,40,3)
     for k in(('sarung',) if not P else('rok','gamis')):
         if not mau(k):continue
         v=Lm[f'{jk}_{k}_v'];y=v[:,1];kol=int(np.argmax(np.abs(np.diff(y))>.004)+1);kol=72 if len(v)%72==0 and kol<8 else kol;br=len(v)//kol;print(k,'kisi',br,kol)
-        v2,uv,ix,nn=kisi(v,kol,br,True);t=v[:,1].max();sim(jk,k,v2,segi(br,nn),uv,ss(t-.07,t-.03,v2[:,1]),badan,-.035 if k!='sarung' else -.02,.25,60,1);HASIL[f'{jk}_{k}_ix']=ix
+        v2,uv,ix,nn=kisi(v,kol,br,True);t=v[:,1].max();wg=wr(Lm,k)[ix];Mg=rapat(jk,wg);kb_=[(pakaiM(rapat(jk,W),V),B)];sim(jk,k,pakaiM(Mg,v2),segi(br,nn),uv,ss(t-.07,t-.03,v2[:,1]),kb_,-.05 if k!='sarung' else -.03,.10,64,2,balik=Mg);HASIL[f'{jk}_{k}_ix']=ix
     if P:
         sw=lambda k:(lengan_turun(jk,A_[f'P_{k}_v'],wr(A_,k)),A_[f'P_{k}_i'].reshape(-1,3).tolist());K=[(lengan_turun(jk,V,W),B),sw('sweter')];kp=(A_['P_kepala2_v'],A_['P_kepala2_i'].reshape(-1,3).tolist())
         for k in('hijab','h_panjang','h_sport','h_pashmina'):
@@ -76,6 +85,6 @@ def jalan(jk):
             pin=np.maximum(ss(n[1]+.045,n[1]+.085,v0[:,1]),(tp<2)*ss(n[1]-.02,n[1]+.0,v0[:,1])*1.)
             if len(v)>n0:
                 m=len(v)-n0;br=m//9;i=np.arange(m);uv=np.r_[uv,np.c_[(i//9)/(br-1),.90+.09*(i%9)/8]];f=np.r_[f,segi(br,9)+n0];pin=np.r_[pin,(i//9<2)*1.]
-            sim(jk,k,v,f,uv,pin,[kp]+K,-.045 if k!='h_sport' else -.015,.12 if k!='h_sport' else .5,64,1,.2);HASIL[f'P_{k}_ix']=np.arange(len(v))
+            sim(jk,k,v,f,uv,pin,[kp]+K,-.06 if k!='h_sport' else -.02,.05 if k!='h_sport' else .3,60,1,.2);HASIL[f'P_{k}_ix']=np.arange(len(v))
 for jk in os.environ.get('JK','LP'):jalan(jk)
 np.savez('/tmp/bl/o/sim'+os.environ.get('NAMA','')+'.npz',**HASIL)

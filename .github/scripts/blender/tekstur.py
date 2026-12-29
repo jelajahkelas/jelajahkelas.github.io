@@ -27,7 +27,7 @@ sm=lambda b:np.array(Image.fromarray(np.clip(b,0,255).astype('u1')).filter(Image
 bl=np.array(A.filter(ImageFilter.GaussianBlur(60)),float);a2=a-(bl-rata)*.55;o=a2*k+(rata+nz[...,None])*(1-k);simpan(Image.fromarray(np.clip(o,0,255).astype('u1')),'kulit',1024,78)
 nn=np.array(N,float);o=nn*k+np.array([128,128,255.])*(1-k);simpan(Image.fromarray(o.astype('u1')),'kulit_n',512,75)
 # pakaian
-t=im('clothing_tshirt','cloth_tshirt_albedo').convert('RGB');W,H=t.size;x=np.array(t,float);cx,cy,hx,hy=.587*W,.405*H,.055*W,.17*H;yy,xx=np.mgrid[0:H,0:W];m=np.clip((1.25-np.hypot((xx-cx)/hx,(yy-cy)/hy))/.25,0,1)[...,None];x=x*(1-m)+np.roll(x,int(.35*W),1)*m;simpan(Image.fromarray(x.astype('u1')),'kaos',640)
+t=im('clothing_tshirt','cloth_tshirt_albedo').convert('RGB');W,H=t.size;x=np.array(t,float);cx,cy,hx,hy=.575*W,.405*H,.085*W,.20*H;yy,xx=np.mgrid[0:H,0:W];m=np.clip((1.25-np.hypot((xx-cx)/hx,(yy-cy)/hy))/.25,0,1)[...,None];x=x*(1-m)+np.roll(x,int(.35*W),1)*m;simpan(Image.fromarray(x.astype('u1')),'kaos',640)
 for f,n,mx in(('shirt','kemeja',512),('hoodie','hoodie',512),('jacket','jaket',768),('jeans','jins',768),('shoes','sepatu',640),('boots','bot',512)):
     simpan(im('clothing_'+f,f'cloth_{f}_albedo').convert('RGB'),n,mx)
 for f,n,mx in(('jacket','jaket_n',512),('jeans','jins_n',512),('shoes','sepatu_n',512),('tshirt','kaos_n',256)):simpan(im('clothing_'+f,f'cloth_{f}_normal').convert('RGB'),n,mx,75)

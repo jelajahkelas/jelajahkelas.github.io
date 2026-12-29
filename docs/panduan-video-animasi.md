@@ -336,3 +336,9 @@ Kita memakai Blender untuk bentuk dan tekstur, lalu three.js memutarnya di HP. J
 
 ### 8 lapisan 3D realistis (dari video yang dikirim pemilik)
 Bentuk (clay) → kerapatan rangka → bahan (PBR) → noda/usia → tekstur (batu, rumput, lantai) → tumbuhan tersebar → langit HDRI/awan → cahaya sore rendah. Untuk video pelajaran: adegan penting dirender penuh di Blender (Cycles) lalu dipasang sebagai klip video, karena HP tidak sanggup menghitungnya langsung. Yang tampil langsung di HP (avatar, lab): tekstur + peta relief + cahaya lingkungan.
+
+### Avatar versi 3 (29 Des 2026)
+- Simulasi kain 4x lebih rapat; saku/kancing/kerah timbul lewat `naik()` + `relief()`; `muka.py` menutup bekas wajah; pemetaan nada Neutral; bahu dipersempit dan miring (`BAHU`, `TURUN`); berdiri bertumpu satu kaki.
+- Latar bergambar: `latar.py <taman|kelas|pantai|pustaka>` → `lib/av/l_*.webp`. Tanpa makhluk bernyawa.
+- Urutan bangun: asli.py → simkain.py → muka.py → gabung.py → paklemari.py → tekstur.py → tekstur_n.py.
+- Keputusan pemilik: TIDAK memakai video AI berbayar. Maksimalkan Claude + Blender + three.js. Adegan uji gunung berapi: `gunung2.py` (MODE=pelat|data|asap), lalu disusun di three.js.
