@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=609">
+<link rel="preload" as="script" href="app.js?v=610">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1598,6 +1598,20 @@ body.arcfs .qcard:has(>.timer:not([hidden]))>#qtext{padding-right:62px!important
 @media (orientation:landscape) and (max-height:520px){body.arcfs .playbar{padding:3px 10px!important;min-height:0}body.arcfs .playbar button{min-height:34px!important;height:34px;padding:0 12px!important}body.arcfs .qcard>#qtext{min-height:36px!important;padding:3px 58px 3px 12px!important;font-size:16px!important;max-height:2.8em}body.arcfs .qcard>.timer{height:34px;width:34px;top:2px;right:10px}}
 body.arcfs.lprotate .playbar{padding:3px 10px!important;min-height:0}body.arcfs.lprotate .playbar button{min-height:34px!important;height:34px;padding:0 12px!important}body.arcfs.lprotate .qcard>#qtext{min-height:36px!important;padding:3px 58px 3px 12px!important;font-size:16px!important;max-height:2.8em}body.arcfs.lprotate .qcard>.timer{height:34px;width:34px;top:2px;right:10px}
 .dstage canvas{display:block}
+/* tombol jalur 3D: permukaan mengilap, sisi tebal sewarna unit, ikon Blender */
+html:root body .nrow .node.node:not(.k-chest){background:radial-gradient(ellipse 62% 34% at 50% 15%,rgba(255,255,255,.55),rgba(255,255,255,0) 72%),linear-gradient(180deg,rgba(255,255,255,.20),rgba(0,0,0,.10)),var(--uc)!important;box-shadow:inset 0 -3px 5px rgba(0,0,0,.16),inset 0 2px 2px rgba(255,255,255,.45),0 9px 0 color-mix(in srgb,var(--uc) 68%,#000),0 15px 12px rgba(27,30,61,.20)!important}
+html:root body .nrow .node.node.lock:not(.k-chest){background:radial-gradient(ellipse 62% 34% at 50% 15%,rgba(255,255,255,.95),rgba(255,255,255,0) 72%),linear-gradient(180deg,#F1F3F8,#DADEE8)!important;box-shadow:inset 0 -3px 5px rgba(0,0,0,.06),inset 0 2px 2px #fff,0 9px 0 #BFC5D3,0 15px 12px rgba(27,30,61,.14)!important}
+html:root[data-theme=malam] body .nrow .node.node.lock:not(.k-chest){background:linear-gradient(180deg,#2b3a5c,#1f2b47)!important;box-shadow:inset 0 2px 2px rgba(255,255,255,.12),0 9px 0 #111a30,0 15px 12px rgba(0,0,0,.35)!important}
+html:root body .nrow .node.node.cur:not(.k-chest){box-shadow:inset 0 -3px 5px rgba(0,0,0,.16),inset 0 2px 2px rgba(255,255,255,.45),0 9px 0 color-mix(in srgb,var(--uc) 68%,#000),0 4px 0 10px var(--bg,#fff),0 4px 0 15px color-mix(in srgb,var(--uc) 40%,#fff)!important}
+html:root body .nrow .node.node:not(.k-chest):active{transform:translateY(6px);box-shadow:inset 0 -3px 5px rgba(0,0,0,.16),0 3px 0 color-mix(in srgb,var(--uc) 68%,#000)!important}
+html:root body .nrow .node.node:not(.k-chest) i{width:52px;height:52px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.28))!important}.nrow .node i img{width:100%;height:100%;object-fit:contain;display:block}
+html:root body .nrow .node.node.k-game i,html:root body .nrow .node.node.k-test i{width:58px;height:58px}html:root body .nrow .node.node.lock:not(.k-chest) i{filter:grayscale(.75) opacity(.6)!important}
+.unit.locked .deco{filter:grayscale(.85) opacity(.5)}
+.nrow:has(>.node.k-chest.cur){margin-top:20px}i[data-icon^=t_] img{width:100%;height:100%;object-fit:contain;display:block}
+/* nama menu murid di HP */
+@media (max-width:999px){body:not(.teacher) .side .nav.snav{padding:5px 0 4px!important;gap:1px!important;flex-direction:column!important;align-items:center}
+body:not(.teacher) .side .nav.snav span{display:block!important;font-size:clamp(9px,2.65vw,12px)!important;line-height:1.15;letter-spacing:0!important;font-weight:800;text-transform:none!important;max-width:none;overflow:visible}
+body:not(.teacher) .side .nav.snav i{width:31px;height:31px}}
 /* jarak tepi & jarak judul seragam */
 #leagueCard>.lhead,#leagueCard>.tiers,#leagueCard>.lhead~div:not(.tiers),#leagueCard>.note{margin-left:16px;margin-right:16px}#leagueCard>.lhead{margin-top:20px}#leagueCard>.tiers{margin-top:12px;margin-bottom:12px}
 #prWrap .sect{margin-bottom:14px}#prWrap .pri svg{width:30px;height:30px;display:block}
@@ -4717,8 +4731,8 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="vid-unit.js?v=609"></script>
-<script src="app.js?v=609"></script>
+<script src="vid-unit.js?v=610"></script>
+<script src="app.js?v=610"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}})</script>
 </body>

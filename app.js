@@ -8493,7 +8493,9 @@ const ICONS={
  ice:`<svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="8" fill="#9EE3FF" stroke="${K}" stroke-width="3"/><path d="M24 13 V35 M14 18 L34 30 M34 18 L14 30" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>`,
  heartbig:`<svg viewBox="0 0 24 22"><path d="M12 20.5 C5 15 1.5 11 1.5 6.8 A5.2 5.2 0 0 1 12 4.6 A5.2 5.2 0 0 1 22.5 6.8 C22.5 11 19 15 12 20.5Z" fill="#FF5A5F" stroke="${K}" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
  practice:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#fff" opacity=".25"/><g fill="#fff"><rect x="5" y="19" width="5" height="10" rx="2"/><rect x="10" y="13" width="6" height="22" rx="2"/><rect x="32" y="13" width="6" height="22" rx="2"/><rect x="38" y="19" width="5" height="10" rx="2"/><rect x="16" y="21" width="16" height="6"/></g></svg>`};
-const NODE_ICON={lesson:'star',game:'game',chest:'chest',test:'trophy'};
+const NODE_ICON={lesson:'t_star',game:'t_game',chest:'chest',test:'t_test'};
+/* ikon 3D di tombol jalur (dibuat di Blender: .github/scripts/blender/ikon.py) */
+['star','game','test','sport','play','lab'].forEach(n=>{ICONS['t_'+n]=`<img src="nav/t-${n}.webp?v=3" alt="" decoding="async">`});
 function hydrate(root){(root||document).querySelectorAll('i[data-icon]').forEach(el=>{if(el.dataset.icon!==el.dataset.done){el.innerHTML=ICONS[el.dataset.icon]||'';el.dataset.done=el.dataset.icon}});
   (root||document).querySelectorAll('[data-mascot]').forEach(el=>{if(!el.firstElementChild)el.innerHTML=mascotSVG(el.classList.contains('logo')?'logo':'',el)})}
 const ico=n=>`<i data-icon="${n}"></i>`;
@@ -8578,7 +8580,7 @@ function applyTheme(cls,subj){const W=COURSE.some(c=>c.id===cls)?cls:'k4';const 
 const QUEST_T=[
  /* mudah */
  {id:'xp',key:'xp',tier:0,icon:'bolt',goal:p=>p.goal,t:g=>`Kumpulkan ${g} XP`},
- {id:'lessons',key:'lessons',tier:0,icon:'star',goal:r=>r(1,2),t:g=>`Selesaikan ${g} level`},
+ {id:'lessons',key:'lessons',tier:0,icon:'t_star',goal:r=>r(1,2),t:g=>`Selesaikan ${g} level`},
  {id:'correct',key:'correct',tier:0,icon:'check',goal:r=>r(2,3)*5,t:g=>`Jawab benar ${g} soal`},
  {id:'games',key:'games',tier:0,icon:'nav_game',goal:()=>1,t:()=>'Mainkan 1 level game'},
  {id:'practice',key:'practice',tier:0,icon:'heart',goal:()=>1,t:()=>'Selesaikan 1 latihan ulang'},
@@ -8586,8 +8588,8 @@ const QUEST_T=[
  {id:'early',key:'early',tier:0,icon:'clock',goal:()=>1,t:()=>'Selesaikan 1 level sebelum jam 12'},
  /* sedang */
  {id:'xp2',key:'xp',tier:1,icon:'bolt',goal:r=>r(4,6)*5,t:g=>`Raih ${g} XP hari ini`},
- {id:'lessons3',key:'lessons',tier:1,icon:'star',goal:r=>r(3,4),t:g=>`Selesaikan ${g} level`},
- {id:'perfect',key:'perfect',tier:1,icon:'target',goal:()=>1,t:()=>'Selesaikan 1 level tanpa salah'},
+ {id:'lessons3',key:'lessons',tier:1,icon:'t_star',goal:r=>r(3,4),t:g=>`Selesaikan ${g} level`},
+ {id:'perfect',key:'perfect',tier:1,icon:'nav_quest',goal:()=>1,t:()=>'Selesaikan 1 level tanpa salah'},
  {id:'best',key:'best',tier:1,icon:'flame',goal:r=>r(5,8),t:g=>`Benar ${g}× berturut-turut`},
  {id:'good',key:'good',tier:1,icon:'check',goal:()=>2,t:g=>`Nilai 90+ di ${g} level`},
  {id:'fast',key:'fast',tier:1,icon:'clock',goal:()=>1,t:()=>'Selesaikan pelajaran dalam 1 menit'},
@@ -8595,11 +8597,11 @@ const QUEST_T=[
  {id:'games2',key:'games',tier:1,icon:'nav_game',goal:()=>2,t:g=>`Mainkan ${g} level game`},
  /* sulit */
  {id:'xp3',key:'xp',tier:2,icon:'bolt',goal:r=>r(6,8)*10,t:g=>`Kumpulkan ${g} XP`},
- {id:'lessons5',key:'lessons',tier:2,icon:'star',goal:r=>r(5,6),t:g=>`Selesaikan ${g} level`},
- {id:'perfect2',key:'perfect',tier:2,icon:'target',goal:r=>r(2,3),t:g=>`Selesaikan ${g} level tanpa salah`},
+ {id:'lessons5',key:'lessons',tier:2,icon:'t_star',goal:r=>r(5,6),t:g=>`Selesaikan ${g} level`},
+ {id:'perfect2',key:'perfect',tier:2,icon:'nav_quest',goal:r=>r(2,3),t:g=>`Selesaikan ${g} level tanpa salah`},
  {id:'best10',key:'best',tier:2,icon:'flame',goal:r=>r(10,12),t:g=>`Benar ${g}× berturut-turut`},
  {id:'correct40',key:'correct',tier:2,icon:'check',goal:r=>r(7,9)*5,t:g=>`Jawab benar ${g} soal`},
- {id:'good3',key:'good',tier:2,icon:'trophy',goal:()=>3,t:g=>`Nilai 90+ di ${g} level`},
+ {id:'good3',key:'good',tier:2,icon:'t_test',goal:()=>3,t:g=>`Nilai 90+ di ${g} level`},
  {id:'subj3',key:'subj',tier:2,icon:'nav_modul',goal:()=>3,t:g=>`Belajar ${g} pelajaran berbeda`}];
 const Q_GEMS=[10,15,20];QUEST_T.forEach(q=>q.gems=Q_GEMS[q.tier]);
 function ensureQuests(){const t=dayKey();if(P.quests&&P.quests.day===t&&(P.quests.v===2||P.quests.list.some(q=>q.claimed)))return;
@@ -8719,7 +8721,7 @@ function bdOv(html,cls){let el=$('#bdOv');if(!el){document.body.insertAdjacentHT
 function bdPage(){recNote();save();const R=P.rec||{},recs=[
   ['league','Liga Tertinggi',v=>`<span class="rcart">${lgBadge(Math.max(0,Math.min(9,v-1)))}</span>${bdNum(TIERS[Math.max(0,Math.min(9,v-1))][0])}`],
   ['perfect','Pelajaran Sempurna',v=>`<span class="rcart"><img src="liga/medal1.webp?v=1" alt=""></span>${bdNum(v)}`],
-  ['xpday','XP Terbanyak',v=>`<span class="rcart"><img src="props/petir.webp?v=1" alt=""></span>${bdNum(v)}`],
+  ['xpday','XP Terbanyak',v=>`<span class="rcart"><img src="props/petir.webp?v=3" alt=""></span>${bdNum(v)}`],
   ['streak','Rekor Runtunan',v=>`<span class="rcart rcfl">${ICONS.flame}</span>${bdNum(v)}`]];
   const el=bdOv(`<div class="bdtop"><button class="back" id="bdBack" aria-label="Kembali">←</button><b>Pencapaian</b><span></span></div>
    <h2 class="bdh">Rekor Personal</h2><div class="rcrow">${recs.map(([k,t,f])=>{const r=R[k];return `<button class="rccard ${r?'':'none'}" data-rc="${k}"><div class="rcbox">${r?f(r.v):`<span class="rcart">${ICONS.lock}</span>`}</div><b>${t}</b><small>${r?bdFmt(r.at):'Belum ada'}</small></button>`}).join('')}</div>
@@ -8777,7 +8779,7 @@ const RC_NONE={league:'Kumpulkan XP minggu ini untuk masuk liga dan mencatat rek
 function rcDetail(k,title,art,r){const el=bdOv(`<div class="bdtop"><button class="back" id="bdX" aria-label="Tutup">✕</button><span></span><button class="back" id="bdShare" aria-label="Bagikan">${SHARE_SVG}</button></div>
   <div class="bddet"><div class="bdbig rcbig ${r?'':'none'}"><div class="rcbox">${art}</div></div><h2 class="rct">${esc(title)}</h2>${r?`<span class="bddate">${bdFmt(r.at).toUpperCase()}</span>`:'<span class="bddate lk">BELUM ADA</span>'}<p class="bdtxt">${r?RC_WHY[k](r):RC_NONE[k]}</p></div>`,'det');
   $('#bdX').onclick=()=>bdPage();
-  $('#bdShare').onclick=()=>{if(!r){toast('lock','Catat rekornya dulu untuk membagikannya.');return}const img={league:`liga/tier${Math.max(0,Math.min(9,r.v-1))}.webp?v=2`,perfect:'liga/medal1.webp?v=1',xpday:'props/petir.webp?v=1',streak:'svg:flame'}[k];
+  $('#bdShare').onclick=()=>{if(!r){toast('lock','Catat rekornya dulu untuk membagikannya.');return}const img={league:`liga/tier${Math.max(0,Math.min(9,r.v-1))}.webp?v=2`,perfect:'liga/medal1.webp?v=1',xpday:'props/petir.webp?v=3',streak:'svg:flame'}[k];
     shareCard({img,num:k==='league'?TIERS[Math.max(0,Math.min(9,r.v-1))][0]:r.v,theme:'gold',line:{league:`Rekor liga tertinggiku: Liga ${TIERS[Math.max(0,Math.min(9,r.v-1))][0]}!`,perfect:`Aku sudah ${r.v} kali menyelesaikan level tanpa salah!`,xpday:`Rekorku: ${r.v} XP dalam sehari!`,streak:`Rekor runtunanku: ${r.v} hari berturut-turut!`}[k],head:'BAGIKAN REKOR',file:`jelas-rekor-${k}`})}}
 window.bdPage=bdPage;
 function gemPop(){openPop($('#gemBtn'),`<h4>${P.gems} permata</h4><p style="margin:0 0 10px;font-size:14px">Dapatkan permata dari peti, level sempurna, ujian, dan misi harian.</p><button class="primary" style="width:100%" id="popShop">Buka Toko</button>`);$('#popShop').onclick=()=>{closePop();go('shop')}}
@@ -9433,7 +9435,7 @@ const SUBJ_POSE={hitung:['angka','ops','trofi'],mtk:['penggaris','kalkulator','o
 /* hiasan jalur: satu benda yang sesuai isi unit (tanpa hewan dan tanpa tokoh) */
 const POSE_TXT={halo:'Halo!',hello:'Hello!',lambai:'Hai!'};
 function decoPose(ui){let key='',u=null;try{const sb=SUBJ();key=String(sb.id).replace(/[0-9_].*$/,'');u=sb.units[ui]}catch(e){}const list=SUBJ_POSE[key]||['baca','menulis','trofi'];const t1=u?String(u.t).toLowerCase():'',t2=u?String(u.d||'').toLowerCase():'';const hit=(t1&&UNIT_POSE.find(([re])=>re.test(t1)))||(t2&&UNIT_POSE.find(([re])=>re.test(t2)));const id=hit?hit[1]:list[ui%list.length],tx=POSE_TXT[id];
-  return `<div class="pz pzo"><i class="pzo-b"></i><span class="pzo-g pzx-${id}"><img src="props/${id}.webp?v=2" alt="" loading="lazy" decoding="async">${tx?`<b>${tx}</b>`:''}</span></div>`}
+  return `<div class="pz pzo"><i class="pzo-b"></i><span class="pzo-g pzx-${id}"><img src="props/${id}.webp?v=3" alt="" loading="lazy" decoding="async">${tx?`<b>${tx}</b>`:''}</span></div>`}
 
 /* ===== TK: kartu pilihan bebas (tanpa jalur, tanpa kunci, tanpa nyawa) ===== */
 const TK_CARDS=[
@@ -9478,11 +9480,11 @@ function renderPath(){try{if(CLS().id==='tk')setTimeout(tkSuaraKeep,4000)}catch(
   s.units.forEach((u,ui)=>{const base=ui*NODES.length,locked=done<base,sign=ui%2?-1:1;
     h+=`<div class="unit ${locked?'locked':''}" style="--uc:${unitColor(ui)}" id="unit${ui}"><div class="uhead"><div><div class="ue">Unit ${ui+1} · ${esc(s.name)}</div><h2>${esc(u.t)}</h2><p>${esc(u.d)}</p></div><button class="guide" data-guide="${ui}" aria-label="Panduan">${ico('book')}<span class="gl">Panduan</span></button></div><div class="nodes">`;
     const spP=spPending(ui),spD=spDone(ui);
-    {const vid=vidOf(ui);if(vid){const w=!!(P.vw&&P.vw[vid]),vs=locked?'lock':w?'done':'';h+=`<div class="nrow vidrow" data-u="${ui}" data-vid="${vid}"><button class="node k-video ${vs}" aria-label="Video pembelajaran ${esc(u.t)}"><i data-icon="play"></i></button></div>`}}
-    {const lab=labOf(ui);if(lab){const w=!!(P.lw&&P.lw[lab]),vs=locked?'lock':w?'done':'';h+=`<div class="nrow labrow" style="--x:${-30*sign}px" data-u="${ui}" data-lab="${lab}"><button class="node k-lab ${vs}" aria-label="Coba sendiri: ${esc(u.t)}"><svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6h10M21 6v12L10 38a4 4 0 0 0 3.5 6h21A4 4 0 0 0 38 38L27 18V6"/><path d="M15 30h18" /><circle cx="22" cy="36" r="2" fill="currentColor"/><circle cx="29" cy="33" r="1.6" fill="currentColor"/></svg></button></div>`}}
+    {const vid=vidOf(ui);if(vid){const w=!!(P.vw&&P.vw[vid]),vs=locked?'lock':w?'done':'';h+=`<div class="nrow vidrow" data-u="${ui}" data-vid="${vid}"><button class="node k-video ${vs}" aria-label="Video pembelajaran ${esc(u.t)}"><i data-icon="t_play"></i></button></div>`}}
+    {const lab=labOf(ui);if(lab){const w=!!(P.lw&&P.lw[lab]),vs=locked?'lock':w?'done':'';h+=`<div class="nrow labrow" style="--x:${-30*sign}px" data-u="${ui}" data-lab="${lab}"><button class="node k-lab ${vs}" aria-label="Coba sendiri: ${esc(u.t)}">${ico('t_lab')}</button></div>`}}
     NODES.forEach((nd,ni)=>{const idx=base+ni;let st=idx<done?'done':idx===done?'cur':'lock';if(ni===1&&spP)st='lock';
       h+=`<div class="nrow" style="--x:${OFFS[ni]*sign}px" data-u="${ui}" data-n="${ni}">${st==='cur'?`<span class="starttip">${done===0?'MULAI':nd.k==='chest'?'BUKA':'LANJUT'}</span>`:''}<button class="node ${st} k-${nd.k}" aria-label="${esc(nodeTitle(s,ui,ni))}">${ico(nd.k==='chest'&&st==='done'?'chestOpen':NODE_ICON[nd.k])}</button></div>`;
-      if(ni===0){const ss=spD?'done':spP?'cur':'lock';h+=`<div class="nrow sprow" style="--x:${-OFFS[ni]*sign*.3}px" data-u="${ui}" data-sport="1">${ss==='cur'?'<span class="starttip">OLAHRAGA</span>':''}<button class="node ${ss} k-sport" aria-label="Level olahraga"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="8" r="4.5" fill="currentColor" stroke="none"/><path d="M16 22l8-6 6 4 6 6M24 16l-4 12 8 6-2 10M20 28l-6 10H8"/></svg></button></div>`}});
+      if(ni===0){const ss=spD?'done':spP?'cur':'lock';h+=`<div class="nrow sprow" style="--x:${-OFFS[ni]*sign*.3}px" data-u="${ui}" data-sport="1">${ss==='cur'?'<span class="starttip">OLAHRAGA</span>':''}<button class="node ${ss} k-sport" aria-label="Level olahraga">${ico('t_sport')}</button></div>`}});
     h+=`<div class="deco ${sign>0?'r':'l'}" style="--dy:${24+ui%3*10}%">${decoPose(ui)}</div></div></div>`});
   if(done>=totalNodes(s))h+=`<div class="pathend">Semua unit ${esc(s.name)} selesai! Pilih mata pelajaran lain di kiri atas.</div>`;
   $('#path').innerHTML=h;hydrate($('#path'));pathLinks();
@@ -9893,9 +9895,9 @@ function showFail(o,noHearts,correct,need){const view=$('#vDone');
   view.innerHTML=`<div class="done"><div class="mascot" data-mascot data-mood="sad"></div><h2>${noHearts?'Nyawamu habis':'Belum berhasil'}</h2><p class="sub">${noHearts?'Isi ulang nyawa atau berlatih dulu, lalu coba lagi.':`Kamu menjawab benar ${correct} soal. Butuh ${need} untuk lulus.`}</p>${noHearts?`<div class="card" style="padding:14px;width:100%;max-width:420px;text-align:left">${heartsPanel()}</div>`:''}<div class="acts">${noHearts?'':`<button class="primary" id="failRetry">Coba lagi</button>`}<button class="ghost" id="failBack">Kembali ke jalur</button></div></div>`;
   hydrate(view);show('vDone');bindHeartActs(view);const r=$('#failRetry');if(r)r.onclick=()=>o.kind==='practice'?startPractice():startNode(o.ui,o.ni);$('#failBack').onclick=()=>{game=null;go('learn')}}
 /* ikon navigasi Canva */
-{const ni=n=>`<svg viewBox="0 0 100 100" aria-hidden="true"><image href="nav/${n}.webp?v=2" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/></svg>`;['home','game','league','quest','shop','user','modul'].forEach(n=>{ICONS['nav_'+n]=ni(n)})}
+{const ni=n=>`<svg viewBox="0 0 100 100" aria-hidden="true"><image href="nav/${n}.webp?v=3" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/></svg>`;['home','game','league','quest','shop','user','modul'].forEach(n=>{ICONS['nav_'+n]=ni(n)})}
 /* peti Canva */
-{const ci=n=>`<svg viewBox="0 0 100 100" aria-hidden="true"><image href="props/chest-${n}.webp?v=1" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMax meet"/></svg>`;ICONS.chest=ci('closed');ICONS.chestOpen=ci('empty');ICONS.chestGlow=ci('glow');ICONS.chestFull=ci('full')}
+{const ci=n=>`<svg viewBox="0 0 100 100" aria-hidden="true"><image href="props/chest-${n}.webp?v=3" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMax meet"/></svg>`;ICONS.chest=ci('closed');ICONS.chestOpen=ci('empty');ICONS.chestGlow=ci('glow');ICONS.chestFull=ci('full')}
 function openChest(idx){const pr=progOf();if(idx!==pr.done)return;const n=R(15,30);
   openModal(`<div style="display:grid;place-items:center"><span class="chestbig shakeit" id="chestImg">${ICONS.chest}</span></div><h3 style="text-align:center" id="chestT">Membuka peti…</h3><p style="text-align:center" id="chestP">&nbsp;</p><button class="primary" id="mClose" disabled>Ambil hadiah</button>`);
   tone([300,400,500],.12);
@@ -12203,7 +12205,7 @@ async function rkAwards(){if(!FBX.user||isT()||!P)return;if(Date.now()-(RKV.awAt
 function rkTitle(a){if(a.m==='ajak')return a.lbl==='Ajak teman'?`Teman baru bergabung: ${a.sub}`:`Hadiah dari ajakan ${a.sub}`;const m={xp:'XP Terbanyak',naik:'Paling Meningkat',act:'Paling Rajin',kls:'Kelas Juara',str:'Runtunan Terpanjang'}[a.m]||'Juara';return `Juara ${a.r} ${m} · ${a.lbl}`}
 function rkAwardModal(){const L=P&&P.rkNew;if(!L||!L.length)return;if(!$('#modal').hidden||document.body.classList.contains('playing')){clearTimeout(RKV.awT);RKV.awT=setTimeout(rkAwardModal,4000);return}P.rkNew=[];save();
   const g=L.reduce((s,a)=>s+(+a.g||0),0);
-  openModal(`<div class="rkaw"><img src="props/trofi.webp" alt="" class="rkaw-img"><h3>${L.every(a=>a.m==='ajak')?'Hadiah ajak teman!':'Selamat, kamu juara!'}</h3>
+  openModal(`<div class="rkaw"><img src="props/trofi.webp?v=3" alt="" class="rkaw-img"><h3>${L.every(a=>a.m==='ajak')?'Hadiah ajak teman!':'Selamat, kamu juara!'}</h3>
    <div class="rkaw-list">${L.slice(0,6).map((a,i)=>`<div class="rkaw-it"><span class="rkaw-r r${a.r}">${a.m==='ajak'?'🤝':a.r}</span><span><b>${esc(rkTitle(a))}</b><small>${esc((a.sub?a.sub+' · ':'')+a.p)}</small></span>${a.m==='ajak'?'':`<button class="ghost rkaw-c" data-i="${i}" aria-label="Unduh sertifikat">📜</button>`}</div>`).join('')}</div>
    ${g?`<p class="pill ok" style="font-size:16px">+${g} permata</p>`:''}${L.some(a=>a.m!=='ajak')?'<p class="note">Bingkai juara terpasang di profilmu selama 4 minggu. Ketuk 📜 untuk menyimpan sertifikat.</p>':''}<button class="primary" id="mClose" style="width:100%">Mantap!</button></div>`);
   $('#mClose').onclick=closeModal;document.querySelectorAll('.rkaw-c').forEach(b=>b.onclick=()=>{const a=L[+b.dataset.i];rkCert({name:P.name,title:rkTitle(a),sub:a.sub||'',period:a.p,r:a.r})});
@@ -12232,7 +12234,7 @@ async function rkCert(o){try{await Promise.all([document.fonts.load('700 60px Fr
   c.fillStyle='#2B2B2B';fs=56;c.font=`800 ${fs}px Nunito, sans-serif`;while(c.measureText(o.title).width>W-300&&fs>30){fs-=2;c.font=`800 ${fs}px Nunito, sans-serif`}c.fillText(o.title,W/2,700);
   c.font='600 40px Nunito, sans-serif';c.fillStyle='#555';if(o.sub)c.fillText(o.sub,W/2,770);c.fillText('Periode '+o.period,W/2,835);
   c.font='600 32px Nunito, sans-serif';c.fillStyle='#888';c.fillText('Terus semangat belajar! · jelajahkelas.github.io',W/2,H-150);
-  await new Promise(res=>{const im=new Image();im.onload=()=>{c.drawImage(im,W-420,H-470,300,300);res()};im.onerror=res;im.src='props/trofi.webp'});
+  await new Promise(res=>{const im=new Image();im.onload=()=>{c.drawImage(im,W-420,H-470,300,300);res()};im.onerror=res;im.src='props/trofi.webp?v=3'});
   c.beginPath();c.arc(260,H-300,110,0,7);c.fillStyle=gold;c.fill();c.fillStyle='#fff';c.font='700 120px Fredoka, sans-serif';c.fillText(String(o.r||'★'),260,H-255);
   cv.toBlob(async b=>{const fn=`Sertifikat-JELAS-${String(o.name).replace(/[^A-Za-z0-9]+/g,'-')}.png`;
     try{const f=new File([b],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Sertifikat juara JELAS'});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -12280,7 +12282,7 @@ renderLeague=function(){const card=$('#leagueCard');if(!card||!P)return;APP.prof
   lgCenter();card.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{RKV.sc=b.dataset.sc;renderLeague()});card.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{RKV.m=b.dataset.m;renderLeague()});
   card.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{RKV.per=b.dataset.per;renderLeague()});{const aj=$('#rkAjak');if(aj)aj.onclick=rkAjakShare}
   {const ch=card.querySelector('.rk2-chips .on');if(ch)ch.scrollIntoView({block:'nearest',inline:'center'})}
-  const box=$('#rkList'),sc=RKV.sc,m=key;const msg=t=>{box.innerHTML=`<div class="rk2-empty"><img src="props/baca.webp" alt=""><p>${t}</p></div>`};
+  const box=$('#rkList'),sc=RKV.sc,m=key;const msg=t=>{box.innerHTML=`<div class="rk2-empty"><img src="props/baca.webp?v=3" alt=""><p>${t}</p></div>`};
   const need=()=>{if(sc==='semua')return Promise.resolve('nas_all');if(sc==='nasional')return Promise.resolve('nas_'+J);if(!cid)return Promise.resolve(null);if(sc==='kelas')return Promise.resolve('cls_'+cid);return rkGet('cls_'+cid).then(d=>d&&d.sch?'sch_'+d.sch:'')};
   const stale=()=>RKV.sc!==sc||(RKV.m==='xp'?{w:'xp',m:'xpm',t:'xpt'}[RKV.per]:RKV.m)!==m;
   need().then(id=>{if(stale())return;if(id===null){msg(sc==='kelas'?'Kamu belum masuk kelas. Minta kode kelas dari gurumu, lalu masukkan di menu Profil.':'Masuk kelas dulu supaya sekolahmu ikut papan juara.');return}
@@ -12292,13 +12294,13 @@ renderLeague=function(){const card=$('#leagueCard');if(!card||!P)return;APP.prof
       const lk=m==='xpm'||m==='xpt'?null:m;const last=d&&lk&&(lk==='act'?d.lastM&&d.lastM.act:d.last&&d.last[lk]);const lastP=d&&(lk==='act'?d.lastM&&d.lastM.p:d.last&&d.last.p);
       const info={kls:'Rata-rata XP per murid minggu ini (minimal 2 murid aktif).',naik:'Selisih XP minggu ini dibanding minggu lalu.',act:'Hari belajar (menyelesaikan pelajaran) bulan ini.',str:'Runtunan terpanjang. Angka kecil = runtunan sekarang.',xp:'XP sejak Senin.',xpm:'XP sejak tanggal 1 bulan ini.',xpt:'Semua XP sejak mulai memakai JELAS.'}[m];
       const nPod=Math.min(3,list.filter(r=>r.v>0).length);
-      box.innerHTML=pos+(list.length?rkPodium(list,m)+(list.length>nPod?`<div class="lgx-list rk2-list">${rkRows(list,m,sc,nPod)}</div>`:''):`<div class="rk2-empty"><img src="props/sorak.webp" alt=""><p>${d?'Belum ada yang tercatat. Jadilah yang pertama!':'Papan juara sedang disiapkan. Diperbarui tiap ±30 menit.'}</p></div>`)+
+      box.innerHTML=pos+(list.length?rkPodium(list,m)+(list.length>nPod?`<div class="lgx-list rk2-list">${rkRows(list,m,sc,nPod)}</div>`:''):`<div class="rk2-empty"><img src="props/sorak.webp?v=3" alt=""><p>${d?'Belum ada yang tercatat. Jadilah yang pertama!':'Papan juara sedang disiapkan. Diperbarui tiap ±30 menit.'}</p></div>`)+
         (last&&last.length?`<div class="rk2-last"><b>Juara ${lk==='act'?'bulan':'minggu'} lalu</b><small>${esc(lastP||'')}</small><div>${last.map((x,i)=>`<span>${['🥇','🥈','🥉'][i]} ${esc(x.n)}</span>`).join('')}</div></div>`:'')+
         `<p class="rk2-foot">${info}${d&&d.upd?' Diperbarui '+rkAgo(d.upd)+'.':''}</p>`;
       box.querySelectorAll('.tap[data-u]').forEach(el=>el.onclick=()=>{const r=list.find(x=>x.u===el.dataset.u);if(r&&r.u!==(FBX.user&&FBX.user.uid)&&window.openUserProfile)openUserProfile(r.u,{name:r.n,av:r.a})})})}).catch(e=>{const b=$('#rkList');if(b)b.innerHTML=`<p class="note rk2-pad">${esc(fbErr(e))}</p>`});
   rkSync()};
 /* ajak teman */
-function rkAjakCard(){return `<div class="rk2-card rk2-ajak"><img src="props/teman.webp" alt=""><div><b>Ajak teman belajar</b><p>Kamu dapat <b>50 permata</b>, temanmu <b>25 permata</b> setelah ia mulai belajar.</p><button class="primary" id="rkAjak">Ajak teman</button></div></div>`}
+function rkAjakCard(){return `<div class="rk2-card rk2-ajak"><img src="props/teman.webp?v=3" alt=""><div><b>Ajak teman belajar</b><p>Kamu dapat <b>50 permata</b>, temanmu <b>25 permata</b> setelah ia mulai belajar.</p><button class="primary" id="rkAjak">Ajak teman</button></div></div>`}
 function rkAjakShare(){if(!FBX.user)return;const url=`https://jelajahkelas.github.io/?ajak=${encodeURIComponent(FBX.user.uid)}`;
   const t=`Yuk belajar bareng di JELAS! Gratis untuk murid TK sampai SMA/SMK, belajarnya seperti main game. Daftar lewat tautan ini supaya kita sama-sama dapat permata: ${url}`;
   if(navigator.share){navigator.share({title:'Belajar bareng di JELAS',text:t}).catch(()=>{});return}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
@@ -12312,7 +12314,7 @@ lgSync=rkSync;window.lgSync=rkSync;lgResult=rkResult;
 const donDirect=()=>!!(FBX.user&&FBX.cfg&&FBX.cfg.payOn&&FB.cfg&&FB.cfg.pushUrl);
 function donOpen(){const link=FBX.cfg&&FBX.cfg.donate;if(!donDirect()){if(link)window.open(link,'_blank','noopener');return}
   const AM=[10000,25000,50000,100000];let sel=25000;
-  openModal(`<div class="donm"><img src="props/teman.webp" alt=""><h3>Dukung JELAS ❤️</h3><p class="note">Dukunganmu membantu JELAS tetap gratis dan tanpa iklan. Dukungan bersifat sukarela dan tidak membuka fitur apa pun.</p>
+  openModal(`<div class="donm"><img src="props/teman.webp?v=3" alt=""><h3>Dukung JELAS ❤️</h3><p class="note">Dukunganmu membantu JELAS tetap gratis dan tanpa iklan. Dukungan bersifat sukarela dan tidak membuka fitur apa pun.</p>
    <div class="donam">${AM.map(v=>`<button class="press ${v===sel?'on':''}" data-am="${v}">${rupiah(v)}</button>`).join('')}</div>
    <div class="donc"><span>Rp</span><input id="donIn" inputmode="numeric" placeholder="Nominal lain (min. 10.000)"></div>
    <p class="note payways">Bayar dengan <b>QRIS</b> (DANA, OVO, ShopeePay, LinkAja, semua m-banking), <b>GoPay</b>, atau <b>transfer bank</b>.</p>
@@ -12332,7 +12334,7 @@ window.donOpen=donOpen;
   setTimeout(()=>{if(v==='ok'){openModal(`<div style="text-align:center"><img src="lencana/pendukung.webp?v=2" alt="Lencana Pendukung JELAS" style="width:128px;filter:drop-shadow(0 6px 10px rgba(124,77,255,.35))"><h3>Terima kasih! ❤️</h3><p>Dukunganmu sangat berarti untuk JELAS. Setelah pembayaran terkonfirmasi, kamu mendapat lencana <b>Pendukung JELAS</b> di profil.</p><button class="primary" id="mClose" style="width:100%">Sama-sama!</button></div>`);$('#mClose').onclick=closeModal;try{burstConfetti()}catch(e){}}else toast('lock','Dukungan dibatalkan. Tidak ada biaya yang ditarik.')},1500)}}
 {const _rPD=renderProfile;renderProfile=function(){_rPD();try{const v=$('#vProfile');if(!v)return;const o=v.querySelector('#donCard');if(o)o.remove();const u=FBX.cfg&&FBX.cfg.donate;
   if(window.IS_PLAY||isT()||!(donDirect()||(u&&/^https:\/\//.test(u))))return;const sup=FBX.me&&FBX.me.supporter;
-  v.insertAdjacentHTML('beforeend',`<div class="doncard" id="donCard"><img src="${sup?'lencana/pendukung.webp?v=2':'props/teman.webp'}" alt="${sup?'Lencana Pendukung JELAS':''}" class="${sup?'donbadge':''}"><div><b>${sup?'Kamu Pendukung JELAS 💜':'Dukung JELAS ❤️'}</b><p>${sup?'Terima kasih sudah mendukung JELAS. Dukunganmu membuat JELAS tetap gratis dan tanpa iklan.':'JELAS gratis dan tanpa iklan untuk semua murid. Dukunganmu membantu kami terus menambah pelajaran dan game baru.'}</p><button class="primary" id="donBtn">${sup?'Dukung lagi':'Dukung JELAS'}</button><small>${donDirect()?'Bisa bayar lewat QRIS, e-wallet, atau transfer bank. ':''}Dukungan bersifat sukarela dan tidak membuka fitur apa pun.</small></div></div>`);
+  v.insertAdjacentHTML('beforeend',`<div class="doncard" id="donCard"><img src="${sup?'lencana/pendukung.webp?v=2':'props/teman.webp?v=3'}" alt="${sup?'Lencana Pendukung JELAS':''}" class="${sup?'donbadge':''}"><div><b>${sup?'Kamu Pendukung JELAS 💜':'Dukung JELAS ❤️'}</b><p>${sup?'Terima kasih sudah mendukung JELAS. Dukunganmu membuat JELAS tetap gratis dan tanpa iklan.':'JELAS gratis dan tanpa iklan untuk semua murid. Dukunganmu membantu kami terus menambah pelajaran dan game baru.'}</p><button class="primary" id="donBtn">${sup?'Dukung lagi':'Dukung JELAS'}</button><small>${donDirect()?'Bisa bayar lewat QRIS, e-wallet, atau transfer bank. ':''}Dukungan bersifat sukarela dan tidak membuka fitur apa pun.</small></div></div>`);
   $('#donBtn').onclick=donOpen}catch(e){}}}
 Object.assign(window,{rkNudge,rkCert,rkSync,rkResult,rkTeacherCard,RKV,RKC});
 /* ---------- guru: juara kelas di dasbor ---------- */
