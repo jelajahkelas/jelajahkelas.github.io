@@ -1,7 +1,7 @@
 # meja kayu dari atas + kertas kosong + pensil & penghapus (video skala6). 1 satuan = 1 cm; 150 px/cm pada kanvas 1080
 import sys
 exec(open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/dasar_latar.py').read())
-S.cycles.samples=int(sys.argv[-2]) if sys.argv[-2].isdigit() else 60;S.render.resolution_x=1440;S.render.resolution_y=2560
+S.cycles.samples=int(sys.argv[-2]) if sys.argv[-2].isdigit() else 60;S.render.resolution_x=1440;S.render.resolution_y=2560 # argumen terakhir mejaL = 1,3x lebih lebar untuk pinggiran Reels
 S.view_settings.view_transform='Standard';bg.inputs[0].default_value=(.85,.92,1,1);bg.inputs[1].default_value=.55
 XY=lambda px,py:((px-540)/150,(959.5-py)/150)
 ky=bahan((.46,.22,.09),.42,'kayu',.42,.42)
@@ -27,7 +27,7 @@ kotak(0,0,-1.2,40,40,.2,bahan((.10,.05,.03),.9),0)
 p=kotak(*XY(230,1735),.42,2.1,1.15,.80,pk,.14,.32);p2=kotak(*XY(262,1724),.42,1.35,1.19,.84,bahan((.16,.36,.72),.5),.03,.32)
 matahari(2.6,(1,.94,.84),38,-128,.06);lampu(-5,6,9,520,6,(1,.97,.92),(math.radians(-28),math.radians(-24),0))
 # bayangan daun jendela lembut
-cd=bpy.data.cameras.new('c');cam=bpy.data.objects.new('c',cd);S.collection.objects.link(cam);S.camera=cam;cd.type='ORTHO';cd.sensor_fit='VERTICAL';cd.ortho_scale=2027/150;cam.location=(0,0,30)
-S.view_settings.exposure=-.62;S.render.filepath='/tmp/w/pt/meja.png'
+cd=bpy.data.cameras.new('c');cam=bpy.data.objects.new('c',cd);S.collection.objects.link(cam);S.camera=cam;cd.type='ORTHO';cd.sensor_fit='VERTICAL';cd.ortho_scale=2027/150*(1.3 if nama=='mejaL' else 1);cam.location=(0,0,30)
+S.view_settings.exposure=-.62;S.render.filepath='/tmp/w/pt/'+('mejaL' if nama=='mejaL' else 'meja')+'.png'
 if len(sys.argv)>3:S.render.resolution_percentage=35
 bpy.ops.render.render(write_still=True)

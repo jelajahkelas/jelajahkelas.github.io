@@ -4327,7 +4327,7 @@ VIDS.tambah1={cermin:true,gbr:['meja','apelm','apelh','klb','klo','pmm','pmu','p
 /* ===== fluida11: asas kontinuitas (kelas 11) — kebun & sungai hasil Blender, selang dibelah dengan three.js. Dibuat mengikuti waktu narasi. ===== */
 const PHF=1.65;const latarF=n=>{const G=GBV['fluida/'+n];g.fillStyle='#8cc152';g.fillRect(-540,-960,2160,3840);if(G&&G.ok)g.drawImage(G.im,-30,-54,1140,2027);if(n!=='sungai')tepiReels();if(n==='kebun')tepiLebar('fluida/kebunL')};
 /* Reels: pinggiran memakai latar yang dirender lebih lebar, bukan pantulan */
-function tepiLebar(n){const V=videoS();if(!V||!V.sos||!SOSE)return;const G=GBV[n];if(!G){gbMuat(n).catch(()=>{});return}if(!G.ok)return;const e=SOSE.getContext('2d'),z=SOS.s*V.k;e.drawImage(G.im,SOS.x*V.k+(540-1140*.65)*z,SOS.y*V.k+(959.5-2027*.65)*z,1140*1.3*z,2027*1.3*z)}
+function tepiLebar(n,al=1){const V=videoS();if(!V||!V.sos||!SOSE)return;const G=GBV[n];if(!G){gbMuat(n).catch(()=>{});return}if(!G.ok)return;const e=SOSE.getContext('2d'),z=SOS.s*V.k;e.save();e.globalAlpha=al;e.drawImage(G.im,SOS.x*V.k+(540-1140*.65)*z,SOS.y*V.k+(959.5-2027*.65)*z,1140*1.3*z,2027*1.3*z);e.restore()}
 const FA='#1c7ed6',FV='#e8590c',FQ='#7048e8';
 /* semburan: kecepatan dicari supaya jatuh tepat di titik tuju (px); air tetap parabola */
 const SEM={x:383,y:960,a:30*Math.PI/180,G:2646};
@@ -4426,7 +4426,7 @@ const SKT={masjid:[1989,2012],kantor:[4900,2455],pasar:[1993,3241],museum:[3986,
 const pmS=(x,y)=>[94+x*.15,1060-y*.15],SKB='#1c7ed6',SKO='#e8590c',SKH='#2b8a3e',SKU='#7048e8';
 const kotaF=()=>V3D.get('bima6',S=>{S.cam.near=1;S.cam.far=700;const K=V3D.kotaBima();S.scene.add(K.G);const d=new V3D.THREE.DirectionalLight(0xfff0d0,1.0);d.position.set(-40,30,30);S.scene.add(d);return{K}});
 function langitS(te=1){g.fillStyle=LGa(0,0,0,1920,[[0,'#63b3f5'],[.45,'#c9e9ff'],[1,'#eef9ff']]);g.fillRect(-540,-960,2160,3840);if(te)tepiReels()}
-function mejaS(p=1){const G=GBV['peta/meja'];if(!G||!G.ok)return;g.save();g.globalAlpha*=p;g.drawImage(G.im,-30,-54,1140,2027);g.restore();if(p>=1)tepiReels()}
+function mejaS(p=1){const G=GBV['peta/meja'];if(!G||!G.ok)return;g.save();g.globalAlpha*=p;g.drawImage(G.im,-30,-54,1140,2027);g.restore();if(p>=1){tepiReels();tepiLebar('peta/mejaL')}}
 /* kertas berisi peta. p: kemunculan cetakan */
 function cetakS(p=1){if(p<=0)return;const G=GBV['peta/cetak'];g.save();g.globalAlpha*=clamp(p);txt('PETA KOTA BIMA',94,292,66,'#1f2a44',1,'left',900);if(G&&G.ok){g.save();g.globalCompositeOperation='multiply';g.drawImage(G.im,94,330,892,730);g.restore()}g.strokeStyle='#1f2a44';g.lineWidth=6;g.strokeRect(94,330,892,730);
  /* mata angin */g.save();g.translate(938,262);g.fillStyle='#e03131';g.beginPath();g.moveTo(0,-46);g.lineTo(15,8);g.lineTo(0,0);g.lineTo(-15,8);g.closePath();g.fill();txt('U',0,48,40,'#1f2a44',1,'center',900);g.restore();
@@ -4441,7 +4441,7 @@ function arcS(x,y,X,Y,p){g.save();for(const[c,w]of[['#fff',15],[SKO,8]]){stroke(
 function panelS(y,h,p,col=SKU){popAt(p,540,y,()=>{frect(-452,-h/2+12,904,h,46,'rgba(20,30,60,.26)',null);frect(-452,-h/2,904,h,46,'rgba(255,255,255,.97)',col,9)})}
 /* kamera kota: [az, el, d, x, z] */
 function kamS(S,a,b,u){const e=easeIO(clamp(u)),L=i=>lerp(a[i],b[i],e),d=Math.exp(lerp(Math.log(a[2]),Math.log(b[2]),e));V3D.orbit(S,L(0),L(1),d,[L(3),0,L(4)])}
-const KSA=[-82,20,30,-17,-13],KSB=[-74,22,34,-9.5,2.5],KSC=[-52,28,84,-4,0],KSD=[-8,42,238,0,8],KSE=[0,89.8,170,0,12.6],KSF=[0,89.9,238.8,0,17.67];
+const KSA=[-82,20,30,-17,-13],KSB=[-74,22,34,-9.5,2.5],KSC=[-52,28,84,-4,0],KSD=[-8,42,238,0,15],KSE=[0,89.8,170,0,12.6],KSF=[0,89.9,238.8,0,17.67];
 function lblK(S,T,s,dx,dy,col,p,sz=50){lblT(S,[T[0]/100-29.73,1.2,24.33-T[1]/100],s,dx,dy,col,p,sz)}
 VIDS.skala6={need3d:true,cermin:true,aset:['bima'],gbr:['peta/meja','peta/cetak'],title:'Kok Bisa Satu Kota Muat di Selembar Kertas?',sub:'Matematika · Kelas 6',uli:'teropong',music:'ceria',theme:'vector',cap:'chunk',audio:'vid/skala6/',unit:{c:'k6',s:'mtk',t:'Perbesaran dan perkecilan gambar'},scenes:[
  {label:'Kota Bima',beats:[
@@ -4457,7 +4457,7 @@ VIDS.skala6={need3d:true,cermin:true,aset:['bima'],gbr:['peta/meja','peta/cetak'
   {say:'Semua jarak di kota kita perkecil [sama banyak].',uli:'ide',min:4.2,fx:[['slide','@5',1.2],['ding','@7']]},
   {say:'[Satu kilometer] di kota, jadi [satu sentimeter] di kertas.',uli:'hitung',min:5,fx:[['pop','@1'],['pop','@6']]},
   {say:'Nah, sekarang kotanya [muat] di kertas!',uli:'sorak',min:4,fx:[['slide','@1',1],['tada','@3']]}],
-  draw(k,t){const S=kotaF(),a=k(0,'@1',1.5),b=k(1,'@4',1.5),m=k(1,'@3',.9),f=easeIO(k(3,'@1',1.0));if(m<1)langitS(0);mejaS(m);if(m<1)tepiReels();S.K.set({tinggi:1-f});if(b>0)kamS(S,KSE,KSF,b);else kamS(S,KSD,KSE,a);cetakS(k(3,'@1',.8));if(f<1){g.save();g.globalAlpha=1-clamp(f*1.6-.6);if(m>0)softShadow(560,1075,430,40,.35*m*(1-f));d3p(S);g.restore()}
+  draw(k,t){const S=kotaF(),a=k(0,'@1',1.5),b=k(1,'@4',1.5),m=k(1,'@3',.9),f=easeIO(k(3,'@1',1.0));if(m<1)langitS(0);tepiReels();mejaS(m);if(m<1)tepiLebar('peta/mejaL',m);S.K.set({tinggi:1-f});if(b>0)kamS(S,KSE,KSF,b);else kamS(S,KSD,KSE,a);cetakS(k(3,'@1',.8));if(f<1){g.save();g.globalAlpha=1-clamp(f*1.6-.6);if(m>0)softShadow(560,1075,430,40,.35*m*(1-f));d3p(S);g.restore()}
    const pp=k(1,'@4',.4)*(1-k(2,0,.3));if(pp>0){const u=(t*.8)%1,o=46*(1-u);[[110-o,345-o,1,1],[970+o,345-o,-1,1],[110-o,1045+o,1,-1],[970+o,1045+o,-1,-1]].forEach(([x,y,sx,sy])=>arrow(x-sx*46,y-sy*46,x+sx*24,y+sy*24,pp,SKO,13));lblS('semua jarak diperkecil sama banyak',540,1185,SKO,k(1,'@6',.4)*(1-k(2,0,.3)),48)}
    const r=k(2,'@1',.5)*(1-k(3,0,.3));if(r>0){const y=1118;line(390,y,540,y,r,SKB,14);[390,540].forEach(x=>line(x,y-26,x,y+26,r,SKB,10));lblS('1 km di kota',250,1204,SKB,r,54);const z=k(2,'@6',.4)*(1-k(3,0,.3));arrow(476,1204,576,1204,z,'#1f2a44',12);lblS('1 cm di kertas',800,1204,SKO,z,54)}
    lblS('MUAT!',540,690,SKH,k(3,'@3',.4),120)}},
@@ -4710,7 +4710,7 @@ function close(){if(!S)return;stopSpeech();try{clearInterval(AU.iv);if(AU.ac){AU
 /* rekam/pratinjau deterministik */
 function seek(sec){if(!S)return;S.play=true;const dt=1/30;for(let t=0;t<sec&&!S.ended;t+=dt)tick(dt);frame()}
 const V3D_V=13;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
-function open3(id,opt={}){const X=VIDS[id];if(X&&X.gbr&&!X.gbr.every(n=>GBV[n]&&GBV[n].ok)){Promise.all(X.gbr.map(gbMuat)).then(()=>open3(id,opt),()=>{const q=X.gbr;X.gbr=null;open3(id,opt);X.gbr=q});return true}if(!X||!X.need3d||window.V3D&&(X.aset||[]).every(V3D.siap))return open(id,opt);const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f211bd9;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 20px system-ui';w.textContent='Menyiapkan animasi 3D…';document.body.appendChild(w);
+function open3(id,opt={}){const X=VIDS[id];if(opt.sos&&X&&X.gbr)[['fluida/kebun','fluida/kebunL'],['peta/meja','peta/mejaL']].forEach(([a,b])=>{if(X.gbr.includes(a))gbMuat(b).catch(()=>{})});if(X&&X.gbr&&!X.gbr.every(n=>GBV[n]&&GBV[n].ok)){Promise.all(X.gbr.map(gbMuat)).then(()=>open3(id,opt),()=>{const q=X.gbr;X.gbr=null;open3(id,opt);X.gbr=q});return true}if(!X||!X.need3d||window.V3D&&(X.aset||[]).every(V3D.siap))return open(id,opt);const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f211bd9;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 20px system-ui';w.textContent='Menyiapkan animasi 3D…';document.body.appendChild(w);
  load3d().then(()=>Promise.all((X.aset||[]).map(n=>V3D.muat(n)))).then(()=>{w.remove();open(id,opt)},()=>{w.textContent='Animasi 3D perlu internet sekali untuk diunduh. Coba lagi saat online, ya.';setTimeout(()=>{w.remove();opt.onClose&&opt.onClose()},2600)});return true}
 window.JVID={_au:()=>({AU,sfx,musTick,S}),open:open3,load3d,close,list:()=>Object.keys(VIDS),meta:()=>Object.entries(VIDS).map(([id,V])=>({id,title:V.title,sub:V.sub,unit:V.unit,audio:V.audio,promo:!!V.promo,n:beatCount(V)})),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,preview:V.preview||null,times:V.times||null,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_kata:()=>{if(!S)return 0;const b=curBeat(),ws=words(b.say);let q=-1;ws.forEach((o,i)=>{if(wordT(i)<=S.lt+.05)q=i});return q<0?0:ws[q].at+ws[q].w.length/2},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
 })();
