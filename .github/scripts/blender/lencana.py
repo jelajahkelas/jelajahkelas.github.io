@@ -261,6 +261,29 @@ def tg(n):
     if n=='silang':
         cak((0,0,0),1,.34,'#FF4B5C',.1)
         for a in(1,-1):kubus((0,-.24-.004*a,0),(1.25,.2,.26),W,.09,(0,a*math.pi/4,0))
+def tk(n):
+    if n in('apelm','apelh'):
+        import bmesh
+        me=bpy.data.meshes.new('ap');V=[];Fc=[];A,B_=64,40
+        for i in range(B_+1):
+            th=.001+(math.pi-.002)*i/B_
+            for j in range(A):
+                a=j*TAU/A;R_=1-.40*math.exp(-(th/.40)**2)-.20*math.exp(-((math.pi-th)/.36)**2);lb=1+.035*math.cos(5*a)*max(0,(th-1.7)/1.4)
+                w=Sn(th)*R_*(1.02-.10*max(0,th-1.5))*lb;V.append((C(a)*w,Sn(a)*w,C(th)*R_*.93))
+        for i in range(B_):
+            for j in range(A):Fc.append((i*A+j,(i+1)*A+j,(i+1)*A+(j+1)%A,i*A+(j+1)%A))
+        me.from_pydata(V,[],Fc);o=bpy.data.objects.new('ap',me);S.collection.objects.link(o)
+        for q in me.polygons:q.use_smooth=True
+        h,h2=('#F0263C','#FF8A3A') if n=='apelm' else ('#6FC22E','#D6EE5A');m=mat(h,.22,coat=.6);t=m.node_tree;pb=t.nodes['Principled BSDF'];tc=t.nodes.new('ShaderNodeTexCoord');mp=t.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(5,5,.7);nz=t.nodes.new('ShaderNodeTexNoise');rp=t.nodes.new('ShaderNodeValToRGB');t.links.new(tc.outputs['Object'],mp.inputs[0]);t.links.new(mp.outputs[0],nz.inputs[0]);t.links.new(nz.outputs[0],rp.inputs[0]);c=pb.inputs['Base Color'].default_value[:];c2=mat(h2).node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value[:];rp.color_ramp.elements[0].color=c;rp.color_ramp.elements[0].position=.52;rp.color_ramp.elements[1].color=[c[k]*.45+c2[k]*.55 for k in range(3)]+[1];rp.color_ramp.elements[1].position=.8;t.links.new(rp.outputs[0],pb.inputs['Base Color']);me.materials.append(m)
+        kurva([(0,0,.42),(.03,0,.75),(.12,0,1.08)],.05,KD);bola((.42,-.05,1.06),(.34,.13,.045),G_,.35,rot=(.35,-.35,-.1))
+    if n in('klb','klo'):bola((0,0,0),1,'#2F8CFF' if n=='klb' else '#FF8A1F',.04,coat=1);[torus((0,0,0),.985,.035+.02*q,'#BFE0FF' if n=='klb' else '#FFE0B0',(1.15+.38*q,.5,.3)) for q in range(2)]
+    if n in('pmm','pmu'):
+        h='#FF4F7B' if n=='pmm' else '#8B5CF6';bola((0,0,0),(.72,.6,.6),h,.15,coat=1)
+        for a in range(3):kurva([(-.4+a*.4,-.60,-.2),(-.3+a*.4,-.63,.0),(-.36+a*.4,-.58,.26)],.06,W)
+        for sd in(-1,1):
+            for k in range(5):a=(k-2)*.34;poly([(0,0),(sd*.62*C(a-.13),.62*Sn(a-.13)),(sd*.62*C(a+.13),.62*Sn(a+.13))],.12,h if k%2 else W,(sd*.62,(k%2)*.03,0),.02,.3)
+    if n=='krj':
+        tab((0,0,-.35),.72,.85,'#C98A48',bev=.05,r2=1.0,v=40,ro=.7);tab((0,0,.055),.92,.06,'#8A5A2C',bev=0,v=40);[torus((0,0,z),r,.05,c) for z,r,c in((-.7,.75,'#A86B30'),(-.42,.84,'#E0A860'),(-.14,.93,'#A86B30'),(.08,1.0,'#E0A860'))];[kurva([(C(a)*.73,Sn(a)*.73,-.74),(C(a)*1.0,Sn(a)*1.0,.06)],.028,'#A86B30') for a in [i*TAU/22 for i in range(22)]]
 GR='dash cal tv teach report team anak gear exit quiz key'.split()
 SEMUA=[f'capai/{n}{k}' for n in('api','xp','perfect','game','test','team','chest','star') for k in(1,2,3)]+[f'lencana/m{k}' for k in range(1,13)]+['lencana/pendukung']+[f'liga/medal{k}' for k in(1,2,3)]+[f'liga/tier{k}' for k in range(10)]+[f'nav/g-{n}' for n in GR]+[f'nav/i-{n}' for n in('flame','gem','heart','bolt','check','clock','ice')]
 def buat2(n):
@@ -272,6 +295,7 @@ def buat2(n):
         elif b.startswith('medal'):medal(int(b[-1]))
         elif b.startswith('tier'):tier(int(b[-1]))
         elif d_=='tg':tg(b)
+        elif d_=='tk':tk(b)
         elif b[:2]=='g-':guru(b[2:])
         else:ic(b[2:])
     if not lencana:I['_']=f;buat('_');os.replace('/tmp/w/ikon/_.png',f'/tmp/w/lc/{d_}-{b}.png');return

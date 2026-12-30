@@ -354,3 +354,22 @@ Bentuk (clay) → kerapatan rangka → bahan (PBR) → noda/usia → tekstur (ba
 - Tidak ada peliharaan, maskot, lencana, kartu, atau tokoh game berupa hewan. Pendamping = avatar murid; sebelum masuk = logo JELAS.
 - Pengganti: katak → anak tampak atas (Lompat Teratai), cacing → kereta (Kereta Jawaban), ikan → botol pesan (Pancing Botol), kumbang → robot roda, tokoh Petualangan Berdua → robot berkaca helm (Roka, Kubo, Nana, Lumi). Kode mode lama (`katak`, `ular`, `pancing`, `oyen` dst.) tetap supaya data dan main bareng tidak rusak.
 - Materi pelajaran tentang hewan tetap ada.
+
+## Narasi yang mudah dipahami (30 Des 2026, hasil belajar dari riset dan panduan naskah)
+Sumber: Brame 2016 (CBE Life Sci Educ, PMC5132380), Mayer 2021 (prinsip video belajar), UF/IFAS WC124 (menulis untuk telinga), Understood.org (penjumlahan dengan benda). WAJIB untuk semua video baru:
+1. **Satu kalimat satu gagasan.** Panjang kalimat: TK-kelas 3 maksimal 8 kata, kelas 4-6 maksimal 10, SMP/SMA maksimal 14.
+2. **Seperti mengobrol.** Sapa "kamu", ajak "ayo". Pakai kata kerja yang bisa dilihat (gabungkan, lompat, tuang).
+3. **Lihat dulu, baru namanya, baru lambangnya.** Istilah baru disebut setelah anak melihat kejadiannya (apel digabung -> "ini disebut menambah" -> tanda +).
+4. **Istilah tidak berganti-ganti.** Sekali "digabung", seterusnya "digabung".
+5. **Tanya, lalu diam 3-5 detik.** Beri waktu menebak (`min` beat dipanjangkan), baru jawab di kalimat berikutnya.
+6. **Kata "ini/itu" hanya kalau bendanya sedang disorot** saat kata itu diucapkan.
+7. **Layar tidak mengulang seluruh narasi.** Di gambar cukup angka, tanda, atau 1-2 kata kunci.
+8. **Buang yang tidak perlu**: tanpa basa-basi pembuka, tanpa info tambahan yang tidak dipakai di soal.
+9. **Satu cerita, satu benda** dari awal sampai konsepnya jelas; benda lain baru di latihan.
+10. **Pola: contoh -> contoh bersama -> giliranmu.** Contoh kedua dikerjakan bersama, lalu anak mencoba sendiri.
+11. **Kata sambung sebab-akibat** (jadi, karena, lalu) supaya langkahnya nyambung.
+12. **Uji baca keras-keras.** Kalau harus ambil napas di tengah, pecah kalimatnya.
+Contoh penerapan: `tambah1`.
+
+## Video dengan foto hasil Blender (30 Des 2026)
+`gbr:['folder/nama',...]` pada VIDS memuat `lib/folder/nama.webp` sebelum video dibuka; gambar dengan `gb`, `diMeja` (benda + bayangan di meja), `pulauN`, `tokohP` (tokoh melompat dari lembar gerak `anak.webp`). Lebih ringan dari WebGL dan tampak 3D. Sumber: `blender/meja.py`, `lencana.py tk/*`, tokoh dari `AVATAR3D.lompat`.

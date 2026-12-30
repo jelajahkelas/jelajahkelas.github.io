@@ -4241,6 +4241,86 @@ VIDS.virus10={need3d:true,cermin:true,aset:['virus'],title:'Kok Bisa Satu Virus 
   {say:'Tantangan! Siklus mana yang [langsung] menghancurkan sel inang?',uli:'sorak',min:5.5,fx:[['tada',0],['hmm','@7']]}],
   draw(k,t){bgVir(t);const b=k(1,0,.4);if(b<=0)tepiReels();if(b<=0)[['Kapsid','selubung protein virus','#7048e8'],['DNA atau RNA','salah satu saja','#e8590c'],['Litik','sel inang langsung pecah','#e03131'],['Lisogenik','DNA virus menyisip dulu','#1c7ed6'],['Vaksin','dari virus yang dilemahkan','#2b8a3e']].forEach(([a,c,col],i)=>popAt(k(0,.2+i*.6,.5),540,340+i*190,()=>{frect(-440,-76,880,152,34,'#fff',col,7);txt(a,0,-8,54,col,1,'center',900);txt(c,0,50,42,NV,1,'center',800)}));
    else{const S=litikS();S.L.atur({t,datang:1,bagian:1,rakit:1,suntik:1,bengkak:.35});V3D.orbit(S,Math.sin(t*.5)*10,7,18.2,[0,.05,0]);d3p(S);frect(130,235,820,150,40,'#fff','#e8590c',8);txt('TANTANGAN!',540,340,86,'#e8590c',b,'center',900);qmark(880,1120,170,k(1,'@7',.5),t,'#ffd43b')}}}]};
+/* ===== tambah1: penjumlahan sampai 10 (kelas 1) — benda & tokoh hasil Blender, digambar sebagai foto ===== */
+const GBV={};
+function gbMuat(n){const[f,v]=n.split('/');if(GBV[n])return GBV[n].p;const im=new Image(),o=GBV[n]={im,ok:false};o.p=new Promise((y,t)=>{im.onload=()=>{o.ok=true;y()};im.onerror=()=>{delete GBV[n];t()}});im.src=`lib/${n}.webp?v=1`;return o.p}
+function gb(n,x,y,w,p=1,o={}){const G=GBV['tambah/'+n];if(!G||!G.ok||p<=0)return;const h=w*G.im.height/G.im.width,s=o.rata?1:pop(p);g.save();if(o.rata)g.globalAlpha*=clamp(p);g.translate(x,y);if(o.rot)g.rotate(o.rot);g.scale(s,s);g.drawImage(G.im,-w/2,-h*(o.bawah?1:.5),w,h);g.restore()}
+const TM_R='#e03131',TM_H='#2f9e44',TM_U='#7048e8',TM_J='#e8590c';
+function bgMeja(){const G=GBV['tambah/meja'];g.fillStyle='#c79a68';g.fillRect(-540,-960,2160,3840);if(G&&G.ok)g.drawImage(G.im,-30,-54,1140,2027)}
+/* benda di meja: bayangan menempel di meja, benda terangkat sejauh naik */
+function diMeja(n,x,y,w,p=1,naik=0){if(p<=0)return;const q=clamp(p);softShadow(x+8,y+w*.02,w*.5*(1-naik/900),w*.13*(1-naik/900),.42*q*(1-clamp(naik/700)*.6));gb(n,x,y-naik,w,p,{bawah:1})}
+function lengkungKe(a,b,p,h){const e=easeIO(clamp(p));return[lerp(a[0],b[0],e),lerp(a[1],b[1],e),Math.sin(e*Math.PI)*h]}
+function ubin(s,x,y,col,p,sz=150){popAt(p,x,y,()=>{const w=Math.max(sz*1.02,sz*.62*s.length+40);frect(-w/2,-sz*.62+10,w,sz*1.24,34,'rgba(20,30,60,.16)',null);frect(-w/2,-sz*.62,w,sz*1.24,34,'#fff',col,8);txt(s,0,sz*.33,sz*.92,col,1,'center',900)})}
+/* papan kalimat matematika: a + b = c; tiap bagian punya progres sendiri; nyala = bagian yang sedang dibahas */
+function kalimatM(a,b,c,P,y=560,nyala=-1,t=0){const L=[[a,150,TM_R],['+',345,TM_J],[b,540,TM_H],['=',735,TM_J],[c,930,TM_U]];L.forEach(([s,x,col],i)=>{const n=i===nyala;if(n&&P[i]>0){g.save();g.globalAlpha=.55+.2*Math.sin(t*4);fcirc(x,y,128,'#ffe066',null);g.restore()}ubin(String(s),x,y,col,P[i]*(n?1:1),n?166:148)})}
+function langitP(t){g.fillStyle=LGa(0,-300,0,2100,[[0,'#5bb8ff'],[.62,'#d5f0ff'],[1,'#f4fbff']]);g.fillRect(-540,-960,2160,3840);[[200,300,300,.6],[860,210,250,.9],[600,1480,360,.4],[80,1600,260,.7]].forEach(([x,y,w,k])=>gb('awan',((x+t*9*k+300)%1700)-300,y,w,1))}
+/* pulau bernomor + tokoh. Satuan u = piksel per meter; waktu lompat memakai detik asli supaya geraknya wajar */
+const LJT=[0,.08,.16,.25,.33,.39,.44,.49,.54,.585,.63,.69,.75,.81,.87,.93,.985,1.04,1.09,1.15,1.23,1.32,1.42,1.52],LJD={w:360,k:6,m:2.36,kx:.52443,ky:.93067};
+function pulauN(n,x,y,w,o={}){const d=o.goyang||0,yy=y+d;gb(n%2?'pulau1':'pulau2',x,yy+w*.17,w,1);numTag(x,yy+w*.30,String(n),1,o.nyala?TM_J:'#1f2a44',w*.23);if(o.nyala){g.save();g.globalAlpha=.8;g.strokeStyle='#ffd43b';g.lineWidth=10;g.beginPath();g.arc(x,yy+w*.30,w*.215+5*Math.sin(S.clock*5),0,TAU);g.stroke();g.restore()}}
+function anakF(f,x,y,u){const G=GBV['tambah/anak'];if(!G||!G.ok)return;const D=LJD,s=D.m*u;g.drawImage(G.im,f%D.k*D.w,Math.floor(f/D.k)*D.w,D.w,D.w,x-D.kx*s,y-D.ky*s,s,s)}
+const goyangP=t=>t<0||t>1.15?0:9*Math.exp(-3.6*t)*Math.sin(t*13);
+/* xs: letak pulau; i: pulau asal; T: detik sejak mulai lompat (<0 = berdiri) */
+function tokohP(xs,y,u,i,T){let f=0,x=xs[i],yy=y,b=1;if(T>=0&&T<1.62&&i<xs.length-1){while(f<LJT.length-1&&(LJT[f]+LJT[f+1])/2<T)f++;if(T>1.57)f=0;const q=clamp((T-.54)/.5);x=lerp(xs[i],xs[i+1],q);yy=y-4*.32*u*q*(1-q)+(T>1.04?goyangP(T-1.04):0);b=1-.6*Math.sin(q*Math.PI)}else if(T>=1.62&&i<xs.length-1)x=xs[i+1];
+ g.save();g.globalAlpha*=.5*b;g.fillStyle='#123d12';g.beginPath();g.ellipse(x,y+2,u*.24*b,u*.07*b,0,0,TAU);g.fill();g.restore();anakF(f,x,yy,u)}
+function debuP(x,y,T,s=1){if(T<0||T>.7)return;const e=1-Math.pow(1-T/.7,3);for(let k=0;k<9;k++){const sd=k%2?1:-1,r=(16+k%3*8)*s*(1+e);g.save();g.globalAlpha=.75*(1-e);g.fillStyle='#fffdf4';g.beginPath();g.arc(x+sd*(24+k*13)*e*s*1.3,y-(4+k%4*9)*e*s,r,0,TAU);g.fill();g.restore()}}
+function busurL(xs,i,y,p,lbl,h=250){if(p<=0)return;const a=xs[i]+20,b=xs[i+1]-20,q=clamp(p);g.save();g.strokeStyle='#fff';g.lineWidth=18;g.lineCap='round';for(const [c,w] of [['#fff',20],[TM_J,10]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let j=0;j<=24*q;j++){const u=j/24,X=lerp(a,b,u),Y=y-4*h*u*(1-u);j?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke()}g.restore();if(lbl)numTag((a+b)/2,y-h-6,lbl,clamp((p-.5)*2),TM_J,52)}
+const mulaiL=(k,b,d=0)=>{const q=k(b,d,1.62);return q<=0?-1:q>=1?9:q*1.62};
+VIDS.tambah1={cermin:true,gbr:['meja','apelm','apelh','klb','klo','pmm','pmu','pulau1','pulau2','awan','anak'].map(x=>'tambah/'+x),title:'Kok Bisa 3 Tambah 2 Jadi 5?',sub:'Matematika · Kelas 1',uli:'hitung',music:'ceria',theme:'vector',cap:'chunk',audio:'vid/tambah1/',unit:{c:'k1',s:'mtk',t:'Penjumlahan sampai dengan 10'},scenes:[
+ {label:'Tebak dulu',beats:[
+  {say:'Ada [tiga] apel merah di meja.',uli:'hitung',min:3.4,fx:[['pop','@1'],['pop','@1+0.2'],['pop','@1+0.4']]},
+  {say:'Lalu, Ibu memberi [dua] apel hijau.',uli:'hitung',min:3.8,fx:[['slide','@3'],['pop','@4'],['pop','@4+0.3']]},
+  {say:'Sekarang, apelnya ada [berapa]? Coba tebak!',uli:'hmm',min:5.6,fx:[['hmm','@4']]}],
+  draw(k,t){bgMeja();[120,275,430].forEach((x,i)=>diMeja('apelm',x,1210,162,k(0,'@1+'+(i*.2),.5)));[800,955].forEach((x,i)=>{const q=easeIO(k(1,'@2+'+(i*.3),1.1));if(q>0)diMeja('apelh',lerp(1240,x,q),1210,162,1,Math.sin(q*Math.PI)*190)});
+   numTag(275,940,'3',k(0,'@1+0.6',.4),TM_R,84);numTag(877,940,'2',k(1,'@4+0.5',.4),TM_H,84);const q=k(2,'@4',.5);if(q>0){ubin('?',540,560,TM_U,q,250)}}},
+ {label:'Digabung',beats:[
+  {say:'Supaya tahu, apelnya kita [gabungkan].',uli:'ide',min:4,fx:[['slide','@2',1],['ding','@4']]},
+  {say:'Ayo, hitung bersamaku!',uli:'lambai',min:1.8,fx:[['pop',0]]},
+  {say:'Satu... dua... tiga... empat... [lima].',uli:'hitung',min:5.6,fx:[['pop','@0'],['pop','@1'],['pop','@2'],['pop','@3'],['ding','@4']]},
+  {say:'Semuanya ada [lima] apel!',uli:'sorak',min:3.4,fx:[['tada','@2']]}],
+  draw(k,t){bgMeja();const q=easeIO(k(0,'@2',1.5)),A=[120,275,430,800,955],B=[156,348,540,732,924];const r=k(0,'@4',.7);if(r>0){g.save();g.globalAlpha=.9*r;frect(40,990,1000,270,80,'rgba(255,255,255,.34)','#ffd43b',10);g.restore()}
+   A.forEach((x,i)=>{const c=k(2,'@'+i,.45),loncat=Math.sin(clamp(c)*Math.PI)*44;diMeja(i<3?'apelm':'apelh',lerp(x,B[i],q),lerp(1210,1220,q),lerp(162,172,q),1,loncat);if(c>0)numTag(B[i],920,String(i+1),c,i<3?TM_R:TM_H,66)});
+   const s=k(3,'@2',.5);if(s>0)ubin('5',540,560,TM_U,s,280)}},
+ {label:'Cara menulisnya',beats:[
+  {say:'Menggabungkan seperti ini disebut [menambah].',uli:'baca',min:4,fx:[['ding','@4']]},
+  {say:'Tanda ini dibaca [tambah]. Artinya, digabung.',uli:'tulis',min:4.2,fx:[['pop','@1'],['ding','@5']]},
+  {say:'Tanda ini dibaca [sama dengan]. Artinya, sama banyak.',uli:'tulis',min:4.4,fx:[['pop','@1'],['ding','@6']]},
+  {say:'Ayo baca! Tiga [tambah] dua [sama dengan] lima.',uli:'sorak',min:5,fx:[['pop','@2'],['pop','@3'],['pop','@4'],['pop','@5'],['tada','@7']]}],
+  draw(k,t){bgMeja();[156,348,540,732,924].forEach((x,i)=>diMeja(i<3?'apelm':'apelh',x,1220,172));stampV(540,330,'MENAMBAH',TM_J,k(0,'@4',.5)*(1-k(1,0,.3)),104,0);
+   const m=k(1,'@0',.4),s=k(2,'@0',.4),z=[k(3,'@2',.3),k(3,'@3',.3),k(3,'@4',.3),k(3,'@5',.3),k(3,'@7',.3)];let n=-1;if(z[0]>0)z.forEach((v,i)=>{if(v>0)n=i});else if(s>0)n=3;else if(m>0)n=1;kalimatM(3,2,5,[k(0,.2,.4),m,k(0,.5,.4),s,Math.max(k(2,'@6',.5),z[4])],600,n,t);
+   chip(540,345,'+ digabung',TM_J,k(1,'@5',.4)*(1-k(2,0,.3)),70);chip(540,345,'= sama banyak',TM_J,k(2,'@6',.4)*(1-k(3,0,.3)),70);
+   if(z[0]>0){numTag(348,920,'3',z[0],TM_R,72);numTag(828,920,'2',z[2],TM_H,72)}}},
+ {label:'Cara cepat',beats:[
+  {say:'Ada cara yang lebih [cepat]!',uli:'ide',min:3,fx:[['ding','@4']]},
+  {say:'Kamu sudah tahu ada [tiga]. Jadi, tidak usah mulai dari satu.',uli:'ide',min:5.4,fx:[['pop','@4']]},
+  {say:'Mulai dari [tiga]. Tambah dua artinya lompat [dua] kali.',uli:'hitung',min:4.6,fx:[['pop','@2'],['pop','@6'],['pop','@6+0.4']]},
+  {say:'Lompat satu... [empat].',uli:'hitung',min:3.2,fx:[['whoosh',.5],['pop',1.04]]},
+  {say:'Lompat dua... [lima]!',uli:'hitung',min:3.2,fx:[['whoosh',.5],['ding',1.04]]},
+  {say:'Hasilnya tetap [lima]. Lebih cepat, kan?',uli:'sorak',min:4.4,fx:[['tada','@2']]}],
+  draw(k,t){langitP(t);const xs=[190,540,890],y=985,T1=mulaiL(k,3),T2=mulaiL(k,4),a=T1>=1.04,b=T2>=1.04;kalimatM(3,2,b?5:'?',[1,1,1,1,1],330,k(5,'@2',.1)>0?4:-1,t);
+   xs.forEach((x,i)=>{const T=i===1?T1:i===2?T2:-1;pulauN(3+i,x,y,310,{goyang:goyangP(T-1.04),nyala:i===0?k(1,'@4',.1)>0&&T1<0:i===1?a&&T2<0:b});debuP(x,y,T-1.04,1.1)});
+   busurL(xs,0,y-30,k(2,'@6',.6)*(1-k(3,0,.3)),'1',300);busurL(xs,1,y-30,k(2,'@6+0.4',.6)*(1-k(4,0,.3)),'2',300);
+   tokohP(xs,y,225,T2>=0?1:0,T2>=0?T2:T1)}},
+ {label:'Giliranmu',beats:[
+  {say:'Sekarang giliranmu! [Empat] tambah [tiga].',uli:'lambai',min:4.4,fx:[['pop','@2'],['pop','@4']]},
+  {say:'Mulai dari empat, lompat [tiga] kali. Sampai di mana?',uli:'hmm',min:7,fx:[['pop','@4'],['hmm','@8']]},
+  {say:'Lompat satu... [lima].',uli:'hitung',min:3.1,fx:[['whoosh',.5],['pop',1.04]]},
+  {say:'Lompat dua... [enam].',uli:'hitung',min:3.1,fx:[['whoosh',.5],['pop',1.04]]},
+  {say:'Lompat tiga... [tujuh]!',uli:'hitung',min:3.1,fx:[['whoosh',.5],['ding',1.04]]},
+  {say:'Jadi, empat tambah tiga sama dengan [tujuh]. Hebat!',uli:'sorak',min:4.8,fx:[['tada','@6']]}],
+  draw(k,t){langitP(t);const xs=[140,407,673,940],y=1010,T=[mulaiL(k,2),mulaiL(k,3),mulaiL(k,4)],b=T[2]>=1.04;kalimatM(4,3,b?7:'?',[k(0,'@2',.4),k(0,'@3',.4),k(0,'@4',.4),k(0,'@4+0.4',.4),k(0,'@4+0.7',.4)],330,k(5,'@6',.1)>0?4:-1,t);
+   xs.forEach((x,i)=>{const q=i?T[i-1]:-1,dulu=i?T[i-1]>=1.04:1,lalu=i<3&&T[i]>=0;pulauN(4+i,x,y,240,{goyang:goyangP(q-1.04),nyala:dulu&&!lalu&&(i>0||k(1,'@2',.1)>0)});debuP(x,y,q-1.04,.9)});
+   [0,1,2].forEach(i=>busurL(xs,i,y-24,k(1,'@4+'+(i*.35),.5)*(1-k(2+i,0,.3)),String(i+1),240));let j=0;T.forEach((q,i)=>{if(q>=0)j=i});tokohP(xs,y,172,j,T[j])}},
+ {label:'Ingat ya',beats:[
+  {say:'Ingat, ya! Menambah artinya [digabung].',uli:'baca',min:4.4,fx:[['pop','@2'],['ding','@4']]},
+  {say:'Mulai dari bilangan pertama, lalu hitung [maju].',uli:'baca',min:4.6,fx:[['pop','@2'],['pop','@6'],['pop','@6+0.4']]}],
+  draw(k,t){bgMeja();const p=k(0,'@2',.5),q=k(1,'@0',.5);popAt(p,540,440,()=>{frect(-450,-170,900,340,50,'rgba(20,30,60,.14)',null);frect(-450,-182,900,340,50,'#fff',TM_J,9);[-330,-210,-90].forEach(x=>gb('apelm',x,-54,112));[90,210].forEach(x=>gb('apelh',x,-54,112));txt('+',0,-22,96,TM_J,1,'center',900);txt('digabung',0,106,84,TM_J,1,'center',900)});
+   popAt(q,540,870,()=>{frect(-450,-190,900,370,50,'rgba(20,30,60,.14)',null);frect(-450,-202,900,370,50,'#fff',TM_U,9);txt('hitung maju',0,112,84,TM_U,1,'center',900)});
+   if(q>.9){const X=[260,540,820],y=850;['3','4','5'].forEach((s,i)=>numTag(X[i],y,s,i?k(1,'@6+'+((i-1)*.4),.4):1,i?TM_U:TM_R,84));[0,1].forEach(i=>busurL(X,i,y-70,k(1,'@6+'+(i*.4),.4),'',52))}}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Kamu punya [lima] permen. Lalu, dapat [dua] lagi.',uli:'sorak',min:6,fx:[['tada',0],['pop','@3'],['slide','@6']]},
+  {say:'Permenmu jadi [berapa]? Jawab di soal berikutnya!',uli:'hmm',min:5.4,fx:[['hmm','@2']]}],
+  draw(k,t){bgMeja();[[190,1090],[420,1090],[650,1090],[300,1240],[530,1240]].forEach(([x,y],i)=>diMeja('pmm',x,y,200,k(0,'@3+'+(i*.12),.4)));[[890,1090],[800,1240]].forEach(([x,y],i)=>{const q=easeIO(k(0,'@6+'+(i*.3),1));if(q>0)diMeja('pmu',lerp(1260,x,q),y,200,1,Math.sin(q*Math.PI)*170)});
+   kalimatM(5,2,'?',[k(0,'@3',.4),k(0,'@6',.4),k(0,'@7',.4),k(1,0,.4),k(1,'@2',.4)],540,k(1,'@2',.1)>0?4:-1,t)}}]};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
@@ -4451,7 +4531,7 @@ function close(){if(!S)return;stopSpeech();try{clearInterval(AU.iv);if(AU.ac){AU
 /* rekam/pratinjau deterministik */
 function seek(sec){if(!S)return;S.play=true;const dt=1/30;for(let t=0;t<sec&&!S.ended;t+=dt)tick(dt);frame()}
 const V3D_V=11;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
-function open3(id,opt={}){const X=VIDS[id];if(!X||!X.need3d||window.V3D&&(X.aset||[]).every(V3D.siap))return open(id,opt);const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f211bd9;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 20px system-ui';w.textContent='Menyiapkan animasi 3D…';document.body.appendChild(w);
+function open3(id,opt={}){const X=VIDS[id];if(X&&X.gbr&&!X.gbr.every(n=>GBV[n]&&GBV[n].ok)){Promise.all(X.gbr.map(gbMuat)).then(()=>open(id,opt),()=>{open(id,opt)});return true}if(!X||!X.need3d||window.V3D&&(X.aset||[]).every(V3D.siap))return open(id,opt);const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f211bd9;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 20px system-ui';w.textContent='Menyiapkan animasi 3D…';document.body.appendChild(w);
  load3d().then(()=>Promise.all((X.aset||[]).map(n=>V3D.muat(n)))).then(()=>{w.remove();open(id,opt)},()=>{w.textContent='Animasi 3D perlu internet sekali untuk diunduh. Coba lagi saat online, ya.';setTimeout(()=>{w.remove();opt.onClose&&opt.onClose()},2600)});return true}
 window.JVID={_au:()=>({AU,sfx,musTick,S}),open:open3,load3d,close,list:()=>Object.keys(VIDS),meta:()=>Object.entries(VIDS).map(([id,V])=>({id,title:V.title,sub:V.sub,unit:V.unit,audio:V.audio,promo:!!V.promo,n:beatCount(V)})),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,preview:V.preview||null,times:V.times||null,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_kata:()=>{if(!S)return 0;const b=curBeat(),ws=words(b.say);let q=-1;ws.forEach((o,i)=>{if(wordT(i)<=S.lt+.05)q=i});return q<0?0:ws[q].at+ws[q].w.length/2},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
 })();
