@@ -1,5 +1,6 @@
 # Memotong satu berkas narasi panjang (mis. dari Google AI Studio) menjadi satu berkas per kalimat beat,
-# lalu diproses video_suara.py. Pakai: python3 pecah_suara.py <berkas> <naskah.txt: id\tteks> <folder-keluaran>
+# lalu diproses video_suara.py. Pakai: python3 pecah_suara.py <berkas> <naskah.txt: id\tteks> <folder-keluaran> [potong.txt: id\tmulai\takhir]
+# potong.txt (opsional) = batas yang sudah dicek manual/dengan dengar.py; dipakai bila pemotongan otomatis meleset (narasi pendek ber-elipsis).
 import sys,re,os,subprocess,numpy as np
 f,nas,out=sys.argv[1:4];L=[l.split('\t') for l in open(nas,encoding='utf-8').read().splitlines() if '\t' in l];n=len(L)
 def syl(t):
@@ -14,6 +15,11 @@ while i<t:
         if j-i>=14:P.append((i,j))
         i=j
     else:i+=1
+if len(sys.argv)>4:
+    os.makedirs(out,exist_ok=True)
+    for l in open(sys.argv[4],encoding='utf-8').read().splitlines():
+        c,p0,p1=l.split('\t');subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(sr),'-ac','1','-i','-','-c:a','flac',f'{out}/{c}.flac'],input=x[int(float(p0)*sr):int(float(p1)*sr)].tobytes(),check=True)
+    open(f'{out}/naskah.txt','w',encoding='utf-8').write('\n'.join('\t'.join(q) for q in L));sys.exit()
 S=[syl(q[1]) for q in L];B=[(s,s)]+P+[(t,t)];m=len(B)
 bicara=lambda p,q:B[q][0]-B[p][1]
 laju=(t-s)/sum(S);INF=1e9;D=np.full((n+1,m),INF);K=np.zeros((n+1,m),int);D[0,0]=0

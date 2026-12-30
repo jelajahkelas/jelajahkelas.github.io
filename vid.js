@@ -4268,57 +4268,57 @@ const mulaiL=(k,b,d=0)=>{const q=k(b,d,1.62);return q<=0?-1:q>=1?9:q*1.62};
 VIDS.tambah1={cermin:true,gbr:['meja','apelm','apelh','klb','klo','pmm','pmu','pulau1','pulau2','awan','anak'].map(x=>'tambah/'+x),title:'Kok Bisa 3 Tambah 2 Jadi 5?',sub:'Matematika · Kelas 1',uli:'hitung',music:'ceria',theme:'vector',cap:'chunk',audio:'vid/tambah1/',unit:{c:'k1',s:'mtk',t:'Penjumlahan sampai dengan 10'},scenes:[
  {label:'Tebak dulu',beats:[
   {say:'Ada [tiga] apel merah di meja.',uli:'hitung',min:3.4,fx:[['pop','@1'],['pop','@1+0.2'],['pop','@1+0.4']]},
-  {say:'Lalu, Ibu memberi [dua] apel hijau.',uli:'hitung',min:3.8,fx:[['slide','@3'],['pop','@4'],['pop','@4+0.3']]},
-  {say:'Sekarang, apelnya ada [berapa]? Coba tebak!',uli:'hmm',min:5.6,fx:[['hmm','@4']]}],
+  {say:'Lalu, Ibu memberi [dua] apel hijau.',uli:'hitung',min:3.6,fx:[['slide','@3'],['pop','@4'],['pop','@4+0.3']]},
+  {say:'Sekarang, apelnya ada [berapa]? Coba tebak!',uli:'hmm',min:5,fx:[['hmm','@4']]}],
   draw(k,t){bgMeja();[120,275,430].forEach((x,i)=>diMeja('apelm',x,1210,162,k(0,'@1+'+(i*.2),.5)));[800,955].forEach((x,i)=>{const q=easeIO(k(1,'@2+'+(i*.3),1.1));if(q>0)diMeja('apelh',lerp(1240,x,q),1210,162,1,Math.sin(q*Math.PI)*190)});
    numTag(275,940,'3',k(0,'@1+0.6',.4),TM_R,84);numTag(877,940,'2',k(1,'@4+0.5',.4),TM_H,84);const q=k(2,'@4',.5);if(q>0){ubin('?',540,560,TM_U,q,250)}}},
  {label:'Digabung',beats:[
-  {say:'Supaya tahu, apelnya kita [gabungkan].',uli:'ide',min:4,fx:[['slide','@2',1],['ding','@4']]},
-  {say:'Ayo, hitung bersamaku!',uli:'lambai',min:1.8,fx:[['pop',0]]},
-  {say:'Satu... dua... tiga... empat... [lima].',uli:'hitung',min:5.6,fx:[['pop','@0'],['pop','@1'],['pop','@2'],['pop','@3'],['ding','@4']]},
-  {say:'Semuanya ada [lima] apel!',uli:'sorak',min:3.4,fx:[['tada','@2']]}],
+  {say:'Supaya tahu, apelnya kita [gabungkan].',uli:'ide',min:3.5,fx:[['slide','@2',1],['ding','@4']]},
+  {say:'Ayo, hitung bersamaku!',uli:'lambai',min:2.3,fx:[['pop',0]]},
+  {say:'Satu... dua... tiga... empat... [lima].',uli:'hitung',min:7.2,fx:[['pop','@0'],['pop','@1'],['pop','@2'],['pop','@3'],['ding','@4']]},
+  {say:'Semuanya ada [lima] apel!',uli:'sorak',min:2.3,fx:[['tada','@2']]}],
   draw(k,t){bgMeja();const q=easeIO(k(0,'@2',1.5)),A=[120,275,430,800,955],B=[156,348,540,732,924];const r=k(0,'@4',.7);if(r>0){g.save();g.globalAlpha=.9*r;frect(40,990,1000,270,80,'rgba(255,255,255,.34)','#ffd43b',10);g.restore()}
    A.forEach((x,i)=>{const c=k(2,'@'+i,.45),loncat=Math.sin(clamp(c)*Math.PI)*44;diMeja(i<3?'apelm':'apelh',lerp(x,B[i],q),lerp(1210,1220,q),lerp(162,172,q),1,loncat);if(c>0)numTag(B[i],920,String(i+1),c,i<3?TM_R:TM_H,66)});
    const s=k(3,'@2',.5);if(s>0)ubin('5',540,560,TM_U,s,280)}},
  {label:'Cara menulisnya',beats:[
-  {say:'Menggabungkan seperti ini disebut [menambah].',uli:'baca',min:4,fx:[['ding','@4']]},
-  {say:'Tanda ini dibaca [tambah]. Artinya, digabung.',uli:'tulis',min:4.2,fx:[['pop','@1'],['ding','@5']]},
-  {say:'Tanda ini dibaca [sama dengan]. Artinya, sama banyak.',uli:'tulis',min:4.4,fx:[['pop','@1'],['ding','@6']]},
-  {say:'Ayo baca! Tiga [tambah] dua [sama dengan] lima.',uli:'sorak',min:5,fx:[['pop','@2'],['pop','@3'],['pop','@4'],['pop','@5'],['tada','@7']]}],
+  {say:'Menggabungkan seperti ini disebut [menambah].',uli:'baca',min:3.8,fx:[['ding','@4']]},
+  {say:'Tanda ini dibaca [tambah]. Artinya, digabung.',uli:'tulis',min:4.5,fx:[['pop','@1'],['ding','@5']]},
+  {say:'Tanda ini dibaca [sama dengan]. Artinya, sama banyak.',uli:'tulis',min:4.9,fx:[['pop','@1'],['ding','@6']]},
+  {say:'Ayo baca! Tiga [tambah] dua [sama dengan] lima.',uli:'sorak',min:6.1,fx:[['pop','@2'],['pop','@3'],['pop','@4'],['pop','@5'],['tada','@7']]}],
   draw(k,t){bgMeja();[156,348,540,732,924].forEach((x,i)=>diMeja(i<3?'apelm':'apelh',x,1220,172));stampV(540,330,'MENAMBAH',TM_J,k(0,'@4',.5)*(1-k(1,0,.3)),104,0);
    const m=k(1,'@0',.4),s=k(2,'@0',.4),z=[k(3,'@2',.3),k(3,'@3',.3),k(3,'@4',.3),k(3,'@5',.3),k(3,'@7',.3)];let n=-1;if(z[0]>0)z.forEach((v,i)=>{if(v>0)n=i});else if(s>0)n=3;else if(m>0)n=1;kalimatM(3,2,5,[k(0,.2,.4),m,k(0,.5,.4),s,Math.max(k(2,'@6',.5),z[4])],600,n,t);
    chip(540,345,'+ digabung',TM_J,k(1,'@5',.4)*(1-k(2,0,.3)),70);chip(540,345,'= sama banyak',TM_J,k(2,'@6',.4)*(1-k(3,0,.3)),70);
    if(z[0]>0){numTag(348,920,'3',z[0],TM_R,72);numTag(828,920,'2',z[2],TM_H,72)}}},
  {label:'Cara cepat',beats:[
-  {say:'Ada cara yang lebih [cepat]!',uli:'ide',min:3,fx:[['ding','@4']]},
-  {say:'Kamu sudah tahu ada [tiga]. Jadi, tidak usah mulai dari satu.',uli:'ide',min:5.4,fx:[['pop','@4']]},
-  {say:'Mulai dari [tiga]. Tambah dua artinya lompat [dua] kali.',uli:'hitung',min:4.6,fx:[['pop','@2'],['pop','@6'],['pop','@6+0.4']]},
-  {say:'Lompat satu... [empat].',uli:'hitung',min:3.2,fx:[['whoosh',.5],['pop',1.04]]},
-  {say:'Lompat dua... [lima]!',uli:'hitung',min:3.2,fx:[['whoosh',.5],['ding',1.04]]},
-  {say:'Hasilnya tetap [lima]. Lebih cepat, kan?',uli:'sorak',min:4.4,fx:[['tada','@2']]}],
-  draw(k,t){langitP(t);const xs=[190,540,890],y=985,T1=mulaiL(k,3),T2=mulaiL(k,4),a=T1>=1.04,b=T2>=1.04;kalimatM(3,2,b?5:'?',[1,1,1,1,1],330,k(5,'@2',.1)>0?4:-1,t);
+  {say:'Ada cara yang lebih [cepat]!',uli:'ide',min:2.3,fx:[['ding','@4']]},
+  {say:'Kamu sudah tahu ada [tiga]. Jadi, tidak usah mulai dari satu.',uli:'ide',min:4.9,fx:[['pop','@4']]},
+  {say:'Mulai dari [tiga]. Tambah dua artinya lompat [dua] kali.',uli:'hitung',min:5.0,fx:[['pop','@2'],['pop','@6'],['pop','@6+0.4']]},
+  {say:'Lompat satu... [empat].',uli:'hitung',min:2.3,fx:[['whoosh','@2-.5'],['pop','@2']]},
+  {say:'Lompat dua... [lima]!',uli:'hitung',min:2.3,fx:[['whoosh','@2-.5'],['ding','@2']]},
+  {say:'Hasilnya tetap [lima]. Lebih cepat, kan?',uli:'sorak',min:2.8,fx:[['tada','@2']]}],
+  draw(k,t){langitP(t);const xs=[190,540,890],y=985,T1=mulaiL(k,3,'@2-1.04'),T2=mulaiL(k,4,'@2-1.04'),a=T1>=1.04,b=T2>=1.04;kalimatM(3,2,b?5:'?',[1,1,1,1,1],330,k(5,'@2',.1)>0?4:-1,t);
    xs.forEach((x,i)=>{const T=i===1?T1:i===2?T2:-1;pulauN(3+i,x,y,310,{goyang:goyangP(T-1.04),nyala:i===0?k(1,'@4',.1)>0&&T1<0:i===1?a&&T2<0:b});debuP(x,y,T-1.04,1.1)});
    busurL(xs,0,y-30,k(2,'@6',.6)*(1-k(3,0,.3)),'1',300);busurL(xs,1,y-30,k(2,'@6+0.4',.6)*(1-k(4,0,.3)),'2',300);
    tokohP(xs,y,225,T2>=0?1:0,T2>=0?T2:T1)}},
  {label:'Giliranmu',beats:[
-  {say:'Sekarang giliranmu! [Empat] tambah [tiga].',uli:'lambai',min:4.4,fx:[['pop','@2'],['pop','@4']]},
-  {say:'Mulai dari empat, lompat [tiga] kali. Sampai di mana?',uli:'hmm',min:7,fx:[['pop','@4'],['hmm','@8']]},
-  {say:'Lompat satu... [lima].',uli:'hitung',min:3.1,fx:[['whoosh',.5],['pop',1.04]]},
-  {say:'Lompat dua... [enam].',uli:'hitung',min:3.1,fx:[['whoosh',.5],['pop',1.04]]},
-  {say:'Lompat tiga... [tujuh]!',uli:'hitung',min:3.1,fx:[['whoosh',.5],['ding',1.04]]},
-  {say:'Jadi, empat tambah tiga sama dengan [tujuh]. Hebat!',uli:'sorak',min:4.8,fx:[['tada','@6']]}],
-  draw(k,t){langitP(t);const xs=[140,407,673,940],y=1010,T=[mulaiL(k,2),mulaiL(k,3),mulaiL(k,4)],b=T[2]>=1.04;kalimatM(4,3,b?7:'?',[k(0,'@2',.4),k(0,'@3',.4),k(0,'@4',.4),k(0,'@4+0.4',.4),k(0,'@4+0.7',.4)],330,k(5,'@6',.1)>0?4:-1,t);
+  {say:'Sekarang giliranmu! [Empat] tambah [tiga].',uli:'lambai',min:4.0,fx:[['pop','@2'],['pop','@4']]},
+  {say:'Mulai dari empat, lompat [tiga] kali. Sampai di mana?',uli:'hmm',min:6,fx:[['pop','@4'],['hmm','@8']]},
+  {say:'Lompat satu... [lima].',uli:'hitung',min:2.3,fx:[['whoosh','@2-.5'],['pop','@2']]},
+  {say:'Lompat dua... [enam].',uli:'hitung',min:2.3,fx:[['whoosh','@2-.5'],['pop','@2']]},
+  {say:'Lompat tiga... [tujuh]!',uli:'hitung',min:2.3,fx:[['whoosh','@2-.5'],['ding','@2']]},
+  {say:'Jadi, empat tambah tiga sama dengan [tujuh]. Hebat!',uli:'sorak',min:5.7,fx:[['tada','@6']]}],
+  draw(k,t){langitP(t);const xs=[140,407,673,940],y=1010,T=[mulaiL(k,2,'@2-1.04'),mulaiL(k,3,'@2-1.04'),mulaiL(k,4,'@2-1.04')],b=T[2]>=1.04;kalimatM(4,3,b?7:'?',[k(0,'@2',.4),k(0,'@3',.4),k(0,'@4',.4),k(0,'@4+0.4',.4),k(0,'@4+0.7',.4)],330,k(5,'@6',.1)>0?4:-1,t);
    xs.forEach((x,i)=>{const q=i?T[i-1]:-1,dulu=i?T[i-1]>=1.04:1,lalu=i<3&&T[i]>=0;pulauN(4+i,x,y,240,{goyang:goyangP(q-1.04),nyala:dulu&&!lalu&&(i>0||k(1,'@2',.1)>0)});debuP(x,y,q-1.04,.9)});
    [0,1,2].forEach(i=>busurL(xs,i,y-24,k(1,'@4+'+(i*.35),.5)*(1-k(2+i,0,.3)),String(i+1),240));let j=0;T.forEach((q,i)=>{if(q>=0)j=i});tokohP(xs,y,172,j,T[j])}},
  {label:'Ingat ya',beats:[
-  {say:'Ingat, ya! Menambah artinya [digabung].',uli:'baca',min:4.4,fx:[['pop','@2'],['ding','@4']]},
-  {say:'Mulai dari bilangan pertama, lalu hitung [maju].',uli:'baca',min:4.6,fx:[['pop','@2'],['pop','@6'],['pop','@6+0.4']]}],
+  {say:'Ingat, ya! Menambah artinya [digabung].',uli:'baca',min:3.2,fx:[['pop','@2'],['ding','@4']]},
+  {say:'Mulai dari bilangan pertama, lalu hitung [maju].',uli:'baca',min:3.5,fx:[['pop','@2'],['pop','@6'],['pop','@6+0.4']]}],
   draw(k,t){bgMeja();const p=k(0,'@2',.5),q=k(1,'@0',.5);popAt(p,540,440,()=>{frect(-450,-170,900,340,50,'rgba(20,30,60,.14)',null);frect(-450,-182,900,340,50,'#fff',TM_J,9);[-330,-210,-90].forEach(x=>gb('apelm',x,-54,112));[90,210].forEach(x=>gb('apelh',x,-54,112));txt('+',0,-22,96,TM_J,1,'center',900);txt('digabung',0,106,84,TM_J,1,'center',900)});
    popAt(q,540,870,()=>{frect(-450,-190,900,370,50,'rgba(20,30,60,.14)',null);frect(-450,-202,900,370,50,'#fff',TM_U,9);txt('hitung maju',0,112,84,TM_U,1,'center',900)});
    if(q>.9){const X=[260,540,820],y=850;['3','4','5'].forEach((s,i)=>numTag(X[i],y,s,i?k(1,'@6+'+((i-1)*.4),.4):1,i?TM_U:TM_R,84));[0,1].forEach(i=>busurL(X,i,y-70,k(1,'@6+'+(i*.4),.4),'',52))}}},
  {label:'Tantangan',beats:[
-  {say:'Tantangan! Kamu punya [lima] permen. Lalu, dapat [dua] lagi.',uli:'sorak',min:6,fx:[['tada',0],['pop','@3'],['slide','@6']]},
-  {say:'Permenmu jadi [berapa]? Jawab di soal berikutnya!',uli:'hmm',min:5.4,fx:[['hmm','@2']]}],
+  {say:'Tantangan! Kamu punya [lima] permen. Lalu, dapat [dua] lagi.',uli:'sorak',min:5.0,fx:[['tada',0],['pop','@3'],['slide','@6']]},
+  {say:'Permenmu jadi [berapa]? Jawab di soal berikutnya!',uli:'hmm',min:5,fx:[['hmm','@2']]}],
   draw(k,t){bgMeja();[[190,1090],[420,1090],[650,1090],[300,1240],[530,1240]].forEach(([x,y],i)=>diMeja('pmm',x,y,200,k(0,'@3+'+(i*.12),.4)));[[890,1090],[800,1240]].forEach(([x,y],i)=>{const q=easeIO(k(0,'@6+'+(i*.3),1));if(q>0)diMeja('pmu',lerp(1260,x,q),y,200,1,Math.sin(q*Math.PI)*170)});
    kalimatM(5,2,'?',[k(0,'@3',.4),k(0,'@6',.4),k(0,'@7',.4),k(1,0,.4),k(1,'@2',.4)],540,k(1,'@2',.1)>0?4:-1,t)}}]};
 function noteState(V,si,k){return V.note?V.note(si,k):null}

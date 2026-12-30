@@ -322,6 +322,8 @@ Kita memakai Blender untuk bentuk dan tekstur, lalu three.js memutarnya di HP. J
 - `python3 .github/scripts/naskah.py <id> > naskah.txt` → `pecah_suara.py <wav> naskah.txt <folder>` → `video_suara.py <folder> vid/<id> <id>`. Sesudahnya turunkan `min` tiap beat (narasi AI lebih cepat, sekitar 3–5 detik per beat), naikkan VID_V.
 - **Urutan kerja baru (permintaan pemilik, 30 Des 2026): suara dulu, baru animasi.** Naskah → suara di AI Studio → pecah per kalimat dan hitung waktu kata → animasi Blender/three.js dibuat mengikuti waktu kata itu. Jangan menebak durasi lalu menempelkan suara belakangan.
 - Gaya untuk SD kelas rendah: "Native Indonesian accent. A warm, cheerful, patient first-grade teacher talking to a 7-year-old child. Slow, clear and playful. Leave a full one-second silence between paragraphs. Pause clearly at every ellipsis. Read the text exactly as written."
+- Pemotong otomatis bisa meleset pada narasi pendek ber-elipsis (kejadian di tambah1). Selalu cek dengan `dengar.py` (pengenal suara lokal); bila meleset, tulis batasnya di `potong.txt` (argumen ke-4 `pecah_suara.py`) dan betulkan waktu kata angka di `waktu.json`.
+- Gerakan diikat ke kata, bukan ke detik: lompatan mendarat di `'@2'` lewat `mulaiL(k,beat,'@2-1.04')`. `uji/vrender2.py <id>` membuat MP4 pratinjau bersuara (narasi tanpa musik).
 - Video yang sudah direkam pemilik (pecahan2, pecahan4, kalipecahan6) tidak diganti.
 
 ## Avatar 3D tanpa wajah (29 Des 2026)
