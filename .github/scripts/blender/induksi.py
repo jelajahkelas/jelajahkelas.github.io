@@ -81,8 +81,8 @@ elif nama=='trafo':
             q=i/48*TAU;c,ss=math.cos(q),math.sin(q);T.append((x+s*(L-t)/2+a*math.copysign(abs(c)**.45,c),y-b*math.copysign(abs(ss)**.45,ss),h0+(h1-h0)*i/(n*48)))
         kurva(T,r,m);X=x+s*(L-t)/2+s*a
         for h in(h0,h1):kabel([(X,y,h),(X+s*.6,y-.4,h),(X+s*1.25,y-.9,h-.05)],m,r)
-cd=bpy.data.cameras.new('c');cd.type='ORTHO';w,h=(1620,2880) if nama=='mejaL' else (1080,1920) if nama not in('magnet','hp','hpK','kumparanD') else (1080,1080);w=560 if nama=='magnet' else w;h=360 if nama=='magnet' else h
+cd=bpy.data.cameras.new('c');cd.type='ORTHO';w,h=(1620,2880) if nama=='mejaL' else (1080,1920) if nama not in('magnet','hp','hpK','kumparanD') else (1080,1080);w=1400 if nama in('alas','alasK') else w;w=560 if nama=='magnet' else w;h=360 if nama=='magnet' else h
 cd.ortho_scale=max(w,h)/100;cd.clip_end=400;o=bpy.data.objects.new('c',cd);S.collection.objects.link(o);S.camera=o;o.rotation_euler=(math.pi/2-EL,0,0)
 pus=Vector((KX,KY,KZ)) if nama=='kumparanD' else Vector((0,0,0));o.location=pus+Vector((0,-cE,sE))*120;S.render.resolution_x=w;S.render.resolution_y=h
-S.cycles.samples=40 if MJ else 72;S.render.film_transparent=not MJ;S.view_settings.view_transform='Standard';S.view_settings.exposure=-.25
+S.cycles.samples=36 if MJ else 40;S.render.film_transparent=not MJ;S.view_settings.view_transform='Standard';S.view_settings.exposure=-.25
 S.render.filepath=OUT+nama+'.png';bpy.ops.render.render(write_still=True)

@@ -406,3 +406,8 @@ Contoh penerapan: `tambah1`.
 - Jangan memakai lingkaran sebagai batas arsir untuk benda lain; batasnya harus bentuk bendanya sendiri (`apelP`).
 - `arsirB(id,x,y,w,h,gelap,path,p)` menggambar garis hanya di tempat yang gelap menurut arah cahaya (`gelapBola`), lapis 1-2 searah dan lapis 3-4 menyilang. Bayangan jatuh: `bayangArsir`.
 - Benda berdiri di depan garis meja, bukan tepat di atasnya.
+
+## Induksi elektromagnetik (induksi12, kelas 12, 31 Des 2026)
+- `blender/induksi.py`: kamera ortografik miring 32 derajat; tiap alat dirender sebagai lapisan transparan seukuran kanvas + bayangannya, jadi meja cukup satu gambar. `kumparanD` = separuh depan lilitan, digambar di atas magnet supaya magnet tampak masuk ke dalam.
+- Garis medan ditelusuri dari dua kutub (`garisDipol`), fluks = `FLX(x)`, jarum = turunan fluks × kecepatan magnet (`gerakN`). Jangan menggerakkan jarum dengan tangan; gerakkan magnetnya selama kata "jarumnya bergerak" diucapkan.
+- AI Studio dari HP berhasil (Gero, satu blok teks).

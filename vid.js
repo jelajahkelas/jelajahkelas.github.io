@@ -4334,6 +4334,117 @@ VIDS.tambah1={cermin:true,gbr:['meja','apelm','apelh','klb','klo','pmm','pmu','p
   {say:'Permenmu jadi [berapa]? Jawab di soal berikutnya!',uli:'hmm',min:3.6,fx:[['hmm','@2']]}],
   draw(k,t){bgMeja();[[190,1090],[420,1090],[650,1090],[300,1240],[530,1240]].forEach(([x,y],i)=>diMeja('pmm',x,y,200,k(0,'@3+'+(i*.12),.4)));[[890,1090],[800,1240]].forEach(([x,y],i)=>{const q=easeIO(k(0,'@6+'+(i*.3),1));if(q>0)diMeja('pmu',lerp(1260,x,q),y,200,1,Math.sin(q*Math.PI)*170)});
    kalimatM(5,2,'?',[k(0,'@3',.4),k(0,'@6',.4),k(0,'@7',.4),k(1,0,.4),k(1,'@2',.4)],540,k(1,'@2',.1)>0?4:-1,t)}}]};
+/* ===== induksi12: induksi elektromagnetik (kelas 12) — alat hasil Blender (kamera miring 32°), garis medan & jarum dihitung dari fluks sungguhan. Mengikuti waktu narasi. ===== */
+const NB='#1864ab',NM='#e03131',NK='#ffd43b',NH='#2b8a3e',NU='#7048e8',NJ='#d9480f',KM=[350,620];
+function mejaN(){const G=GBV['induksi/meja'];g.fillStyle='#101d36';g.fillRect(-540,-960,2160,3840);if(G&&G.ok)g.drawImage(G.im,0,0,1080,1920);tepiReels();const V=videoS();if(!V||!V.sos||!SOSE)return;const L=GBV['induksi/mejaL'];if(!L){gbMuat('induksi/mejaL').catch(()=>{});return}if(!L.ok)return;const e=SOSE.getContext('2d'),z=SOS.s*V.k;e.drawImage(L.im,SOS.x*V.k-270*z,SOS.y*V.k-480*z,1620*z,2880*z)}
+/* lapisan seukuran kanvas (sudah dengan bayangannya) dan benda lepas berpusat di (x,y) */
+function lapN(n,p=1,dy=0){const G=GBV['induksi/'+n];if(!G||!G.ok||p<=0)return;g.save();g.globalAlpha*=clamp(p);g.drawImage(G.im,(1080-G.im.width)/2,dy);g.restore()}
+function bdN(n,x,y,p=1){const G=GBV['induksi/'+n];if(!G||!G.ok||p<=0)return;g.save();g.globalAlpha*=clamp(p);g.drawImage(G.im,x-G.im.width/2,y-G.im.height/2);g.restore()}
+/* garis medan dipol (dua kutub di ±a): ditelusuri sekali, lalu disimpan */
+const GMD={};function garisDipol(a){if(GMD[a])return GMD[a];const L=[];[12,30,50,74,102,134].forEach(d=>[1,-1].forEach(s=>{let x=-a-Math.cos(d*Math.PI/180)*14,y=s*Math.sin(d*Math.PI/180)*14;const T=[[x,y]];for(let i=0;i<460;i++){const r1=Math.hypot(x+a,y)**3+1,r2=Math.hypot(x-a,y)**3+1,ex=(x+a)/r1-(x-a)/r2,ey=y/r1-y/r2,m=Math.hypot(ex,ey)||1;x+=ex/m*7;y+=ey/m*7;T.push([x,y]);if(Math.hypot(x-a,y)<13||Math.hypot(x,y)>1500)break}L.push(T)}));return GMD[a]=L}
+/* gambar garis medan; o: rot, arah(1/-1), kotak=[x0,y0,x1,y1] daerah yang disorot kuning; hasil: banyak garis yang menembus kotak */
+function medanN(cx,cy,a,p,t,o={}){if(p<=0)return 0;const L=garisDipol(a),c=Math.cos(o.rot||0),s=Math.sin(o.rot||0),K=o.kotak;let n=0;g.save();g.lineCap='round';g.lineJoin='round';L.forEach((T,j)=>{const P=T.map(([x,y])=>[cx+x*c-y*s,cy+x*s+y*c]),m=Math.max(2,Math.round(P.length*clamp(p*1.3-j*.02)));const jalur=()=>{g.beginPath();for(let i=0;i<m;i++)i?g.lineTo(P[i][0],P[i][1]):g.moveTo(P[i][0],P[i][1])};
+  g.globalAlpha=(o.al===undefined?1:o.al)*.24;g.strokeStyle='#4dabf7';g.lineWidth=13;jalur();g.stroke();g.globalAlpha=(o.al===undefined?1:o.al)*.9;g.strokeStyle='#a5e5ff';g.lineWidth=4;jalur();g.stroke();
+  if(K){let di=false,kena=false;g.globalAlpha=(o.al===undefined?1:o.al)*(o.sorot===undefined?1:o.sorot);g.strokeStyle=NK;g.lineWidth=7;g.beginPath();for(let i=0;i<m;i++){const[x,y]=P[i],q=x>K[0]&&x<K[2]&&y>K[1]&&y<K[3];if(q){di?g.lineTo(x,y):g.moveTo(x,y);kena=true}di=q}g.stroke();if(kena)n++}
+  g.globalAlpha=(o.al===undefined?1:o.al);g.fillStyle='#e3faff';const ar=o.arah||1;for(let q=0;q<Math.max(1,Math.round(P.length/90));q++){const jj=P.length/Math.max(1,Math.round(P.length/90)),i=Math.floor(((q*jj+ar*t*26+j*13)%P.length+P.length)%P.length);if(i<3||i>=m-4)continue;const A=P[i-3],B=P[i+3]||P[i],w=Math.atan2(B[1]-A[1],B[0]-A[0])+(ar<0?Math.PI:0);g.save();g.translate(P[i][0],P[i][1]);g.rotate(w);g.beginPath();g.moveTo(13,0);g.lineTo(-9,-9);g.lineTo(-4,0);g.lineTo(-9,9);g.closePath();g.fill();g.restore()}});g.restore();return n}
+/* fluks lewat kumparan & turunannya terhadap letak magnet */
+const FLX=x=>Math.pow(1+((x-KM[0])/190)**2,-1.5),DFLX=x=>(FLX(x+1)-FLX(x-1))/2;
+function gerakN(k,S0,x0){let x=x0,v=0;S0.forEach(([b,d,dur,to])=>{const q=k(b,d,dur);if(q<=0)return;const a=x;x=lerp(a,to,easeIO(q));if(q<1)v=(easeIO(Math.min(1,q+.01))-easeIO(Math.max(0,q-.01)))/.02/dur*(to-a)});return{x,v,e:DFLX(x)*v,f:FLX(x)}}
+const KBM=[[[155,752],[130,855],[145,952],[250,1124],[330,1140],[385,1106]],[[735,1106],[790,1140],[880,1124],[890,976],[595,860],[545,752]]];
+function lekukN(A){const Q=[A[0],...A,A[A.length-1]],T=[];for(let i=1;i<Q.length-2;i++)for(let j=0;j<14;j++){const t=j/14,[a,b,c,d]=[Q[i-1],Q[i],Q[i+1],Q[i+2]];T.push([0,1].map(z=>.5*(2*b[z]+(c[z]-a[z])*t+(2*a[z]-5*b[z]+4*c[z]-d[z])*t*t+(3*b[z]-a[z]-3*c[z]+d[z])*t*t*t)))}return T}
+/* butir arus mengalir di sepanjang jalur; e = besar & arah */
+function arusN(T,e,t,col='#ffe066'){const a=clamp(Math.abs(e));if(a<.04)return;g.save();for(let i=0;i<T.length/7;i++){const u=((i*7+(e>0?1:-1)*t*42)%T.length+T.length)%T.length,[x,y]=T[Math.floor(u)];g.globalAlpha=a;fcirc(x,y,15,'rgba(255,224,102,.35)',null);fcirc(x,y,7,col,null)}g.restore()}
+/* muka galvanometer */
+function galvN(e){const x=560,y=1056,R=148,th=clamp(e,-1,1)*50*Math.PI/180;g.save();for(let i=-5;i<=5;i++){const a=i*10*Math.PI/180,r0=R+(i%5?8:0);line(x+Math.sin(a)*(r0-4),y-Math.cos(a)*(r0-4),x+Math.sin(a)*(R+24),y-Math.cos(a)*(R+24),1,i?'#495057':NM,i%5?4:7)}txt('−',x-168,y-70,58,'#495057',1,'center',900);txt('+',x+168,y-70,58,'#495057',1,'center',900);line(x+4,y+4,x+4+Math.sin(th)*(R+10),y+4-Math.cos(th)*(R+10),1,'rgba(20,30,60,.25)',9);line(x,y,x+Math.sin(th)*(R+10),y-Math.cos(th)*(R+10),1,NM,9);fcirc(x,y,17,'#343a40',null);txt('G',x+118,y-6,44,'#868e96',1,'center',900);g.restore()}
+/* susunan percobaan: kumparan, magnet, galvanometer */
+function cobaN(k,t,M,o={}){lapN('kumparan',o.p===undefined?1:o.p);const e=M.e*.62;galvN(e);if(M.p>0){softShadow(M.x,KM[1]+172,190,34,.4);bdN('magnet',M.x,KM[1]+8,M.p);g.save();g.globalAlpha*=clamp(M.p);txt('U',M.x-108,KM[1]+54,62,'#fff',1,'center',900);txt('S',M.x+104,KM[1]+54,62,'#fff',1,'center',900);g.restore();if(M.x<760)bdN('kumparanD',KM[0],KM[1],M.p)}if(o.arus){arusN(KB1(),e*1.6,t);arusN(KB2(),e*1.6,t)}}
+let KBa,KBb;const KB1=()=>KBa||(KBa=lekukN(KBM[0])),KB2=()=>KBb||(KBb=lekukN(KBM[1]));
+/* layar HP dilihat miring: ikon baterai terisi */
+function layarN(x,y,isi,p,t){if(p<=0)return;g.save();g.globalAlpha*=clamp(p);g.translate(x,y-33);g.scale(1,.53);frect(-118,-66,220,132,26,null,'#e9ecef',11);frect(108,-28,22,56,8,'#e9ecef',null);const w=Math.max(0,196*clamp(isi));if(w>4)frect(-106,-54,w,108,16,LGa(-106,0,90,0,[[0,'#2f9e44'],[1,'#69db7c']]),null);g.beginPath();g.moveTo(8,-50);g.lineTo(-34,10);g.lineTo(-4,10);g.lineTo(-18,52);g.lineTo(28,-12);g.lineTo(-4,-12);g.closePath();g.fillStyle='#fff';g.globalAlpha*=.75+.25*Math.sin(t*4);g.fill();g.restore()}
+/* grafik arus kecil: bolak-balik atau searah */
+function grafikN(x,y,t,p,dc=false,lbl='arus bolak-balik'){popAt(p,x,y,()=>{frect(-190,-92,380,212,30,'rgba(5,12,28,.35)',null);frect(-190,-100,380,212,30,'#fff',dc?NJ:NB,7);line(-150,-8,150,-8,1,'#ced4da',4);g.beginPath();for(let i=0;i<=60;i++){const X=-150+i*5,Y=-8-(dc?44:Math.sin((i/60-1)*4*Math.PI+t*2.6)*52);i?g.lineTo(X,Y):g.moveTo(X,Y)}g.strokeStyle=dc?NJ:NB;g.lineWidth=9;g.lineJoin='round';g.stroke();fcirc(150,-8-(dc?44:Math.sin(t*2.6)*52),13,NM,'#fff',4);txt(lbl,0,92,38,dc?NJ:NB,1,'center',900)})}
+/* besaran berindeks: V dengan huruf kecil s/p */
+function indN(s,i,x,y,col,sz=92){g.font=`900 ${sz}px ${FONT}`;const w=g.measureText(s).width;txt(s,x-sz*.17,y,sz,col,1,'center',900);txt(i,x-sz*.17+w/2+sz*.17,y+sz*.16,sz*.55,col,1,'center',900)}
+function pecN(x,y,a,b,p,L){popAt(p,x,y,()=>{frect(-112,-132,224,272,32,'rgba(5,12,28,.35)',null);frect(-112,-140,224,272,32,'#fff',NU,7);const f=(q,Y)=>L?txt(q[0],0,Y,q[0].length>4?52:62,q[1],1,'center',900):indN(q[0],q[2],0,Y,q[1]);f(a,-34);line(-82,-4,82,-4,1,'#1f2a44',8);f(b,86)})}
+/* rumus Faraday; s = besaran yang disorot: 0 tidak ada, 1 waktu, 2 lilitan, 3 fluks */
+function faradayN(p,s=0){popAt(p,540,276,()=>{frect(-400,-108,800,232,40,'rgba(5,12,28,.35)',null);frect(-400,-118,800,232,40,'#fff',NU,8);const so=(x,y,w,h)=>{g.save();g.globalAlpha=.55+.3*Math.sin(S.clock*4);frect(x-w/2,y-h/2,w,h,24,'#ffe066',null);g.restore()};if(s===1)so(232,56,170,92);if(s===2)so(-28,0,110,130);if(s===3)so(232,-52,170,92);
+ txt('tegangan',-252,20,58,NJ,1,'center',900);txt('=',-104,24,80,'#1f2a44',1,'center',900);txt('N',-32,30,92,NB,1,'center',900);txt('×',62,26,76,'#1f2a44',1,'center',900);txt('ΔΦ',232,-22,78,NH,1,'center',900);line(132,2,332,2,1,'#1f2a44',8);txt('Δt',232,82,78,'#c2255c',1,'center',900)})}
+VIDS.induksi12={cermin:true,gbr:['meja','kumparan','kumparanD','magnet','alas','alasK','hp','hpK','trafo'].map(x=>'induksi/'+x),title:'Kok Bisa HP Dicas Tanpa Colokan?',sub:'Fisika · Kelas 12',uli:'eksperimen',music:'sains',theme:'vector',cap:'chunk',audio:'vid/induksi12/',unit:{c:'k12',s:'fisika',t:'Kemagnetan'},scenes:[
+ {label:'Tanpa colokan',beats:[
+  {say:'HP ini cuma [diletakkan] di atas alas.',uli:'eksperimen',min:3.2,fx:[['whoosh','@2',.6],['pop','@4+0.2']]},
+  {say:'[Tidak ada kabel] yang dicolok ke HP. Tetapi, baterainya [terisi]!',uli:'ide',min:4.9,fx:[['pop','@0'],['cut','@2'],['cool','@8',1],['ding','@9']]},
+  {say:'Di antara keduanya cuma ada [kaca] dan [udara].',uli:'teropong',min:3.8,fx:[['whoosh','@0',.8],['pop','@5'],['pop','@7']]},
+  {say:'Lalu, energi listriknya lewat [mana]?',uli:'hmm',min:4.4,tebak:false,fx:[['hmm','@3']]}],
+  draw(k,t){mejaN();lapN('alas');const j=easeIO(k(0,'@2',.75)),up=easeIO(k(2,'@0',.9)),y=lerp(lerp(380,905,j),730,up);if(j>0||k(0,0,.1)>0){softShadow(540,968,330,70,.5*j*(1-up*.5));bdN('hp',540,y,k(0,0,.35));layarN(540,y,k(1,'@8',1.1)*.7+.06+.10*up*Math.min(1,k(3,0,2)),k(1,'@7',.4),t)}
+   const c=k(1,'@0',.4)*(1-k(2,0,.3));if(c>0){lblS('tidak ada kabel ke HP',540,560,NM,c,62)}lblS('mengisi…',540,690,NH,k(1,'@9',.4)*(1-k(2,0,.3)),60);
+   lblS('kaca',250,905,NB,k(2,'@5',.4)*(1-k(3,0,.3)),62);lblS('udara',830,905,NB,k(2,'@7',.4)*(1-k(3,0,.3)),62);
+   const q=k(3,'@3',.4);if(q>0)popAt(q,540,900,()=>{fcirc(0,8,96,'rgba(5,12,28,.4)',null);fcirc(0,0,96,'#fff',NU,10);txt('?',0,52,150,NU,1,'center',900)});lblS('energi listrik',540,480,NJ,k(3,'@1',.4),68)}},
+ {label:'Percobaan magnet',beats:[
+  {say:'Kita mulai dari [percobaan] sederhana.',uli:'eksperimen',min:2.5,fx:[['whoosh',0]]},
+  {say:'Ini [kumparan] kawat. Tidak ada [baterai] di sini.',uli:'teropong',min:3.9,fx:[['pop','@1'],['pop','@3'],['cut','@5']]},
+  {say:'Kita [dorong] magnet masuk. Jarumnya [bergerak]! Ada arus listrik.',uli:'eksperimen',min:5.4,fx:[['slide','@2',2.4],['ding','@5'],['pop','@7']]},
+  {say:'Sekarang, magnetnya [diam] di dalam. Apakah arusnya [tetap ada]? Coba tebak!',uli:'hmm',min:8.4,fx:[['pop','@2'],['hmm','@7']]},
+  {say:'Ternyata [tidak]! Jarumnya kembali ke [nol].',uli:'ide',min:3.3,fx:[['cut','@1'],['ding','@5']]},
+  {say:'Magnet kita tarik [keluar]. Jarumnya bergerak ke arah [sebaliknya].',uli:'eksperimen',min:4.7,fx:[['slide','@3',1.6],['ding','@5'],['pop','@8']]}],
+  draw(k,t){mejaN();const M=gerakN(k,[[2,'@2',3.5,372],[5,'@2',3.3,850]],850);M.p=k(1,'@4',.5);cobaN(k,t,M,{arus:k(2,'@4',.1)>0});
+   lblS('kumparan kawat',KM[0]+20,410,NJ,k(1,'@1',.4)*(1-k(2,0,.3)),62);lblS('galvanometer',560,1212,'#495057',k(1,'@1+0.4',.4)*(1-k(2,0,.3)),52);
+   const b=k(1,'@3',.4)*(1-k(2,0,.3));if(b>0){bateraiV(890,390,b);cross(890,390,96,k(1,'@5',.4),NM)}
+   lblS('ada arus!',560,300,NH,k(2,'@6',.4)*(1-k(3,0,.3)),84);lblS('magnet diam',560,300,NB,k(3,'@2',.4)*(1-k(4,0,.3)),76);lblS('arus?',870,1000,NU,k(3,'@6',.4)*(1-k(4,0,.3)),70);
+   lblS('tidak ada arus',560,300,NM,k(4,'@1',.4)*(1-k(5,0,.3)),80);lblS('arahnya terbalik',560,300,NJ,k(5,'@7',.4),78)}},
+ {label:'Fluks magnet',beats:[
+  {say:'Rahasianya ada pada garis [medan magnet].',uli:'ide',min:3.5,fx:[['cool','@3',1.2],['ding','@5']]},
+  {say:'Banyaknya garis yang [menembus] kumparan disebut [fluks magnet].',uli:'baca',min:4.0,fx:[['pop','@3'],['ding','@6']]},
+  {say:'Magnet mendekat, fluksnya [bertambah]. Magnet menjauh, fluksnya [berkurang].',uli:'teropong',min:5.6,fx:[['slide','@0',1.4],['ding','@3'],['slide','@4',1.4],['cut','@7']]},
+  {say:'Fluks yang [berubah] menimbulkan [tegangan]. Inilah hukum [Faraday].',uli:'ide',min:5.0,fx:[['slide','@0',1.2],['ding','@4'],['tada','@6']]},
+  {say:'Arus yang muncul karena itu disebut arus [induksi].',uli:'baca',min:3.8,fx:[['slide','@0',1.2],['ding','@7']]},
+  {say:'Makin [cepat] fluksnya berubah, makin [besar] tegangannya.',uli:'hitung',min:4.4,fx:[['whoosh','@1',.6],['ding','@5']]},
+  {say:'Makin banyak [lilitannya], makin [besar] juga tegangannya.',uli:'hitung',min:4.2,fx:[['pop','@2'],['ding','@4']]}],
+  draw(k,t){mejaN();const M=gerakN(k,[[2,'@0',1.6,480],[2,'@4',1.7,800],[3,'@0',1.7,430],[3,'@4',1.7,760],[4,'@0',1.5,430],[4,'@4',1.5,760],[5,0,.45,800],[5,'@1',.62,400],[5,'@4',.62,800],[5,'@4+0.8',.55,420],[6,0,1.2,800],[6,'@2',1.3,420],[6,'@4',1.2,800]],700);M.p=1;M.e*=1+.55*k(6,'@2',.1);
+   const gm=k(0,'@3',1.2),al=1-.45*k(3,0,.4);cobaN(k,t,M,{arus:k(3,'@4',.1)>0});
+   const n=medanN(M.x,KM[1]+8,186,gm,t,{al,kotak:k(1,'@3',.1)>0?[KM[0]-215,KM[1]-118,KM[0]+215,KM[1]+126]:null,sorot:k(1,'@3',.4)});
+   lblS('garis medan magnet',540,300,'#1c7ed6',k(0,'@3',.4)*(1-k(1,'@5',.3)),66);
+   /* penunjuk fluks */const f=k(1,'@6',.4)*(1-k(3,'@5',.3));if(f>0){popAt(f,540,290,()=>{frect(-420,-88,840,196,36,'rgba(5,12,28,.35)',null);frect(-420,-98,840,196,36,'#fff',NH,8);txt('fluks magnet (Φ)',-380,-32,52,NH,1,'left',900);frect(-380,0,760,60,30,'#e9ecef',null);const w=Math.max(60,760*clamp(M.f*1.02));frect(-380,0,w,60,30,LGa(-380,0,380,0,[[0,'#69db7c'],[1,NH]]),null)});const v=k(2,'@3',.3)*(1-k(2,'@4',.3)),w=k(2,'@7',.3)*(1-k(3,0,.3));if(v>0)txt('bertambah',900,262,52,NH,v,'right',900);if(w>0)txt('berkurang',900,262,52,NM,w,'right',900);if(k(3,'@2',.1)>0)txt('berubah!',900,262,52,NJ,1,'right',900)}
+   faradayN(k(3,'@6',.4),k(6,'@2',.1)>0?2:k(5,'@1',.1)>0?1:k(4,0,.1)>0?0:3);lblS('hukum Faraday',540,456,NU,k(3,'@7',.4)*(1-k(4,0,.3)),54);
+   lblS('arus induksi',820,820,NJ,k(4,'@6',.4)*(1-k(5,0,.3)),64);lblS('makin cepat',830,800,'#c2255c',k(5,'@1',.3)*(1-k(6,0,.3)),62);lblS('lebih banyak lilitan',790,800,NB,k(6,'@2',.3),54);lblS('tegangan besar',560,1212,NJ,Math.max(k(5,'@5',.3)*(1-k(6,0,.3)),k(6,'@4',.3)),58)}},
+ {label:'Di dalam alas',beats:[
+  {say:'Tetapi, di alas pengisi daya [tidak ada magnet] yang digerakkan.',uli:'teropong',min:4.5,fx:[['whoosh',0],['pop','@7'],['cut','@8']]},
+  {say:'Isinya [kumparan] yang dialiri arus [bolak-balik].',uli:'eksperimen',min:3.8,fx:[['cool','@0',.8],['pop','@1'],['ding','@5']]},
+  {say:'Arusnya terus [berubah], jadi medan magnetnya juga terus [berubah].',uli:'ide',min:4.4,fx:[['pop','@2'],['cool','@4',1.2]]},
+  {say:'Medan itu [menembus] kumparan di dalam HP.',uli:'baca',min:3.4,fx:[['pop','@2'],['ding','@3']]},
+  {say:'Fluksnya berubah terus. Muncullah arus [induksi]!',uli:'sorak',min:3.8,fx:[['pop','@1'],['tada','@5']]},
+  {say:'Arus itu [disearahkan], lalu mengisi [baterai].',uli:'ide',min:3.8,fx:[['pop','@2'],['cool','@4',.8],['ding','@5']]}],
+  draw(k,t){mejaN();const b=easeIO(k(1,'@0',.9)),y=lerp(905,585,b),s=Math.sin(t*2.6);if(b<1)lapN('alas',1-b);lapN('alasK',b);softShadow(540,968,330,70,.45*(1-b*.7));
+   if(b<1){bdN('hp',540,y,1-b);layarN(540,y,.7,1-b,t)}bdN('hpK',540,y,b);
+   const m=k(2,'@4',1.2);if(m>0)medanN(540,985,120,m,t,{rot:Math.PI/2,al:.22+.78*Math.abs(s),arah:s>0?-1:1,kotak:k(3,'@2',.1)>0?[395,y-62,685,y+62]:null,sorot:k(3,'@2',.4)});
+   const mg=k(0,'@7',.4)*(1-k(1,0,.3));if(mg>0){bdN('magnet',540,470,mg);cross(540,470,150,k(0,'@8',.5),NM)}
+   if(b>=1){const sp=k(1,'@3',.4)*Math.max(.25,Math.abs(s));g.save();for(let i=0;i<14;i++){const a=i/14*TAU+(1-Math.cos(t*2.6))*1.1,r=160;g.globalAlpha=sp;fcirc(540+Math.cos(a)*r,968+Math.sin(a)*r*.53,8,NK,null)}const s2=Math.cos(t*2.6),q=k(4,'@3',.4)*Math.max(.25,Math.abs(s2));for(let i=0;i<11;i++){const a=i/11*TAU-Math.sin(t*2.6)*1.1,r=98;g.globalAlpha=q;fcirc(540+Math.cos(a)*r,y-16+Math.sin(a)*r*.53,7,'#69db7c',null)}g.restore()}
+   lblS('kumparan alas',540,1196,NJ,k(1,'@1',.4)*(1-k(3,'@5',.3)),56);grafikN(300,330,t,k(1,'@4',.4)*(1-k(5,0,.3)));lblS('medan magnet|berubah',770,330,'#1c7ed6',k(2,'@4',.4)*(1-k(3,'@3',.3)),54);
+   lblS('kumparan HP',770,400,NH,k(3,'@3',.4)*(1-k(4,'@4',.3)),56);lblS('arus induksi!',770,400,NH,k(4,'@4',.4)*(1-k(5,0,.3)),64);
+   const pd=k(5,'@2',.4),bt=k(5,'@5',.4);if(pd>0){lblS('penyearah',800,400,NB,pd,56);line(800,446,796,y-58,pd,'#fff',6)}if(bt>0){lblS('baterai',280,400,NH,bt,56);line(280,446,284,y-62,bt,'#fff',6);g.save();g.globalAlpha=.55+.3*Math.sin(t*5);g.translate(285,y-18);g.scale(1,.53);frect(-62,-124+248*(1-clamp(k(5,'@4',1.2))),124,248*clamp(k(5,'@4',1.2)),12,'#69db7c',null);g.restore()}}},
+ {label:'Transformator',beats:[
+  {say:'Prinsip yang sama dipakai di [transformator], atau [trafo].',uli:'baca',min:4.3,fx:[['whoosh',0],['ding','@5']]},
+  {say:'Kumparan [primer] dan [sekunder] dililitkan pada satu [inti besi].',uli:'teropong',min:4.2,fx:[['pop','@1'],['pop','@3'],['cool','@7',.8]]},
+  {say:'Perbandingan [tegangannya] sama dengan perbandingan [lilitannya].',uli:'hitung',min:4.0,fx:[['pop','@1'],['pop','@2'],['ding','@5']]},
+  {say:'Primernya [seratus] lilitan, tegangannya [seratus sepuluh] volt.',uli:'hitung',min:4.5,fx:[['pop','@1'],['pop','@4']]},
+  {say:'Sekundernya [dua ratus] lilitan. [Berapa] tegangannya? Coba tebak!',uli:'hmm',min:7.4,fx:[['pop','@1'],['hmm','@4']]},
+  {say:'Lilitannya [dua kali], tegangannya juga [dua kali]. [Dua ratus dua puluh] volt!',uli:'sorak',min:5.6,fx:[['pop','@1'],['pop','@5'],['tada','@7']]}],
+  draw(k,t){mejaN();lapN('trafo',k(0,0,.5),60);const s=Math.sin(t*2.6),fl=k(1,'@6',.5);
+   if(fl>0){g.save();g.globalAlpha=fl*(.35+.65*Math.abs(s));g.setLineDash([34,22]);g.lineDashOffset=(1-Math.cos(t*2.6))*70;rr(g,307,593,466,335,46);g.strokeStyle='rgba(77,171,247,.5)';g.lineWidth=26;g.stroke();g.strokeStyle='#d0f4ff';g.lineWidth=9;g.stroke();g.restore()}
+   lblS('trafo',540,360,NU,k(0,'@5',.4)*(1-k(2,0,.3)),92);lblS('primer',200,1034,NJ,k(1,'@1',.4),52);lblS('sekunder',866,1034,'#946200',k(1,'@3',.4),52);lblS('inti besi',540,760,'#495057',k(1,'@7',.4)*(1-k(2,0,.3)),60);
+   const u=k(3,0,.3),a=k(5,'@7',.4);const p1=k(2,'@1',.4),p2=k(2,'@4',.4);
+   const h=k(3,'@1',.1)>0;pecN(330,310,['V',NJ,'s'],['V',NJ,'p'],p1);popAt(k(2,'@2',.3),540,310,()=>txt('=',0,34,110,'#fff',1,'center',900));pecN(750,310,['N',NB,'s'],['N',NB,'p'],p2);lblS('tegangan',330,496,NJ,p1*(1-k(5,0,.3)),44);lblS('lilitan',750,496,NB,p2*(1-k(5,0,.3)),44);
+   lblS('100 lilitan',200,1130,NB,k(3,'@1',.4),50);lblS('110 V',200,1226,NJ,k(3,'@4',.4),54);lblS('200 lilitan',866,1130,NB,k(4,'@1',.4),50);const q=k(4,'@4',.4);if(q>0)lblS(a>0?'220 V':'? V',866,1226,a>0?NH:NU,a>0?a:q,a>0?64:54);
+   const x2=k(5,'@1',.4);if(x2>0){arrow(345,1130,705,1130,x2,NK,12);lblS('2 ×',525,1130,NB,x2,54)}const x3=k(5,'@5',.4);if(x3>0){arrow(300,1226,745,1226,x3,NK,12);lblS('2 ×',525,1226,NJ,x3,54)}}},
+ {label:'Jadi, lewat mana?',beats:[
+  {say:'Jadi, yang [menyeberang] ke HP adalah [medan magnet], bukan arus listrik.',uli:'baca',min:4.6,fx:[['whoosh',0],['ding','@6'],['cut','@9']]},
+  {say:'Fluks [berubah], muncul [tegangan]. Itulah induksi [elektromagnetik].',uli:'sorak',min:5.3,fx:[['pop','@1'],['pop','@3'],['tada','@5']]}],
+  draw(k,t){mejaN();const s=Math.sin(t*2.6),h=1-k(1,0,.4);lapN('alasK');bdN('hpK',540,585);medanN(540,985,120,k(0,'@2',1.1),t,{rot:Math.PI/2,al:(.25+.75*Math.abs(s))*(.45+.55*h),arah:s>0?-1:1,kotak:[395,523,685,647]});
+   lblS('medan magnet',540,300,'#1c7ed6',k(0,'@6',.4)*h,80);const c=k(0,'@9',.4)*h;if(c>0){lblS('arus listrik',540,790,NM,c,62);cross(540,790,90,k(0,'@10',.4),NM)}
+   const a=k(1,'@0',.4),b=k(1,'@2',.4);lblS('fluks berubah',290,300,NH,a,58);if(b>0){arrow(500,300,585,300,b,NK,13);lblS('tegangan',780,300,NJ,b,62)}stampV(540,800,'INDUKSI ELEKTROMAGNETIK',NU,k(1,'@5',.4),62,-.02)}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Bagaimana kalau alasnya diberi arus [searah] yang [tetap]?',uli:'ide',min:4.5,fx:[['tada',0],['whoosh','@3'],['pop','@5']]},
+  {say:'Apakah HP-nya [masih terisi]? Jawab di soal berikutnya!',uli:'hmm',min:3.8,fx:[['hmm','@3']]}],
+  draw(k,t){mejaN();lapN('alas');softShadow(540,968,330,70,.5);bdN('hp',540,905);layarN(540,905,.45,1-k(1,'@2',.3),t);const q=k(1,'@2',.4);grafikN(540,360,t,k(0,'@5',.4),true,'arus searah tetap');if(q>0){g.save();g.translate(540,872);g.scale(1,.6);txt('?',0,62,190,'#ffe066',1,'center',900);g.restore();lblS('masih terisi?',540,640,NU,q,76)}}}]};
 /* ===== simpan2: penjumlahan dengan menyimpan (kelas 2) — meja, papan nilai tempat, dan lidi hasil Blender (dilihat dari atas). Mengikuti waktu narasi. ===== */
 const L2B='#1864ab',L2S='#c2255c',L2J='#e8590c',L2U='#7048e8',L2BY={};
 function mejaL2(p=0){const a=GBV['lidi/mejap'],b=GBV['lidi/meja'];g.fillStyle='#8a6242';g.fillRect(-540,-960,2160,3840);if(a&&a.ok&&p<1)g.drawImage(a.im,0,0,1080,1920);if(b&&b.ok&&p>0){g.save();g.globalAlpha*=clamp(p);g.drawImage(b.im,0,0,1080,1920);g.restore()}tepiReels();
@@ -4841,7 +4952,7 @@ function close(){if(!S)return;stopSpeech();try{clearInterval(AU.iv);if(AU.ac){AU
 /* rekam/pratinjau deterministik */
 function seek(sec){if(!S)return;S.play=true;const dt=1/30;for(let t=0;t<sec&&!S.ended;t+=dt)tick(dt);frame()}
 const V3D_V=13;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
-function open3(id,opt={}){const X=VIDS[id];if(opt.sos&&X&&X.gbr)[['fluida/kebun','fluida/kebunL'],['peta/meja','peta/mejaL'],['lidi/meja','lidi/mejaL'],['lidi/mejap','lidi/mejapL']].forEach(([a,b])=>{if(X.gbr.includes(a))gbMuat(b).catch(()=>{})});if(X&&X.gbr&&!X.gbr.every(n=>GBV[n]&&GBV[n].ok)){Promise.all(X.gbr.map(gbMuat)).then(()=>open3(id,opt),()=>{const q=X.gbr;X.gbr=null;open3(id,opt);X.gbr=q});return true}if(!X||!X.need3d||window.V3D&&(X.aset||[]).every(V3D.siap))return open(id,opt);const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f211bd9;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 20px system-ui';w.textContent='Menyiapkan animasi 3D…';document.body.appendChild(w);
+function open3(id,opt={}){const X=VIDS[id];if(opt.sos&&X&&X.gbr)[['fluida/kebun','fluida/kebunL'],['peta/meja','peta/mejaL'],['lidi/meja','lidi/mejaL'],['lidi/mejap','lidi/mejapL'],['induksi/meja','induksi/mejaL']].forEach(([a,b])=>{if(X.gbr.includes(a))gbMuat(b).catch(()=>{})});if(X&&X.gbr&&!X.gbr.every(n=>GBV[n]&&GBV[n].ok)){Promise.all(X.gbr.map(gbMuat)).then(()=>open3(id,opt),()=>{const q=X.gbr;X.gbr=null;open3(id,opt);X.gbr=q});return true}if(!X||!X.need3d||window.V3D&&(X.aset||[]).every(V3D.siap))return open(id,opt);const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f211bd9;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 20px system-ui';w.textContent='Menyiapkan animasi 3D…';document.body.appendChild(w);
  load3d().then(()=>Promise.all((X.aset||[]).map(n=>V3D.muat(n)))).then(()=>{w.remove();open(id,opt)},()=>{w.textContent='Animasi 3D perlu internet sekali untuk diunduh. Coba lagi saat online, ya.';setTimeout(()=>{w.remove();opt.onClose&&opt.onClose()},2600)});return true}
 window.JVID={_au:()=>({AU,sfx,musTick,S}),open:open3,load3d,close,list:()=>Object.keys(VIDS),meta:()=>Object.entries(VIDS).map(([id,V])=>({id,title:V.title,sub:V.sub,unit:V.unit,audio:V.audio,promo:!!V.promo,n:beatCount(V)})),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,preview:V.preview||null,times:V.times||null,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_kata:()=>{if(!S)return 0;const b=curBeat(),ws=words(b.say);let q=-1;ws.forEach((o,i)=>{if(wordT(i)<=S.lt+.05)q=i});return q<0?0:ws[q].at+ws[q].w.length/2},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
 })();
