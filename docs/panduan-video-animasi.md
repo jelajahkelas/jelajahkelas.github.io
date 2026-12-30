@@ -384,3 +384,9 @@ Contoh penerapan: `tambah1`.
 - Untuk membandingkan bentuk benda yang bergerak, bekukan sejenak (`k(b,.2,D)*D` dikurangkan dari waktu adegan `videoS().sct`).
 - Label di atas dan bawah benda memakai garis pendek; judul di y ±300, benda di ±745, rumus di ±1180, supaya tidak bertumpuk.
 - Versi Reels (`sos`): pinggiran = pantulan LATAR saja. Panggil `tepiReels()` tepat setelah latar digambar, sebelum benda dan label; tanpa itu label ikut tercermin. Latar dengan benda tunggal (keran, pot) memakai render lebih lebar (`tepiLebar`), benda yang masuk dari luar layar memakai `ikutTepi`.
+
+## Peta asli: OpenStreetMap + three.js + Blender (skala6, 30 Des 2026)
+- Data satu kota diambil dari `openstreetmap.org/api/0.6/map?bbox=` (tombol Ekspor, maks. 50.000 titik per kotak, jadi dibagi beberapa kotak) lewat Chrome pemilik, diringkas di halaman itu menjadi satu JSON (jalan, garis pantai, lahan, kotak tiap bangunan), lalu dilampirkan pemilik. Arsip: `.github/scripts/peta/peta-bima.json.gz`.
+- `peta/bahan.py` membuat `lib/peta/tanah.webp` (tekstur kota 3D), `cetak.webp` (peta kertas), `bima.bin` (28.064 bangunan + pohon). `peta/hitung.py` menghitung jarak lurus dan rute jalan. `V3D.kotaBima()` memakai InstancedMesh (1 satuan = 100 m). `blender/mejapeta.py` = meja + kertas (150 px = 1 cm).
+- WAJIB tulis "© OpenStreetMap contributors" di setiap peta (ODbL). Tinggi bangunan dilebihkan dan bukan data asli.
+- Contoh jarak harus dihitung dari data, bukan dikira-kira (Masjid Terapung–Kantor Wali Kota 2,94 km; Pasar–Museum Samparaja 2,00 km; lewat jalan ±4,2 km).

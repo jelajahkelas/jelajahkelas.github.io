@@ -4421,6 +4421,80 @@ VIDS.fluida11={need3d:true,cermin:true,gbr:['kebun','kabur','sungai','siram'].ma
   {say:'Tantangan! Luas pipa menjadi [setengahnya].',uli:'sorak',min:3.4,fx:[['tada',0],['pop','@4']]},
   {say:'Kecepatan airnya jadi [berapa kali] lipat? Jawab di soal berikutnya!',uli:'hmm',min:5.4,fx:[['hmm','@3']]}],
   draw(k,t){latarBlur();const S=pipaF();S.Q.atur({s:easeIO(k(0,'@2',.9)),an:.5,q:t});kamF(S,{y:790});d3p(S);stampV(540,310,'TANTANGAN',FQ,k(0,0,.4),104,0);cakramF(S,-1.8,FA,k(0,'@1',.4));besarF(S,-1.8,'A',FA,k(0,'@1',.4),true,72);cakramF(S,1.7,FA,k(0,'@4',.4));besarF(S,1.7,'½ A',FA,k(0,'@4',.4),true,72);const v=k(1,'@1',.4),q=k(1,'@3',.4);panahV(S,-1.6,.55,FV,v);besarF(S,-1.6,'v',FV,v,false,72);panahV(S,1.85,1.1,FV,q);besarF(S,2.1,'? × v',FV,q,false,84)}}]};
+/* ===== skala6: skala peta (kelas 6) — Kota Bima asli dari OpenStreetMap (ODbL), kota 3D three.js, meja & kertas Blender. 1 cm di kertas = 150 px. ===== */
+const SKT={masjid:[1989,2012],kantor:[4900,2455],pasar:[1993,3241],museum:[3986,3141],pelabuhan:[1002,3942]},SKR=[[1989,2012],[2073,1989],[2090,2060],[2096,2056],[2111,2049],[2133,2066],[2171,2109],[2205,2162],[2248,2270],[2260,2310],[2268,2378],[2269,2406],[2270,2438],[2274,2468],[2290,2531],[2298,2556],[2312,2571],[2332,2584],[2345,2599],[2358,2622],[2360,2636],[2360,2650],[2346,2683],[2340,2694],[2404,2727],[2382,2774],[2398,2784],[2366,2930],[2426,2931],[2430,2954],[2445,2981],[2452,2991],[2461,3012],[2462,3014],[2454,3018],[2454,3023],[2464,3019],[2473,3042],[2498,3120],[2532,3112],[2566,3104],[2570,3109],[2578,3136],[2638,3130],[2648,3178],[2854,3115],[2933,3095],[3058,3056],[3152,3024],[3207,3000],[3302,2964],[3332,2950],[3384,2921],[3467,2870],[3534,2821],[3700,2681],[3714,2672],[3726,2668],[3752,2666],[3784,2673],[3878,2701],[3976,2711],[4016,2691],[4062,2646],[4104,2614],[4126,2604],[4148,2602],[4165,2603],[4182,2602],[4301,2562],[4447,2518],[4454,2516],[4754,2407],[4763,2407],[4834,2384],[4869,2486],[4900,2455]];
+const pmS=(x,y)=>[94+x*.15,1060-y*.15],SKB='#1c7ed6',SKO='#e8590c',SKH='#2b8a3e',SKU='#7048e8';
+const kotaF=()=>V3D.get('bima6',S=>{S.cam.near=1;S.cam.far=700;const K=V3D.kotaBima();S.scene.add(K.G);const d=new V3D.THREE.DirectionalLight(0xfff0d0,1.0);d.position.set(-40,30,30);S.scene.add(d);return{K}});
+function langitS(){g.fillStyle=LGa(0,0,0,1920,[[0,'#63b3f5'],[.45,'#c9e9ff'],[1,'#eef9ff']]);g.fillRect(-540,-960,2160,3840);tepiReels()}
+function mejaS(p=1){const G=GBV['peta/meja'];if(!G||!G.ok)return;g.save();g.globalAlpha*=p;g.drawImage(G.im,-30,-54,1140,2027);g.restore();if(p>=1)tepiReels()}
+/* kertas berisi peta. p: kemunculan cetakan */
+function cetakS(p=1){if(p<=0)return;const G=GBV['peta/cetak'];g.save();g.globalAlpha*=clamp(p);txt('PETA KOTA BIMA',94,292,66,'#1f2a44',1,'left',900);if(G&&G.ok){g.save();g.globalCompositeOperation='multiply';g.drawImage(G.im,94,330,892,730);g.restore()}g.strokeStyle='#1f2a44';g.lineWidth=6;g.strokeRect(94,330,892,730);
+ /* mata angin */g.save();g.translate(938,262);g.fillStyle='#e03131';g.beginPath();g.moveTo(0,-46);g.lineTo(15,8);g.lineTo(0,0);g.lineTo(-15,8);g.closePath();g.fill();txt('U',0,48,40,'#1f2a44',1,'center',900);g.restore();
+ /* skala garis */[0,1].forEach(i=>{g.fillStyle=i?'#fff':'#1f2a44';g.fillRect(110+i*150,1096,150,18);g.strokeStyle='#1f2a44';g.lineWidth=4;g.strokeRect(110+i*150,1096,150,18)});['0','1','2 km'].forEach((s,i)=>txt(s,110+i*150+(i===2?14:0),1156,36,'#1f2a44',1,'center',800));txt('Skala 1 : 100.000',986,1130,56,'#1f2a44',1,'right',900);txt('© OpenStreetMap contributors',986,1174,26,'#5b6575',1,'right',700);g.restore()}
+/* pin peta dengan nama */
+function pinS(T,s,col,p,dx=0,dy=-120){if(p<=0)return;const[x,y]=pmS(...T);if(s)lblS(s,x+dx,y+dy,col,p,44);const q=pop(p);g.save();g.translate(x,y);g.scale(q,q);g.fillStyle='rgba(20,30,60,.28)';g.beginPath();g.ellipse(4,3,20,8,0,0,TAU);g.fill();g.fillStyle=col;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-8,-22,-28,-34,-28,-56);g.arc(0,-56,28,Math.PI,0);g.bezierCurveTo(28,-34,8,-22,0,0);g.fill();g.strokeStyle='#fff';g.lineWidth=5;g.stroke();fcirc(0,-56,11,'#fff',null);g.restore()}
+/* penggaris bening: angka nol tepat di A, tepi atasnya berimpit dengan garis A-B */
+function garisanS(A,B,n,p){if(p<=0)return;const[a,b]=pmS(...A),[c,d]=pmS(...B),an=Math.atan2(d-b,c-a),e=easeIO(clamp(p)),L=(n+.6)*150;g.save();g.globalAlpha*=clamp(p*3);g.translate(a+(1-e)*120,b+(1-e)*430);g.rotate(an*e);g.fillStyle='rgba(20,30,60,.22)';rr(g,-44,10,L+60,124,14);g.fill();rr(g,-50,0,L+60,122,14);const gr=g.createLinearGradient(0,0,0,122);gr.addColorStop(0,'rgba(255,241,170,.94)');gr.addColorStop(.5,'rgba(255,224,102,.90)');gr.addColorStop(1,'rgba(250,200,60,.94)');g.fillStyle=gr;g.fill();g.strokeStyle='rgba(120,80,0,.55)';g.lineWidth=3;g.stroke();g.strokeStyle='#3b2f00';for(let i=0;i<=n*10+3;i++){const x=i*15,h=i%10===0?44:i%5===0?32:20;g.lineWidth=i%10===0?5:2.5;g.beginPath();g.moveTo(x,1);g.lineTo(x,h);g.stroke();if(i%10===0)txt(String(i/10),x,86,44,'#3b2f00',1,'center',900)}txt('cm',L-30,112,28,'#3b2f00',1,'right',800);g.restore()}
+/* garis lurus A-B + tanda tiap sentimeter */
+function ruasS(A,B,p,tag,n=3){if(p<=0)return;const[a,b]=pmS(...A),[c,d]=pmS(...B);line(a,b,c,d,clamp(p),'#fff',16);line(a,b,c,d,clamp(p),SKO,9);const L=Math.hypot(c-a,d-b),ux=(c-a)/L,uy=(d-b)/L;for(let i=0;i<n;i++){const q=tag(i);if(q<=0)continue;const s=i*150,e=Math.min(L,s+150),m=(s+e)/2,X=a+ux*m,Y=b+uy*m;arcS(a+ux*s,b+uy*s,a+ux*e,b+uy*e,q);lblS('1 km',X+uy*70,Y-86,SKO,q,42)}}
+function arcS(x,y,X,Y,p){g.save();for(const[c,w]of[['#fff',15],[SKO,8]]){stroke(c,w);g.beginPath();for(let i=0;i<=20*clamp(p);i++){const u=i/20,h=Math.sin(u*Math.PI)*44;i?g.lineTo(lerp(x,X,u),lerp(y,Y,u)-h):g.moveTo(x,y)}g.stroke()}g.restore()}
+function panelS(y,h,p,col=SKU){popAt(p,540,y,()=>{frect(-452,-h/2+12,904,h,46,'rgba(20,30,60,.26)',null);frect(-452,-h/2,904,h,46,'rgba(255,255,255,.97)',col,9)})}
+/* kamera kota: [az, el, d, x, z] */
+function kamS(S,a,b,u){const e=easeIO(clamp(u)),L=i=>lerp(a[i],b[i],e),d=Math.exp(lerp(Math.log(a[2]),Math.log(b[2]),e));V3D.orbit(S,L(0),L(1),d,[L(3),0,L(4)])}
+const KSA=[-82,20,30,-17,-13],KSB=[-74,22,34,-9.5,2.5],KSC=[-52,28,84,-4,0],KSD=[-8,42,238,0,8],KSE=[0,89.8,170,0,12.6],KSF=[0,89.9,238.8,0,17.67];
+function lblK(S,T,s,dx,dy,col,p,sz=50){lblT(S,[T[0]/100-29.73,1.2,24.33-T[1]/100],s,dx,dy,col,p,sz)}
+VIDS.skala6={need3d:true,cermin:true,aset:['bima'],gbr:['peta/meja','peta/cetak'],title:'Kok Bisa Satu Kota Muat di Selembar Kertas?',sub:'Matematika · Kelas 6',uli:'teropong',music:'ceria',theme:'vector',cap:'chunk',audio:'vid/skala6/',unit:{c:'k6',s:'mtk',t:'Perbesaran dan perkecilan gambar'},scenes:[
+ {label:'Kota Bima',beats:[
+  {say:'Ini [Kota Bima]. Ada pelabuhan, masjid, dan ribuan rumah.',uli:'teropong',min:5.4,fx:[['whoosh',.1,1],['pop','@4'],['pop','@5'],['pop','@7']]},
+  {say:'Lebarnya sekitar [enam kilometer].',uli:'hitung',min:3.6,fx:[['whoosh',.1,1],['ding','@3']]},
+  {say:'Tapi, kota ini bisa muat di [selembar kertas]. Kok bisa?',uli:'hmm',min:6,fx:[['pop','@6'],['hmm','@8']]}],
+  draw(k,t){langitS();const S=kotaF();S.K.set({tinggi:1});const a=k(0,'@4+0.45',1.2),b=k(0,'@6-0.1',1.7),c=k(1,0,2.2);if(c>0)kamS(S,KSC,KSD,c);else if(b>0)kamS(S,KSB,KSC,b);else kamS(S,KSA,KSB,a);d3p(S);
+   const h=1-k(1,0,.3);lblS('KOTA BIMA|Nusa Tenggara Barat',540,330,'#1f2a44',k(0,'@1',.4)*h,62);lblK(S,SKT.pelabuhan,'pelabuhan',60,-190,SKB,k(0,'@4-0.5',.35)*(1-k(0,'@5+0.1',.3)));lblK(S,SKT.masjid,'Masjid Terapung',30,-250,SKH,k(0,'@5',.35)*h);lblS('28 ribu bangunan',540,1215,SKO,k(0,'@7',.4)*h,62);
+   const w=k(1,'@1',.9);if(w>0){const[x0,y0]=pjp(S,[-29.7,-.6,25]),[x1,y1]=pjp(S,[29.7,-.6,25]),y=Math.max(y0,y1)+44,m=(x0+x1)/2,q=ease(clamp(w));line(lerp(m,x0,q),y,lerp(m,x1,q),y,1,SKO,12);[x0,x1].forEach(x=>line(x,y-30,x,y+30,clamp(w*2-1),SKO,12));lblS('± 6 km',m,y+78,SKO,k(1,'@2',.4),72)}
+   const r=k(2,'@6',.45);if(r>0){popAt(r,320,400,()=>{g.rotate(-.10);frect(-150,-185,300,370,16,'rgba(20,30,60,.22)',null);frect(-156,-195,300,370,16,'#fffdf5','#ced4da',5);txt('?',-6,62,210,SKU,1,'center',900)});}const q=k(2,'@8',.4);if(q>0)lblS('Kok bisa?',740,420,SKU,q,84)}},
+ {label:'Diperkecil',beats:[
+  {say:'Ayo, kita lihat dari [atas].',uli:'teropong',min:3,fx:[['whoosh','@2',1.2]]},
+  {say:'Semua jarak di kota kita perkecil [sama banyak].',uli:'ide',min:4.2,fx:[['slide','@5',1.2],['ding','@7']]},
+  {say:'[Satu kilometer] di kota, jadi [satu sentimeter] di kertas.',uli:'hitung',min:5,fx:[['pop','@1'],['pop','@6']]},
+  {say:'Nah, sekarang kotanya [muat] di kertas!',uli:'sorak',min:4,fx:[['slide','@1',1],['tada','@3']]}],
+  draw(k,t){const S=kotaF(),a=k(0,'@1',1.5),b=k(1,'@4',1.5),m=k(1,'@3',.9),f=easeIO(k(3,'@1',1.0));langitS();mejaS(m);if(m>0&&m<1)tepiReels();S.K.set({tinggi:1-f});if(b>0)kamS(S,KSE,KSF,b);else kamS(S,KSD,KSE,a);cetakS(k(3,'@1',.8));if(f<1){g.save();g.globalAlpha=1-clamp(f*1.6-.6);if(m>0)softShadow(560,1075,430,40,.35*m*(1-f));g.drawImage(V3D.renderP(S),0,0,1080,1920);g.restore()}
+   const pp=k(1,'@4',.4)*(1-k(2,0,.3));if(pp>0){const u=(t*.8)%1,o=46*(1-u);[[110-o,345-o,1,1],[970+o,345-o,-1,1],[110-o,1045+o,1,-1],[970+o,1045+o,-1,-1]].forEach(([x,y,sx,sy])=>arrow(x-sx*46,y-sy*46,x+sx*24,y+sy*24,pp,SKO,13));lblS('semua jarak diperkecil sama banyak',540,1185,SKO,k(1,'@6',.4)*(1-k(2,0,.3)),48)}
+   const r=k(2,'@1',.5)*(1-k(3,0,.3));if(r>0){const y=1118;line(390,y,540,y,r,SKB,14);[390,540].forEach(x=>line(x,y-26,x,y+26,r,SKB,10));lblS('1 km di kota',250,1204,SKB,r,54);const z=k(2,'@6',.4)*(1-k(3,0,.3));arrow(476,1204,576,1204,z,'#1f2a44',12);lblS('1 cm di kertas',800,1204,SKO,z,54)}
+   lblS('MUAT!',540,690,SKH,k(3,'@3',.4),120)}},
+ {label:'Skala',beats:[
+  {say:'Di sudut peta ada tulisan: [satu banding seratus ribu].',uli:'baca',min:5,fx:[['pop','@1'],['ding','@5']]},
+  {say:'Ini disebut [skala].',uli:'baca',min:2.8,fx:[['tada','@2']]},
+  {say:'Artinya, [satu sentimeter] di peta sama dengan [seratus ribu sentimeter] di kota.',uli:'ide',min:6.6,fx:[['pop','@1'],['pop','@5'],['ding','@7']]},
+  {say:'Seratus ribu sentimeter itu [berapa kilometer]? Coba tebak!',uli:'hmm',min:7,fx:[['hmm','@4']]},
+  {say:'Seratus sentimeter sama dengan [satu meter].',uli:'hitung',min:3.8,fx:[['pop','@0'],['ding','@4']]},
+  {say:'Jadi, seratus ribu sentimeter sama dengan [seribu meter]. Itu [satu kilometer]!',uli:'sorak',min:7,fx:[['pop','@1'],['ding','@6'],['tada','@9']]}],
+  draw(k,t){mejaS();cetakS();const c=k(0,'@1',.5)*(1-k(2,0,.4));if(c>0){g.save();g.globalAlpha=c;stroke(SKO,10);rr(g,540,1078,462,74,22);g.stroke();g.restore();arrow(760,930,770,1064,c,SKO,14)}lblS('1 : 100.000',540,760,SKO,k(0,'@5',.45)*(1-k(2,0,.3)),124);stampV(540,560,'SKALA',SKU,k(1,'@2',.4)*(1-k(2,0,.3)),140,-.05);
+   const p=k(2,.1,.4),z=k(3,0,.3);if(p>0&&z<1){panelS(690,560,p*(1-z));if(z<=0){lblS('1 cm di peta',540,520,SKB,k(2,'@1',.4),86);txt('=',540,700,130,'#1f2a44',k(2,'@5',.3)>0?1:0,'center',900);lblS('100.000 cm di kota',540,850,SKO,k(2,'@7',.4),86)}}
+   if(z>0){panelS(690,640,z);const h=k(5,0,.3),e=k(5,'@6',.4),l=k(5,'@9',.4);lblS('100.000 cm',540,480,SKO,k(3,.2,.4),92);const s=k(4,'@0',.4)*(1-h);if(h<=0&&s<=0){txt('=',540,650,120,'#1f2a44',1,'center',900);lblS('? km',540,810,SKU,k(3,'@4',.4),130)}
+    if(s>0){lblS('100 cm',330,740,SKB,s,86);txt('=',540,770,96,'#1f2a44',k(4,'@2',.3)>0?1:0,'center',900);lblS('1 m',730,740,SKH,k(4,'@4',.4)*(1-h),86)}
+    if(h>0){if(k(5,'@1',.4)>0&&e<=0){const q=k(5,'@1',.5);g.save();g.globalAlpha=q;line(596,520,748,430,q,'#e03131',12);g.restore();lblS('100 cm = 1 m',540,650,SKB,q,52)}txt('=',540,590,90,'#1f2a44',e>0?1:0,'center',900);lblS('1.000 m',540,655,SKH,e*(l>0?1:1),92);txt('=',540,770,90,'#1f2a44',l>0?1:0,'center',900);lblS('1 km',540,870,SKU,l,120)}}}},
+ {label:'Ayo ukur',beats:[
+  {say:'Ayo, kita ukur! Dari [Masjid Terapung] ke [Kantor Wali Kota].',uli:'hitung',min:4.8,fx:[['pop','@4'],['pop','@7']]},
+  {say:'Letakkan penggaris di peta. Jaraknya [tiga sentimeter].',uli:'eksperimen',min:4.6,fx:[['slide','@0',1],['ding','@5']]},
+  {say:'Satu sentimeter mewakili [satu kilometer].',uli:'ide',min:3.9,fx:[['pop','@3'],['pop','@3+0.35'],['pop','@3+0.7']]},
+  {say:'Jadi, jarak sebenarnya [tiga kilometer]!',uli:'sorak',min:3.6,fx:[['tada','@3']]},
+  {say:'Ingat, ini jarak [lurus]. Kalau lewat jalan, bisa [lebih jauh].',uli:'teropong',min:6,fx:[['slide','@3'],['whoosh','@5',1.6],['ding','@8']]}],
+  draw(k,t){mejaS();cetakS();const A=SKT.masjid,B=SKT.kantor,g4=1-k(4,0,.4);garisanS(A,B,3,k(1,0,1.1)*g4);ruasS(A,B,k(1,'@4',.6),i=>k(2,'@3+'+(i*.35),.35)*g4);
+   const r=k(4,'@5',1.7);if(r>0){const P=SKR.map(q=>pmS(...q));poly(P,r,'#fff',20);poly(P,r,SKU,11)}pinS(A,'Masjid Terapung',SKH,k(0,'@4',.4),20,150*g4+(1-g4)*110);pinS(B,'Kantor Wali Kota',SKB,k(0,'@7',.4),10,-215);
+   lblS('3 cm',290,440,'#1f2a44',k(1,'@5',.4)*(1-k(3,0,.3)),92);lblS('± 3 km',k(4,0,.1)>0?480:300,440,SKO,k(3,'@3',.4),(k(4,0,.1)>0?56:100));lblS('garis lurus',240,440,SKO,k(4,'@2',.4),50);lblS('lewat jalan: ± 4,2 km',560,990,SKU,k(4,'@8',.4),60)}},
+ {label:'Giliranmu',beats:[
+  {say:'Sekarang giliranmu! Dari Pasar Kota Bima ke Museum Samparaja, [dua sentimeter].',uli:'lambai',min:6.8,fx:[['pop','@3'],['pop','@7'],['slide','@8',.8],['ding','@9']]},
+  {say:'Berapa jarak [sebenarnya]?',uli:'hmm',min:5.6,fx:[['hmm','@0']]},
+  {say:'Dua dikali satu kilometer. Jadi, [dua kilometer]. Hebat!',uli:'sorak',min:6,fx:[['pop','@0'],['pop','@2'],['tada','@5']]}],
+  draw(k,t){mejaS();cetakS();const A=SKT.pasar,B=SKT.museum;garisanS(A,B,2,k(0,'@7+0.4',.9));ruasS(A,B,k(0,'@9',.4),i=>k(2,'@2+'+(i*.35),.35),2);pinS(A,'Pasar Kota Bima',SKH,k(0,'@3',.4),-95,-205);pinS(B,'Museum Samparaja',SKB,k(0,'@7',.4),62,-205);lblS('2 cm',540,830,'#1f2a44',k(0,'@9',.4)*(1-k(1,0,.3)),92);lblS('2 cm  →  ? km',540,860,SKU,k(1,0,.4)*(1-k(2,0,.3)),92);
+   if(k(2,0,.1)>0)rumusF([['2','#1f2a44',k(2,'@0',.35)],['×','',k(2,'@1',.3)],['1 km',SKO,k(2,'@2',.35)],['=','',k(2,'@4',.3)],['2 km',SKH,k(2,'@5',.4),null,k(2,'@5',.4)]],880,104,16)}},
+ {label:'Ingat ya',beats:[
+  {say:'Ingat, ya! [Jarak sebenarnya] sama dengan [jarak di peta] dikali [skala].',uli:'baca',min:8,fx:[['pop','@2'],['pop','@6'],['pop','@10'],['ding','@10+1.2']]}],
+  draw(k,t){mejaS();cetakS();panelS(690,740,k(0,.1,.4));lblS('jarak sebenarnya',540,420,SKO,k(0,'@2',.4),80);txt('=',540,545,96,'#1f2a44',k(0,'@4',.2)>0?1:0,'center',900);lblS('jarak di peta',330,640,SKB,k(0,'@6',.4),62);txt('×',578,662,90,'#1f2a44',k(0,'@9',.2)>0?1:0,'center',900);lblS('skala',765,640,SKU,k(0,'@10',.4),66);const c=k(0,'@10+1.2',.4);if(c>0){line(150,752,930,752,c,'#ced4da',6);lblS('3 cm × 100.000',540,830,'#1f2a44',c,66);lblS('= 300.000 cm = 3 km',540,960,SKH,k(0,'@10+2',.4),66)}}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Skala petanya satu banding [dua ratus ribu].',uli:'sorak',min:5,fx:[['tada',0],['pop','@5']]},
+  {say:'Jarak di peta [tiga sentimeter]. Berapa [kilometer] jarak sebenarnya? Jawab di soal berikutnya!',uli:'hmm',min:7.6,fx:[['pop','@3'],['hmm','@5']]}],
+  draw(k,t){mejaS();cetakS();panelS(700,760,k(0,.1,.4));stampV(540,420,'TANTANGAN',SKU,k(0,.1,.4),104,0);lblS('skala 1 : 200.000',540,590,SKO,k(0,'@3',.4),80);const p=k(1,'@3',.5);if(p>0){line(315,780,765,780,p,SKB,14);[0,1,2,3].forEach(i=>line(315+i*150,750,315+i*150,810,p,SKB,9));lblS('3 cm di peta',540,860,SKB,p,64)}lblS('= ? km',540,990,SKU,k(1,'@6',.4),104)}}]};
 function noteState(V,si,k){return V.note?V.note(si,k):null}
 
 /* ---------- pemutar ---------- */
@@ -4630,7 +4704,7 @@ let ci=0;{const at=(S.aud&&S.aud.currentTime>0?S.aud.currentTime:S.lt)+.05;let q
 function close(){if(!S)return;stopSpeech();try{clearInterval(AU.iv);if(AU.ac){AU.ac.close();AU.ac=null}}catch(e){}if(S.ac)Object.values(S.ac).forEach(a=>{try{a.pause();a.src=''}catch(e){}});removeEventListener('resize',fit);S.el.remove();S=null}
 /* rekam/pratinjau deterministik */
 function seek(sec){if(!S)return;S.play=true;const dt=1/30;for(let t=0;t<sec&&!S.ended;t+=dt)tick(dt);frame()}
-const V3D_V=12;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
+const V3D_V=13;let V3P=null;function load3d(){if(window.V3D)return Promise.resolve();return V3P||(V3P=import('./vid3d.js?v='+V3D_V).catch(e=>{V3P=null;throw e}))}
 function open3(id,opt={}){const X=VIDS[id];if(X&&X.gbr&&!X.gbr.every(n=>GBV[n]&&GBV[n].ok)){Promise.all(X.gbr.map(gbMuat)).then(()=>open3(id,opt),()=>{const q=X.gbr;X.gbr=null;open3(id,opt);X.gbr=q});return true}if(!X||!X.need3d||window.V3D&&(X.aset||[]).every(V3D.siap))return open(id,opt);const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;background:#0f211bd9;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 20px system-ui';w.textContent='Menyiapkan animasi 3D…';document.body.appendChild(w);
  load3d().then(()=>Promise.all((X.aset||[]).map(n=>V3D.muat(n)))).then(()=>{w.remove();open(id,opt)},()=>{w.textContent='Animasi 3D perlu internet sekali untuk diunduh. Coba lagi saat online, ya.';setTimeout(()=>{w.remove();opt.onClose&&opt.onClose()},2600)});return true}
 window.JVID={_au:()=>({AU,sfx,musTick,S}),open:open3,load3d,close,list:()=>Object.keys(VIDS),meta:()=>Object.entries(VIDS).map(([id,V])=>({id,title:V.title,sub:V.sub,unit:V.unit,audio:V.audio,promo:!!V.promo,n:beatCount(V)})),script:id=>{const V=VIDS[id];return V&&{title:V.title,sub:V.sub,preview:V.preview||null,times:V.times||null,scenes:V.scenes.map(s=>({label:s.label,beats:s.beats.map(b=>clean(b.say))}))}},_tick:dt=>{tick(dt);frame()},_kata:()=>{if(!S)return 0;const b=curBeat(),ws=words(b.say);let q=-1;ws.forEach((o,i)=>{if(wordT(i)<=S.lt+.05)q=i});return q<0?0:ws[q].at+ws[q].w.length/2},_seek:seek,_st:()=>S&&{si:S.si,bi:S.bi,lt:S.lt,ended:S.ended,total:beatCount(S.V)}};
