@@ -4246,14 +4246,17 @@ const GBV={};
 function gbMuat(n){const[f,v]=n.split('/');if(GBV[n])return GBV[n].p;const im=new Image(),o=GBV[n]={im,ok:false};o.p=new Promise((y,t)=>{im.onload=()=>{o.ok=true;y()};im.onerror=()=>{delete GBV[n];t()}});im.src=`lib/${n}.webp?v=1`;return o.p}
 function gb(n,x,y,w,p=1,o={}){const G=GBV['tambah/'+n];if(!G||!G.ok||p<=0)return;const h=w*G.im.height/G.im.width,s=o.rata?1:pop(p);g.save();if(o.rata)g.globalAlpha*=clamp(p);g.translate(x,y);if(o.rot)g.rotate(o.rot);g.scale(s,s);g.drawImage(G.im,-w/2,-h*(o.bawah?1:.5),w,h);g.restore()}
 const TM_R='#e03131',TM_H='#2f9e44',TM_U='#7048e8',TM_J='#e8590c';
-function bgMeja(){const G=GBV['tambah/meja'];g.fillStyle='#c79a68';g.fillRect(-540,-960,2160,3840);if(G&&G.ok)g.drawImage(G.im,-30,-54,1140,2027)}
+function bgMeja(){const G=GBV['tambah/meja'];g.fillStyle='#c79a68';g.fillRect(-540,-960,2160,3840);if(G&&G.ok)g.drawImage(G.im,-30,-54,1140,2027);tepiReels()}
 /* benda di meja: bayangan menempel di meja, benda terangkat sejauh naik */
-function diMeja(n,x,y,w,p=1,naik=0){if(p<=0)return;const q=clamp(p);softShadow(x+8,y+w*.02,w*.5*(1-naik/900),w*.13*(1-naik/900),.42*q*(1-clamp(naik/700)*.6));gb(n,x,y-naik,w,p,{bawah:1})}
+/* Reels: benda yang masuk dari luar layar ikut digambar di pinggiran */
+function ikutTepi(fn){const V=videoS();fn();if(!V||!V.sos||!SOSE)return;const g0=g,M=g.getTransform(),e=SOSE.getContext('2d');e.save();e.setTransform(SOS.s,0,0,SOS.s,Math.round(SOS.x*V.k),Math.round(SOS.y*V.k));e.transform(M.a,M.b,M.c,M.d,M.e,M.f);g=e;fn();g=g0;e.restore()}
+function diMeja(n,x,y,w,p,naik){x>1080-w*.6?ikutTepi(()=>diMeja0(n,x,y,w,p,naik)):diMeja0(n,x,y,w,p,naik)}
+function diMeja0(n,x,y,w,p=1,naik=0){if(p<=0)return;const q=clamp(p);softShadow(x+8,y+w*.02,w*.5*(1-naik/900),w*.13*(1-naik/900),.42*q*(1-clamp(naik/700)*.6));gb(n,x,y-naik,w,p,{bawah:1})}
 function lengkungKe(a,b,p,h){const e=easeIO(clamp(p));return[lerp(a[0],b[0],e),lerp(a[1],b[1],e),Math.sin(e*Math.PI)*h]}
 function ubin(s,x,y,col,p,sz=150){popAt(p,x,y,()=>{const w=Math.max(sz*1.02,sz*.62*s.length+40);frect(-w/2,-sz*.62+10,w,sz*1.24,34,'rgba(20,30,60,.16)',null);frect(-w/2,-sz*.62,w,sz*1.24,34,'#fff',col,8);txt(s,0,sz*.33,sz*.92,col,1,'center',900)})}
 /* papan kalimat matematika: a + b = c; tiap bagian punya progres sendiri; nyala = bagian yang sedang dibahas */
 function kalimatM(a,b,c,P,y=560,nyala=-1,t=0){const L=[[a,150,TM_R],['+',345,TM_J],[b,540,TM_H],['=',735,TM_J],[c,930,TM_U]];L.forEach(([s,x,col],i)=>{const n=i===nyala;if(n&&P[i]>0){g.save();g.globalAlpha=.55+.2*Math.sin(t*4);fcirc(x,y,128,'#ffe066',null);g.restore()}ubin(String(s),x,y,col,P[i]*(n?1:1),n?166:148)})}
-function langitP(t){g.fillStyle=LGa(0,-300,0,2100,[[0,'#5bb8ff'],[.62,'#d5f0ff'],[1,'#f4fbff']]);g.fillRect(-540,-960,2160,3840);[[200,300,300,.6],[860,210,250,.9],[600,1480,360,.4],[80,1600,260,.7]].forEach(([x,y,w,k])=>gb('awan',((x+t*9*k+300)%1700)-300,y,w,1))}
+function langitP(t){g.fillStyle=LGa(0,-300,0,2100,[[0,'#5bb8ff'],[.62,'#d5f0ff'],[1,'#f4fbff']]);g.fillRect(-540,-960,2160,3840);[[200,300,300,.6],[860,210,250,.9],[600,1480,360,.4],[80,1600,260,.7]].forEach(([x,y,w,k])=>gb('awan',((x+t*9*k+300)%1700)-300,y,w,1));tepiReels()}
 /* pulau bernomor + tokoh. Satuan u = piksel per meter; waktu lompat memakai detik asli supaya geraknya wajar */
 const LJT=[0,.08,.16,.25,.33,.39,.44,.49,.54,.585,.63,.69,.75,.81,.87,.93,.985,1.04,1.09,1.15,1.23,1.32,1.42,1.52],LJD={w:360,k:6,m:2.36,kx:.52443,ky:.93067};
 function pulauN(n,x,y,w,o={}){const d=o.goyang||0,yy=y+d;gb(n%2?'pulau1':'pulau2',x,yy+w*.17,w,1);numTag(x,yy+w*.30,String(n),1,o.nyala?TM_J:'#1f2a44',w*.23);if(o.nyala){g.save();g.globalAlpha=.8;g.strokeStyle='#ffd43b';g.lineWidth=10;g.beginPath();g.arc(x,yy+w*.30,w*.215+5*Math.sin(S.clock*5),0,TAU);g.stroke();g.restore()}}
@@ -4322,7 +4325,9 @@ VIDS.tambah1={cermin:true,gbr:['meja','apelm','apelh','klb','klo','pmm','pmu','p
   draw(k,t){bgMeja();[[190,1090],[420,1090],[650,1090],[300,1240],[530,1240]].forEach(([x,y],i)=>diMeja('pmm',x,y,200,k(0,'@3+'+(i*.12),.4)));[[890,1090],[800,1240]].forEach(([x,y],i)=>{const q=easeIO(k(0,'@6+'+(i*.3),1));if(q>0)diMeja('pmu',lerp(1260,x,q),y,200,1,Math.sin(q*Math.PI)*170)});
    kalimatM(5,2,'?',[k(0,'@3',.4),k(0,'@6',.4),k(0,'@7',.4),k(1,0,.4),k(1,'@2',.4)],540,k(1,'@2',.1)>0?4:-1,t)}}]};
 /* ===== fluida11: asas kontinuitas (kelas 11) — kebun & sungai hasil Blender, selang dibelah dengan three.js. Dibuat mengikuti waktu narasi. ===== */
-const PHF=1.65;const latarF=n=>{const G=GBV['fluida/'+n];g.fillStyle='#8cc152';g.fillRect(-540,-960,2160,3840);if(G&&G.ok)g.drawImage(G.im,-30,-54,1140,2027)};
+const PHF=1.65;const latarF=n=>{const G=GBV['fluida/'+n];g.fillStyle='#8cc152';g.fillRect(-540,-960,2160,3840);if(G&&G.ok)g.drawImage(G.im,-30,-54,1140,2027);if(n!=='sungai')tepiReels();if(n==='kebun')tepiLebar('fluida/kebunL')};
+/* Reels: pinggiran memakai latar yang dirender lebih lebar, bukan pantulan */
+function tepiLebar(n){const V=videoS();if(!V||!V.sos||!SOSE)return;const G=GBV[n];if(!G){gbMuat(n).catch(()=>{});return}if(!G.ok)return;const e=SOSE.getContext('2d'),z=SOS.s*V.k;e.drawImage(G.im,SOS.x*V.k+(540-1140*.65)*z,SOS.y*V.k+(959.5-2027*.65)*z,1140*1.3*z,2027*1.3*z)}
 const FA='#1c7ed6',FV='#e8590c',FQ='#7048e8';
 /* semburan: kecepatan dicari supaya jatuh tepat di titik tuju (px); air tetap parabola */
 const SEM={x:383,y:960,a:30*Math.PI/180,G:2646};
@@ -4355,7 +4360,7 @@ const sgT=y=>{let i=0;while(i<SGY.length-2&&SGY[i+1][0]<y)i++;const a=SGY[i],b=S
 let SGV=null;function sgTab(){if(SGV)return SGV;const T=[0],Y=[];for(let y=-120;y<=2040;y+=6){const[a,b]=sgT(y);Y.push(y);T.push(T[T.length-1]+6*(b-a))}return SGV={T,Y,U:T[T.length-1]}}
 function sgY(u){const{T,Y}=sgTab();let a=0,b=T.length-1;while(b-a>1){const m=(a+b)>>1;T[m]<=u?a=m:b=m}return Y[a]+6*(u-T[a])/(T[b]-T[a]||1)}
 function sungaiF(t){latarF('sungai');const{U}=sgTab();g.save();g.lineCap='round';for(let i=0;i<120;i++){const f=((i*.6180339)%1+t*.085)%1,y=sgY(f*U),[a,b]=sgT(y),w=b-a,h=.07+.86*((i*.7548777)%1),x=a+w*h,L=lerp(20,150,clamp((560/w-.68)/1.35)),y2=Math.min(2030,y+L),[c,d]=sgT(y2),x2=c+(d-c)*h;g.globalAlpha=.30+.45*((i*.37)%1);g.strokeStyle=i%4?'#e7f5ff':'#fff';g.lineWidth=4+4*((i*.29)%1);g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke()}
- /* daun hanyut */g.globalAlpha=1;for(let i=0;i<5;i++){const f=(i*.2+t*.085)%1,y=sgY(f*U),[a,b]=sgT(y),x=a+(b-a)*(.36+.07*i);g.save();g.translate(x,y);g.rotate(Math.sin(t*1.3+i*2)*.7);g.scale(1.1,1.1);g.fillStyle='rgba(6,50,90,.28)';g.beginPath();g.ellipse(4,9,32,14,0,0,TAU);g.fill();g.fillStyle=i%2?'#ffa94d':'#ffd43b';g.beginPath();g.moveTo(-34,0);g.quadraticCurveTo(0,-26,34,0);g.quadraticCurveTo(0,26,-34,0);g.fill();g.strokeStyle='#d9480f';g.lineWidth=3;g.beginPath();g.moveTo(-34,0);g.lineTo(28,0);g.stroke();g.restore()}g.restore()}
+ /* daun hanyut */g.globalAlpha=1;for(let i=0;i<5;i++){const f=(i*.2+t*.085)%1,y=sgY(f*U),[a,b]=sgT(y),x=a+(b-a)*(.36+.07*i);g.save();g.translate(x,y);g.rotate(Math.sin(t*1.3+i*2)*.7);{const z=Math.max(.001,1.1*clamp(Math.min(y-10,1910-y)/90));g.scale(z,z)}g.fillStyle='rgba(6,50,90,.28)';g.beginPath();g.ellipse(4,9,32,14,0,0,TAU);g.fill();g.fillStyle=i%2?'#ffa94d':'#ffd43b';g.beginPath();g.moveTo(-34,0);g.quadraticCurveTo(0,-26,34,0);g.quadraticCurveTo(0,26,-34,0);g.fill();g.strokeStyle='#d9480f';g.lineWidth=3;g.beginPath();g.moveTo(-34,0);g.lineTo(28,0);g.stroke();g.restore()}g.restore();tepiReels()}
 VIDS.fluida11={need3d:true,cermin:true,gbr:['kebun','kabur','sungai','siram'].map(x=>'fluida/'+x),title:'Kok Bisa Selang Dipencet, Airnya Menyembur Jauh?',sub:'Fisika · Kelas 11',uli:'eksperimen',music:'sains',theme:'vector',cap:'chunk',audio:'vid/fluida11/',unit:{c:'k11',s:'fisika',t:'Fluida'},scenes:[
  {label:'Menyiram tanaman',beats:[
   {say:'Kamu sedang menyiram tanaman. Airnya [tidak sampai] ke pot di ujung.',uli:'eksperimen',min:4.6,fx:[['drip','@2'],['pop','@8'],['hmm','@10']]},

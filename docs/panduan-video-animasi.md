@@ -383,3 +383,4 @@ Contoh penerapan: `tambah1`.
 - `V3D.selangBelah()`: selang dibelah; air dibagi potongan bervolume sama. Panjang potongan dihitung dari luas penampang, jadi kecepatannya benar secara fisika (luas ¼ → 4 kali). Dipakai lagi di lab.
 - Untuk membandingkan bentuk benda yang bergerak, bekukan sejenak (`k(b,.2,D)*D` dikurangkan dari waktu adegan `videoS().sct`).
 - Label di atas dan bawah benda memakai garis pendek; judul di y ±300, benda di ±745, rumus di ±1180, supaya tidak bertumpuk.
+- Versi Reels (`sos`): pinggiran = pantulan LATAR saja. Panggil `tepiReels()` tepat setelah latar digambar, sebelum benda dan label; tanpa itu label ikut tercermin. Latar dengan benda tunggal (keran, pot) memakai render lebih lebar (`tepiLebar`), benda yang masuk dari luar layar memakai `ikutTepi`.
