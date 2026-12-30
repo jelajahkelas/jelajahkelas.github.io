@@ -35,3 +35,16 @@ JELAS (Jelajah Kelas) membuat belajar terasa seperti bermain. Anak belajar Matem
 • Guru bisa membuat kelas, memberi tugas dan modul, absensi, dan rapor otomatis
 • Laporan untuk orang tua
 • Tanpa iklan
+
+## Memperbarui aplikasi di Play Store (misalnya ganti logo di layar HP)
+Isi aplikasi ikut situs secara otomatis, tetapi logo peluncur, nama, dan layar pembuka tersimpan di dalam `.aab`.
+1. Play Console → Test and release → App bundle explorer: catat **version code** terakhir.
+2. pwabuilder.com → `https://jelajahkelas.github.io` → Package for stores → Android → All settings:
+   - Package ID `io.github.jelajahkelas.twa` (harus sama), App name `JELAS`
+   - Version code = angka terakhir + 1, Version naik satu tingkat
+   - Icon URL `https://jelajahkelas.github.io/icons/icon-512.png?v=2`, Maskable `https://jelajahkelas.github.io/icons/maskable-512.png?v=2`
+   - Signing key: **Use mine** → pemilik memilih `signing.keystore` dan mengetik sandinya sendiri
+3. Unggah `app-release-bundle.aab` ke rilis baru, isi catatan rilis, kirim untuk ditinjau.
+4. Kalau `signing.keystore` hilang: Play Console → App integrity → Play app signing → Request upload key reset.
+
+Catatan rilis (id): Logo baru JELAS! Video animasi baru: skala peta dengan Kota Bima 3D, selang dan debit air, serta penjumlahan. Avatar 3D dan game lebih seru.
