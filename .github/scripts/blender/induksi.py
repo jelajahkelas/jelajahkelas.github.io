@@ -70,11 +70,11 @@ elif nama in('hp','hpK'):
         for i in range(3):kotak(2.3+.28*i,.55,.24,.16,.5,.10,hitam,.02)
         kabel([(1.45,0,.2),(1.8,.1,.24),(2.1,.4,.24)],cu2,.05);kabel([(2.5,1.1,.2),(1.2,1.6,.2),(-1.2,1.6,.2),(-2.4,1.2,.3)],bahan((.85,.06,.05),.35),.05)
 elif nama=='trafo':
-    meja(True);x,y,z=P(540,880,0);bs=bahan((.30,.33,.38),.35,'noda',9,.10);H=4.9;L=5.6;t=.95
+    meja(True);x,y,z=P(540,880,0);bs=bahan((.20,.22,.26),.38,'noda',9,.10);H=4.9;L=5.6;t=.95
     for i in range(7):
         d=(i-3)*.155
         for s in(-1,1):kotak(x+s*(L-t)/2,y+d,H/2,t,.14,H,bs,.012)
-        for h in(t/2,H-t/2):kotak(x,y+d,h,L,.142,t,bs,.012)
+        for h in(t/2,H-t/2):kotak(x,y+d,h,L-2*t+.02,.138,t,bs,.012)
     for s,n,m in((-1,10,cu),(1,20,cu2)):
         r=.105 if n==10 else .074;h0,h1=1.32,H-1.32;T=[];a,b=t/2+.13,.70
         for i in range(n*48+1):
@@ -84,5 +84,5 @@ elif nama=='trafo':
 cd=bpy.data.cameras.new('c');cd.type='ORTHO';w,h=(1620,2880) if nama=='mejaL' else (1080,1920) if nama not in('magnet','hp','hpK','kumparanD') else (1080,1080);w=560 if nama=='magnet' else w;h=360 if nama=='magnet' else h
 cd.ortho_scale=max(w,h)/100;cd.clip_end=400;o=bpy.data.objects.new('c',cd);S.collection.objects.link(o);S.camera=o;o.rotation_euler=(math.pi/2-EL,0,0)
 pus=Vector((KX,KY,KZ)) if nama=='kumparanD' else Vector((0,0,0));o.location=pus+Vector((0,-cE,sE))*120;S.render.resolution_x=w;S.render.resolution_y=h
-S.cycles.samples=40 if MJ else 72;S.render.film_transparent=not MJ;S.view_settings.view_transform='Standard';S.view_settings.exposure=.15
+S.cycles.samples=40 if MJ else 72;S.render.film_transparent=not MJ;S.view_settings.view_transform='Standard';S.view_settings.exposure=-.25
 S.render.filepath=OUT+nama+'.png';bpy.ops.render.render(write_still=True)

@@ -8559,18 +8559,65 @@ const ICONS={
 const NODE_ICON={lesson:'t_star',game:'t_game',chest:'chest',test:'t_test'};
 /* ikon 3D di tombol jalur (dibuat di Blender: .github/scripts/blender/ikon.py) */
 ['star','game','test','sport','play','lab'].forEach(n=>{ICONS['t_'+n]=`<img src="nav/t-${n}.webp?v=3" alt="" decoding="async">`});
-function hydrate(root){(root||document).querySelectorAll('i[data-icon]').forEach(el=>{if(el.dataset.icon!==el.dataset.done){el.innerHTML=ICONS[el.dataset.icon]||'';el.dataset.done=el.dataset.icon}});
+function hydrate(root){setTimeout(()=>apiPasang(root&&root.isConnected?root:document),0);(root||document).querySelectorAll('i[data-icon]').forEach(el=>{if(el.dataset.icon!==el.dataset.done){el.innerHTML=ICONS[el.dataset.icon]||'';el.dataset.done=el.dataset.icon}});
   (root||document).querySelectorAll('[data-mascot]').forEach(el=>{if(!el.firstElementChild)el.innerHTML=mascotSVG(el.classList.contains('logo')?'logo':'',el)})}
 const ico=n=>`<i data-icon="${n}"></i>`;
+
+/* ---------- api runtunan yang menyala sungguhan: lidah api dari derau yang mengalir ke atas (WebGL). Satu mesin dipakai semua api di layar; HP tanpa WebGL tetap memakai gambar api biasa ---------- */
+const API={gl:null,mati:false,isi:new Set(),on:false};
+function apiMesin(){if(API.gl||API.mati)return API.gl;try{const c=document.createElement('canvas');c.width=192;c.height=240;const g=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true});if(!g)throw 0;
+  const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(o));return o},p=g.createProgram();
+  g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}'));
+  g.attachShader(p,sh(g.FRAGMENT_SHADER,`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 v;uniform float t;
+float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*91.7);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return n(p)*.55+n(p*2.03+7.1)*.28+n(p*4.1+3.7)*.17;}
+/* satu lidah api: pangkal membulat, puncak runcing yang meliuk dan terkikis derau. Hasil: jarak ke tepi (0 tepi .. 1 tengah), dan tinggi relatif */
+vec2 lidah(vec2 p,float x0,float H,float W,float s,float mr){
+  float y=p.y/H,up=clamp(y,0.,1.15),x=p.x-x0*(.42+.58*smoothstep(0.,.42,p.y))-mr*up*up*H;
+  x+=(fb(vec2(y*1.35-t*1.15+s,t*.3+s))-.5)*.50*up*up+(fb(vec2(y*3.1-t*2.1+s,s+t*.45))-.5)*.17*up;
+  float a=fb(vec2(x*3.4+s,p.y*2.1-t*1.7)),b=fb(vec2(x*7.+s,p.y*3.9-t*2.9));
+  float k=clamp(y+((.5-a)*.62+(.5-b)*.24)*smoothstep(.12,.85,y),0.,1.3);
+  float w=W*1.72*sqrt(k)*pow(max(1.-k,0.),.86);
+  return vec2((w-abs(x+(b-.5)*.09*up))/W,k);}
+void main(){
+  vec2 p=vec2((v.x-.5)*1.60,(v.y-.035)*1.06);float y=p.y;
+  float nap=.93+.07*sin(t*3.1)+.05*sin(t*5.3+1.);
+  vec2 A=lidah(p,0.,.94*nap,.400,0.,.02),B=lidah(p,-.215,.60+.05*sin(t*2.3),.250,13.,-.10),C=lidah(p,.225,.67+.05*sin(t*2.7+2.),.255,27.,.10);
+  /* disatukan halus supaya tidak ada garis pemisah di pangkal */
+  float q=7.,ea=exp(q*A.x),eb=exp(q*(B.x*.86-.02)),ec=exp(q*(C.x*.86-.02)),es=ea+eb+ec,d=log(es)/q-.05*smoothstep(.35,.0,max(A.x,max(B.x,C.x))),k=(ea*A.y+eb*B.y+ec*C.y)/es;d=mix(max(A.x,max(B.x,C.x)*.86),d,smoothstep(.0,.18,max(A.x,max(B.x,C.x))));
+  float a=fb(vec2(p.x*4.2,y*2.4-t*1.9));
+  float luar=smoothstep(.0,.15,d),pn=clamp(d*1.30+.06-k*.44+(a-.5)*.34,0.,1.);
+  float inti=smoothstep(.34,.74,pn);
+  vec3 c=mix(vec3(.84,.13,.01),vec3(.98,.33,.02),smoothstep(.02,.22,pn));
+  c=mix(c,vec3(1.,.58,.05),smoothstep(.18,.42,pn));c=mix(c,vec3(1.,.83,.24),inti);c=mix(c,vec3(1.,.97,.76),smoothstep(.66,1.,pn)*.92);
+  /* pangkal menyatu halus */
+  float bw=smoothstep(.10,.0,y);c=mix(c,vec3(.98,.42,.05),bw*.6);
+  float al=luar*mix(1.,.62,smoothstep(.55,1.0,k)*(1.-inti));
+  /* percikan bara */
+  for(int i=0;i<7;i++){float f=float(i),s=fract(t*(.34+.07*f)+h(vec2(f,2.)));vec2 q=vec2((h(vec2(f,floor(t*(.34+.07*f)+h(vec2(f,2.)))))-.5)*.80+sin(t*3.+f*2.)*.05*s,.28+s*.70);float r=length((p-q)*vec2(1.,.8)),m=smoothstep(.022*(1.-s*.6),.005,r)*(1.-s)*1.2;c=mix(c,vec3(1.,.55,.10),clamp(m,0.,1.)*(1.-al));al=max(al,clamp(m,0.,1.));}
+  gl_FragColor=vec4(c*al,al);}`));
+  g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw 0;g.useProgram(p);const bf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,bf);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(p,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);g.disable(g.BLEND);c.addEventListener('webglcontextlost',()=>{API.gl=null;API.mati=true;API.isi.forEach(o=>o.cv.remove());API.isi.clear()});API.gl={c,g,t:g.getUniformLocation(p,'t')}}catch(e){API.mati=true}return API.gl}
+function apiGambar(t){const m=API.gl;m.g.viewport(0,0,192,240);m.g.uniform1f(m.t,t);m.g.drawArrays(m.g.TRIANGLES,0,3)}
+function apiPutar(){if(API.on)return;API.on=true;let akhir=0;const lp=w=>{API.isi.forEach(o=>{if(!o.cv.isConnected)API.isi.delete(o)});if(!API.isi.size||!API.gl){API.on=false;return}requestAnimationFrame(lp);if(document.hidden||w-akhir<30)return;akhir=w;apiGambar(20+w/1000%600);API.isi.forEach(o=>{if(!o.cv.offsetParent)return;o.x.clearRect(0,0,192,240);o.x.drawImage(API.gl.c,0,0)})};requestAnimationFrame(lp)}
+function apiPasang(root){try{(root||document).querySelectorAll('.bigflame,.skflame:not(.off),.fsflame').forEach(el=>{if(el.dataset.api||matchMedia('(prefers-reduced-motion:reduce)').matches||!apiMesin())return;const sv=el.querySelector(':scope>svg');if(!sv)return;el.dataset.api=1;el.classList.add('apihidup');const cv=document.createElement('canvas');cv.width=192;cv.height=240;cv.className='apicv';sv.replaceWith(cv);API.isi.add({cv,x:cv.getContext('2d')})});if(API.isi.size)apiPutar()}catch(e){}}
 
 /* ---------- gambar pendamping: avatar murid sendiri, atau lambang JELAS sebelum masuk ---------- */
 function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r*(1+f));g=Math.round(g*(1+f));b=Math.round(b*(1+f));return '#'+[r,g,b].map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('')}
 let MSC_N=0;
+/* layar selesai: karakter 3D hidup yang joget. Selama 3D dimuat (atau HP tidak sanggup) tampil foto bersorak yang diam di tempat, tanpa bayangan tambahan */
+async function jogetPasang(el){try{const b=el.querySelector('.jgbox');if(!b||b.dataset.on||!window.av3Hidup||!P||!P.avatar)return;b.dataset.on=1;const k=document.createElement('div');k.className='jg3';b.appendChild(k);const s=await av3Hidup(k,Object.assign({},P.avatar,{pose:'joget'}),{potong:'joget',guna:'joget'});if(!s){k.remove();return}s.o.pose='joget';/* bukan pilihan pose murid, jadi dipasang langsung */
+  const tunggu=()=>{if(!k.isConnected)return;if((s.nd||0)>1||(s.t||0)>.05)b.classList.add('siap');else setTimeout(tunggu,60)};tunggu()}catch(e){}}
 function mascotSVG(jenis,el){const luar=(isi,rx)=>`<svg viewBox="0 0 120 124" aria-hidden="true"><ellipse class="msh" cx="60" cy="118" rx="${rx||32}" ry="5" fill="rgba(27,30,61,.15)"/><g class="mbody pimg">${isi}</g></svg>`;
   let av=null;try{if(jenis!=='logo'&&typeof P!=='undefined'&&P&&P.avatar&&!document.getElementById('adApp'))av=P.avatar}catch(e){}
   if(!av)return luar(`<image href="icons/logo.svg?v=1" x="8" y="6" width="104" height="104"/>`);
   const taruh=(a,o,x,y,w)=>avatarSVG(a,o).replace('<svg ',`<svg class="msc" style="width:${w}px;height:${w}px" x="${x}" y="${y}" width="${w}" height="${w}" `);
-  if(el&&el.closest&&el.closest('.done')&&el.dataset.mood!=='sad')return luar(taruh(Object.assign({},av,{pose:'sorak'}),{nobg:true,potong:'penuh'},-4,-6,128));
+  if(el&&el.closest&&el.closest('.done')&&el.dataset.mood!=='sad'){setTimeout(()=>jogetPasang(el),30);return `<div class="jgbox">${avatarSVG(Object.assign({},av,{pose:'sorak'}),{nobg:true,potong:'penuh'})}</div>`}
   const id='msc'+(++MSC_N);return luar(`<clipPath id="${id}"><circle cx="60" cy="58" r="50"/></clipPath><g clip-path="url(#${id})">${taruh(av,{},10,8,100)}</g><circle cx="60" cy="58" r="50" fill="none" stroke="#fff" stroke-width="5"/><circle cx="60" cy="58" r="53" fill="none" stroke="rgba(27,30,61,.14)" stroke-width="2"/>`)}
 /* Harga dibuat ringan supaya murid tidak malas mengumpulkan permata. */
 const cheap=p=>p?Math.max(5,Math.round(p*.4/5)*5):0;
@@ -9072,7 +9119,7 @@ function spColors(){const a=(typeof avNorm==='function'&&P)?avNorm(P.avatar):{};
 /* peraga 3D (gerak3d.js): model dari Blender, gerak dihitung langsung. Kalau HP tidak mendukung, kembali ke gambar lama */
 /* dunia game 3D: dimuat saat game pertama dibuka; HP tanpa WebGL2 tetap memakai gambar 2D */
 let GD3=null;function gd3Muat(){return GD3||(GD3=(async()=>{const c=document.createElement('canvas');if(!c.getContext('webgl2'))throw Error('webgl');await import('./game3d.js?v=3');await import('./pulang3d.js?v=2').catch(()=>{});return window.GAME3D})().catch(e=>{setTimeout(()=>{GD3=null},15e3);return null}))}
-let G3P=null;function g3Muat(){return G3P||(G3P=(async()=>{const c=document.createElement('canvas');if(!(c.getContext('webgl2')))throw Error('webgl');await import('./gerak3d.js?v=4');return window.GERAK3D})().catch(e=>{setTimeout(()=>{G3P=null},15e3);throw e}))}
+let G3P=null;function g3Muat(){return G3P||(G3P=(async()=>{const c=document.createElement('canvas');if(!(c.getContext('webgl2')))throw Error('webgl');await import('./gerak3d.js?v=5');return window.GERAK3D})().catch(e=>{setTimeout(()=>{G3P=null},15e3);throw e}))}
 /* peraga memakai avatar murid sendiri; kalau modelnya gagal dimuat, kembali ke peraga biasa dengan warna yang sama */
 function g3Figur(){const c=av3Cfg(P&&P.avatar);return Promise.race([av3Muat().then(A=>A.olahraga(c)).then(()=>({figur:()=>window.AVATAR3D.olahraga(c)})),new Promise(r=>setTimeout(()=>r({}),12e3))]).catch(()=>({}))}
 function g3Warna(){const c=spColors(),P_=P&&P.gender==='P',gelap=h=>{const n=parseInt(String(h).slice(1),16);return '#'+[16,8,0].map(k=>Math.round(((n>>k)&255)*.68).toString(16).padStart(2,'0')).join('')};return {jk:P_?'P':'L',warna:{kulit:c.skin,baju:c.shirt,baju2:gelap(c.shirt),celana:c.pants,rambut:c.tail===false&&!P_&&/peci|sorban|topi|kupluk/.test(avNorm(P.avatar).hair)?'#241712':c.hair,hijab:P_&&c.hijab?c.hijab:'#F3ECFF'}}}
@@ -14413,7 +14460,7 @@ const avG=a=>AV_KEP.P[a.hair]?'P':'L',avJil=a=>avG(a)==='P'&&a.hair.slice(0,2)!=
   const DS=location.hostname==='jelasadmin.github.io'?'https://jelajahkelas.github.io/':'';window.avLatar=a=>{a=avNorm(a);return a.bg.slice(0,2)==='l_'?`${avItem('bg',a.bg)[3]} url(${DS}lib/av/${a.bg}.webp?v=1) center/cover`:avBgColor(a)};
   /* ---------- foto diam: antrean render + simpanan di HP ---------- */
   const VER='4',MEM=new Map(),ANTRE=new Map(),W=(c,id)=>avItem(c,id)[3];let P3=null,jalan=false,mati=false,db=null;
-  window.av3Muat=()=>P3||(P3=(async()=>{const c=document.createElement('canvas'),g=c.getContext('webgl2');if(!g)throw mati=true,Error('webgl');const x=g.getExtension('WEBGL_lose_context');x&&x.loseContext();const dasar=location.hostname==='jelasadmin.github.io'?'https://jelajahkelas.github.io/':'./';await import(dasar+'avatar3d.js?v=6');return window.AVATAR3D})().catch(e=>{setTimeout(()=>{P3=null},2e4);throw e}));
+  window.av3Muat=()=>P3||(P3=(async()=>{const c=document.createElement('canvas'),g=c.getContext('webgl2');if(!g)throw mati=true,Error('webgl');const x=g.getExtension('WEBGL_lose_context');x&&x.loseContext();const dasar=location.hostname==='jelasadmin.github.io'?'https://jelajahkelas.github.io/':'./';await import(dasar+'avatar3d.js?v=7');return window.AVATAR3D})().catch(e=>{setTimeout(()=>{P3=null},2e4);throw e}));
   window.av3Cfg=a=>{a=avNorm(a);const G=avG(a);return {jk:G,body:a.body,hair:a.hair,shirt:a.shirt,bw:a.bw,acc:a.acc==='none'?'':a.acc,mt:a.mt,pose:a.pose,gfx:a.gfx,cKulit:W('skin',a.skin),cRambut:W('hc',a.hc),cBaju:W('cc',a.cc),cBawah:W('bc',a.bc),cSepatu:W('sp',a.sp)}};
   const kunci=(a,pt,w)=>[VER,pt,w,avG(a),a.body,a.hair,a.hc,avJil(a)?a.mt:'',a.acc,a.shirt,a.shirt==='pramuka'?'':a.cc,a.shirt==='gambar'?a.gfx:'',pt==='badan'||pt==='penuh'?a.bw+a.bc+a.sp+a.pose:a.pose==='sorak'?'sorak':'',a.skin].join('.');
   const buka=()=>db||(db=new Promise((ok,no)=>{const r=indexedDB.open('jelas-avatar',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}).catch(()=>null));

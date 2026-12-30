@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=621">
+<link rel="preload" as="script" href="app.js?v=622">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -917,6 +917,8 @@ body.lessonmode .qmeta{padding-right:100px}
 /* lesson complete screens */
 .done{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:10px 0 20px}
 .done .mascot{width:150px}
+.done .mascot:has(.jgbox){width:min(300px,84vw)}
+.jgbox{position:relative;width:100%;aspect-ratio:1.28;display:grid;place-items:end center;cursor:default}.jgbox>svg{width:auto!important;height:82%!important;aspect-ratio:1;transition:opacity .25s}.jgbox.siap>svg{opacity:0}.jg3{position:absolute;inset:0;opacity:0;transition:opacity .25s}.jgbox.siap .jg3{opacity:1}
 .done h2{font-size:clamp(32px,6vw,46px);color:var(--ink);text-shadow:none}
 .done h2.gold{color:var(--yellow)}
 .done p.sub{margin:0;font-weight:600;font-size:16px;max-width:40ch}
@@ -928,7 +930,7 @@ body.lessonmode .qmeta{padding-right:100px}
 .tile .tv i{width:24px;height:24px}
 .done .acts{display:flex;flex-direction:column;gap:10px;width:100%;max-width:420px}
 .done .acts .primary{font-size:22px;padding:12px}
-.bigflame{width:170px;height:190px;animation:popIn .5s}
+.bigflame{width:200px;height:225px;animation:popIn .5s}
 .bignum{font-family:var(--title);font-size:90px;line-height:.9;color:#FF8A00;-webkit-text-stroke:3px var(--ink);text-shadow:0 4px 0 var(--line2)}
 .week{display:flex;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--line2);padding:10px 12px}
 .week div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:800;color:var(--muted)}
@@ -944,6 +946,7 @@ body.lessonmode .qmeta{padding-right:100px}
   .pagehead{padding:10px 12px}.pagehead>i{width:44px;height:44px}.pagehead h2{font-size:23px}
   .tile .tv{font-size:21px}
   .done .mascot{width:120px}
+  .done .mascot:has(.jgbox){width:min(230px,66vw)}
   .bignum{font-size:72px}
   .bigflame{width:130px;height:146px}
   .onbtalk{grid-template-columns:90px 1fr}
@@ -3147,6 +3150,9 @@ body:not(.teacher) #vDone .done>.mascot{animation:doneHop .7s cubic-bezier(.3,1.
 @keyframes doneHop{0%{transform:translateY(30px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
 body:not(.teacher) #vDone .acts .primary{animation:tileIn .4s .8s both}
 body:not(.teacher) .bigflame{animation:popIn .5s,flick 1.2s .5s ease-in-out infinite!important;transform-origin:50% 100%}
+body:not(.teacher) .bigflame.apihidup{animation:popIn .5s!important}
+.apicv{display:block;height:100%;width:auto;aspect-ratio:.8;margin:0 auto}.skflame .apicv{width:100%;height:auto}.fsflame>.apicv{position:absolute;inset:0;margin:auto}
+.skflame.apihidup{filter:none}
 @keyframes flick{0%,100%{transform:scale(1,1) rotate(0)}30%{transform:scale(1.04,.97) rotate(-2deg)}60%{transform:scale(.97,1.04) rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){body:not(.teacher) #vDone *,body:not(.teacher) #feedback,body:not(.teacher) .bigflame{animation:none!important}}
 /* ===== jalur belajar  ===== */
@@ -4794,8 +4800,8 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="vid-unit.js?v=621"></script>
-<script src="app.js?v=621"></script>
+<script src="vid-unit.js?v=622"></script>
+<script src="app.js?v=622"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}})</script>
 </body>

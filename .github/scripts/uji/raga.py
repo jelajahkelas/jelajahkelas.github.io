@@ -1,7 +1,7 @@
 import base64,time
 from playwright.sync_api import sync_playwright as P
 with P() as p:
-    b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=b.new_page();er=[];pg.on('pageerror',lambda e:er.append(str(e)[:300]));pg.goto('http://localhost:8770/vidtest.html');pg.evaluate("import('./avatar3d.js?v=5').then(()=>1)")
+    b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=b.new_page();er=[];pg.on('pageerror',lambda e:er.append(str(e)[:300]));pg.goto('http://localhost:8770/vidtest.html');pg.evaluate("import('./avatar3d.js?v=7').then(()=>1)")
     n=0
     for jk,body in[('L','gemuk'),('L','kurus'),('P','gemuk'),('P','mungil')]:
         o=dict(jk=jk,body=body,hair='pendek' if jk=='L' else 'hijab',shirt='hoodie' if body=='gemuk' else 'kaos',bw='celana',acc='',mt='polos',pose='santai',cRambut='#2C1B18' if jk=='L' else '#F4F1F1',cBaju='#26BF66',cBawah='#24262C',cKulit='#D08B5B',gfx='roket',cSepatu='#E9ECEF')

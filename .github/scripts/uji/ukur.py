@@ -2,7 +2,7 @@
 import sys,json
 from playwright.sync_api import sync_playwright as P
 ids=sys.argv[1].split(',') if len(sys.argv)>1 and sys.argv[1]!='semua' else None;N=int(sys.argv[2]) if len(sys.argv)>2 else 12
-JS="""async([ids,o,N])=>{await import('./avatar3d.js?v=5');const b=await AVATAR3D.olahraga(o);await new Promise(r=>setTimeout(r,800));ids=ids||GERAK3D.daftar();const T=b.T,nm=Object.keys(T.B),out={};const V=T.root.position.constructor;
+JS="""async([ids,o,N])=>{await import('./avatar3d.js?v=7');const b=await AVATAR3D.olahraga(o);await new Promise(r=>setTimeout(r,800));ids=ids||GERAK3D.daftar();const T=b.T,nm=Object.keys(T.B),out={};const V=T.root.position.constructor;
 for(const id of ids){out[id]=[];for(let f=0;f<N;f++){await GERAK3D._bingkai(id,f/N,{figur:()=>Promise.resolve(b)},64,64,0);T.root.updateMatrixWorld(true);const m={};const v=new V();
  for(const k in b.M){const q=b.M[k];if(!q.visible||!['tangan2','kepala2','jins','sepatu2','kaos','sweter','lengan2'].includes(k))continue;q.skeleton.update();const p=q.geometry.attributes.position,si=q.geometry.attributes.skinIndex,sw=q.geometry.attributes.skinWeight;for(let i=0;i<p.count;i+=3){v.fromBufferAttribute(p,i);q.applyBoneTransform(i,v);let j=0,mx=-1;for(let c=0;c<4;c++){const w=sw.getComponent(i,c);if(w>mx){mx=w;j=si.getComponent(i,c)}}const n=nm[j];if(!(n in m)||v.y<m[n])m[n]=v.y}}
  out[id].push(m)}}return out}"""
