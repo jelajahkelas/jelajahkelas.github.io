@@ -1,9 +1,9 @@
 # simpan2: meja dilihat dari atas + papan nilai tempat (puluhan | satuan) + lidi, ikatan sepuluh, karet.
-# pakai: lidi.py meja | mejaL | lidi | lidi2 | ikat | ikat2 | karet      100 px = 1 satuan
+# pakai: lidi.py meja | mejaL | mejap | mejapL (polos) | telur | lidi | lidi2 | ikat | ikat2 | karet      100 px = 1 satuan
 import os,sys
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'dasar_latar.py')).read())
 OUT='/tmp/w/lidi/';os.makedirs(OUT,exist_ok=True)
-MJ=nama.startswith('meja');LB=nama=='mejaL'
+MJ=nama.startswith('meja');LB=nama.endswith('L');PL=nama.startswith('mejap')
 def kam(w,h):
     cd=bpy.data.cameras.new('c');cd.type='ORTHO';cd.ortho_scale=max(w,h)/100;o=bpy.data.objects.new('c',cd);o.location=(0,0,20);S.collection.objects.link(o);S.camera=o;S.render.resolution_x=w;S.render.resolution_y=h
 def X(p):return (p-540)/100
@@ -25,23 +25,25 @@ def karet(z=0,w=.40,h=.30):
         bpy.ops.mesh.primitive_torus_add(major_radius=1,minor_radius=.13,major_segments=64,minor_segments=12,location=(0,k,z),rotation=(math.pi/2,0,k*.5));o=bpy.context.object;o.scale=(w,h,.40);o.data.materials.append(m);bpy.ops.object.shade_smooth()
 if MJ:
     ky=bahan((.34,.17,.075),.45,'kayu',.8,.30)
-    kotak(0,0,-.5,60,30,.1,bahan((.05,.025,.012),.9),0)
-    for i in range(-9,10):kotak(i*2.4,0,-.25+random.uniform(-.006,.006),2.37,24,.4,ky,.02)
-    # papan nilai tempat: bingkai kayu muda, dua alas kertas
-    bk=bahan((.86,.64,.38),.5,'kayu',1.6,.22);x0,x1,y0,y1=X(36),X(1044),Y(1236),Y(372);cx,cy=(x0+x1)/2,(y0+y1)/2
-    kotak(cx,cy,.0,x1-x0,y1-y0,.12,bk,.05)
-    for a,b,c in((58,532,(.22,.46,.80)),(548,1022,(.93,.52,.60))):
-        l=X(a);r=X(b);t=Y(394);bw=Y(1214);kotak((l+r)/2,(t+bw)/2,.03,r-l,t-bw,.10,bahan(c,.8,'noda',7,.05),.02)
-        kotak((l+r)/2,Y(446),.075,r-l-.3,.74,.06,bahan((.98,.97,.93),.7),.05)
-    for y in(383,1225):kotak(cx,Y(y),.112,x1-x0+.03,.215,.215,bk,.05)
-    for x in(47,540,1033):kotak(X(x),cy,.10,.16 if x==540 else .20,y1-y0,.20,bk,.05)
-    # pinggiran meja: gulungan karet dan pensil, jauh dari teks
-    for i,(px,py) in enumerate(((150,250),(222,205),(120,170))):
-        bpy.ops.mesh.primitive_torus_add(major_radius=.34,minor_radius=.035,major_segments=64,location=(X(px),Y(py),0),rotation=(0,0,i));o=bpy.context.object;o.scale=(1,.8+.1*i,1);o.data.materials.append(bahan([(.86,.07,.06),(.16,.42,.86),(.96,.74,.08)][i],.4));bpy.ops.object.shade_smooth()
-    kam(1920 if LB else 1080,1920);S.cycles.samples=64
+    kotak(0,0,-.5,60,50,.1,bahan((.05,.025,.012),.9),0)
+    for i in range(-12,13):kotak(i*2.4,0,-.25+random.uniform(-.006,.006),2.37,40,.4,ky,.02)
+    if not PL:
+     # papan nilai tempat: bingkai kayu muda, dua alas kertas
+     bk=bahan((.86,.64,.38),.5,'kayu',1.6,.22);x0,x1,y0,y1=X(36),X(1044),Y(1236),Y(372);cx,cy=(x0+x1)/2,(y0+y1)/2
+     kotak(cx,cy,.0,x1-x0,y1-y0,.12,bk,.05)
+     for a,b,c in((58,532,(.22,.46,.80)),(548,1022,(.93,.52,.60))):
+         l=X(a);r=X(b);t=Y(394);bw=Y(1214);kotak((l+r)/2,(t+bw)/2,.03,r-l,t-bw,.10,bahan(c,.8,'noda',7,.05),.02)
+         kotak((l+r)/2,Y(446),.075,r-l-.3,.74,.06,bahan((.98,.97,.93),.7),.05)
+     for y in(383,1225):kotak(cx,Y(y),.112,x1-x0+.03,.215,.215,bk,.05)
+     for x in(47,540,1033):kotak(X(x),cy,.10,.16 if x==540 else .20,y1-y0,.20,bk,.05)
+    kam(*((1620,2880) if LB else (1080,1920)));S.cycles.samples=36 if LB else 64
 else:
     S.render.film_transparent=True;S.cycles.samples=64
     if nama.startswith('lidi'):lidi(0,.1,mlidi(nama[4:],2),s=2);kam(64,384)
+    elif nama=='telur':
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=64,ring_count=40,radius=1,location=(0,0,.4));o=bpy.context.object
+        for v in o.data.vertices:v.co.x*=1-.16*v.co.y
+        o.scale=(.36,.47,.36);o.data.materials.append(bahan((.80,.44,.24),.42,'noda',9,.07));bpy.ops.object.shade_smooth();kam(128,128)
     elif nama=='karet':karet(.2);kam(128,128)
     else:
         # sepuluh lidi bertumpuk 4-3-3, diikat karet merah

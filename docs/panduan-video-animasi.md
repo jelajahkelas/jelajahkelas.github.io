@@ -394,3 +394,10 @@ Contoh penerapan: `tambah1`.
 ## Jeda berpikir memakai hitungan mundur (permintaan pemilik, 30 Des 2026)
 - Setelah pertanyaan, mesin menampilkan "3-2-1 Coba tebak…" di tempat teks narasi (bunyi tik, lalu ding), supaya jeda tidak dikira video macet. Otomatis: kalimat berakhiran "?" yang `min`-nya memberi jeda lebih dari 1,7 dtk, atau berisi "Coba tebak". Paksa dengan `tebak:true`, matikan dengan `tebak:false`. Kalimat "Jawab di soal berikutnya" tidak memakainya.
 - Kalimat yang bukan pertanyaan tidak boleh diam lebih dari ±1,5 dtk: `min` = durasi suara + 0,8.
+
+## Lidi dan nilai tempat (simpan2, kelas 2, 30 Des 2026)
+- Pembuka = kesalahan yang benar-benar sering dibuat anak (28 + 15 = 313), dibuktikan dengan benda (10 lidi diikat jadi 1 puluhan), baru ditulis dengan angka.
+- `blender/lidi.py`: kamera tegak lurus dari atas (100 px = 1 satuan), `meja` (papan puluhan|satuan), `mejap` (polos), versi `L` 1620x2880 untuk Reels, serta lidi/ikat/telur. Bayangan dibuat di kanvas dari siluet gambar (`bayangL2`), jadi benda bisa terangkat (`bd(...,{naik})`).
+- `kertasJ()` = kertas hitung bersusun, dipakai lagi untuk pengurangan dengan meminjam. Warna tetap: puluhan biru, satuan merah muda, simpanan oranye.
+- Kotak hitungan di atas kertas mulai y 172 supaya tidak menyentuh label bab. Sorotan cukup garis tepi; isi warna membuat angka pudar.
+- Suara bisa dibuat pemilik dari HP: AI Studio → mode Situs desktop → Speaker 1 → Gero → Style → tempel naskah → Run.
