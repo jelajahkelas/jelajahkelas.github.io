@@ -401,3 +401,8 @@ Contoh penerapan: `tambah1`.
 - `kertasJ()` = kertas hitung bersusun, dipakai lagi untuk pengurangan dengan meminjam. Warna tetap: puluhan biru, satuan merah muda, simpanan oranye.
 - Kotak hitungan di atas kertas mulai y 172 supaya tidak menyentuh label bab. Sorotan cukup garis tepi; isi warna membuat angka pudar.
 - Suara bisa dibuat pemilik dari HP: AI Studio → mode Situs desktop → Speaker 1 → Gero → Style → tempel naskah → Run.
+
+## Arsir pensil (arsir7, 31 Des 2026)
+- Jangan memakai lingkaran sebagai batas arsir untuk benda lain; batasnya harus bentuk bendanya sendiri (`apelP`).
+- `arsirB(id,x,y,w,h,gelap,path,p)` menggambar garis hanya di tempat yang gelap menurut arah cahaya (`gelapBola`), lapis 1-2 searah dan lapis 3-4 menyilang. Bayangan jatuh: `bayangArsir`.
+- Benda berdiri di depan garis meja, bukan tepat di atasnya.

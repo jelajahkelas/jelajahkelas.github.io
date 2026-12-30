@@ -2298,8 +2298,18 @@ VIDS.sprint7.note=(si,k)=>null;
 function hatchA(cx,cy,r,p,dens,ang=-.8,clipFn,side=1){/* arsir: garis sejajar, makin rapat makin gelap; hanya di sisi jauh dari cahaya */if(p<=0)return;g.save();g.beginPath();clipFn?clipFn():g.arc(cx,cy,r,0,TAU);g.clip();const gap=lerp(26,8,dens),n=Math.ceil(r*4/gap);
  for(let i=0;i<n;i++){const q=clamp(p*n/ (n*.7)-i/(n*.7)*.85);if(q<=0)continue;const o=-r*2+i*gap,x1=cx+o,y1=cy-r*1.5,L=r*3;const sx=x1+Math.cos(ang)*0,dx=Math.sin(-ang)*L,dy=Math.cos(ang)*L;
   const mx=sx+dx*.5;if(side&&mx<cx-r*.15)continue;line(sx,y1,sx+dx*q,y1+dy*q,1,'#495057',3)}g.restore()}
-function appleArt(x,y,r,p,o={}){popAt(p,x,y,()=>{g.beginPath();g.moveTo(0,-r*.75);g.bezierCurveTo(r*.9,-r*1.2,r*1.25,-r*.1,r*.8,r*.6);g.bezierCurveTo(r*.45,r*1.05,r*.1,r*.95,0,r*.8);g.bezierCurveTo(-r*.1,r*.95,-r*.45,r*1.05,-r*.8,r*.6);g.bezierCurveTo(-r*1.25,-r*.1,-r*.9,-r*1.2,0,-r*.75);g.closePath();
- g.fillStyle=o.col||'#fff';g.fill();stroke('#495057',5);g.stroke();line(0,-r*.75,r*.1,-r*1.15,1,'#7a4a2a',8);g.beginPath();g.ellipse(r*.32,-r*1.05,r*.28,r*.12,-.4,0,TAU);g.fillStyle=o.leaf||'#fff';g.fill();stroke('#495057',4);g.stroke()})}
+/* arsir pensil sungguhan: garis hanya digambar di tempat yang gelap menurut arah cahaya. Lapis 1-2 searah (renggang lalu rapat), lapis 3-4 menyilang untuk yang paling gelap. */
+const ARSC={};
+function arsirB(id,x0,y0,w,h,gelap,path,p,o={}){if(p<=0)return;let L=ARSC[id];if(!L){L=ARSC[id]=[];const gp=o.gap||11,D=Math.hypot(w,h)/2,cx=x0+w/2,cy=y0+h/2;(o.lapis||[[-.86,0,.30],[-.86,.5,.50],[.62,0,.66],[.62,.5,.80]]).forEach(([a,of,amb],li)=>{const ux=Math.cos(a),uy=Math.sin(a);for(let d=-D+of*gp,n=0;d<=D;d+=gp,n++){let S0=null;const jit=(hash(n*3.7+li*11)-.5)*.07;for(let e=-D;e<=D+5;e+=5){const x=cx-uy*d+ux*e,y=cy+ux*d+uy*e,on=e<=D&&x>=x0&&x<=x0+w&&y>=y0&&y<=y0+h&&gelap(x,y)>amb+jit;if(on){if(!S0)S0=[li,(d+D)/(2*D),[]];S0[2].push([x+Math.sin(e*.05+n)*.9,y+Math.cos(e*.043+n)*.9])}else if(S0){if(S0[2].length>2)L.push(S0);S0=null}}}})}
+ const nl=Math.max(...L.map(q=>q[0]))+1;g.save();g.beginPath();path();g.clip();g.lineCap='round';g.lineJoin='round';g.strokeStyle=o.col||'#3b4148';for(const[li,q,T]of L){const z=clamp((p*nl-li-q*.86)/.14);if(z<=0)continue;g.globalAlpha=(o.al||.8)*(li>1?.82:1);g.lineWidth=o.w||3.1;g.beginPath();const n=Math.max(2,Math.round(T.length*z));for(let i=0;i<n;i++)i?g.lineTo(T[i][0],T[i][1]):g.moveTo(T[i][0],T[i][1]);g.stroke()}g.restore()}
+/* gelapnya permukaan bola: cahaya dari kiri atas (s=1) atau kanan atas (s=-1), ada pantulan tipis di tepi */
+function gelapBola(cx,cy,rx,ry,s=1){return(x,y)=>{const u=(x-cx)/rx,v=(y-cy)/ry,q=u*u+v*v,z=Math.sqrt(Math.max(0,1-q)),d=-.60*s*u-.62*v+.50*z;return clamp(.80-d*.86-(q>.80?(q-.80)*.9:0))}}
+function apelP(x,y,r){g.moveTo(x,y-r*.75);g.bezierCurveTo(x+r*.9,y-r*1.2,x+r*1.25,y-r*.1,x+r*.8,y+r*.6);g.bezierCurveTo(x+r*.5,y+r*1.02,x+r*.16,y+r*.98,x,y+r*.88);g.bezierCurveTo(x-r*.16,y+r*.98,x-r*.5,y+r*1.02,x-r*.8,y+r*.6);g.bezierCurveTo(x-r*1.25,y-r*.1,x-r*.9,y-r*1.2,x,y-r*.75)}
+function apelArsir(x,y,r,p,s=1){const G=gelapBola(x,y+r*.02,r*1.04,r*.98,s);arsirB('apel'+x+s,x-r*1.2,y-r*1.1,r*2.4,r*2.2,(a,b)=>Math.min(1,G(a,b)+.55*Math.max(0,1-Math.hypot((a-x)/(r*.34),(b-y+r*.70)/(r*.17)))),()=>apelP(x,y,r),p);if(p>0){g.save();g.globalAlpha=clamp(p*3);g.beginPath();g.moveTo(x-r*.30,y-r*.79);g.quadraticCurveTo(x,y-r*.56,x+r*.30,y-r*.79);stroke('#495057',4);g.stroke();g.restore()}}
+/* bayangan jatuh di meja: paling pekat dekat benda */
+function bayangArsir(x,y,rx,ry,p,s=1){arsirB('byg'+x+s,x-rx,y-ry,rx*2,ry*2,(a,b)=>{const q=((a-x)/rx)**2+((b-y)/ry)**2;return q>1?0:clamp(.86-.42*(s*(a-x)/rx+1)/2-.18*q)},()=>g.ellipse(x,y,rx,ry,0,0,TAU),p,{gap:9,lapis:[[0,0,.3],[0,.5,.52],[-.6,0,.66]]})}
+function appleArt(x,y,r,p,o={}){popAt(p,x,y,()=>{g.beginPath();apelP(0,0,r);g.closePath();g.fillStyle=o.col||'#fff';g.fill();stroke('#495057',5);g.stroke();g.beginPath();g.moveTo(0,-r*.68);g.quadraticCurveTo(r*.01,-r*.95,r*.12,-r*1.16);stroke('#7a4a2a',9);g.stroke();
+ g.beginPath();g.moveTo(r*.05,-r*.92);g.quadraticCurveTo(r*.28,-r*1.32,r*.72,-r*1.16);g.quadraticCurveTo(r*.46,-r*.80,r*.05,-r*.92);g.closePath();g.fillStyle=o.leaf||'#fff';g.fill();stroke('#495057',4);g.stroke();g.beginPath();g.moveTo(r*.05,-r*.92);g.quadraticCurveTo(r*.36,-r*1.06,r*.66,-r*1.14);stroke('#868e96',3);g.stroke()})}
 function lampL(x,y,p,t){popAt(p,x,y,()=>{line(0,-260,0,-120,1,'#495057',8);g.beginPath();g.moveTo(-70,-40);g.lineTo(70,-40);g.lineTo(40,-120);g.lineTo(-40,-120);g.closePath();g.fillStyle='#ffd43b';g.fill();stroke('#495057',5);g.stroke();fcirc(0,-30,22,'#fff3bf',null)})}
 function rays(x,y,tx,ty,p){if(p<=0)return;g.save();g.globalAlpha=.5*clamp(p);for(let i=-2;i<=2;i++){const a=Math.atan2(ty-y,tx-x)+i*.12;line(x,y,x+Math.cos(a)*420*ease(clamp(p)),y+Math.sin(a)*420*ease(clamp(p)),1,'#fcc419',6,[18,14])}g.restore()}
 function paperSheet(){g.save();rr(g,90,240,900,1020,20);g.fillStyle='#fffdf6';g.fill();g.restore();frect(90,240,900,1020,20,null,'#ced4da',4)}
@@ -2308,23 +2318,23 @@ VIDS.arsir7={title:'Gelap-Terang dengan Arsir',sub:'Seni Rupa · Kelas 7',uli:'t
   {say:'Dua gambar ini sama-sama lingkaran.',uli:'teropong',min:4,fx:[['pop','@0'],['pop','@3']]},
   {say:'Tapi kenapa gambar kanan terlihat seperti bola yang [bulat]? Coba pikirkan dulu.',uli:'ide',min:8,fx:[['hmm','@7'],['tick','@9',2.5]]}],
   draw(k,t){paperSheet();popAt(k(0,'@0',.5),300,700,()=>{fcirc(0,0,150,'#fff',null);g.beginPath();g.arc(0,0,150,0,TAU);stroke('#495057',5);g.stroke()});popAt(k(0,'@3',.5),780,700,()=>{fcirc(0,0,150,'#fff',null);g.beginPath();g.arc(0,0,150,0,TAU);stroke('#495057',5);g.stroke()});
-   hatchA(780,700,150,k(0,'@3',.1)>0?1:0,.75,-.8);if(k(0,'@3',.1)>0)hatchA(780,700,150,1,.35,.8);qmark(540,1020,110,k(1,'@7',.4),t,'#e8590c')}},
+   {const q=k(0,'@3+0.3',2.2);if(q>0){arsirB('bola',630,550,300,300,gelapBola(780,700,150,150),()=>g.arc(780,700,150,0,TAU),q)}bayangArsir(808,864,150,24,q)}qmark(540,1020,110,k(1,'@7',.4),t,'#e8590c')}},
  {label:'Alam benda',beats:[
   {say:'Gambar benda mati, seperti buah dan vas, disebut gambar [alam benda].',uli:'baca',min:6,fx:[['chalk',0,1.6],['ding','@9']]},
   {say:'Kita akan menggambar apel, lalu membuatnya terlihat [bervolume].',uli:'tulis',min:5}],
-  draw(k,t){paperSheet();line(140,980,940,980,k(0,0,.6),'#868e96',4);appleArt(420,830,140,k(0,0,.6));popAt(k(0,'@3',.6),740,790,()=>{g.beginPath();g.moveTo(-60,190);g.lineTo(60,190);g.quadraticCurveTo(130,60,60,-60);g.lineTo(40,-150);g.lineTo(-40,-150);g.lineTo(-60,-60);g.quadraticCurveTo(-130,60,-60,190);g.closePath();g.fillStyle='#fff';g.fill();stroke('#495057',5);g.stroke()});chip(540,420,'alam benda',C.o,k(0,'@9',.5),56)}},
+  draw(k,t){paperSheet();line(140,890,940,890,k(0,0,.6),'#868e96',4);appleArt(420,830,140,k(0,0,.6));popAt(k(0,'@3',.6),740,790,()=>{g.beginPath();g.moveTo(-60,190);g.lineTo(60,190);g.quadraticCurveTo(130,60,60,-60);g.lineTo(40,-150);g.lineTo(-40,-150);g.lineTo(-60,-60);g.quadraticCurveTo(-130,60,-60,190);g.closePath();g.fillStyle='#fff';g.fill();stroke('#495057',5);g.stroke()});chip(540,420,'alam benda',C.o,k(0,'@9',.5),56)}},
  {label:'Lihat arah cahaya',beats:[
   {say:'Pertama, lihat arah cahaya. Lampunya ada di [kiri atas].',uli:'teropong',min:6,fx:[['pop','@6']]},
   {say:'Bagian apel mana yang paling gelap? [Coba tebak dulu].',uli:'ide',min:8,fx:[['hmm','@4'],['tick','@6',2.5]]},
   {say:'Benar: bagian yang [jauh dari cahaya], yaitu sisi kanan bawah. Bayangannya jatuh ke kanan.',uli:'sorak',min:8,fx:[['ding','@3'],['pop','@11']]}],
-  draw(k,t){paperSheet();line(140,980,940,980,1,'#868e96',4);lampL(220,520,k(0,'@6',.6),t);rays(240,500,560,800,k(0,'@6',1.2));const r2=k(2,'@3',.6);
-   if(r2>0){g.save();g.globalAlpha=r2*.5;g.beginPath();g.ellipse(700,985,190,34,0,0,TAU);g.fillStyle='#868e96';g.fill();g.restore()}appleArt(560,830,140,1);if(k(1,'@6',.1)>0&&r2<=0)qmark(820,700,100,1,t,'#e8590c');
-   if(r2>0){g.save();g.globalAlpha=r2;g.beginPath();g.arc(560,830,150,-.6,2.2);stroke('#e8590c',10);g.stroke();g.restore();chip(820,640,'jauh dari cahaya → gelap',C.o,r2,38);chip(790,1060,'bayangan',C.b,k(2,'@11',.5),40)}}},
+  draw(k,t){paperSheet();line(140,890,940,890,1,'#868e96',4);lampL(220,520,k(0,'@6',.6),t);rays(240,500,560,800,k(0,'@6',1.2));const r2=k(2,'@3',.6);
+   if(r2>0){g.save();g.globalAlpha=r2*.5;g.beginPath();g.ellipse(690,960,190,32,0,0,TAU);g.fillStyle='#868e96';g.fill();g.restore()}appleArt(560,830,140,1);if(k(1,'@6',.1)>0&&r2<=0)qmark(820,700,100,1,t,'#e8590c');
+   if(r2>0){g.save();g.globalAlpha=r2;g.beginPath();g.arc(560,830,150,-.6,2.2);stroke('#e8590c',10);g.stroke();g.restore();chip(690,590,'jauh dari cahaya → gelap',C.o,r2,38);chip(790,1060,'bayangan',C.b,k(2,'@11',.5),40)}}},
  {label:'Arsir',beats:[
   {say:'Untuk membuat bagian gelap, kita pakai [arsir]: garis-garis yang dibuat berjajar.',uli:'tulis',min:7,fx:[['chalk','@3',3]]},
   {say:'Lihat tiga kotak ini. Makin rapat garisnya, makin [gelap].',uli:'hitung',min:8,fx:[['chalk','@2',2.4],['ding','@8']]},
   {say:'Garis bisa juga disilang, namanya [arsir silang], untuk bagian paling gelap.',uli:'ide',min:7,fx:[['chalk','@2',1.6]]}],
-  draw(k,t){paperSheet();chip(540,330,'arsir',C.o,k(0,'@3',.5),60);const box=(x,dens,p,cross)=>{frect(x-110,480,220,220,10,'#fff','#adb5bd',4);hatchA(x,590,110,p,dens,-.8,()=>g.rect(x-110,480,220,220),0);if(cross)hatchA(x,590,110,cross,dens,.8,()=>g.rect(x-110,480,220,220),0)};
+  draw(k,t){paperSheet();chip(540,330,'arsir',C.o,k(0,'@3',.5),60);const box=(x,dens,p,cross)=>{frect(x-110,480,220,220,10,'#fff','#adb5bd',4);const R=()=>g.rect(x-108,482,216,216),gp=lerp(34,11,dens);arsirB('ktk'+x,x-110,480,220,220,()=>1,R,p,{gap:gp,lapis:[[-.8,0,0]]});if(cross)arsirB('ktkS'+x,x-110,480,220,220,()=>1,R,cross,{gap:gp,lapis:[[.8,0,0]]})};
    const b=k(1,'@2',2.4);if(k(0,'@3',.1)>0){box(270,.15,clamp(b*3),0);box(540,.5,clamp(b*3-1),0);box(810,.85,clamp(b*3-2),k(2,'@2',1.6))}
    txt('renggang',270,760,40,'#495057',clamp(b*3),'center',700);txt('rapat',540,760,40,'#495057',clamp(b*3-1),'center',700);txt('sangat rapat',810,760,40,'#495057',clamp(b*3-2),'center',700);
    if(k(1,'@8',.1)>0){const gr=g.createLinearGradient(160,0,920,0);gr.addColorStop(0,'#f1f3f5');gr.addColorStop(1,'#343a40');g.fillStyle=gr;g.fillRect(160,860,760,50);txt('terang',200,960,40,'#868e96',1,'left',700);txt('gelap',880,960,40,'#343a40',1,'right',700)}
@@ -2332,14 +2342,14 @@ VIDS.arsir7={title:'Gelap-Terang dengan Arsir',sub:'Seni Rupa · Kelas 7',uli:'t
  {label:'Mengarsir apel',beats:[
   {say:'Sekarang arsir apel di sisi kanan, mulai renggang di tengah, makin rapat ke pinggir.',uli:'tulis',min:9,fx:[['chalk','@0',6]]},
   {say:'Tambahkan bayangan di meja. Apel pun terlihat [bervolume]!',uli:'sorak',min:6,fx:[['chalk','@0',1.6],['tada','@7']]}],
-  draw(k,t){paperSheet();line(140,980,940,980,1,'#868e96',4);lampL(220,520,1,t);const sh=k(1,'@0',1.6);if(sh>0){g.save();g.beginPath();g.ellipse(700,985,190,34,0,0,TAU);g.clip();hatchA(700,985,200,sh,.6,-.8,()=>g.ellipse(700,985,190,34,0,0,TAU),0);g.restore()}
-   appleArt(560,830,140,1);const ap=k(0,'@0',6);const clipA=()=>{g.ellipse(560,860,150,150,0,0,TAU)};hatchA(560,850,150,clamp(ap*2),.35,-.8,clipA,1);hatchA(620,860,110,clamp(ap*2-1),.75,-.8,()=>{g.ellipse(640,880,110,120,0,0,TAU)},0);chip(540,420,'bervolume',C.g,k(1,'@7',.5),56)}},
+  draw(k,t){paperSheet();line(140,890,940,890,1,'#868e96',4);lampL(220,520,1,t);bayangArsir(680,960,200,34,k(1,'@0',1.6));
+   appleArt(560,830,140,1);apelArsir(560,830,140,k(0,'@0',6));chip(540,420,'bervolume',C.g,k(1,'@7',.5),56)}},
  {label:'Coba sendiri',beats:[
   {say:'Kalau lampu dipindah ke [kanan atas], bagian mana yang diarsir? Pikirkan dulu.',uli:'ide',min:8,fx:[['whoosh','@0'],['tick','@9',2.5]]},
   {say:'Sisi [kiri bawah], karena jauh dari cahaya.',uli:'sorak',min:5.5,fx:[['tada','@1']]},
   {say:'Tantangan! Teknik gelap-terang dengan garis disebut apa? Jawab di soal berikutnya.',uli:'sorak',min:6,fx:[['pop',0]]}],
-  draw(k,t){paperSheet();line(140,980,940,980,1,'#868e96',4);lampL(860,520,k(0,0,.5),t);rays(840,500,520,800,k(0,'@2',1));appleArt(520,830,140,1);const r=k(1,'@1',1.4);
-   if(r>0){hatchA(520,850,150,r,.55,.8,()=>{g.ellipse(470,880,120,130,0,0,TAU)},0);g.save();g.globalAlpha=r*.5;g.beginPath();g.ellipse(360,985,180,32,0,0,TAU);g.fillStyle='#868e96';g.fill();g.restore()}else if(k(0,'@9',.1)>0)qmark(280,700,100,1,t,'#e8590c');
+  draw(k,t){paperSheet();line(140,890,940,890,1,'#868e96',4);lampL(860,520,k(0,0,.5),t);rays(840,500,520,800,k(0,'@2',1));const r=k(1,'@1',1.4);bayangArsir(400,960,200,34,r,-1);appleArt(520,830,140,1);
+   if(r>0){apelArsir(520,830,140,r,-1)}else if(k(0,'@9',.1)>0)qmark(280,700,100,1,t,'#e8590c');
    if(k(2,0,.1)>0){txt('TANTANGAN!',540,1110,80,'#e8590c',k(2,0,.5),'center',700);txt('gelap-terang dengan garis = … ?',540,1200,44,'#495057',k(2,'@3',.5),'center',700)}}}]};
 VIDS.arsir7.note=(si,k)=>null;
 /* ===== pecahan7: kenapa penyebut disamakan (kertas, metode baru) ===== */
@@ -4676,7 +4686,7 @@ function krPaper(){if(KRP)return KRP;const c=document.createElement('canvas');c.
 function krGrain(){if(KRG)return KRG;const c=document.createElement('canvas');c.width=c.height=192;const x=c.getContext('2d');for(let i=0;i<5200;i++){const v=hash(i*1.3);x.fillStyle=v>.55?`rgba(255,250,235,${.10+hash(i*4.1)*.22})`:`rgba(60,40,20,${hash(i*2.9)*.08})`;x.fillRect(hash(i)*192,hash(i*1.9)*192,1+(hash(i*3.3)>.8?1:0),1)}return KRG=c}
 function krPat(L,col,kind){const key=kind+col;if(KRC[key])return KRC[key];const N=kind==='s'?96:240,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.fillStyle=col;x.fillRect(0,0,N,N);
  if(kind==='s'){x.globalCompositeOperation='destination-out';for(let i=0;i<420;i++){const px=hash(i*3.7)*N,py=hash(i*5.3)*N;x.strokeStyle=`rgba(0,0,0,${.25+hash(i*2.2)*.55})`;x.lineWidth=1+hash(i*6.1)*1.6;x.beginPath();x.moveTo(px,py);x.lineTo(px+5+hash(i)*9,py-3-hash(i*1.1)*6);x.stroke()}}
- else{x.globalCompositeOperation='source-atop';for(let i=0;i<14;i++){const cx=hash(i*7.3)*N,cy=hash(i*9.1)*N,r=30+hash(i*3.3)*70,lt=i%3!==0,rg=x.createRadialGradient(cx,cy,0,cx,cy,r);rg.addColorStop(0,lt?'rgba(255,255,255,.20)':'rgba(0,0,0,.045)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,N,N)}
+ else if(!/^#f[c-f][ef]?[c-f]?|^#fff/i.test(col)){/* kertas putih tetap bersih, tanpa bercak */x.globalCompositeOperation='source-atop';for(let i=0;i<14;i++){const cx=hash(i*7.3)*N,cy=hash(i*9.1)*N,r=30+hash(i*3.3)*70,lt=i%3!==0,rg=x.createRadialGradient(cx,cy,0,cx,cy,r);rg.addColorStop(0,lt?'rgba(255,255,255,.20)':'rgba(0,0,0,.045)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,N,N)}
   for(let i=0;i<40;i++){x.strokeStyle=`rgba(255,255,255,${.05+hash(i*4.4)*.08})`;x.lineWidth=3+hash(i)*6;x.beginPath();const sx=hash(i*12.1)*N,sy=hash(i*8.8)*N;x.moveTo(sx,sy);x.lineTo(sx+30,sy+12);x.stroke()}}
  return KRC[key]=L.createPattern(c,'repeat')}
 function krOn(L){const PF=CanvasRenderingContext2D.prototype.fill,PS=CanvasRenderingContext2D.prototype.stroke;

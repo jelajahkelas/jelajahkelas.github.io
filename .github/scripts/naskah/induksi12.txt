@@ -1,0 +1,33 @@
+induksi12_1_1	HP ini cuma diletakkan di atas alas.
+induksi12_1_2	Tidak ada kabel yang dicolok ke HP. Tetapi, baterainya terisi!
+induksi12_1_3	Di antara keduanya cuma ada kaca dan udara.
+induksi12_1_4	Lalu, energi listriknya lewat mana?
+induksi12_2_1	Kita mulai dari percobaan sederhana.
+induksi12_2_2	Ini kumparan kawat. Tidak ada baterai di sini.
+induksi12_2_3	Kita dorong magnet masuk. Jarumnya bergerak! Ada arus listrik.
+induksi12_2_4	Sekarang, magnetnya diam di dalam. Apakah arusnya tetap ada? Coba tebak!
+induksi12_2_5	Ternyata tidak! Jarumnya kembali ke nol.
+induksi12_2_6	Magnet kita tarik keluar. Jarumnya bergerak ke arah sebaliknya.
+induksi12_3_1	Rahasianya ada pada garis medan magnet.
+induksi12_3_2	Banyaknya garis yang menembus kumparan disebut fluks magnet.
+induksi12_3_3	Magnet mendekat, fluksnya bertambah. Magnet menjauh, fluksnya berkurang.
+induksi12_3_4	Fluks yang berubah menimbulkan tegangan. Inilah hukum Faraday.
+induksi12_3_5	Arus yang muncul karena itu disebut arus induksi.
+induksi12_3_6	Makin cepat fluksnya berubah, makin besar tegangannya.
+induksi12_3_7	Makin banyak lilitannya, makin besar juga tegangannya.
+induksi12_4_1	Tetapi, di alas pengisi daya tidak ada magnet yang digerakkan.
+induksi12_4_2	Isinya kumparan yang dialiri arus bolak-balik.
+induksi12_4_3	Arusnya terus berubah, jadi medan magnetnya juga terus berubah.
+induksi12_4_4	Medan itu menembus kumparan di dalam HP.
+induksi12_4_5	Fluksnya berubah terus. Muncullah arus induksi!
+induksi12_4_6	Arus itu disearahkan, lalu mengisi baterai.
+induksi12_5_1	Prinsip yang sama dipakai di transformator, atau trafo.
+induksi12_5_2	Kumparan primer dan sekunder dililitkan pada satu inti besi.
+induksi12_5_3	Perbandingan tegangannya sama dengan perbandingan lilitannya.
+induksi12_5_4	Primernya seratus lilitan, tegangannya seratus sepuluh volt.
+induksi12_5_5	Sekundernya dua ratus lilitan. Berapa tegangannya? Coba tebak!
+induksi12_5_6	Lilitannya dua kali, tegangannya juga dua kali. Dua ratus dua puluh volt!
+induksi12_6_1	Jadi, yang menyeberang ke HP adalah medan magnet, bukan arus listrik.
+induksi12_6_2	Fluks berubah, muncul tegangan. Itulah induksi elektromagnetik.
+induksi12_7_1	Tantangan! Bagaimana kalau alasnya diberi arus searah yang tetap?
+induksi12_7_2	Apakah HP-nya masih terisi? Jawab di soal berikutnya!

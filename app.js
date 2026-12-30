@@ -5982,16 +5982,16 @@ const PJ12=[
   bb('Cara terbaik melindungi diri dari penyakit menular seksual adalah …','menjaga diri dan tidak melakukan seks bebas',['mengabaikan informasi','berbagi jarum suntik','minum vitamin saja'],'Pencegahan.')]
 ];
 const SR7=[
- [bb('Teknik membuat gelap-terang dengan garis-garis disebut …','arsir',['kolase','mozaik','batik'],'Garis rapat = lebih gelap.'),
-  bb('Pelukis Indonesia yang terkenal dengan lukisan "Penangkapan Pangeran Diponegoro" adalah …','Raden Saleh',['Affandi','Basuki Abdullah','S. Sudjojono'],'Pelukis abad ke-19.'),
-  bb('Gambar benda mati seperti buah dan vas disebut gambar …','alam benda',['ilustrasi','karikatur','komik'],'Still life.')],
- [bb('Hiasan berupa pola yang diulang-ulang disebut …','ragam hias (motif)',['sketsa','tipografi','logo'],'Contoh: motif kawung.'),
-  bb('Motif batik kawung termasuk motif …','geometris',['manusia','hewan','abstrak bebas'],'Bentuk bulatan berulang.')],
- [bb('Seni mengatur huruf agar menarik dan mudah dibaca disebut …','tipografi',['ragam hias','kaligrafi Arab saja','arsir'],'Typography.'),
-  bb('Tanda gambar sebagai identitas sebuah lembaga disebut …','logo',['poster','komik','sketsa'],'Logo punya makna filosofis.'),
-  bb('Aksara Lontara berasal dari suku …','Bugis',['Jawa','Batak','Bali'],'Sulawesi Selatan.')],
- [bb('Membuat karya seni dari sampah plastik termasuk karya yang …','berdampak bagi lingkungan',['merusak lingkungan','tidak bermanfaat','dilarang'],'Mengurangi limbah.'),
-  bb('Cara berpikir kreatif untuk memecahkan masalah disebut …','creative problem solving',['menyontek','meniru persis','menunda'],'Temukan masalah, cari solusi.')]
+ [bb('Teknik membuat gelap-terang dengan garis-garis disebut …','arsir',['kolase','mozaik','batik'],'Arsir adalah garis-garis berjajar. Makin rapat garisnya, makin gelap bagiannya, sehingga gambar terlihat bervolume.'),
+  bb('Pelukis Indonesia yang terkenal dengan lukisan "Penangkapan Pangeran Diponegoro" adalah …','Raden Saleh',['Affandi','Basuki Abdullah','S. Sudjojono'],'Raden Saleh melukisnya pada tahun 1857, tentang penangkapan Pangeran Diponegoro oleh Belanda di Magelang. Tiga pelukis lainnya baru berkarya pada abad ke-20.'),
+  bb('Gambar benda mati seperti buah dan vas disebut gambar …','alam benda',['ilustrasi','karikatur','komik'],'Alam benda (still life) menggambar benda yang diam, misalnya buah, vas, atau botol yang ditata di meja.')],
+ [bb('Hiasan berupa pola yang diulang-ulang disebut …','ragam hias (motif)',['sketsa','tipografi','logo'],'Ragam hias dibuat dari satu bentuk yang diulang dengan teratur, misalnya motif kawung pada batik. Sketsa adalah gambar rancangan, sedangkan logo adalah tanda identitas.'),
+  bb('Motif batik kawung termasuk motif …','geometris',['manusia','hewan','abstrak bebas'],'Motif geometris tersusun dari bentuk teratur seperti lingkaran, segitiga, dan garis. Kawung tersusun dari bentuk lonjong yang diulang teratur.')],
+ [bb('Seni mengatur huruf agar menarik dan mudah dibaca disebut …','tipografi',['ragam hias','kaligrafi Arab saja','arsir'],'Tipografi mengatur jenis, ukuran, dan jarak huruf supaya tulisan menarik dan mudah dibaca, misalnya pada poster.'),
+  bb('Tanda gambar sebagai identitas sebuah lembaga disebut …','logo',['poster','komik','sketsa'],'Logo adalah tanda pengenal sebuah lembaga. Bentuk dan warnanya dipilih karena punya makna. Poster dipakai untuk menyampaikan pesan, bukan sebagai identitas.'),
+  bb('Aksara Lontara berasal dari suku …','Bugis',['Jawa','Batak','Bali'],'Suku Bugis tinggal di Sulawesi Selatan. Dahulu, aksara Lontara ditulis di daun lontar.')],
+ [bb('Membuat karya seni dari sampah plastik termasuk karya yang …','berdampak bagi lingkungan',['merusak lingkungan','tidak bermanfaat','dilarang'],'Sampah plastik sulit terurai. Kalau diolah menjadi karya seni, jumlah sampahnya berkurang dan orang diingatkan untuk menjaga lingkungan.'),
+  bb('Cara berpikir kreatif untuk memecahkan masalah disebut …','creative problem solving',['menyontek','meniru persis','menunda'],'Artinya pemecahan masalah secara kreatif: temukan masalahnya, kumpulkan banyak ide, lalu pilih dan coba yang terbaik.')]
 ];
 const SR8=[
  [bb('Garis khayal setinggi mata dalam gambar perspektif disebut …','garis horizon',['titik hilang','garis bantu','garis tepi'],'Eye level.'),
@@ -6915,11 +6915,11 @@ function answer(k){tmStop();
   if(game.lesson)renderHUD();
   const fb=$('#feedback');fb.hidden=false;fb.className='feedback '+(ok?'ok':'bad');placeFb();
   $('#fbTitle').textContent=ok?(team?`${team.name} benar! +${gained}`:game.lesson?pick(PRAISE):pick(PRAISE)+` +${gained}`):(k<0?(game.lesson?'Dilewati':'Waktu habis'):'Belum tepat');
-  $('#fbText').innerHTML=ok?(q.exp||''):wrongInfo(q,k);bindFbRead();setTimeout(fbLihat,340);
+  $('#fbText').innerHTML=ok?okInfo(q):wrongInfo(q,k);bindFbRead();setTimeout(fbLihat,340);
   const last=game.i===game.qs.length-1||game.lives<=0;
   $('#nextBtn').textContent=game.lesson?(last?'Selesai':'Lanjut'):last?(team?'Lihat klasemen →':'Lihat rapor →'):'Lanjut →';
   try{rpBtn()}catch(e){}
-  if(L.id!=='tk'&&earlyReader()&&soundOn){const ai=q.opts.indexOf(q.ans);const at=ai>=0&&!q.noOptSay?spokenTx(optSpeech(q,ai)):'';say(ok?pick(['Benar!','Hebat, betul!','Pintar!']):'Belum tepat.'+(at?' Jawabannya '+at+'.':''))}
+  if(L.id!=='tk'&&earlyReader()&&soundOn){const ai=q.opts.indexOf(q.ans);const at=q.bs?spokenTx(qPlain(q._ans)):ai>=0&&!q.noOptSay?spokenTx(optSpeech(q,ai)):'';say(ok?pick(['Benar!','Hebat, betul!','Pintar!']):'Belum tepat.'+(at?' Jawabannya '+at+'.':''))}
   if(L.id==='tk'){const ai=q.opts.indexOf(q.ans);const mine=k>=0?stripAud(optSpeech(q,k)):'';say((mine?mine+'. ':'')+(ok?pick(['Hebat, benar!','Pintar sekali!','Hore, betul!']):(q.match||q.warna||q.trace||q.baca)?'Tidak apa-apa. Ayo lebih teliti lagi, ya.':`Belum tepat. Jawabannya, ${stripAud(optSpeech(q,ai))||'yang ditandai hijau'}.`))}
   $('#nextBtn').focus({preventScroll:true});
 }
@@ -6934,12 +6934,23 @@ function fbHint(q){const r=unitRef(q),M=window.MATERI;if(!r||!M||!M[r.key])retur
   (m.sum||[]).forEach(t=>cand.push(t));
   let best=null,bs=0;cand.forEach(c=>{const ct=new Set(fbTok(c)),plain=c.replace(/<[^>]+>/g,'').toLowerCase();let sc=0;qt.forEach(w=>{if(ct.has(w))sc++});
     const hasA=an&&an.length>1&&plain.includes(an);if(hasA)sc+=3;else if(at.length&&at.every(w=>ct.has(w)))sc+=2;sc-=c.length/600;if(sc>bs){bs=sc;best=c}});
-  if(bs<1)best=(m.sum||[])[0]||'';if(!best)return '';return `<span class="fbtip">📘 <b>Ingat:</b> ${best}</span>`}
+  if(bs<2||!best)return '';/* kalau tidak benar-benar berkaitan, lebih baik kosong daripada membingungkan */
+return `<span class="fbtip">📘 <b>Ingat:</b> ${best}</span>`}
 /* jawaban yang benar harus terlihat: kalau tertutup lembar penjelasan, pilihan lain yang sudah redup dilipat */
 function fbLihat(){const fb=$('#feedback'),r=document.querySelector('#opts .opt.right');if(!r||fb.hidden||!document.body.classList.contains('lessonmode'))return;if(r.getBoundingClientRect().bottom>fb.getBoundingClientRect().top-6)$('#opts').querySelectorAll('.opt:not(.right):not(.wrong)').forEach(b=>b.style.display='none')}
-function wrongInfo(q,k){if(q.ketik&&q._typed)return `<span class="fbpick">Kamu menulis <s>${esc(q._typed)}</s>.</span> `+wrongInfo(Object.assign({},q,{ketik:false,_typed:null,q:q.q.replace(/<span class="qtag">[^<]*<\/span>/,'')}),-1);if(q.match||q.trace||q.warna||q.baca)return q.exp||'';const pk=k>=0&&q.opts&&q.opts[k]!=null&&!q.html?`<span class="fbpick">Kamu memilih <s>${q.opts[k]}</s>.</span> `:'';
-  const ans=q.html?'':`<span class="fbx">Jawaban yang benar: <b>${q.ans}</b>.</span> `;const r=unitRef(q);
-  return pk+ans+(q.exp?`<span class="fbx">${q.exp}</span>`:'')+fbHint(q)+(r&&r.cur&&game&&game.lesson&&!game.group?`<button class="fbread" data-ui="${r.ui}">Baca materi unit ini</button>`:'')}
+/* soal asal: benar/salah dan ketik-jawaban dikembalikan ke pertanyaan dan jawaban aslinya, supaya penjelasan menyebut jawaban yang sebenarnya */
+const fbAsal=q=>{const t=String(q.q||''),m=/<div class="bsclaim">Jawabannya: <b>([\s\S]*?)<\/b><\/div>$/.exec(t);return{q:t.replace(/<span class="qtag">[^<]*<\/span>/,'').replace(/<div class="bsclaim">[\s\S]*<\/div>$/,'').trim(),ans:q._ans!=null?q._ans:q.ans,klaim:m?m[1]:null}};
+/* "Ibu kota Jepang adalah …" + "Tokyo" → kalimat utuh. Kosong kalau soalnya tidak berbentuk isian. */
+function fbKalimat(q){const o=fbAsal(q),t=o.q,a=String(o.ans==null?'':o.ans);if(!t||q.html||q.pic||/<(img|svg|div|table)/i.test(t+a)||qPlain(t).length>190)return '';const n=(t.match(/…|\.{3,}|_{2,}/g)||[]).length;if(n!==1||/(?:…|\.{3,}|_{2,})(?:[^\s.,?!<]|\s*<)/.test(t))return '';const k=t.replace(/\s*(?:…|\.{3,}|_{2,})/,m=>(/^\s/.test(m)?' ':'')+`<b>\u0001</b>`).replace('\u0001',()=>a.replace(/[.\s]+$/,''));return /[.?!]\s*$/.test(qPlain(k))?k:k+'.'}
+function fbJawab(q){const o=fbAsal(q),k=fbKalimat(q);return `<span class="fbx">${k?k:`Jawaban yang benar: <b>${o.ans}</b>.`}</span> `}
+function fbExp(q){const e=String(q.exp||'').trim();return !e||/^Jawaban yang benar adalah/.test(e)||qNorm(e)===qNorm(fbKalimat(q))?'':`<span class="fbx fbwhy"><b>${qPlain(e).split(/\s+/).length<4?'Ingat':'Penjelasan'}:</b> ${e}</span>`}
+function wrongInfo(q,k){if(q.match||q.trace||q.warna||q.baca)return q.exp||'';const o=fbAsal(q),r=unitRef(q);let pk='';
+  if(q.ketik&&q._typed)pk=`<span class="fbpick">Kamu menulis <s>${esc(q._typed)}</s>.</span> `;
+  else if(q.bs&&k>=0)pk=q.ans==='Salah'?`<span class="fbpick">Jawabannya bukan <s>${o.klaim}</s>.</span> `:`<span class="fbpick">Pernyataan tadi sudah <b>benar</b>.</span> `;
+  else if(k>=0&&q.opts&&q.opts[k]!=null&&!q.html&&!q.bs)pk=`<span class="fbpick">Kamu memilih <s>${q.opts[k]}</s>.</span> `;
+  return pk+(q.html?'':fbJawab(q))+fbExp(q)+fbHint(Object.assign({},q,{q:o.q,ans:o.ans}))+(r&&r.cur&&game&&game.lesson&&!game.group?`<button class="fbread" data-ui="${r.ui}">Baca materi unit ini</button>`:'')}
+/* benar menjawab "Salah": tetap sebutkan jawaban yang sebenarnya */
+const okInfo=q=>q.bs&&q.ans==='Salah'?fbJawab(q)+fbExp(q):(q.exp||'');
 function bindFbRead(){const b=document.querySelector('#fbText .fbread');if(b)b.onclick=e=>{e.stopPropagation();openGuide(+b.dataset.ui)}}
 function next(){if(game.lives<=0||game.i>=game.qs.length-1)return finish();game.i++;renderQ()}
 function turnGo(){if($('#turn').hidden)return;startQ()}
@@ -7084,7 +7095,7 @@ function arcResolve(k){tmStop();
 function showArcFb(){
   const q=arc.q;$('#arcFb').hidden=false;
   $('#afTitle').textContent=arc.picked<0?'Waktu habis':'Belum tepat';
-  $('#afText').innerHTML=(q.html?'':`Jawaban yang benar: <b>${q.ans}</b>. `)+(q.exp||'');
+  $('#afText').innerHTML=(q.html?'':fbJawab(q))+fbExp(q);
   $('#afNext').textContent=(game.lives<=0||game.i>=game.qs.length-1)?(isGroup()?'Lihat klasemen →':'Lihat rapor →'):'Lanjut →';
   if(L.id==='tk')say('Ayo coba lagi');
   $('#afNext').focus({preventScroll:true});

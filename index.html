@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=620">
+<link rel="preload" as="script" href="app.js?v=621">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -304,6 +304,10 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--yellow);outline
 #fbText .fbx,#fbText .fbpick,#fbText .fbtip{display:block;margin-top:5px;font-size:16px;line-height:1.45}
 #fbText .fbx b,#fbText .fbtip b{display:inline;font-family:inherit;font-weight:800;font-size:inherit;color:inherit;line-height:inherit}
 #fbText .fbpick{color:var(--muted)}
+.feedback.bad #fbText .fbx{color:var(--ink)!important}
+.feedback.bad #fbText .fbwhy b{color:inherit!important}
+.feedback.bad #fbText .fbx:not(.fbwhy) b{color:#2b8a3e!important}
+html[data-theme=malam] .feedback.bad #fbText .fbx:not(.fbwhy) b{color:#8ce99a!important}
 #fbText .fbtip{background:rgba(255,255,255,.7);border:2px solid var(--line2);border-radius:12px;padding:7px 10px;margin-top:8px}
 #fbText .fbread{margin-top:8px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:800;font-size:14px;color:var(--ink);box-shadow:0 2px 0 var(--line2);cursor:pointer}
 .primary{border:2px solid var(--line);background:var(--green);color:#fff;border-radius:16px;padding:10px 22px;font-family:var(--title);font-size:20px;box-shadow:0 4px 0 var(--line2);text-shadow:0 2px 0 rgba(27,30,61,.4);transition:transform .12s}
@@ -4790,8 +4794,8 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="vid-unit.js?v=620"></script>
-<script src="app.js?v=620"></script>
+<script src="vid-unit.js?v=621"></script>
+<script src="app.js?v=621"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}})</script>
 </body>
