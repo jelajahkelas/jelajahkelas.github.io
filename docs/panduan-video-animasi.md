@@ -377,3 +377,9 @@ Contoh penerapan: `tambah1`.
 
 ## Video dengan foto hasil Blender (30 Des 2026)
 `gbr:['folder/nama',...]` pada VIDS memuat `lib/folder/nama.webp` sebelum video dibuka; gambar dengan `gb`, `diMeja` (benda + bayangan di meja), `pulauN`, `tokohP` (tokoh melompat dari lembar gerak `anak.webp`). Lebih ringan dari WebGL dan tampak 3D. Sumber: `blender/meja.py`, `lencana.py tk/*`, tokoh dari `AVATAR3D.lompat`.
+
+## Fluida (K11, 30 Des 2026): video pertama dengan urutan "suara dulu"
+- Latar Blender: `blender/kebun.py kebun|sungai` (cetakan `dasar_latar.py`), tokoh memegang selang: `siram.py` + `siram2.py`. Letak benda dalam piksel dicetak skrip (`PX`) lalu dipakai kode kanvas.
+- `V3D.selangBelah()`: selang dibelah; air dibagi potongan bervolume sama. Panjang potongan dihitung dari luas penampang, jadi kecepatannya benar secara fisika (luas ¼ → 4 kali). Dipakai lagi di lab.
+- Untuk membandingkan bentuk benda yang bergerak, bekukan sejenak (`k(b,.2,D)*D` dikurangkan dari waktu adegan `videoS().sct`).
+- Label di atas dan bawah benda memakai garis pendek; judul di y ±300, benda di ±745, rumus di ±1180, supaya tidak bertumpuk.
