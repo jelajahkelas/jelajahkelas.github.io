@@ -390,3 +390,7 @@ Contoh penerapan: `tambah1`.
 - `peta/bahan.py` membuat `lib/peta/tanah.webp` (tekstur kota 3D), `cetak.webp` (peta kertas), `bima.bin` (28.064 bangunan + pohon). `peta/hitung.py` menghitung jarak lurus dan rute jalan. `V3D.kotaBima()` memakai InstancedMesh (1 satuan = 100 m). `blender/mejapeta.py` = meja + kertas (150 px = 1 cm).
 - WAJIB tulis "© OpenStreetMap contributors" di setiap peta (ODbL). Tinggi bangunan dilebihkan dan bukan data asli.
 - Contoh jarak harus dihitung dari data, bukan dikira-kira (Masjid Terapung–Kantor Wali Kota 2,94 km; Pasar–Museum Samparaja 2,00 km; lewat jalan ±4,2 km).
+
+## Jeda berpikir memakai hitungan mundur (permintaan pemilik, 30 Des 2026)
+- Setelah pertanyaan, mesin menampilkan "3-2-1 Coba tebak…" di tempat teks narasi (bunyi tik, lalu ding), supaya jeda tidak dikira video macet. Otomatis: kalimat berakhiran "?" yang `min`-nya memberi jeda lebih dari 1,7 dtk, atau berisi "Coba tebak". Paksa dengan `tebak:true`, matikan dengan `tebak:false`. Kalimat "Jawab di soal berikutnya" tidak memakainya.
+- Kalimat yang bukan pertanyaan tidak boleh diam lebih dari ±1,5 dtk: `min` = durasi suara + 0,8.
