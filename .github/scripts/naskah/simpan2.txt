@@ -1,0 +1,36 @@
+simpan2_1_1	Ada dua puluh delapan lidi. Tambah lima belas lidi.
+simpan2_1_2	Delapan tambah lima, tiga belas. Dua tambah satu, tiga.
+simpan2_1_3	Jadi, hasilnya tiga ratus tiga belas?
+simpan2_1_4	Wah, banyak sekali! Di mana salahnya, ya?
+simpan2_2_1	Ayo, kita hitung pakai lidi.
+simpan2_2_2	Sepuluh lidi kita ikat jadi satu.
+simpan2_2_3	Satu ikat ini namanya satu puluhan.
+simpan2_2_4	Lidi yang lepas ini namanya satuan.
+simpan2_3_1	Dua puluh delapan itu dua ikat, delapan lepas.
+simpan2_3_2	Lima belas itu satu ikat, lima lepas.
+simpan2_3_3	Sekarang, gabungkan lidi yang lepas dulu.
+simpan2_3_4	Delapan tambah lima jadi berapa? Coba tebak!
+simpan2_3_5	Ada tiga belas lidi lepas!
+simpan2_4_1	Tiga belas itu lebih dari sepuluh.
+simpan2_4_2	Jadi, sepuluh lidi bisa kita ikat!
+simpan2_4_3	Ikatan baru ini pindah ke tempat puluhan.
+simpan2_4_4	Lidi yang lepas tinggal tiga.
+simpan2_4_5	Sekarang, semuanya ada berapa ikat? Coba tebak!
+simpan2_4_6	Satu... dua... tiga... empat ikat!
+simpan2_4_7	Empat ikat, tiga lepas. Jadi, empat puluh tiga!
+simpan2_5_1	Sekarang, kita tulis dengan angka.
+simpan2_5_2	Mulai dari satuan. Delapan tambah lima, tiga belas.
+simpan2_5_3	Tulis tiga di bawah satuan.
+simpan2_5_4	Satu puluhan kita simpan di atas puluhan.
+simpan2_5_5	Lalu puluhan. Satu tambah dua tambah satu, empat.
+simpan2_5_6	Hasilnya empat puluh tiga. Bukan tiga ratus tiga belas!
+simpan2_6_1	Sekarang giliranmu! Tiga puluh tujuh tambah dua puluh lima.
+simpan2_6_2	Mulai dari satuan. Tujuh tambah lima berapa?
+simpan2_6_3	Dua belas! Tulis dua, simpan satu.
+simpan2_6_4	Lalu puluhan. Satu tambah tiga tambah dua berapa?
+simpan2_6_5	Enam! Jadi, hasilnya enam puluh dua. Hebat!
+simpan2_7_1	Ingat, ya! Sepuluh satuan jadi satu puluhan.
+simpan2_7_2	Hitung satuan dulu, baru puluhan.
+simpan2_8_1	Tantangan! Ibu punya dua puluh enam telur.
+simpan2_8_2	Ibu membeli delapan belas telur lagi.
+simpan2_8_3	Telur Ibu jadi berapa? Jawab di soal berikutnya!
