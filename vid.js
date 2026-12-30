@@ -4628,7 +4628,7 @@ function tick(dt){if(!S||!S.play||S.ended)return;S.clock+=dt;S.sct=(S.sct||0)+dt
   const b=curBeat();if(S.fake&&S.lt>=S.est)S.spoken=true;
   const lastB=S.bi===S.V.scenes[S.si].beats.length-1,done=S.spoken&&(S.cd||S.lt>=(b.min||1.2)+(lastB?1.1:.55));if(!S.fake&&!S.spoken&&S.wl>S.est*2+6)S.spoken=true;
   if(S.spoken&&S.te===null&&S.lt>=S.est-.05){S.te=S.lt;S.cd=hitungMundur(b,S.te)}
-  if(S.cd){const c=S.cd,n=Math.floor(S.lt-c.t0);if(n>=0&&n<c.n&&n!==c.i){c.i=n;sfx('tick')}if(S.lt<c.t0+c.n)return;S.cd=null;sfx('ding')}else 
+  if(S.cd){const c=S.cd,n=Math.floor(S.lt-c.t0);if(n>=0&&n<c.n&&n!==c.i){c.i=n;sfx('tick',.5)}if(S.lt<c.t0+c.n)return;S.cd=null;sfx('ding')}else 
   if(done){const sc=S.V.scenes[S.si];if(S.bi<sc.beats.length-1){S.bi++;S.lt=0;speakBeat()}else if(S.si<S.V.scenes.length-1){{const nx=S.V.scenes[S.si+1];if(!nx.cont){if(S.rec)frame();fotoAdegan()}S.wipe=nx.cont?null:{si:S.si,t:0,st:S.sct||0};if(!nx.cont)sfx(S.th==='chalk'?'erase':'whoosh')}S.sct=0;S.si++;S.bi=0;S.lt=-.75}else{finish();return}
    const nb=curBeat();if(nb.uli!==S.uliPose){S.uliPose=nb.uli;S.uliT=0}}}
 function finish(){S.ended=true;S.play=false;stopSpeech();frame();if(S.rec)return;sfx('tada');musOn(false);try{S.onEnd&&S.onEnd()}catch(e){}
