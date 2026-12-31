@@ -452,3 +452,9 @@ Semua video pelajaran sudah punya simulasi (17 terakhir: statis12 … bagipecaha
 - satu percobaan yang digerakkan murid sesuai isi videonya, lalu 1–3 latihan singkat (pilah, urut, isi) sesuai soal unit;
 - gambar dibuat lewat `lzP` supaya di HP posisi datar otomatis berada di kiri dan kendali di kanan;
 - `uji/lab17.py [lebar x tinggi]` menyelesaikan setiap percobaan sampai benar. Tambahkan simulasi baru ke daftar `A`.
+
+## Keterangan Reels (saran Dasbor Kreator Facebook, 1 Jan 2027)
+- Keterangan Facebook 10–50 karakter: cukup pertanyaannya. Jangan pernah lebih dari 400 karakter.
+- Tautan unduh dan tagar ditaruh di komentar pertama, bukan di keterangan.
+- Ajakan di dalam video: satu ajakan membagikan ("Kirim ke temanmu yang…") dan satu ajakan mengikuti ("Ikuti untuk Kok Bisa berikutnya"), singkat, di kartu akhir.
+- Setiap video dikirim ke pemilik bersama: keterangan pendek + teks komentar pertama.
