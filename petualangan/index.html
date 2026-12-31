@@ -1125,7 +1125,7 @@ $('bMic').onclick=()=>{if(!NET.on)return;if(!audioPc()){vPanel('Obrolan suara','
 $('bSpk').onclick=()=>{const a=$('rAudio');a.muted=!a.muted;if(!a.muted)a.play().catch(()=>{});micUI()};
 const DIRECT=!!(Q.get('r')||Q.get('host')||Q.get('local'));if(DIRECT)document.body.classList.add('direct');
 {const r=(Q.get('r')||'').replace(/^P:/i,''),h=Q.get('host');if(h){$('pStart').hidden=true;try{history.replaceState(null,'',location.pathname+'?g='+GRADE0)}catch(e){}setTimeout(()=>host({quiet:true,code:h.toUpperCase()}).then(ok=>{if(ok){const lk=!!Q.get('link');lobbyShow()}}).catch(e=>netLost('Belum bisa tersambung: '+(e&&e.message||e))),200)}
-  else if(Q.get('local')){$('pStart').hidden=true;setTimeout(()=>{ME=-1;NET.on=false;NPL=2;showPets(false)},150)}
+  else if(Q.get('local')){$('pStart').hidden=true;setTimeout(()=>{ME=-1;NET.on=false;NPL=touch?2:Math.max(2,Math.min(4,+Q.get('local')===1?2:+Q.get('local')||2));showPets(false)},150)}
   else if(r){$('pStart').hidden=true;try{history.replaceState(null,'',location.pathname+'?g='+GRADE0)}catch(e){}setTimeout(()=>join(r,{wait:true}).catch(()=>{}),300)}else if(Q.get('inv')){$('pStart').hidden=true;const x={uid:Q.get('inv'),name:Q.get('n')||'Teman'};try{history.replaceState(null,'',location.pathname+'?g='+GRADE0)}catch(e){}setTimeout(()=>inviteFriend(x).catch(e=>netLost('Undangan belum terkirim: '+(e&&e.message||e))),300)}else if(Q.get('online')){setTimeout(()=>$('bOnline').click(),200)}}
 
 /* ====== mulai ====== */
