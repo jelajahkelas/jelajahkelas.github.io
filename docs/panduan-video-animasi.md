@@ -446,3 +446,9 @@ Naskah: `.github/scripts/naskah/embun4.txt`. Adegan 1-3 = versi Reels (sekitar 4
 ## Urutan belajar dan simulasi (31 Des 2026, masukan pemilik)
 - Setiap video punya simulasinya sendiri (id lab = id video). Urutan: video 1 → simulasi 1 → video 2 → simulasi 2 → pelajaran (`belajarUrut`/`belajarLanjut` di app.js). Yang sudah selesai dilewati.
 - Uji lab harus DI DALAM aplikasi (`uji/labsemua.py`), bukan hanya vidtest.html, karena gaya aplikasi bisa bentrok. Uji urutan: `uji/alurvideo.py`.
+
+## Simulasi pelengkap (1 Jan 2027)
+Semua video pelajaran sudah punya simulasi (17 terakhir: statis12 … bagipecahan6). Pola simulasi baru:
+- satu percobaan yang digerakkan murid sesuai isi videonya, lalu 1–3 latihan singkat (pilah, urut, isi) sesuai soal unit;
+- gambar dibuat lewat `lzP` supaya di HP posisi datar otomatis berada di kiri dan kendali di kanan;
+- `uji/lab17.py [lebar x tinggi]` menyelesaikan setiap percobaan sampai benar. Tambahkan simulasi baru ke daftar `A`.
