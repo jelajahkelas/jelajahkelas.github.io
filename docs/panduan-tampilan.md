@@ -6,3 +6,6 @@ Murid, guru, orang tua, dan admin memakai satu kerangka. Gayanya di `index.html`
 - Tab pilihan: `.rptabs`, `.tsubnav`, `.jseg` memakai satu gaya.
 - Halaman baru: tambahkan judulnya di `J_TTL`.
 Uji: `potret.py` (potret semua layar), `lebar.py` (cek 320–1920px), `main1.py` (interaksi) di `.github/scripts/uji/`.
+
+## Model 3D unit
+Tiap unit dipasangkan satu per satu di `.github/scripts/uji/peta_unit.py` (disalin ke `UNIT_3D` di app.js). Unit baru atau urutan berubah: perbarui keduanya, lalu jalankan `deco.py`. Model dibuat di `.github/scripts/blender/materi.py` + `materi_tambah.py` → `props/<nama>.webp` 224px. Tanpa hewan dan tanpa tokoh.
