@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=623">
+<link rel="preload" as="script" href="app.js?v=624">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1845,7 +1845,7 @@ body.sporting #practiceFab,body.sporting .jumpcur{display:none!important}
 .wzhead p{margin:6px 0 0;font-size:16px;color:var(--ink2)}
 .wzbody{display:flex;flex-direction:column;gap:12px}
 .wzopts{display:flex;flex-direction:column;gap:10px}
-.tadm{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:12px;border:2px solid #8B5CF6;background:#F3EDFF;color:#6D3FD8;font-family:var(--display);font-weight:800;font-size:14px;white-space:nowrap;cursor:pointer}html[data-theme=malam] .tadm{background:#2B2147;color:#C9B4FF}@media(max-width:640px){.tadm{display:none}}
+.tadm{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:12px;border:2px solid #8B5CF6;background:#F3EDFF;color:#6D3FD8;font-family:var(--display);font-weight:800;font-size:14px;white-space:nowrap;cursor:pointer}html[data-theme=malam] .tadm{background:#2B2147;color:#C9B4FF}
 .adnreq{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--ty,#FFF8E1);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 12px}.adnreq .grow{flex:1 1 220px;font-size:15px}.adnreq .primary{width:auto;padding:10px 16px}
 .ddgrid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:700px){.ddgrid{grid-template-columns:1fr 1fr}}
 .ddf{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -3637,6 +3637,11 @@ html[data-theme=malam] .admode{background:#24324f}
 html[data-theme=malam] .adme{color:var(--ink)}
 @media (max-width:899px){.adtopr{display:none}.adthm{display:grid;margin-left:auto}.adxm{margin-left:4px}
  html[data-theme=malam] .adnav{background:#0f1729;border-color:#1e2a45}}
+/* tombol ganti mode guru/admin di header */
+.tadm svg{flex:none}.adbrand .adkg{display:none}
+@media (max-width:999px){body.teacher #tBarTools .tadm{width:36px;height:36px;padding:0;justify-content:center;border-radius:50%;flex:none}body.teacher #tBarTools .tadm span{display:none}body.teacher #tBarTools:has(.tadm) .thbtn{display:none!important}}
+@media (max-width:899px){.adbrand .adkg{display:inline-flex;height:36px;padding:0 12px;margin-left:auto}.adbrand .adkg+.adthm{margin-left:4px}}
+@media (max-width:340px){body.teacher #tBarTools .tadm{width:32px;height:32px}.adbrand .adkg span{display:none}.adbrand .adkg{width:36px;padding:0;justify-content:center;border-radius:50%}}
 /* Admin lanjutan */
 .adgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 .adpanel{background:var(--card,#fff);border:2px solid var(--line,#E5E5E5);border-radius:18px;box-shadow:0 4px 0 var(--line,#E5E5E5);padding:16px;min-width:0}
@@ -4800,8 +4805,8 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="vid-unit.js?v=623"></script>
-<script src="app.js?v=623"></script>
+<script src="vid-unit.js?v=624"></script>
+<script src="app.js?v=624"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}})</script>
 </body>
