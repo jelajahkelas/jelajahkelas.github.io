@@ -15,3 +15,11 @@ Tiap unit dipasangkan satu per satu di `.github/scripts/uji/peta_unit.py` (disal
 - Panel salah: satu pesan utama (jawaban benar + penjelasan). Pengingat dan tombol materi ada di balik "Selengkapnya".
 - Layar selesai: bintang (50/70/90%), kemajuan unit, "Perlu diingat" (maks. 3 soal), tombol latih lagi soal yang salah. Di bawah 50% avatar tidak bersorak dan tidak ada konfeti. Tombol selalu terlihat (sticky).
 - Uji: `.github/scripts/uji/alur.py` memainkan pelajaran penuh dari awal sampai selesai.
+
+## Ikon melayang di jalur Belajar (1 Jan 2027, permintaan pemilik)
+- Ikon di atas pulau harus bervolume, melayang di atas pulau, dan punya bayangan di permukaan pulau. Sumber: `blender/pulau.py` → `nav/p-*.webp`, gerak `layang`/`layangB` di blok rangka. Peti hadiah juga di atas pulau.
+- Tombol video = segitiga oranye gemuk, bukan kotak merah (mirip logo pihak lain).
+
+## Pembaruan otomatis (1 Jan 2027)
+- `versi.json` wajib ikut naik bersama `app.js?v=` (sudah otomatis di `.github/scripts/terbit.sh`). Aplikasi memeriksa tiap 3 menit dan saat dibuka kembali, mengunduh sampai lengkap, lalu memuat ulang sendiri bila aman (`jUpd.dipakai()`).
+- Layar baru yang menutupi layar penuh harus `position:fixed` atau memakai kelas `playing`/`lessonmode` supaya tidak terputus oleh pembaruan. Uji: `uji/perbarui.py`.

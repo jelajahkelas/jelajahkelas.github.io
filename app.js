@@ -8574,9 +8574,11 @@ const ICONS={
  ice:`<svg viewBox="0 0 48 48" class="i3"><image href="nav/i-ice.webp?v=3" width="100%" height="100%"/></svg>`,
  heartbig:`<svg viewBox="0 0 24 22"><path d="M12 20.5 C5 15 1.5 11 1.5 6.8 A5.2 5.2 0 0 1 12 4.6 A5.2 5.2 0 0 1 22.5 6.8 C22.5 11 19 15 12 20.5Z" fill="#FF5A5F" stroke="${K}" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
  practice:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#fff" opacity=".25"/><g fill="#fff"><rect x="5" y="19" width="5" height="10" rx="2"/><rect x="10" y="13" width="6" height="22" rx="2"/><rect x="32" y="13" width="6" height="22" rx="2"/><rect x="38" y="19" width="5" height="10" rx="2"/><rect x="16" y="21" width="16" height="6"/></g></svg>`};
-const NODE_ICON={lesson:'t_star',game:'t_game',chest:'chest',test:'t_test'};
+const NODE_ICON={lesson:'p_star',game:'p_game',chest:'p_chest',test:'p_test'};
 /* ikon 3D di tombol jalur (dibuat di Blender: .github/scripts/blender/ikon.py) */
 ['star','game','test','sport','play','lab'].forEach(n=>{ICONS['t_'+n]=`<img src="nav/t-${n}.webp?v=3" alt="" decoding="async">`});
+/* ikon bervolume yang melayang di atas pulau jalur Belajar (.github/scripts/blender/pulau.py) */
+['star','game','test','sport','play','lab','chest','chestOpen'].forEach(n=>{ICONS['p_'+n]=`<img src="nav/p-${n}.webp?v=1" alt="" decoding="async">`});
 function hydrate(root){setTimeout(()=>apiPasang(root&&root.isConnected?root:document),0);(root||document).querySelectorAll('i[data-icon]').forEach(el=>{if(el.dataset.icon!==el.dataset.done){el.innerHTML=ICONS[el.dataset.icon]||'';el.dataset.done=el.dataset.icon}});
   (root||document).querySelectorAll('[data-mascot]').forEach(el=>{if(!el.firstElementChild)el.innerHTML=mascotSVG(el.classList.contains('logo')?'logo':'',el)})}
 const ico=n=>`<i data-icon="${n}"></i>`;
@@ -9571,11 +9573,11 @@ function renderPath(){try{if(CLS().id==='tk')setTimeout(tkSuaraKeep,4000)}catch(
     h+=`<div class="unit ${locked?'locked':''}" style="--uc:${unitColor(ui)}" id="unit${ui}"><div class="uhead"><div><div class="ue">Unit ${ui+1} · ${esc(s.name)}</div><h2>${esc(u.t)}</h2><p>${esc(u.d)}</p>${locked?'':`<div class="uprog"><span><i style="width:${Math.round(Math.min(NODES.length,done-base)/NODES.length*100)}%"></i></span><small>${Math.min(NODES.length,done-base)}/${NODES.length} level</small></div>`}</div><button class="guide" data-guide="${ui}" aria-label="Panduan">${ico('book')}<span class="gl">Panduan</span></button></div><div class="nodes ${sign>0?'nkiri':'nkanan'}">`;
     const spP=spPending(ui),spD=spDone(ui);
     {const U=belajarUrut(ui),nv=U.filter(q=>q[0]==='vid').length,nl=U.filter(q=>q[0]==='lab').length;let iv=0,il=0;U.forEach(([j,id])=>{const w=j==='vid'?!!(P.vw&&P.vw[id]):!!(P.lw&&P.lw[id]),vs=locked?'lock':w?'done':'';
-      if(j==='vid'){iv++;h+=`<div class="nrow vidrow" data-u="${ui}" data-vid="${id}"><button class="node k-video ${vs}" aria-label="Video pembelajaran ${esc(u.t)}"><i data-icon="t_play"></i></button><small class="nlb">Video${nv>1?' '+iv:''}</small></div>`}
-      else{il++;h+=`<div class="nrow labrow" style="--x:${(il%2?-30:30)*sign}px" data-u="${ui}" data-lab="${id}"><button class="node k-lab ${vs}" aria-label="Coba sendiri: ${esc(u.t)}">${ico('t_lab')}</button><small class="nlb">${nl>1?'Simulasi '+il:'Coba sendiri'}</small></div>`}})}
+      if(j==='vid'){iv++;h+=`<div class="nrow vidrow" data-u="${ui}" data-vid="${id}"><button class="node k-video ${vs}" aria-label="Video pembelajaran ${esc(u.t)}"><i data-icon="p_play"></i></button><small class="nlb">Video${nv>1?' '+iv:''}</small></div>`}
+      else{il++;h+=`<div class="nrow labrow" style="--x:${(il%2?-30:30)*sign}px" data-u="${ui}" data-lab="${id}"><button class="node k-lab ${vs}" aria-label="Coba sendiri: ${esc(u.t)}">${ico('p_lab')}</button><small class="nlb">${nl>1?'Simulasi '+il:'Coba sendiri'}</small></div>`}})}
     NODES.forEach((nd,ni)=>{const idx=base+ni;let st=idx<done?'done':idx===done?'cur':'lock';if(ni===1&&spP)st='lock';
-      h+=`<div class="nrow" style="--x:${OFFS[ni]*sign}px" data-u="${ui}" data-n="${ni}">${st==='cur'?`<span class="starttip">${done===0?'Mulai':nd.k==='chest'?'Buka':'Lanjut'}</span>`:''}<button class="node ${st} k-${nd.k}" aria-label="${esc(nodeTitle(s,ui,ni))}">${ico(nd.k==='chest'&&st==='done'?'chestOpen':NODE_ICON[nd.k])}</button><small class="nlb">${{lesson:'Pelajaran',game:'Game',chest:'Hadiah',test:'Ujian'}[nd.k]||''}</small></div>`;
-      if(ni===0){const ss=spD?'done':spP?'cur':'lock';h+=`<div class="nrow sprow" style="--x:${-OFFS[ni]*sign*.3}px" data-u="${ui}" data-sport="1">${ss==='cur'?'<span class="starttip">Olahraga</span>':''}<button class="node ${ss} k-sport" aria-label="Level olahraga">${ico('t_sport')}</button><small class="nlb">Olahraga</small></div>`}});
+      h+=`<div class="nrow" style="--x:${OFFS[ni]*sign}px" data-u="${ui}" data-n="${ni}">${st==='cur'?`<span class="starttip">${done===0?'Mulai':nd.k==='chest'?'Buka':'Lanjut'}</span>`:''}<button class="node ${st} k-${nd.k}" aria-label="${esc(nodeTitle(s,ui,ni))}">${ico(nd.k==='chest'&&st==='done'?'p_chestOpen':NODE_ICON[nd.k])}</button><small class="nlb">${{lesson:'Pelajaran',game:'Game',chest:'Hadiah',test:'Ujian'}[nd.k]||''}</small></div>`;
+      if(ni===0){const ss=spD?'done':spP?'cur':'lock';h+=`<div class="nrow sprow" style="--x:${-OFFS[ni]*sign*.3}px" data-u="${ui}" data-sport="1">${ss==='cur'?'<span class="starttip">Olahraga</span>':''}<button class="node ${ss} k-sport" aria-label="Level olahraga">${ico('p_sport')}</button><small class="nlb">Olahraga</small></div>`}});
     h+=`<div class="deco ${sign>0?'r':'l'}" style="--dy:${24+ui%3*10}%">${decoPose(ui)}</div></div></div>`});
   if(done>=totalNodes(s))h+=`<div class="pathend">Semua unit ${esc(s.name)} selesai! Pilih mata pelajaran lain di kiri atas.</div>`;
   $('#path').innerHTML=h;hydrate($('#path'));pathLinks();
@@ -15926,3 +15928,42 @@ function jAdmin(el){const nav=el.querySelector('.adnav');if(!nav||nav.querySelec
   L.forEach(b=>{b.classList.toggle('adlain',!UT.includes(b.dataset.adsec));b.title=b.textContent.trim()});const lp=L.find(b=>b.dataset.adsec==='laporan');if(lp&&lp.querySelector('span'))lp.querySelector('span').textContent='Laporan';
   nav.insertAdjacentHTML('beforeend',`<button class="adnb admore" aria-label="Menu lainnya"><i>${J_MORE}</i><span>Lainnya</span></button>`);const s=el.querySelector('.adbn small');if(s)s.textContent='Admin';
   nav.querySelector('.admore').onclick=()=>{const X=L.filter(b=>b.classList.contains('adlain'));openModal(jSheet('Lainnya',X.map((b,i)=>['adx'+i,(b.querySelector('[data-icon]')||{dataset:{icon:'gear'}}).dataset.icon,esc(b.textContent.trim())])));X.forEach((b,i)=>{$('#adx'+i).onclick=()=>{closeModal();b.click()}})}}
+
+/* ===== PEMBARUAN OTOMATIS =====
+   versi.json (dinaikkan terbit.sh) diperiksa saat aplikasi dibuka, saat kembali ke aplikasi, saat internet nyala, dan tiap 3 menit.
+   Ada versi baru → diunduh dulu sampai lengkap (service worker) → aplikasi memuat ulang sendiri HANYA saat aman:
+   tidak sedang mengerjakan soal, main, menonton, simulasi, mengetik, atau membuka jendela. Tab dan posisi gulir dikembalikan. */
+(()=>{const sc=document.querySelector('script[src^="app.js?v="]'),KINI=sc?+sc.src.split('v=')[1]:0;if(!KINI||!/^https?:$/.test(location.protocol))return;
+  const KJ='jk_upd',KC='jk_updcoba';let baru=0,siap=false,sibuk=false,sentuh=Date.now(),cek0=0;
+  const ss={g:k=>{try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){return null}},s:(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},d:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
+  ['pointerdown','keydown','wheel','touchmove'].forEach(e=>addEventListener(e,()=>{sentuh=Date.now()},{passive:true,capture:true}));
+  /* true = jangan dimuat ulang sekarang */
+  function dipakai(){try{
+    if(instBusy()||document.fullscreenElement)return true;
+    if(typeof game!=='undefined'&&game)return true;
+    if(curTab==='play')return true;
+    const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a&&a.isContentEditable)return true;
+    for(const e of document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),textarea'))if(e.value&&e.value!==e.defaultValue&&e.offsetParent)return true;
+    for(const m of document.querySelectorAll('audio,video'))if(!m.paused&&!m.ended&&m.currentTime>0&&!m.muted)return true;
+    if(window.speechSynthesis&&speechSynthesis.speaking)return true;
+    /* lapisan yang menutupi layar: video, simulasi, game, onboarding, masuk akun, admin, dll. */
+    for(let e=document.elementFromPoint(innerWidth/2,innerHeight/2);e&&e!==document.body;e=e.parentElement){const c=getComputedStyle(e);if(c.position==='fixed'){const r=e.getBoundingClientRect();if(r.width*r.height>innerWidth*innerHeight*.35)return true}}
+    return false}catch(e){return true}}
+  async function unduh(){ /* siap = halaman versi baru sudah tersimpan lengkap */
+    const cocok=t=>t.includes('app.js?v='+baru+'"');
+    try{if('serviceWorker' in navigator&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{});
+      for(let i=0;i<40;i++){const r=await caches.match(location.origin+'/');if(r&&cocok(await r.text())&&await caches.match(location.origin+'/app.js?v='+baru))return true;await new Promise(o=>setTimeout(o,1500))}return false}
+      const r=await fetch(location.pathname,{cache:'no-cache'});return r.ok&&cocok(await r.text())}catch(e){return false}}
+  async function cek(){if(sibuk||siap||document.hidden||navigator.onLine===false||Date.now()-cek0<15000)return;sibuk=true;cek0=Date.now();
+    try{const r=await fetch('versi.json?t='+Date.now(),{cache:'no-store'});const v=r.ok?+(await r.json()).v:0;if(v>KINI){const c=ss.g(KC);if(!(c&&c.v===v&&Date.now()-c.t<600000)){baru=v;siap=await unduh();if(siap)coba()}}}catch(e){}sibuk=false}
+  function muat(diam){siap=false;ss.s(KC,{v:baru,t:Date.now()});ss.s(KJ,{v:baru,tab:curTab,y:scrollY,t:document.body.classList.contains('teacher'),w:Date.now()});try{save()}catch(e){}
+    if(diam){location.reload();return}try{toast('check','Memperbarui JELAS…')}catch(e){}setTimeout(()=>{if(dipakai()){siap=true;ss.d(KJ);ss.d(KC);return}location.reload()},900)}
+  function coba(){if(!siap||dipakai())return;const diam=Date.now()-sentuh;if(document.hidden)muat(true);else if(diam>(document.body.classList.contains('teacher')?12000:2500))muat(false)}
+  setInterval(()=>{if(siap)coba()},1500);setInterval(cek,180000);setTimeout(cek,2500);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)coba();else setTimeout(cek,300)});addEventListener('online',()=>setTimeout(cek,1500));addEventListener('focus',()=>setTimeout(cek,300));
+  window.jUpd={cek:()=>{cek0=0;return cek()},dipakai,kini:KINI,status:()=>({baru,siap})};
+  /* sesudah dimuat ulang: kembali ke tab dan posisi tadi */
+  const b=ss.g(KJ);ss.d(KJ);if(b&&Date.now()-b.w<60000){const t0=Date.now(),iv=setInterval(()=>{if(Date.now()-t0>15000){clearInterval(iv);return}
+    const g=document.body.classList.contains('teacher');if(g!==b.t||!g&&(!P||document.querySelector('#vLearn').hidden)||g&&!/^t/.test(curTab))return;clearInterval(iv);
+    setTimeout(()=>{try{if(b.tab&&b.tab!==curTab&&b.tab!=='play')go(b.tab);setTimeout(()=>scrollTo(0,b.y||0),250);if(KINI>=b.v)toast('check','JELAS sudah versi terbaru')}catch(e){}},350)},250)}
+})();
