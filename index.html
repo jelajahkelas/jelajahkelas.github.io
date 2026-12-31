@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=625">
+<link rel="preload" as="script" href="app.js?v=626">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4810,6 +4810,74 @@ html[data-theme=malam]:is(#j#j#j,html) body .pill.mid{color:#FFD166!important}
 @media (min-width:1000px) and (max-width:1439px){:is(#j#j#j,html) body .ttop .datepill{display:none!important}}
 @media (min-width:1000px) and (max-width:1199px){:is(#j#j#j,html) body :is(.pjnm,.ttop .tdpn,.ttop .tdpc,.ttop .tskbd){display:none!important}:is(#j#j#j,html) body .ttop :is(.tanak,.tadm) span{display:none}:is(#j#j#j,html) body .ttop :is(.tanak,.tadm){width:40px;padding:0;justify-content:center}}
 :is(#j#j#j,html) body .tguide :is(.gqh,.gql>*){width:100%;box-sizing:border-box}:is(#j#j#j,html) body .tguide .grow{flex:1 1 auto!important}
+/* =============== tahap 2: layar yang belum serapi kerangka =============== */
+/* pilihan berderet: sama dengan tab */
+:is(#j#j#j,html) body .seg{background:color-mix(in srgb,var(--ink) 7%,transparent)!important;border:0!important;border-radius:12px!important;padding:4px!important;gap:4px!important}
+:is(#j#j#j,html) body .seg button{border:0!important;border-radius:9px!important;background:transparent!important;box-shadow:none!important;color:var(--muted)!important;font-family:var(--title)!important;font-weight:600!important;min-height:36px}
+:is(#j#j#j,html) body .seg button[aria-pressed=true]{background:var(--card)!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(16,24,40,.16)!important}
+html[data-theme=malam]:is(#j#j#j,html) body .seg button[aria-pressed=true]{background:#2a3858!important}
+:is(#j#j#j,html) body .seg .thb{display:grid;place-items:center}
+/* belajar: nama level, kemajuan unit, unit terkunci abu */
+:is(#j#j#j,html) body .uhead>div{flex:1;min-width:0}
+:is(#j#j#j,html) body .uprog{display:flex;align-items:center;gap:10px;margin-top:9px}:is(#j#j#j,html) body .uprog span{flex:1;height:8px;border-radius:99px;background:rgba(0,0,0,.2);overflow:hidden}:is(#j#j#j,html) body .uprog i{display:block;height:100%;border-radius:99px;background:#fff}:is(#j#j#j,html) body .uprog small{font-weight:700;font-size:12px;white-space:nowrap}
+:is(#j#j#j,html) body .unit.locked .uhead{filter:none!important;background:var(--card)!important;color:var(--ink)!important;border:var(--garis)!important;box-shadow:var(--bay)!important}
+:is(#j#j#j,html) body .unit.locked .uhead :is(.ue,p){color:var(--muted)!important;opacity:1!important}
+:is(#j#j#j,html) body .unit.locked .uhead .guide{border:0!important;background:var(--tg)!important;color:var(--ink2)!important;box-shadow:none!important}
+:is(#j#j#j,html) body .nlb{position:absolute;top:50%;transform:translateY(-50%);width:62px;font:600 12.5px/1.15 var(--title)!important;color:var(--ink2)}
+:is(#j#j#j,html) body .nkiri .nlb{right:calc(100% + 9px);text-align:right}:is(#j#j#j,html) body .nkanan .nlb{left:calc(100% + 9px);text-align:left}
+:is(#j#j#j,html) body .nrow:has(.lock) .nlb{color:var(--muted);opacity:.75}
+:is(#j#j#j,html) body .starttip{text-transform:none!important;letter-spacing:0!important}
+/* pengaturan murid: petak, muat satu layar */
+:is(#j#j#j,html) body #modal .setsheet{width:min(460px,100%)}
+:is(#j#j#j,html) body .setsheet .sethead h3{font-size:19px!important}:is(#j#j#j,html) body .setsheet .sethead .back{width:38px;height:38px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--tg);box-shadow:none}
+:is(#j#j#j,html) body .setsheet #setBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+:is(#j#j#j,html) body .setsheet .set{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:8px 10px!important;min-height:52px;box-sizing:border-box;border:0!important;border-radius:12px;background:var(--tg)}
+:is(#j#j#j,html) body .setsheet .set>span{flex:1;min-width:0;width:auto}:is(#j#j#j,html) body .setsheet .set small{display:none}:is(#j#j#j,html) body .setsheet .set b{font:600 14px/1.2 var(--title)}
+:is(#j#j#j,html) body .setsheet .set:has(.seg){grid-column:1/-1}:is(#j#j#j,html) body .setsheet .set .seg{flex:0 1 210px;width:auto}
+:is(#j#j#j,html) body .setsheet .tgl{transform:scale(.86);transform-origin:right;flex:none}:is(#j#j#j,html) body .setsheet .smallbtn{flex:none;padding:6px 10px!important}
+/* pembuka, masuk, daftar */
+:is(#j#j#j,html) body .onb:not(#adminPanel){background:var(--page)!important}
+:is(#j#j#j,html) body :is(#auth,#onb) .primary:not(:disabled){background:#58CC02!important;box-shadow:0 4px 0 #46A302!important}
+:is(#j#j#j,html) body :is(#auth,#onb) :is(.dalt,.dlink,.linkbtn){color:#1583BD!important;text-transform:none!important;letter-spacing:0!important}
+html[data-theme=malam]:is(#j#j#j,html) body :is(#auth,#onb) .primary:not(:disabled){background:linear-gradient(135deg,#3b82f6,#2563eb)!important;box-shadow:none!important}
+html[data-theme=malam]:is(#j#j#j,html) body :is(#auth,#onb) :is(.dalt,.dlink,.linkbtn){color:#7cd0ff!important}
+:is(#j#j#j,html) body .dtag{font-size:16px;color:var(--muted)}:is(#j#j#j,html) body .dtt{color:var(--ink)!important;font-size:19px!important}:is(#j#j#j,html) body .dterms{color:var(--muted)!important}
+:is(#j#j#j,html) body .dbig{font-size:16px!important;letter-spacing:0!important;min-height:50px}
+:is(#j#j#j,html) body :is(#auth,#onb) .tcard,:is(#j#j#j,html) body .rolebtn{border:var(--garis);box-shadow:var(--bay);border-radius:16px;background:var(--card)}
+:is(#j#j#j,html) body .rolebtn{padding:16px 6px 14px}:is(#j#j#j,html) body .rolebtn b{font:600 16px var(--title)}:is(#j#j#j,html) body .rolebtn:active{transform:scale(.97);box-shadow:none}
+:is(#j#j#j,html) body .onbtalk .bubble{border:0!important;box-shadow:none!important;background:none!important;padding:0!important}:is(#j#j#j,html) body .onbtalk .bubble::before,:is(#j#j#j,html) body .onbtalk .bubble::after{display:none!important}
+:is(#j#j#j,html) body .onbtalk .bubble b{font:600 20px/1.25 var(--title)!important}
+:is(#j#j#j,html) body #onb .onbfoot{background:var(--page)!important;border:0!important}
+@media (min-width:760px){:is(#j#j#j,html) body .dwel:not(.dintro){max-width:460px}:is(#j#j#j,html) body #auth .dlogin,:is(#j#j#j,html) body #auth .dwel:has(.rolegrid){min-height:0;margin:max(16px,calc(50vh - 310px)) auto 0;background:var(--card);border:var(--garis);border-radius:20px;padding:28px!important;gap:20px;box-shadow:0 10px 30px rgba(16,24,40,.06)}:is(#j#j#j,html) body #auth .dlogin .dsp{display:none}}
+/* rumah game */
+:is(#j#j#j,html) body .ghhero{border:0!important;box-shadow:none!important;border-radius:16px!important}
+:is(#j#j#j,html) body .ghplay{border-radius:14px;font-size:18px!important;text-transform:none!important;letter-spacing:0!important}:is(#j#j#j,html) body .ghplay span{text-transform:none!important;letter-spacing:0!important}
+:is(#j#j#j,html) body .ghsub{text-decoration:none!important;filter:none!important;color:var(--ink2)!important;font:600 14px var(--title);padding:8px 14px}
+:is(#j#j#j,html) body .ghsec{font:600 16px var(--title)!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink)!important}
+:is(#j#j#j,html) body :is(.ghm,.ghcard){border:var(--garis)!important;border-radius:16px!important;box-shadow:var(--bay)!important}
+/* runtunan & pencapaian */
+:is(#j#j#j,html) body .skov,:is(#j#j#j,html) body .skin,:is(#j#j#j,html) body .bdov,:is(#j#j#j,html) body .bdtop{background:var(--page)!important}
+:is(#j#j#j,html) body .skin:not(.fr) .sktab2{position:static;margin:6px 16px 0;padding:4px;gap:4px;border:0;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+:is(#j#j#j,html) body .skin:not(.fr) .sktab2 button{margin:0;border:0;border-radius:9px;padding:9px;font:600 14px var(--title);letter-spacing:0;color:var(--muted)}:is(#j#j#j,html) body .skin:not(.fr) .sktab2 button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.16)}
+:is(#j#j#j,html) body .sktab2 button{text-transform:none!important}
+:is(#j#j#j,html) body .skcard,:is(#j#j#j,html) body .rccard{border:var(--garis)!important;border-radius:16px!important;box-shadow:var(--bay)!important;background:var(--card)}
+:is(#j#j#j,html) body .skh,:is(#j#j#j,html) body .bdov .bdh{font:600 18px var(--title)!important}:is(#j#j#j,html) body :is(.sksub,.skbig){font-weight:600!important;font-family:var(--title)!important}
+:is(#j#j#j,html) body .bdtop{border-bottom:var(--garis)}:is(#j#j#j,html) body .bdtop b{font:600 19px var(--title);color:var(--ink)}
+:is(#j#j#j,html) body .bdov>*:not(.bdtop){max-width:760px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}:is(#j#j#j,html) body .bdov .bdh{padding:0 24px}
+@media (min-width:700px){:is(#j#j#j,html) body .rccard{flex:0 0 calc(25% - 11px)}}
+/* panduan */
+:is(#j#j#j,html) body .gsheet .ghead h3{font:600 20px/1.25 var(--title)!important}:is(#j#j#j,html) body .gsheet .ghead .eyebrow{text-transform:none!important;letter-spacing:0!important;font-size:13px}
+:is(#j#j#j,html) body #gMat :is(p,li,td){font-weight:500!important;color:var(--ink2);line-height:1.6}:is(#j#j#j,html) body #gMat h4{font:600 16px var(--title)!important;color:var(--ink)!important}
+:is(#j#j#j,html) body .gsheet #mClose{box-shadow:0 4px 0 #46A302,0 0 0 18px var(--card)!important;margin-bottom:0}
+/* profil & dasbor */
+:is(#j#j#j,html) body #pName:not(:focus){background:none!important;border-color:transparent!important;padding-left:0!important;box-shadow:none!important}:is(#j#j#j,html) body .pinfo{padding-left:4px!important}
+:is(#j#j#j,html) body #acOut{background:var(--card)!important;color:var(--bad)!important;border:2px solid var(--line)!important;box-shadow:0 4px 0 var(--line)!important;text-shadow:none!important}
+@media (min-width:1280px){:is(#j#j#j,html) body .dgrid .tdnext{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 20px}:is(#j#j#j,html) body .dgrid .tdnext .tdrh{grid-column:1/-1}:is(#j#j#j,html) body .dgrid .tdnext .tdn{border:0!important}}
+:is(#j#j#j,html) body:has(#pop:not([hidden])) .practicefab{opacity:0;pointer-events:none}
+:is(#j#j#j,html) body :is(button,a,input,select):focus-visible{outline:3px solid #84D8FF!important;outline-offset:2px}
+@media (max-width:359px){:is(#j#j#j,html) body .nlb{width:46px;font-size:11px!important}:is(#j#j#j,html) body .nkiri .nlb{right:calc(100% + 4px)}:is(#j#j#j,html) body .nkanan .nlb{left:calc(100% + 4px)}
+:is(#j#j#j,html) body .setsheet .set{padding:6px 8px!important;min-height:46px}:is(#j#j#j,html) body .setsheet .set b{font-size:12.5px}:is(#j#j#j,html) body .setsheet .tgl{transform:scale(.72)}:is(#j#j#j,html) body .setsheet .set .seg{flex-basis:160px}:is(#j#j#j,html) body .setsheet .set:has(.smallbtn){grid-column:1/-1}}
+@media (min-width:1280px){:is(#j#j#j,html) body .dgrid .tdnext .tdn{display:grid!important;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center}:is(#j#j#j,html) body .dgrid .tdnext .tdd{grid-row:1/3}:is(#j#j#j,html) body .dgrid .tdnext .tdn .grow small{display:none}:is(#j#j#j,html) body .dgrid .tdnext .tdn .grow b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}:is(#j#j#j,html) body .dgrid .tdnext .tdm{grid-column:2;justify-self:start}}
 </style>
 </head>
 <body>
@@ -5038,8 +5106,8 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="vid-unit.js?v=625"></script>
-<script src="app.js?v=625"></script>
+<script src="vid-unit.js?v=626"></script>
+<script src="app.js?v=626"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}})</script>
 </body>
