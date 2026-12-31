@@ -1,5 +1,7 @@
 # Panduan video animasi pembelajaran JELAS
 
+> **WAJIB (keputusan pemilik, 1 Jan 2027): setelah setiap video harus ada simulasinya sendiri.** Video belum dianggap selesai dan belum boleh terbit sebelum lab dengan id yang sama dibuat, didaftarkan di `LAB_IDS`, dan diuji di dalam aplikasi. Urutan: video → simulasi → (video 2 → simulasi 2) → pelajaran.
+
 Disusun dari lima video contoh yang dikirim pemilik JELAS (8 Des 2026). Yang dipelajari hanya gaya dan cara menjelaskan. Gambar, cerita, dan maskot JELAS dibuat sendiri, tidak menyalin.
 
 Video ini dipakai di **awal jalur pelajaran**, sebelum anak mengerjakan soal.
