@@ -440,3 +440,7 @@ Naskah: `.github/scripts/naskah/embun4.txt`. Adegan 1-3 = versi Reels (sekitar 4
 - Gambar: `blender/embun.py <nama> 70` (satu kamera untuk semua keadaan gelas, jadi bisa bersambung halus; kaca/air meneruskan sinar bayangan supaya tidak menghitam). Gambar 1620x2880, tengahnya = layar aplikasi, dipakai juga untuk tepi Reels lewat `emDunia`/`ikutTepi`.
 - Versi Reels pendek: `SAMPAI=3 bash reelsbg.sh embun4` (render berhenti sebelum adegan ke-4). Teks khusus Reels memakai `sosE()`.
 - Video kedua dalam satu unit: `window.VID_LAIN` di vid-unit.js.
+
+## Urutan belajar dan simulasi (31 Des 2026, masukan pemilik)
+- Setiap video punya simulasinya sendiri (id lab = id video). Urutan: video 1 → simulasi 1 → video 2 → simulasi 2 → pelajaran (`belajarUrut`/`belajarLanjut` di app.js). Yang sudah selesai dilewati.
+- Uji lab harus DI DALAM aplikasi (`uji/labsemua.py`), bukan hanya vidtest.html, karena gaya aplikasi bisa bentrok. Uji urutan: `uji/alurvideo.py`.
