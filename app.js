@@ -6364,7 +6364,9 @@ function renderHUD(){
   if(grp){const cur=curTeamIdx();$('#teamBar').innerHTML=grp.teams.map((t,i)=>`<div class="team ${i===cur?'on':''} ${grp.locked[i]?'out':''}" style="--tc:${t.color}"><span><i style="background:${t.color}"></i>${esc(t.name)}</span><span class="sc">${t.score}</span></div>`).join('')}
 }
 function showQText(q){
-  $('#qtag').textContent=`${q.subj||S.name} · Soal ${game.i+1} dari ${game.qs.length}${q.rev?' · Ulangan: '+q.rev:''}`;
+  if(game.lesson&&game.mode==='kuis'&&!game.group){const o=game.lesson,n=o.target||game.qs.length;let m='';try{m=(o.subj||SUBJ()).name}catch(e){}
+    $('#qtag').innerHTML=(game.i<n?`<b>Soal ${game.i+1}</b> dari ${n}`:`<b>Ulangi</b> ${game.i-n+1} dari ${game.qs.length-n}`)+(m?`<i>${esc(m)}</i>`:'')}
+  else $('#qtag').textContent=`${q.subj||S.name} · Soal ${game.i+1} dari ${game.qs.length}${q.rev?' · Ulangan: '+q.rev:''}`;
   $('#qtext').innerHTML=q.q;
   $('#speakBtn').hidden=!qSpeech(q)||MODE==='lompat';
 }
@@ -6475,7 +6477,7 @@ function tgUrut(F,jeda,akhir){clearTimeout(TG.t);let k=0;const m=()=>{if(TG.g!==
 function tgPeti(){TG.el.classList.add('tamat');const c=TG.el.querySelector('.tgc');if(c){const buka=()=>{c.src='props/chest-full.webp?v=3';c.classList.add('buka');tgDebu(TG.n,6,.7)};if(tgTenang())buka();else{c.animate([{transform:'none'},{transform:'rotate(-5deg)'},{transform:'rotate(5deg)'},{transform:'rotate(-4deg)'},{transform:'none'}],{duration:260}).onfinish=buka}}const d=TG.lj;if(d)tgUrut([d.sorak,d.sorak+1,d.sorak+2,d.sorak+1,d.sorak+2,d.sorak+1,d.sorak+2],150,d.sorak+2)}
 function tgSedih(){const d=TG.lj;if(TG.lg)return;if(d)tgUrut([d.sedih,d.sedih+1,...Array(9).fill(d.sedih+2),d.sedih+1,d.sedih],130,0);tgGoyang(TG.pos,3,1.4)}
 function tgUkur(){const el=TG.el;if(!el||!game||TG.g!==game)return;const o=$('#opts'),cb=$('#checkBar');let h=0;
-  if(tgBoleh()&&!o.hidden){const fb=$('#feedback');if(game.locked&&TG.h&&!el.hidden)return;const dasar=game.lesson?(cb.hidden?innerHeight-84:Math.min(innerHeight-60,innerHeight-cb.offsetHeight)):innerHeight-(fb&&!fb.hidden?90:24);let y=o.offsetHeight;for(let e=o;e;e=e.offsetParent)y+=e.offsetTop;h=Math.min(innerWidth<700?230:270,Math.floor(dasar-y-42));if(h<128)h=0}
+  if(tgBoleh()&&!o.hidden){const fb=$('#feedback');if(game.locked&&TG.h&&!el.hidden)return;const dasar=game.lesson?(cb.hidden?innerHeight-84:Math.min(innerHeight-60,innerHeight-cb.offsetHeight)):innerHeight-(fb&&!fb.hidden?90:24);let y=o.offsetHeight;for(let e=o;e;e=e.offsetParent)y+=e.offsetTop;h=Math.min(innerWidth<700?210:200,Math.floor(dasar-y-42));if(h<128)h=0}
   if(h!==TG.h||el.hidden!==!h){TG.h=h;el.hidden=!h;document.body.classList.toggle('tgon',!!h);if(h){el.style.height=h+'px';el.style.setProperty('--s',(h/200).toFixed(3))}}}
 function tgNanti(){clearTimeout(TG.u);TG.u=setTimeout(()=>{try{tgUkur()}catch(e){}},420);cancelAnimationFrame(TG.raf);TG.raf=requestAnimationFrame(()=>{try{tgUkur()}catch(e){}})}
 function tgMaju(){if(!game||!tgBoleh()){document.body.classList.remove('tgon');if(TG.el)TG.el.hidden=true;return}
@@ -6949,14 +6951,19 @@ const fbAsal=q=>{const t=String(q.q||''),m=/<div class="bsclaim">Jawabannya: <b>
 function fbKalimat(q){const o=fbAsal(q),t=o.q,a=String(o.ans==null?'':o.ans);if(!t||q.html||q.pic||/<(img|svg|div|table)/i.test(t+a)||qPlain(t).length>190)return '';const n=(t.match(/…|\.{3,}|_{2,}/g)||[]).length;if(n!==1||/(?:…|\.{3,}|_{2,})(?:[^\s.,?!<]|\s*<)/.test(t))return '';const k=t.replace(/\s*(?:…|\.{3,}|_{2,})/,m=>(/^\s/.test(m)?' ':'')+`<b>\u0001</b>`).replace('\u0001',()=>a.replace(/[.\s]+$/,''));return /[.?!]\s*$/.test(qPlain(k))?k:k+'.'}
 function fbJawab(q){const o=fbAsal(q),k=fbKalimat(q);return `<span class="fbx">${k?k:`Jawaban yang benar: <b>${o.ans}</b>.`}</span> `}
 function fbExp(q){const e=String(q.exp||'').trim();return !e||/^Jawaban yang benar adalah/.test(e)||qNorm(e)===qNorm(fbKalimat(q))?'':`<span class="fbx fbwhy"><b>${qPlain(e).split(/\s+/).length<4?'Ingat':'Penjelasan'}:</b> ${e}</span>`}
-function wrongInfo(q,k){if(q.match||q.trace||q.warna||q.baca)return q.exp||'';const o=fbAsal(q),r=unitRef(q);let pk='';
-  if(q.ketik&&q._typed)pk=`<span class="fbpick">Kamu menulis <s>${esc(q._typed)}</s>.</span> `;
-  else if(q.bs&&k>=0)pk=q.ans==='Salah'?`<span class="fbpick">Jawabannya bukan <s>${o.klaim}</s>.</span> `:`<span class="fbpick">Pernyataan tadi sudah <b>benar</b>.</span> `;
-  else if(k>=0&&q.opts&&q.opts[k]!=null&&!q.html&&!q.bs)pk=`<span class="fbpick">Kamu memilih <s>${q.opts[k]}</s>.</span> `;
-  return pk+(q.html?'':fbJawab(q))+fbExp(q)+fbHint(Object.assign({},q,{q:o.q,ans:o.ans}))+(r&&r.cur&&game&&game.lesson&&!game.group?`<button class="fbread" data-ui="${r.ui}">Baca materi unit ini</button>`:'')}
+/* Satu pesan utama: jawaban benar dan alasannya. Pengingat dan materi dibuka lewat "Selengkapnya". */
+function wrongInfo(q,k){if(q.match||q.trace||q.warna||q.baca)return q.exp||'';const o=fbAsal(q),r=unitRef(q),ex=fbExp(q),kal=fbKalimat(q),hint=fbHint(Object.assign({},q,{q:o.q,ans:o.ans}));let pk='';
+  if(q.ketik&&q._typed)pk=`<span class="fbpick">Kamu menulis <s>${esc(q._typed)}</s>.</span>`;
+  else if(q.bs&&k>=0&&q.ans!=='Salah')pk=`<span class="fbpick">Pernyataan tadi sudah <b>benar</b>.</span>`;
+  const jw=q.html?'':`<span class="fbans"><small>Jawaban benar</small><b>${o.ans}</b></span>`;
+  /* tanpa penjelasan, kalimat utuhnya yang membantu murid mengingat */
+  const inti=ex||(q.html||!kal?'':`<span class="fbx fbwhy">${kal}</span>`);
+  const baca=r&&r.cur&&game&&game.lesson&&!game.group?`<button class="fbread" data-ui="${r.ui}">Baca materi unit ini</button>`:'';
+  const lebih=inti?hint+baca:baca;
+  return pk+jw+(inti||hint)+(lebih?`<button class="fbmore" aria-expanded="false">Selengkapnya</button><span class="fblain" hidden>${lebih}</span>`:'')}
 /* benar menjawab "Salah": tetap sebutkan jawaban yang sebenarnya */
 const okInfo=q=>q.bs&&q.ans==='Salah'?fbJawab(q)+fbExp(q):(q.exp||'');
-function bindFbRead(){const b=document.querySelector('#fbText .fbread');if(b)b.onclick=e=>{e.stopPropagation();openGuide(+b.dataset.ui)}}
+function bindFbRead(){const m=document.querySelector('#fbText .fbmore');if(m)m.onclick=e=>{e.stopPropagation();const l=m.nextElementSibling;l.hidden=!l.hidden;m.textContent=l.hidden?'Selengkapnya':'Tutup';m.setAttribute('aria-expanded',String(!l.hidden));if(!l.hidden)fbLihat()};const b=document.querySelector('#fbText .fbread');if(b)b.onclick=e=>{e.stopPropagation();openGuide(+b.dataset.ui)}}
 function next(){if(game.lives<=0||game.i>=game.qs.length-1)return finish();game.i++;renderQ()}
 function turnGo(){if($('#turn').hidden)return;startQ()}
 
@@ -9959,21 +9966,30 @@ function finishRun(){clearInterval(timerId);if(arc.running)arcStop();const g=gam
   try{recNote()}catch(e){}bump('xp',0);bump('lessons',1);fqTick();if(acc>=90)bump('good',1);if(o.kind==='lesson'&&secs<=60)bump('fast',1);if(o.kind==='practice')bump('practice',1);if(new Date().getHours()<12)bump('early',1);try{bump('subj',SUBJ().id)}catch(e){}if(perfect)bump('perfect',1);bump('correct',g.correct);if(o.kind==='game')bump('games',1);bump('best',g.best);
   save();renderTop();
   const screens=[];try{window.fsTick&&fsTick(screens)}catch(e){}
+  const salah=g.qs.slice(0,o.target).filter(q=>q.ok===false),kecil=acc<50;
   const title=o.kind==='test'?'Ujian lulus!':o.kind==='game'?'Level game selesai!':o.kind==='practice'?'Latihan selesai!':perfect?'Pelajaran sempurna!':'Pelajaran selesai!';
-  const sub=o.kind==='practice'?(heartGain?'Kamu mendapat 1 nyawa tambahan.':'Latihan rutin membuat ingatanmu kuat.'):o.kind==='game'?`Kamu menjawab benar ${g.correct} dari ${o.target} soal di ${MODE_LIST.find(m=>m.id===g.mode).name}.`:perfect?'Tidak ada satu pun jawaban salah. Hebat!':'Soal yang salah sudah kamu ulangi sampai benar.';
-  screens.push(`<div class="done"><div class="mascot" data-mascot data-mood="happy"></div><h2 class="gold">${title}</h2><p class="sub">${sub}</p>
+  const sub=o.kind==='practice'?(heartGain?'Kamu mendapat 1 nyawa tambahan.':kecil?'Belum banyak yang tepat, dan itu wajar. Ulangi soal yang salah supaya ingat.':acc<80?'Sedikit lagi! Lihat soal yang salah di bawah.':'Latihan rutin membuat ingatanmu kuat.'):o.kind==='game'?`Kamu menjawab benar ${g.correct} dari ${o.target} soal di ${MODE_LIST.find(m=>m.id===g.mode).name}.`:perfect?'Tidak ada satu pun jawaban salah. Hebat!':'Soal yang salah sudah kamu ulangi sampai benar.';
+  screens.push(`<div class="done hasil${salah.length?' adasalah':''}"><div class="mascot" data-mascot data-mood="${kecil?'sad':'happy'}"></div><div class="hbint" aria-label="${acc>=90?3:acc>=70?2:acc>=50?1:0} dari 3 bintang">${[90,70,50].map((b,i)=>`<i class="${acc>=[50,70,90][i]?'on':''}"></i>`).join('')}</div><h2 class="gold">${title}</h2><p class="sub">${sub}</p>
    <div class="tiles"><div class="tile" style="--tc:#E8A100"><div class="th">Total XP</div><div class="tv">${ico('bolt')}${xp}</div></div><div class="tile" style="--tc:#17A257"><div class="th">${perfect?'Sempurna':'Akurasi'}</div><div class="tv">${ico('target')}${acc}%</div></div><div class="tile" style="--tc:#2F7BEA"><div class="th">Waktu</div><div class="tv">${ico('clock')}${Math.floor(secs/60)}:${pad2(secs%60)}</div></div></div>
-   ${gems?`<p class="sub" style="display:flex;align-items:center;gap:6px;color:#1C9BE8"><span style="width:26px;color:#1C9BE8">${ICONS.gem}</span>+${gems} permata</p>`:''}<div class="acts"><button class="primary" data-next>Lanjut</button></div></div>`);
+   ${gems?`<p class="sub" style="display:flex;align-items:center;gap:6px;color:#1C9BE8"><span style="width:26px;color:#1C9BE8">${ICONS.gem}</span>+${gems} permata</p>`:''}${unitMaju(o)}${salahKartu(salah)}<div class="acts"><button class="primary" data-next>Lanjut</button>${salah.length&&!o.room&&!o.task&&!o.modBab?`<button class="ghost" data-ulang>${o.kind==="practice"?"Ulangi":"Latih lagi"} ${salah.length} soal yang salah</button>`:''}</div></div>`);
   if(streakUp)screens.push(`<div class="done"><span class="bigflame" style="color:#FF8A00">${ICONS.flame}</span><div class="bignum">${P.streak}</div><h2>hari beruntun!</h2>${weekStrip()}<p class="sub">${P.streak===1?'Api pertamamu menyala! Belajar lagi besok supaya terus bertambah.':'Kamu belajar setiap hari. Pertahankan apimu!'}</p><div class="acts"><button class="primary" data-next>Lanjut</button></div></div>`);
   if(!goalBefore&&P.today.xp>=P.goal)screens.push(`<div class="done"><div class="ring" style="--p:100;width:150px;height:150px"><span style="width:110px;height:110px;font-size:26px">${P.today.xp}<br>XP</span></div><h2>Target harian tercapai!</h2><p class="sub">Kamu sudah mengumpulkan ${P.goal} XP hari ini.</p><div class="acts"><button class="primary" data-next>Lanjut</button></div></div>`);
   BADGES.forEach((b,i)=>{const l=blevel(b);if(l>badgeBefore[i])screens.push(`<div class="done"><span style="width:140px">${badgeSVG(b,l)}</span><h2>Pencapaian baru!</h2><p class="sub"><b>${b.name}</b> level ${l}: ${b.d(b.lv[l-1])}.</p><div class="acts"><button class="primary" data-next>Lanjut</button></div></div>`)});
-  sfx.win();setTimeout(burstConfetti,150);showDone(screens)}
+  if(kecil)sfx.ok();else{sfx.win();setTimeout(burstConfetti,150)}showDone(screens,()=>ulangSalah(salah,o))}
+/* kemajuan unit di layar selesai */
+function unitMaju(o){try{if(o.kind==='practice'||o.ui==null||o.cls)return '';const u=(o.subj||SUBJ()).units[o.ui],n=NODES.length,d=Math.max(0,Math.min(n,progOf().done-o.ui*n));if(!u)return '';
+  return `<div class="hunit"><span><b>${esc(u.t)}</b><em>${d>=n?'Unit selesai!':`${d} dari ${n} level`}</em></span><i><u style="width:${d/n*100}%"></u></i></div>`}catch(e){return ''}}
+/* soal yang salah pada percobaan pertama, lengkap dengan jawaban benarnya */
+function salahKartu(L0){const L1=L0.filter(q=>!q.match&&!q.trace&&!q.warna&&!q.baca).map(q=>{const o=fbAsal(q);const bs=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/\p{Extended_Pictographic}\uFE0F?/gu,'').replace(/\s+/g,' ').trim();return [bs(o.q),bs(o.ans)]}).filter(x=>x[0]&&x[1]);if(!L1.length)return '';const s=x=>`<li><span>${x[0]}</span>${x[1]?`<b>${x[1]}</b>`:''}</li>`;
+  return `<div class="hsalah"><h3>Perlu diingat</h3><ul>${L1.slice(0,3).map(s).join('')}</ul>${L1.length>3?`<details><summary>${L1.length-3} soal lainnya</summary><ul>${L1.slice(3).map(s).join('')}</ul></details>`:''}</div>`}
+function ulangSalah(L0,o){const qs=L0.map(q=>{const c=Object.assign({},q,{opts:q.warna||q.trace||q.bs?q.opts:shuffle(q.opts.slice())});['ok','picked','again','_typed','team'].forEach(k=>delete c[k]);return c});if(!qs.length)return;
+  beginRun({kind:'practice',qs,mode:'kuis',cls:o.cls,subj:o.subj,title:'Ulangi yang salah'})}
 function doneCount(view){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const run=(el,from,to,delay,fmt)=>{const t0=performance.now()+delay,dur=700;el.textContent=fmt(from);const f=now=>{const k=Math.min(1,Math.max(0,(now-t0)/dur)),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(f);else{el.classList.add('cpop')}};requestAnimationFrame(f)};
   view.querySelectorAll('.tile .tv').forEach((tv,i)=>{const tn=[...tv.childNodes].find(n=>n.nodeType===3&&/\d/.test(n.textContent));if(!tn||/:/.test(tn.textContent))return;const m=tn.textContent.match(/^(\d+)(.*)$/);if(!m)return;const sp=document.createElement('span');tn.replaceWith(sp);run(sp,0,+m[1],350+i*180,v=>v+m[2])});
   const bn=view.querySelector('.bignum');if(bn){const to=+bn.textContent;if(to>0)run(bn,Math.max(0,to-1),to,500,v=>String(v))}}
-function showDone(screens){let i=0;const view=$('#vDone');
-  const step=()=>{if(i>=screens.length){game=null;if(window.SMOD&&SMOD.back){SMOD.back=false;go('smod')}else go('learn');return}view.innerHTML=screens[i++];hydrate(view);show('vDone');doneCount(view);const b=view.querySelector('[data-next]');if(b){b.onclick=step;setTimeout(()=>b.focus({preventScroll:true}),50)}};step()}
+function showDone(screens,ulang){let i=0,mau=false;const view=$('#vDone');
+  const step=()=>{if(i>=screens.length){game=null;if(mau&&ulang){ulang();return}if(window.SMOD&&SMOD.back){SMOD.back=false;go('smod')}else go('learn');return}view.innerHTML=screens[i++];hydrate(view);show('vDone');doneCount(view);const b=view.querySelector('[data-next]');const u=view.querySelector('[data-ulang]');if(u)u.onclick=()=>{mau=true;step()};if(b){b.onclick=step;setTimeout(()=>b.focus({preventScroll:true}),50)}};step()}
 function showFail(o,noHearts,correct,need){const view=$('#vDone');
   view.innerHTML=`<div class="done"><div class="mascot" data-mascot data-mood="sad"></div><h2>${noHearts?'Nyawamu habis':'Belum berhasil'}</h2><p class="sub">${noHearts?'Isi ulang nyawa atau berlatih dulu, lalu coba lagi.':`Kamu menjawab benar ${correct} soal. Butuh ${need} untuk lulus.`}</p>${noHearts?`<div class="card" style="padding:14px;width:100%;max-width:420px;text-align:left">${heartsPanel()}</div>`:''}<div class="acts">${noHearts?'':`<button class="primary" id="failRetry">Coba lagi</button>`}<button class="ghost" id="failBack">Kembali ke jalur</button></div></div>`;
   hydrate(view);show('vDone');bindHeartActs(view);const r=$('#failRetry');if(r)r.onclick=()=>o.kind==='practice'?startPractice():startNode(o.ui,o.ni);$('#failBack').onclick=()=>{game=null;go('learn')}}
