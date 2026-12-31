@@ -32,7 +32,7 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
-<link rel="preload" as="script" href="app.js?v=624">
+<link rel="preload" as="script" href="app.js?v=625">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4580,6 +4580,237 @@ body:not(.teacher) .feedback.bad #fbTitle::before{content:"";background-image:ur
 .feedback .msg:has(.fbrep:not([hidden])){position:relative}.feedback .msg:has(.fbrep:not([hidden]))>#fbTitle{padding-right:112px}.feedback .fbrep{position:absolute;right:0;top:2px;margin:0}
 .tgp .tgw,.tgp .tgo{transition:left .8s cubic-bezier(.4,0,.2,1)}.tgp.tamat .tgw,.tgp.tamat .tgo{left:42%}.tgp.tamat .tgb{left:58%;max-width:40%}
 </style>
+<style id="rangka">
+/* =====================================================================
+   KERANGKA SATU TAMPILAN (31 Des 2026)
+   Murid, guru, orang tua, dan admin memakai aturan yang sama:
+   header 56px (HP) / 64px (PC) · menu bawah 5 tombol / menu samping 260px
+   kartu radius 16 garis 1px · yang timbul hanya yang bisa ditekan · satu gaya tab
+   ===================================================================== */
+:is(#j#j#j,html) body{--page:#F4F6FA;--garis:1px solid var(--line);--bay:0 1px 2px rgba(16,24,40,.05);--hh:56px;--pad:16px}
+html[data-theme=malam]:is(#j#j#j,html) body{--page:#0a0f1e;--garis:1px solid #24304c;--bay:none}
+:is(#j#j#j,html) body:not(.playing):not(.evtv){--bg:var(--page);background:var(--page)!important}
+@media (max-width:340px){:is(#j#j#j,html) body{--pad:12px}}
+/* ---------- tulisan & tombol ---------- */
+:is(#j#j#j,html) body :is(.primary,.ghost,.dsb,.sfprobtn,.smallbtn,.buy,.claim){text-transform:none!important;letter-spacing:0!important}
+:is(#j#j#j,html) body:not(.playing) :is(.primary,.ghost){border-radius:12px!important}
+:is(#j#j#j,html) body .jt{font-family:var(--title);font-weight:600;font-size:20px;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+:is(#j#j#j,html) body #main :is(h3.sect,.qsec h3){font-family:var(--title)!important;font-size:16px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;margin-bottom:0}
+:is(#j#j#j,html) body .jib{width:38px;height:38px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:var(--tg);color:var(--ink);padding:0;font-size:16px;cursor:pointer}
+/* ---------- kartu ---------- */
+:is(#j#j#j,html) body #main .view:not(#vPlay):not(#vDuel) :is(.tcard,.kpi,.card:not(.ptop):not(.league):not(.gcard),.rk2-card,.upgt),
+:is(#j#j#j,html) body :is(#parentApp .pacard,#adminPanel .admain .tcard:not(.adflat),#adminPanel .admain .fbstat,#adminPanel .admain .adflat .tablewrap,#adminPanel .admain .adurow){background:var(--card)!important;border:var(--garis)!important;border-radius:16px!important;box-shadow:var(--bay)!important}
+:is(#j#j#j,html) body .tcard.pgcard{border-top:var(--garis)!important}
+:is(#j#j#j,html) body .tstep.ok{background:var(--tgr)!important;border:var(--garis)!important;box-shadow:none!important;border-radius:12px!important}
+:is(#j#j#j,html) body :is(.attsum>span,.patile){background:var(--tg)!important;border:0!important;border-radius:12px!important}
+:is(#j#j#j,html) body .patile small{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}:is(#j#j#j,html) body .patile b{font-size:22px;font-weight:600}
+/* baris di dalam kartu: garis pemisah, bukan kotak di dalam kotak */
+:is(#j#j#j,html) body .palist{gap:0}:is(#j#j#j,html) body .parow{border:0;border-radius:0;padding:12px 0;border-top:var(--garis)}:is(#j#j#j,html) body .parow:first-child{border-top:0;padding-top:2px}
+:is(#j#j#j,html) body .parow .grow b,:is(#j#j#j,html) body .pasubr b{font-weight:700;font-size:15px}:is(#j#j#j,html) body .parow .grow small{font-weight:600}
+/* ---------- tab pilihan: satu gaya ---------- */
+:is(#j#j#j,html) body :is(.rptabs,.tsubnav,.jseg){display:flex;flex-wrap:nowrap;gap:4px;padding:4px;background:color-mix(in srgb,var(--ink) 7%,transparent)!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
+:is(#j#j#j,html) body :is(.rptabs,.tsubnav,.jseg) button{flex:1 1 auto;min-width:0;min-height:38px;padding:6px 14px!important;border:0!important;border-radius:9px!important;background:transparent!important;box-shadow:none!important;color:var(--muted)!important;font-family:var(--title)!important;font-weight:600!important;font-size:14px!important;line-height:1.2}
+:is(#j#j#j,html) body :is(.rptabs,.tsubnav,.jseg) button:is([aria-pressed=true],[aria-selected=true],.on){background:var(--card)!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(16,24,40,.14)!important}
+html[data-theme=malam]:is(#j#j#j,html) body :is(.rptabs,.tsubnav,.jseg) button:is([aria-pressed=true],[aria-selected=true],.on){background:#24304c!important}
+/* ---------- kepala halaman: judul pindah ke header ---------- */
+:is(#j#j#j,html) body #main :is(.thead,.dhead){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:12px;align-items:center;min-height:0}
+:is(#j#j#j,html) body #main .thead>span:first-child:not(.grow){display:none}
+:is(#j#j#j,html) body #main :is(.thead,.dhead) .grow{min-width:min(200px,100%)}
+:is(#j#j#j,html) body #main :is(.thead,.dhead) p{margin:0}
+:is(#j#j#j,html) body #main .jdup :is(h1,h2){display:none!important}
+:is(#j#j#j,html) body #main .thead.jdup:not(:has(p,button)){display:none!important}
+:is(#j#j#j,html) body #main .jdup .grow:not(:has(p)){display:none}
+:is(#j#j#j,html) body #main .pltop.jdup .plstats{margin:0}
+/* ---------- header ---------- */
+:is(#j#j#j,html) body :is(.tbell,.tbicon,.tanak,.tadm,.thbtn,.adth){border:0!important;box-shadow:none!important}
+:is(#j#j#j,html) body .stats :is(.stat){font-family:var(--title)!important;font-weight:600}
+:is(#j#j#j,html) body :is(.pjme,.jav){display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);text-align:left;flex:none}
+:is(#j#j#j,html) body .jav .avatar{width:36px!important;height:36px!important;border-radius:50%;overflow:hidden;border:0!important;box-shadow:none!important;flex:none}
+:is(#j#j#j,html) body .pjav{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#22B36B;color:#fff;font:600 16px var(--title);flex:none}
+:is(#j#j#j,html) body .pjnm{display:none;flex-direction:column;line-height:1.25}:is(#j#j#j,html) body .pjnm b{font-size:13.5px;font-weight:700;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}:is(#j#j#j,html) body .pjnm small{font-size:11.5px;color:var(--muted);font-weight:600}
+:is(#j#j#j,html) body .tbadge{display:none!important}
+:is(#j#j#j,html) body .sbname small{font-family:var(--body)!important;font-weight:700;font-size:12.5px!important;letter-spacing:0!important;color:var(--muted)!important}
+/* ---------- lembar "Lainnya" ---------- */
+:is(#j#j#j,html) body #modal:has(.jsheet) #mbox{padding:18px!important}
+:is(#j#j#j,html) body .jsheet{width:min(420px,100%);display:flex;flex-direction:column;gap:14px;text-align:left}
+:is(#j#j#j,html) body .jsh{display:flex;align-items:center;justify-content:space-between}:is(#j#j#j,html) body .jsh b{font:600 19px var(--title)}
+:is(#j#j#j,html) body .jsg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+:is(#j#j#j,html) body .jsg button{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border:0;border-radius:14px;background:var(--tg);color:var(--ink);font:600 14px var(--title);line-height:1.2;cursor:pointer}
+:is(#j#j#j,html) body .jsg i{width:36px;height:36px;display:grid;place-items:center}:is(#j#j#j,html) body .jsg i :is(svg,img){width:100%;height:100%;object-fit:contain}
+:is(#j#j#j,html) body .jsg .jdot::after{content:"";position:absolute;top:10px;right:calc(50% - 24px);width:9px;height:9px;border-radius:50%;background:#FF4B4B}
+:is(#j#j#j,html) body .jsx{display:flex;flex-direction:column;align-items:center;gap:8px}:is(#j#j#j,html) body .jbad{color:var(--bad)!important}
+
+/* ================= HP & tablet ================= */
+@media (max-width:999px){
+:is(#j#j#j,html) body :is(.stats,.tnbar,.pjhead){height:calc(var(--hh) + env(safe-area-inset-top,0px))!important;min-height:0!important;padding:env(safe-area-inset-top,0px) max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))!important;background:var(--card)!important;border:0!important;border-bottom:var(--garis)!important;border-radius:0!important;box-shadow:none!important;box-sizing:border-box;display:flex;align-items:center;gap:8px!important;flex-wrap:nowrap!important}
+html[data-theme=malam]:is(#j#j#j,html) body :is(.stats,.tnbar,.pjhead){background:#0f1729!important}
+:is(#j#j#j,html) body :is(.stats,.pjhead){position:sticky;top:0;z-index:40}
+:is(#j#j#j,html) body .jt{font-size:19px!important}
+:is(#j#j#j,html) body .stats .jt{flex:1 1 auto}:is(#j#j#j,html) body .pjhead .jt{flex:1 1 auto}
+/* murid: header ada di semua halaman */
+:is(#j#j#j,html) body:not(.teacher):not(.playing):not(.parentmode) #statsBar{display:flex!important;margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)))!important;margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))!important}
+:is(#j#j#j,html) body[data-tab=learn] #sTitle{display:none}
+:is(#j#j#j,html) body:not([data-tab=learn]) .stats :is(.subjpick,.clspick,.statgap){display:none!important}
+:is(#j#j#j,html) body .stats .stat{padding:0!important;gap:3px!important;font-size:15px!important;margin-left:2px}
+:is(#j#j#j,html) body:not(.teacher):not(.playing) .main.wrap{padding-top:16px!important;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+:is(#j#j#j,html) body .stats .thbtn{width:30px!important;height:36px!important;display:grid;place-items:center;padding:0!important}
+:is(#j#j#j,html) body .jav .avatar,:is(#j#j#j,html) body .pjav{width:34px!important;height:34px!important}
+/* tombol ikon di header: ukuran dan warna sama */
+:is(#j#j#j,html) body #tBarTools .thtools{gap:6px!important}
+:is(#j#j#j,html) body.teacher #tBarTools :is(.tbicon,.tbell,.tanak,.tadm,.thbtn){width:36px!important;height:36px!important;border-radius:50%!important;background:var(--tg)!important;color:var(--ink)!important;padding:0!important;display:grid;place-items:center}
+:is(#j#j#j,html) body.teacher #tBarTools:has(.tadm) .thbtn{display:none!important}
+:is(#j#j#j,html) body.teacher #tBarTools .tdpmini .tdpbtn{width:36px!important;height:36px!important;border:0!important;box-shadow:none!important;background:none!important;padding:0!important}:is(#j#j#j,html) body.teacher #tBarTools .tdpmini .avatar{width:36px!important;height:36px!important;border:0!important}
+:is(#j#j#j,html) body.teacher .main.wrap{padding-top:calc(var(--hh) + 16px + env(safe-area-inset-top,0px))!important}
+/* menu bawah: satu bentuk */
+:is(#j#j#j,html) body:not(.teacher):not(.playing) .side,:is(#j#j#j,html) body.teacher .tbot,:is(#j#j#j,html) body .pjbot,:is(#j#j#j,html) body #adminPanel .adnav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;height:auto!important;z-index:44;display:flex!important;flex-direction:row!important;justify-content:space-around!important;gap:0!important;margin:0!important;border:0!important;border-top:var(--garis)!important;border-radius:0!important;box-shadow:none!important;background:var(--card)!important;padding:6px max(4px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))!important;overflow:visible!important}
+html[data-theme=malam]:is(#j#j#j,html) body:not(.teacher):not(.playing) .side,html[data-theme=malam]:is(#j#j#j,html) body :is(.tbot,.pjbot,#adminPanel .adnav){background:#0f1729!important}
+:is(#j#j#j,html) body.parentmode #sideNav,:is(#j#j#j,html) body.parentmode #statsBar{display:none!important}
+:is(#j#j#j,html) body:not(.teacher) .side .nav.snav,:is(#j#j#j,html) body.teacher .tbot button,:is(#j#j#j,html) body .pjb,:is(#j#j#j,html) body #adminPanel .adnb{flex:1 1 0!important;min-width:0!important;max-width:120px;display:flex;flex-direction:column!important;align-items:center!important;justify-content:center;gap:3px!important;padding:2px 0!important;min-height:52px;border:0!important;background:none!important;box-shadow:none!important;color:var(--muted)!important;cursor:pointer;border-radius:0!important}
+:is(#j#j#j,html) body:not(.teacher) .side .nav.snav i,:is(#j#j#j,html) body.teacher .tbot button i,:is(#j#j#j,html) body .pjb i,:is(#j#j#j,html) body #adminPanel .adnb i{width:52px!important;height:30px!important;padding:2px 13px;box-sizing:border-box;border-radius:99px;display:grid;place-items:center;transform:none!important;transition:background-color .15s;flex:none}
+:is(#j#j#j,html) body :is(.snav,.tbot button,.pjb,.adnb) i :is(svg,img){width:26px!important;height:26px!important;object-fit:contain}
+:is(#j#j#j,html) body:not(.teacher) .side .nav.snav span,:is(#j#j#j,html) body.teacher .tbot button span,:is(#j#j#j,html) body .pjb span,:is(#j#j#j,html) body #adminPanel .adnb span{display:block!important;font:600 12px/1.2 var(--title)!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap}
+:is(#j#j#j,html) body .snavs.snavs.snavs .snav[aria-current=page],:is(#j#j#j,html) body :is(.tbot.tbot button,.pjb)[aria-current=page],:is(#j#j#j,html) body:not(.teacher):is([data-tab=smod],[data-tab=shop],[data-tab=profile]) .smore,:is(#j#j#j,html) body #adminPanel .adnb[aria-selected=true]{color:#1583BD!important}
+:is(#j#j#j,html) body :is(.snav,.tbot button,.pjb)[aria-current=page] i,:is(#j#j#j,html) body:is([data-tab=smod],[data-tab=shop],[data-tab=profile]) .smore i,:is(#j#j#j,html) body #adminPanel .adnb[aria-selected=true] i{background:var(--tb)!important}
+html[data-theme=malam]:is(#j#j#j,html) body :is(.snav,.tbot button,.pjb)[aria-current=page],html[data-theme=malam]:is(#j#j#j,html) body:is([data-tab=smod],[data-tab=shop],[data-tab=profile]) .smore,html[data-theme=malam]:is(#j#j#j,html) body #adminPanel .adnb[aria-selected=true]{color:#7cd0ff!important}
+html[data-theme=malam]:is(#j#j#j,html) body :is(.snav,.tbot button,.pjb)[aria-current=page] i,html[data-theme=malam]:is(#j#j#j,html) body:is([data-tab=smod],[data-tab=shop],[data-tab=profile]) .smore i{background:#143450!important}
+:is(#j#j#j,html) body:not(.teacher) .side .nav.snav:is([data-tab=smod],[data-tab=shop],[data-tab=profile]){display:none!important}
+:is(#j#j#j,html) body .snavs:has([data-tab=smod].ndot) .smore i{position:relative}:is(#j#j#j,html) body .snavs:has([data-tab=smod].ndot) .smore i::after{content:"";position:absolute;top:0;right:10px;width:9px;height:9px;border-radius:50%;background:#FF4B4B}
+/* laci guru = lembar dari bawah, isinya petak seperti murid & orang tua */
+:is(#j#j#j,html) body.teacher .side{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;max-height:86vh;border:0!important;border-radius:20px 20px 0 0!important;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))!important;transform:translateY(105%);gap:12px!important;overflow-y:auto!important}
+:is(#j#j#j,html) body.teacher.tnav-open .side{transform:none!important;box-shadow:0 -10px 40px rgba(16,24,40,.22)!important}
+:is(#j#j#j,html) body.teacher .side .sbrand{padding:0!important}
+:is(#j#j#j,html) body.teacher .side .snavs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;margin:0!important;padding:0!important;overflow:visible!important;flex:none!important}
+:is(#j#j#j,html) body.teacher .side .nav.tnav{flex-direction:column!important;justify-content:center!important;align-items:center;gap:8px!important;height:auto!important;min-height:86px!important;padding:12px 6px!important;border:0!important;border-radius:14px!important;background:var(--tg)!important;box-shadow:none!important;color:var(--ink)!important}
+:is(#j#j#j,html) body.teacher .side .nav.tnav[aria-current=page]{background:var(--tb)!important;color:#1583BD!important}
+:is(#j#j#j,html) body.teacher .side .nav.tnav i{width:36px!important;height:36px!important;padding:0}:is(#j#j#j,html) body.teacher .side .nav.tnav i :is(svg,img){width:36px!important;height:36px!important}
+:is(#j#j#j,html) body.teacher .side .nav.tnav span{font:600 14px/1.2 var(--title)!important;text-align:center}
+/* halaman murid disejajarkan dengan kartu */
+:is(#j#j#j,html) body .plstick{position:static!important;margin:0!important;padding:0 0 4px!important;border:0!important;background:none!important}
+:is(#j#j#j,html) body:not(.teacher) #vQuest .mqhead{position:static!important;margin:0!important;border-radius:16px!important;box-shadow:none!important}
+:is(#j#j#j,html) body:not(.teacher) #vProfile .ptop .pban{margin:0!important;border:0!important;border-radius:16px!important}
+:is(#j#j#j,html) body .practicefab{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (min-width:600px) and (max-width:999px){:is(#j#j#j,html) body #modal:has(.jsheet){align-items:center}}
+@media (max-width:599px){:is(#j#j#j,html) body #modal:has(.jsheet){align-items:flex-end!important;padding:0!important}:is(#j#j#j,html) body #modal:has(.jsheet) #mbox{width:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:20px 20px 0 0!important;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))!important}:is(#j#j#j,html) body .jsheet{width:100%}}
+@media (max-width:359px){:is(#j#j#j,html) body .stats .thbtn{display:none!important}:is(#j#j#j,html) body.teacher #tBarTools .thbtn{display:none!important}:is(#j#j#j,html) body.teacher #tBarTools .thtools{gap:4px!important}}
+
+/* ================= PC ================= */
+@media (min-width:1000px){
+:is(#j#j#j,html) body{--hh:64px}
+:is(#j#j#j,html) body .smore{display:none!important}
+:is(#j#j#j,html) body :is(.ttop,.stats,.pjhead){position:fixed!important;top:0!important;left:260px!important;right:0!important;height:64px!important;margin:0!important;z-index:40!important;box-sizing:border-box;display:flex;align-items:center!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:12px!important;padding:0 28px!important;background:var(--card)!important;border:0!important;border-bottom:var(--garis)!important;border-radius:0!important;box-shadow:none!important;width:auto!important;max-width:none!important}
+html[data-theme=malam]:is(#j#j#j,html) body :is(.ttop,.stats,.pjhead){background:#0f1729!important}
+:is(#j#j#j,html) body:not(.teacher) .ttop{display:none!important}:is(#j#j#j,html) body.teacher .stats,:is(#j#j#j,html) body.playing .stats,:is(#j#j#j,html) body.evtv .ttop{display:none!important}
+:is(#j#j#j,html) body .jt{font-size:22px!important;flex:none}
+:is(#j#j#j,html) body .ttop .thtools{flex:1}:is(#j#j#j,html) body .ttop .tsearch{margin-left:12px;flex:0 1 340px!important}
+:is(#j#j#j,html) body :is(.stats,.pjhead) .jt{margin-right:12px}
+:is(#j#j#j,html) body .stats .statgap{flex:1 1 auto!important;height:auto!important;display:block!important}:is(#j#j#j,html) body .pjhead .jt{flex:1 1 auto}
+:is(#j#j#j,html) body .stats .pick{flex:none!important;height:40px;margin:0!important;border:var(--garis)!important;border-radius:10px!important;box-shadow:none!important;background:var(--card)!important;font-size:14px!important;padding:0 12px 0 6px!important}:is(#j#j#j,html) body .stats .clspick{padding:0 12px!important}
+:is(#j#j#j,html) body .stats .pick .sg{height:28px!important;border-radius:7px!important}
+:is(#j#j#j,html) body .stats .stat{font-size:16px!important;padding:0 6px!important}
+:is(#j#j#j,html) body .pjnm{display:flex}
+:is(#j#j#j,html) body :is(.stats,.pjhead) .thbtn{width:40px!important;height:40px!important;display:grid;place-items:center}
+:is(#j#j#j,html) body .ttop .tanak{height:40px;border-radius:10px!important;background:var(--tg)!important;color:var(--ink)!important}:is(#j#j#j,html) body .ttop .tadm{border-radius:10px!important;height:40px;background:var(--tg)!important;color:var(--ink)!important}
+/* menu samping: satu bentuk */
+:is(#j#j#j,html) body:not(.playing) #sideNav.side,:is(#j#j#j,html) body .pjside,:is(#j#j#j,html) body #adminPanel .adside{position:fixed!important;left:0;top:0;bottom:0;width:260px!important;height:auto!important;box-sizing:border-box;display:flex!important;flex-direction:column!important;gap:4px!important;padding:14px 12px!important;background:var(--card)!important;border:0!important;border-right:var(--garis)!important;box-shadow:none!important;z-index:41}
+html[data-theme=malam]:is(#j#j#j,html) body :is(#sideNav.side,.pjside,#adminPanel .adside){background:#0f1729!important}
+:is(#j#j#j,html) body.evtv #sideNav.side,:is(#j#j#j,html) body.parentmode #sideNav{display:none!important}
+:is(#j#j#j,html) body :is(.side,.pjside) .sbrand,:is(#j#j#j,html) body .adbrand{display:flex;align-items:center;gap:10px;height:44px;padding:0 8px!important;margin-bottom:8px;font:600 21px/1.05 var(--title)!important;color:#2F6BFF!important;flex:none}
+:is(#j#j#j,html) body :is(.sbrand,.adbrand) .logo{width:38px!important;height:38px!important;flex:none}:is(#j#j#j,html) body :is(.sbname,.adbn){display:flex;flex-direction:column;gap:2px;font-size:20px!important;letter-spacing:.01em!important}
+:is(#j#j#j,html) body .snavs{gap:4px!important}
+:is(#j#j#j,html) body :is(.side .nav.nav,.pjn),:is(#j#j#j,html) body #adminPanel .adnb{display:flex;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:12px!important;width:100%;min-height:0!important;height:clamp(36px,6vh,44px)!important;padding:0 12px!important;border:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;color:var(--ink2)!important;font:600 15px var(--title)!important;text-align:left;cursor:pointer;flex:none!important}
+:is(#j#j#j,html) body :is(.side .nav.nav,.pjn) i,:is(#j#j#j,html) body #adminPanel .adnb i{width:26px!important;height:26px!important;transform:none!important;flex:none}:is(#j#j#j,html) body .pjn i :is(svg,img){width:100%;height:100%;object-fit:contain}
+:is(#j#j#j,html) body :is(.side .nav.nav,.pjn) span,:is(#j#j#j,html) body #adminPanel .adnb span{font:inherit!important;letter-spacing:0!important}
+:is(#j#j#j,html) body :is(.side .nav.nav,.pjn):hover,:is(#j#j#j,html) body #adminPanel .adnb:hover{background:var(--tg)!important}
+:is(#j#j#j,html) body :is(.side .nav.nav,.pjn)[aria-current=page],:is(#j#j#j,html) body #adminPanel .adnb[aria-selected=true]{background:var(--tb)!important;color:#1583BD!important}
+html[data-theme=malam]:is(#j#j#j,html) body :is(.side .nav.nav,.pjn)[aria-current=page]{background:#143450!important;color:#7cd0ff!important}
+:is(#j#j#j,html) body.teacher .nav.snav,:is(#j#j#j,html) body:not(.teacher) .nav.tnav,:is(#j#j#j,html) body.teacher .side .nav[data-tab=texit],:is(#j#j#j,html) body.teacher .nav[data-tab=smod],:is(#j#j#j,html) body.tkmode .nav[data-tab=team],:is(#j#j#j,html) body.f-noshop .nav[data-tab=shop]{display:none!important}
+:is(#j#j#j,html) body:not(.teacher) .side .sfoot .who{display:none!important}
+/* isi */
+:is(#j#j#j,html) body:not(.teacher):not(.playing) .app{max-width:none!important;margin:0!important;padding:64px 28px 0 288px!important;display:grid;grid-template-columns:minmax(0,1fr) 320px!important;grid-template-areas:"main rail"!important;grid-template-rows:auto!important;column-gap:28px!important;row-gap:0!important}
+:is(#j#j#j,html) body:not(.teacher):not(.playing) .main.wrap{grid-area:main;grid-row:auto!important;max-width:760px!important;width:100%;margin:0 auto!important;padding-top:24px!important}
+:is(#j#j#j,html) body:not(.teacher)[data-tab=team]:not(.playing) .main.wrap{max-width:1040px!important}
+:is(#j#j#j,html) body:not(.teacher) .rail{padding-top:24px!important;top:64px!important}
+:is(#j#j#j,html) body.teacher:not(.playing):not(.evtv) .app{padding-left:260px!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"main"!important;padding-right:0!important}
+:is(#j#j#j,html) body.teacher:not(.playing):not(.evtv) .main.wrap{padding:88px 28px 60px!important;max-width:1640px!important}
+:is(#j#j#j,html) body .plstick{position:static!important;border:0!important;background:none!important;padding-top:0!important}
+:is(#j#j#j,html) body:not(.teacher) #vQuest .mqhead{position:static!important;border-radius:16px!important;box-shadow:none!important}
+}
+/* ---------- orang tua ---------- */
+:is(#j#j#j,html) body #parentApp{background:var(--page)!important}
+:is(#j#j#j,html) body #parentApp .pa{max-width:720px;margin:0 auto;padding:16px var(--pad) calc(92px + env(safe-area-inset-bottom,0px))!important;gap:14px;box-sizing:border-box}
+:is(#j#j#j,html) body .pakids{margin:0 calc(-1*var(--pad));padding:0 var(--pad) 2px;scrollbar-width:none}
+:is(#j#j#j,html) body .pakid{border:var(--garis);font-family:var(--title);font-weight:600;font-size:14px;padding:4px 14px 4px 4px;min-height:44px}:is(#j#j#j,html) body .pakid.add{padding:4px 14px}
+:is(#j#j#j,html) body .pakid.on{border-color:#1CB0F6;background:var(--tb)}
+:is(#j#j#j,html) body .pacard h2{font:600 16px var(--title)}
+:is(#j#j#j,html) body .pjside{display:none}
+@media (min-width:1000px){
+:is(#j#j#j,html) body .pjbot{display:none!important}
+:is(#j#j#j,html) body #parentApp .pa{max-width:1180px;margin:0 0 0 260px!important;padding:88px 28px 60px!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+:is(#j#j#j,html) body .pa>:is(.pakids,.paweek),:is(#j#j#j,html) body .pa>.pacard:first-of-type,:is(#j#j#j,html) body .pa[data-t=task]>.pacard,:is(#j#j#j,html) body .pa>.pacard:only-child{grid-column:1/-1}
+:is(#j#j#j,html) body .paweek{max-width:320px}:is(#j#j#j,html) body .pa>.primary{justify-self:start}
+}
+/* ---------- toko murid: kartu, seperti halaman lain ---------- */
+:is(#j#j#j,html) body:not(.teacher) #vShop .shopsec{background:var(--card)!important;border:var(--garis)!important;border-radius:16px!important;padding:16px!important}
+:is(#j#j#j,html) body:not(.teacher) #vShop .shopsec h3{font-size:16px!important}
+/* ---------- rapikan ---------- */
+:is(#j#j#j,html) body .app{--stickTop:calc(var(--hh) + 10px + env(safe-area-inset-top,0px))!important}
+:is(#j#j#j,html) body .uhead{border-radius:16px!important}
+:is(#j#j#j,html) body .rcard{background:var(--card)!important;border:var(--garis)!important;border-radius:16px!important;box-shadow:var(--bay)!important}
+:is(#j#j#j,html) body .rcard h4{font-weight:600!important;font-size:16px!important}:is(#j#j#j,html) body .rcard h4 button{text-transform:none!important;letter-spacing:0!important;font:600 13.5px var(--title)!important}
+:is(#j#j#j,html) body .side .sfoot{border:0!important;background:none!important;box-shadow:none!important;padding:0 8px 4px!important}
+:is(#j#j#j,html) body :is(.qclock,.plst,.pmeta){text-transform:none!important;letter-spacing:0!important;font-size:13.5px!important}
+:is(#j#j#j,html) body .ttop .datepill{white-space:nowrap!important;flex:none}
+:is(#j#j#j,html) body #tSubnav{margin-bottom:0}
+:is(#j#j#j,html) body #main #leagueCard{padding:0!important}:is(#j#j#j,html) body .rk2-hero{border-radius:16px!important}
+:is(#j#j#j,html) body .shopav{align-items:center;text-align:center}:is(#j#j#j,html) body .shopav .note:empty{display:none}
+:is(#j#j#j,html) body .fbcode-big{background:var(--tg)!important;border:0!important;box-shadow:none!important;border-radius:12px!important}
+:is(#j#j#j,html) body .sess{border:var(--garis)!important;box-shadow:none!important;border-radius:12px!important}
+:is(#j#j#j,html) body .sess[aria-pressed=true],:is(#j#j#j,html) body .sess.on{border-color:#1CB0F6!important}
+:is(#j#j#j,html) body .dtoday h3{font-size:15.5px!important}
+@media (max-width:600px){:is(#j#j#j,html) body #vTEval .sess{flex-wrap:wrap;gap:2px 10px}:is(#j#j#j,html) body #vTEval .sess .dt{flex:1 1 auto;width:auto}:is(#j#j#j,html) body #vTEval .sess .grow{order:3;flex:1 1 100%}
+:is(#j#j#j,html) body table.ttable.stack tr{border:0!important;box-shadow:none!important;border-radius:0!important;border-bottom:var(--garis)!important;padding:14px 0!important;margin:0!important;background:none!important}:is(#j#j#j,html) body table.ttable.stack tbody tr:last-child{border-bottom:0!important}}
+@media (min-width:1000px){:is(#j#j#j,html) body:not([data-tab=learn]):not([data-tab=team]) .stats .pick{display:none!important}}
+/* ---------- admin ---------- */
+:is(#j#j#j,html) body #adminPanel{background:var(--page)!important}:is(#j#j#j,html) body #adminPanel :is(.admain,.adtop){background:none}
+:is(#j#j#j,html) body .adbrand{color:#2F6BFF!important}:is(#j#j#j,html) body .adbn small{font-family:var(--body)!important;font-weight:700;font-size:12.5px!important;color:var(--muted)!important;margin:0!important;letter-spacing:0}
+:is(#j#j#j,html) body .admode{display:none!important}:is(#j#j#j,html) body .adfootin{background:none!important;border:0!important;padding:0!important}
+:is(#j#j#j,html) body #adminPanel .admain .fbstat::before{box-shadow:none!important}
+:is(#j#j#j,html) body .adnb i svg{width:100%;height:100%}:is(#j#j#j,html) body .admore{display:none!important}
+@media (min-width:900px) and (max-width:999px){:is(#j#j#j,html) body #adminPanel .adside{display:flex}}
+@media (min-width:1000px){:is(#j#j#j,html) body .adlay{display:block!important;padding-left:260px}:is(#j#j#j,html) body #adminPanel .admain{padding:0 28px 60px!important}
+:is(#j#j#j,html) body #adminPanel .adtop{position:sticky;top:0;height:64px;box-sizing:border-box;margin:0 -28px 24px!important;padding:0 28px!important;background:var(--card)!important;border:0!important;border-bottom:var(--garis)!important}:is(#j#j#j,html) body .adtitle{font:600 22px var(--title)!important}:is(#j#j#j,html) body .adgreet{display:none}
+:is(#j#j#j,html) body #adminPanel .adside>.adnav{display:flex;flex-direction:column;gap:4px!important;margin:0;flex:1 1 auto;overflow-y:auto;min-height:0}
+html[data-theme=malam]:is(#j#j#j,html) body #adminPanel .adtop{background:#0f1729!important}}
+@media (max-width:999px){
+:is(#j#j#j,html) body .adlay{display:block!important;padding:0 0 calc(84px + env(safe-area-inset-bottom,0px))!important}
+:is(#j#j#j,html) body #adminPanel .adside{position:sticky!important;top:0;height:calc(56px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0!important;width:auto;display:flex!important;flex-direction:row;align-items:center;overflow:visible!important;background:var(--card)!important;border:0!important;border-bottom:var(--garis)!important;z-index:20}
+:is(#j#j#j,html) body .adbrand{flex:1;gap:8px!important;font-size:19px!important}:is(#j#j#j,html) body .adbrand .logo{width:34px!important}
+:is(#j#j#j,html) body .adfoot{display:none!important}:is(#j#j#j,html) body .adbrand .adthm,:is(#j#j#j,html) body .adbrand .adxm{display:grid!important}:is(#j#j#j,html) body .adbrand .adkg{display:grid!important;place-items:center;width:36px!important;height:36px!important;padding:0!important;border-radius:50%!important;margin-left:auto;background:var(--tg)!important;color:var(--ink)!important}:is(#j#j#j,html) body .adbrand .adkg span{display:none}
+:is(#j#j#j,html) body .adbrand .adth{width:36px!important;height:36px!important;border-radius:50%!important;background:var(--tg)!important;margin-left:0!important}:is(#j#j#j,html) body .adxm .adme-av{width:36px!important;height:36px!important}
+:is(#j#j#j,html) body .adtopr{display:none!important}:is(#j#j#j,html) body #adminPanel .admain{padding:0 16px 12px!important}:is(#j#j#j,html) body #adminPanel .adtop{position:static!important;border:0!important;padding:16px 0 0!important}:is(#j#j#j,html) body .adtitle{font:600 20px var(--title)!important}
+:is(#j#j#j,html) body #adminPanel .adnb:is(.adlain){display:none!important}:is(#j#j#j,html) body #adminPanel .admore{display:flex!important}
+:is(#j#j#j,html) body #adminPanel .adnav:has(.adlain[aria-selected=true]) .admore{color:#1583BD!important}:is(#j#j#j,html) body #adminPanel .adnav:has(.adlain[aria-selected=true]) .admore i{background:var(--tb)!important}
+}
+:is(#j#j#j,html) body .adlay{box-sizing:border-box}:is(#j#j#j,html) body .adnb i{color:#6D3FD8}
+@media (min-width:1000px){:is(#j#j#j,html) body #adminPanel .adside{height:100vh!important;height:100dvh!important}:is(#j#j#j,html) body #adminPanel .adtop .adtopr{margin-left:auto}}
+:is(#j#j#j,html) body #main .rk2{padding:0!important;margin:0!important;max-width:none!important}
+:is(#j#j#j,html) body .jtutup{display:none}@media (max-width:999px){:is(#j#j#j,html) body.teacher .side .jtutup{display:grid;margin-left:auto}:is(#j#j#j,html) body.teacher .side .nav:focus{outline:none!important}}
+:is(#j#j#j,html) body #aduStats .fbstat:nth-child(7)::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z'/%3E%3Cpath d='M10 20a2 2 0 0 0 4 0'/%3E%3C/svg%3E") center/22px no-repeat,linear-gradient(135deg,#0ea5e9,#0369a1)!important}
+:is(#j#j#j,html) body .jsg i{color:#6D3FD8}
+:is(#j#j#j,html) body #main #leagueCard{margin:0!important;width:auto!important;max-width:none!important}
+html[data-theme=malam]:is(#j#j#j,html) body .side .nav.snav{background:none!important;box-shadow:none!important}
+html[data-theme=malam]:is(#j#j#j,html) body .side .nav.snav::before,html[data-theme=malam]:is(#j#j#j,html) body .side .nav.snav::after{display:none!important}
+html[data-theme=malam]:is(#j#j#j,html) body .side .nav.nav i{filter:none!important;box-shadow:none!important}
+html[data-theme=malam]:is(#j#j#j,html) body .snavs.snavs.snavs.snavs .nav[aria-current=page]{color:#7cd0ff!important}
+@media (min-width:1000px){html[data-theme=malam]:is(#j#j#j,html) body .side.side .nav.nav[aria-current=page]{background:#143450!important}}
+html[data-theme=malam]:is(#j#j#j,html) body .pabadge.mid{color:#FFD166}html[data-theme=malam]:is(#j#j#j,html) body .pabadge.ok{color:#7BE38B}html[data-theme=malam]:is(#j#j#j,html) body .pabadge.no{color:#FF9B9B}
+html[data-theme=malam]:is(#j#j#j,html) body .pill.mid{color:#FFD166!important}
+@media (min-width:1000px){:is(#j#j#j,html) body .ttop .thtools{min-width:0}:is(#j#j#j,html) body .ttop .tsearch{flex:0 1 340px!important;min-width:110px!important;width:auto!important}:is(#j#j#j,html) body .ttop .tsearch input{min-width:0;width:100%}:is(#j#j#j,html) body .ttop .thtools>*:not(.tsearch){flex:none}}
+@media (min-width:1000px) and (max-width:1439px){:is(#j#j#j,html) body .ttop .datepill{display:none!important}}
+@media (min-width:1000px) and (max-width:1199px){:is(#j#j#j,html) body :is(.pjnm,.ttop .tdpn,.ttop .tdpc,.ttop .tskbd){display:none!important}:is(#j#j#j,html) body .ttop :is(.tanak,.tadm) span{display:none}:is(#j#j#j,html) body .ttop :is(.tanak,.tadm){width:40px;padding:0;justify-content:center}}
+:is(#j#j#j,html) body .tguide :is(.gqh,.gql>*){width:100%;box-sizing:border-box}:is(#j#j#j,html) body .tguide .grow{flex:1 1 auto!important}
+</style>
 </head>
 <body>
 <div class="onb" id="boot" aria-live="polite"><div class="onbin" style="justify-content:center;align-items:center;text-align:center"><div class="mascot" style="width:150px"><img src="icons/logo.svg?v=1" width="150" height="150" alt="" style="width:100%;height:auto;display:block"></div><h2 id="bootH" style="color:var(--ink);font-size:34px;font-variant-numeric:tabular-nums">Memuat… 0%</h2><div class="ldbar"><i id="bootBar"></i></div><p style="font-weight:700">Menyambungkan akunmu</p></div></div>
@@ -4619,13 +4850,14 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
     <button class="nav tnav" data-tab="trapor"><i data-icon="report"></i><span>Rapor</span></button>
     <button class="nav tnav" data-tab="tstud"><i data-icon="team"></i><span>Murid</span></button>
     <button class="nav tnav" data-tab="tanak"><i data-icon="anak"></i><span>Anak saya</span></button>
-    <button class="nav tnav" data-tab="tset"><i data-icon="gear"></i><span>Atur</span></button>
+    <button class="nav tnav" data-tab="tset"><i data-icon="gear"></i><span>Pengaturan</span></button>
     <button class="nav tnav" data-tab="texit"><i data-icon="exit"></i><span>Keluar</span></button>
     </div>
     <div class="sfoot" id="sideFoot"></div>
   </nav>
 
   <header class="stats" id="statsBar">
+    <b class="jt" id="sTitle">Belajar</b>
     <button class="pick subjpick" id="subjBtn" aria-haspopup="true"><span class="sg" id="subjGlyph"></span><span class="sn" id="subjName"></span><span class="caret">▾</span></button>
     <button class="pick clspick" id="clsBtn" aria-haspopup="true"><span id="clsName"></span><span class="caret">▾</span></button>
     <span class="statgap"></span>
@@ -4635,6 +4867,7 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
     <button class="stat nbell" id="nBell" hidden title="Pemberitahuan" aria-label="Pemberitahuan"><svg viewBox="0 0 24 24" width="24" height="24" fill="#FFC800" stroke="#E5A100" stroke-width="1.6" stroke-linejoin="round"><path d="M18 9a6 6 0 0 0-12 0c0 6.5-2.6 8.6-2.6 8.6h17.2S18 15.5 18 9Z"/><path d="M10 20.2a2.2 2.2 0 0 0 4 0" fill="none" stroke="#E5A100" stroke-width="2" stroke-linecap="round"/></svg><b class="nbn" id="nBellN" hidden>0</b></button>
     <button class="stat thbtn" data-thsw aria-pressed="false" aria-label="Ganti ke mode malam" title="Mode malam"></button>
     <span class="stat boostpill" id="boostPill" hidden title="Pengganda XP aktif">⚡2×<small id="boostN"></small></span>
+    <button class="jav" id="sAv" aria-label="Buka profil" title="Profil"></button>
   </header>
   <div class="popover" id="pop" hidden></div>
 
@@ -4805,8 +5038,8 @@ setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();clea
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="vid-unit.js?v=624"></script>
-<script src="app.js?v=624"></script>
+<script src="vid-unit.js?v=625"></script>
+<script src="app.js?v=625"></script>
 
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}})</script>
 </body>

@@ -10054,7 +10054,7 @@ function renderQuests(){ensureQuests();ensureMonth();const now=new Date(),k=P.mo
      <div class="mqcard"><b>${done?(m.claimed?'Lencana didapat!':'Tantangan selesai!'):`Selesaikan ${MQ_GOAL} misi harian`}</b><div class="qbar mqbar"><i style="width:${m.n/MQ_GOAL*100}%"></i><span>${m.n} / ${MQ_GOAL}</span></div>${done&&!m.claimed?`<button class="primary press" id="mqClaim">Ambil lencana +${MQ_GEMS}</button>`:''}</div></div>
    ${P.mbadges.length?`<div class="mbrow">${P.mbadges.slice(-6).map(x=>`<span title="${esc(monthName(x))}">${monthBadge(x)}</span>`).join('')}</div>`:''}
    <div id="fqBox"></div>
-   <div class="qsec"><h3>MISI HARIAN</h3>${clockTag(hLeft+' JAM')}</div>
+   <div class="qsec"><h3>Misi harian</h3>${clockTag(hLeft+' JAM')}</div>
    <div class="card questlist" id="questList"></div>`;
   $('#questList').innerHTML=P.quests.list.map((q,i)=>{const d=qdef(q.id),v=qprog(q),ok=v>=q.goal;return `<div class="quest">${ico(d.icon)}<div class="qb"><div class="qt">${d.t(q.goal)}</div><div class="qbar"><i style="width:${v/q.goal*100}%"></i><span>${v} / ${q.goal}</span></div></div><button class="claim ${q.claimed?'got':''}" data-q="${i}" ${!ok||q.claimed?'disabled':''} aria-label="${q.claimed?'Hadiah sudah diambil':'Ambil '+d.gems+' permata'}">${q.claimed?'✓':`<span style="width:20px;color:#1C9BE8">${ICONS.gem}</span>${d.gems}`}</button></div>`}).join('');
   hydrate($('#vQuest'));$('#questList').querySelectorAll('.claim').forEach(b=>b.onclick=()=>{const q=P.quests.list[+b.dataset.q];if(q.claimed||qprog(q)<q.goal)return;q.claimed=true;P.gems+=qdef(q.id).gems;save();renderTop();sfx.win();popFx(b,`+${qdef(q.id).gems}`);renderQuests()});
@@ -11686,7 +11686,7 @@ function tdTools(v){const head=v.querySelector('.thead');if(!head||head.querySel
   tools.insertAdjacentHTML('beforeend',(window.FBX&&FBX.user?'<button class="tanak press" data-tanak aria-label="Anak saya: pantau anak" title="Anak saya"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M4 15 16 5l12 10v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" fill="currentColor"/><path d="M16 26s-6-3.6-6-7.5A3.2 3.2 0 0 1 16 17a3.2 3.2 0 0 1 6 1.5C22 22.4 16 26 16 26Z" fill="#fff"/></svg><span>Anak saya</span></button>':'')+(window.FBX&&FBX.admin?'<button class="tadm press" data-keadmin aria-label="Beralih ke Mode Admin" title="Beralih ke Mode Admin"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2 4 5v6c0 5.2 3.4 9.4 8 11 4.6-1.6 8-5.8 8-11V5Z" fill="currentColor"/><path d="m8.6 12 2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Admin</span></button>':'')+thBtn()+tdProf('tdpmini'));{const a=tools.querySelector('[data-keadmin]');if(a)a.onclick=e=>{e.stopPropagation();toAdminMode()};const k=tools.querySelector('[data-tanak]');if(k)k.onclick=e=>{e.stopPropagation();parOpenAsTeacher()}}
   if(matchMedia('(max-width:999px)').matches){const bar=$('#tBar');if(bar){let tb=$('#tBarTools');if(!tb){bar.insertAdjacentHTML('beforeend','<div id="tBarTools"></div>');tb=$('#tBarTools')}tb.innerHTML='';
     tools.insertAdjacentHTML('afterbegin','<button class="tbicon" id="tbSearchBtn" aria-label="Cari"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>');tb.appendChild(tools);
-    const sb=tools.querySelector('#tbSearchBtn'),sf=tools.querySelector('.tsearch');sb.onclick=e=>{e.stopPropagation();sf.classList.toggle('open');if(sf.classList.contains('open'))setTimeout(()=>sf.querySelector('input').focus(),30)}}}else{let top=$('#tTop');if(!top){const mw=document.querySelector('.main.wrap');if(mw){mw.insertAdjacentHTML('afterbegin','<header id="tTop" class="ttop"></header>');top=$('#tTop')}}if(top){top.innerHTML='';top.appendChild(tools);const dp=head.querySelector('.datepill');if(dp)tools.insertBefore(dp,tools.querySelector('.tbellw')||null);if(!tools.querySelector('.tskbd'))tools.querySelector('.tsearch').insertAdjacentHTML('beforeend','<kbd class="tskbd">Ctrl K</kbd>');document.body.classList.add('ttop-on')}}const rail=v.querySelector('#tdRail'),main=v.querySelector('.tdmain'),kp=v.querySelector(':scope > .kpis');if(rail){rail.insertAdjacentHTML('afterbegin',tdProf('tdpbig'))}if(main){if(kp)main.prepend(kp);main.prepend(head)}
+    const sb=tools.querySelector('#tbSearchBtn'),sf=tools.querySelector('.tsearch');sb.onclick=e=>{e.stopPropagation();sf.classList.toggle('open');if(sf.classList.contains('open'))setTimeout(()=>sf.querySelector('input').focus(),30)}}}else{let top=$('#tTop');if(!top){const mw=document.querySelector('.main.wrap');if(mw){mw.insertAdjacentHTML('afterbegin','<header id="tTop" class="ttop"></header>');top=$('#tTop')}}if(top){top.innerHTML='<b class="jt" id="tTitle">'+(window.jTitle?jTitle():'')+'</b>';top.appendChild(tools);const dp=head.querySelector('.datepill');if(dp)tools.insertBefore(dp,tools.querySelector('.tbellw')||null);if(!tools.querySelector('.tskbd'))tools.querySelector('.tsearch').insertAdjacentHTML('beforeend','<kbd class="tskbd">Ctrl K</kbd>');document.body.classList.add('ttop-on')}}const rail=v.querySelector('#tdRail'),main=v.querySelector('.tdmain'),kp=v.querySelector(':scope > .kpis');if(rail){rail.insertAdjacentHTML('afterbegin',tdProf('tdpbig'))}if(main){if(kp)main.prepend(kp);main.prepend(head)}
   const pb=tools.querySelector('.tbpb');if(box&&n){pb.appendChild(box)}else{if(box)box.remove();pb.innerHTML='<p class="note" style="margin:6px 4px">Tidak ada pemberitahuan baru.</p>'}
   const badge=()=>{const k=pb.querySelectorAll('.dnrow').length,b=tools.querySelector('.tbn');b.textContent=k;b.hidden=!k;if(!k&&!pb.querySelector('.note'))pb.innerHTML='<p class="note" style="margin:6px 4px">Tidak ada pemberitahuan baru.</p>'};
   pb.addEventListener('click',e=>{if(e.target.closest('.nx'))setTimeout(badge,0)});
@@ -13506,7 +13506,7 @@ function adMenu(el){const box=el.querySelector('.onbin');if(!box)return;const ca
   /* bagian berisi kartu sendiri tampil tanpa kartu luar */
   [cRing,cUser,cGuru,cKls,cRep].forEach(c=>c.classList.add('adflat'));if(cErr)cErr.remove();if(ADMSEC==='error')ADMSEC='ringkasan';
   {const f=$('#adClsFind');if(f)f.oninput=adClsDraw}cRep.querySelectorAll('[data-rpf]').forEach(b=>b.onclick=()=>{ADX.repF=b.dataset.rpf;cRep.querySelectorAll('[data-rpf]').forEach(x=>x.setAttribute('aria-pressed',x===b));adRepDraw()});
-  {const pc=$('#adPayCsv');if(pc)pc.onclick=payCSV}adRepLoad();show(ADMSEC)}
+  {const pc=$('#adPayCsv');if(pc)pc.onclick=payCSV}adRepLoad();show(ADMSEC);try{window.jAdmin&&jAdmin(el)}catch(e){console.warn(e)}}
 function adName(){const m=(window.FBX&&FBX.me)||{};return m.name||(FBX.user&&FBX.user.displayName)||'Admin'}
 function adPhoto(){const m=(window.FBX&&FBX.me)||{};return (typeof m.photo==='string'&&m.photo)||(FBX.user&&FBX.user.photoURL)||''}
 function adAv(){const ph=adPhoto(),n=adName();return `<span class="adme-av">${ph?`<img src="${esc(ph)}" alt="" referrerpolicy="no-referrer">`:esc((n[0]||'A').toUpperCase())}</span>`}
@@ -13748,20 +13748,22 @@ function parFmtMin(m){return m>=60?Math.floor(m/60)+' j '+(m%60)+' mnt':m+' mnt'
 function parAgo(t){const d=dayNum(dayKey())-dayNum(dayKey(new Date(t)));const hm=new Date(t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});return d===0?'Hari ini, '+hm:d===1?'Kemarin, '+hm:new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short'})+', '+hm}
 function parAvatar(p){try{return avatarSVG(p.avatar||avNorm(null),{})}catch(e){return''}}
 function parRender(){const pa=$('#parentApp');if(!pa)return;const me=FBX.me||{},ids=me.kids||[],k=PAR.kids[PAR.cur];
-  const head=`${PAR.back?'<button class="ghost press" id="paBack" style="align-self:flex-start;padding:8px 14px">← Kembali ke tampilan guru</button>':''}<div class="pahead"><h1><small>${PAR.back?'Anak saya':'Orang tua'}</small>Halo, ${esc(me.name||'Bapak/Ibu')}!</h1><button class="pamenu press" id="paMenu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>`;
+  const nav=[['prog','Kemajuan','dash'],['week','Laporan','report'],['task','Tugas','target']],ttl=ids.length?(nav.find(n=>n[0]===PAR.tab)||nav[0])[1]:'Hubungkan anak',nama=me.name||'Bapak/Ibu';
+  const nb=(c,q)=>ids.length?nav.map(([id,t,ic])=>`<button class="${c}" data-tab="${id}" ${PAR.tab===id?'aria-current="page"':''}><i data-icon="${ic}"></i><span>${t}</span></button>`).join(''):'';
+  const head=`<header class="pjhead">${PAR.back?'<button class="jib" id="paBack" aria-label="Kembali ke mode guru" title="Kembali ke mode guru"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>':''}<b class="jt">${ttl}</b>${thBtn()}<button class="pjme" id="paMenu" aria-label="Menu akun"><span class="pjav">${esc((nama.replace(/^(ibu|bapak|pak|bu)\s+/i,'')[0]||'O').toUpperCase())}</span><span class="pjnm"><b>${esc(nama)}</b><small>Orang tua</small></span></button></header>`;
+  const side=`<nav class="pjside" aria-label="Menu utama"><div class="sbrand"><span class="logo mascot" data-mascot></span><b class="sbname">JELAS<small>Orang tua</small></b></div>${nb('pjn')}</nav>`,bot=!ids.length?'':`<nav class="pjbot tbotj" aria-label="Menu orang tua">${nb('pjb')}<button class="pjb" id="paMore"><i>${J_MORE}</i><span>Lainnya</span></button></nav>`;
   const kids=ids.length?`<div class="pakids">${ids.map(id=>{const q=PAR.kids[id]||{},nm=q.p?q.p.name:(q.x&&q.x.name)||'…';return `<button class="pakid press ${id===PAR.cur?'on':''}" data-kid="${id}"><span class="pav">${q.p?parAvatar(q.p):''}</span>${esc(nm)}</button>`}).join('')}<button class="pakid add press" id="paAdd">+ Anak</button></div>`:'';
   let body='';
   if(!ids.length)body=parLinkCard(true);
   else if(!k||k.loading)body='<div class="pacard"><p>Memuat data anak…</p></div>';
   else if(k.denied||k.gone)body=`<div class="pacard"><h2>Data anak tidak bisa dibuka</h2><p>Tautan mungkin sudah diputus dari HP anak. Hubungkan lagi dengan kode baru.</p><button class="ghost press" id="paDrop">Hapus dari daftar</button></div>`;
   else{const p=k.p;
-    body=`<div class="patabs" role="tablist">${[['prog','Kemajuan'],['week','Laporan'],['task','Tugas guru']].map(([id,t])=>`<button class="${PAR.tab===id?'on':''}" data-tab="${id}" role="tab">${t}</button>`).join('')}</div>`+
-      (!p?'<div class="pacard"><p>Anak belum mulai belajar. Data muncul setelah anak menyelesaikan pelajaran pertama.</p></div>':PAR.tab==='prog'?parProg(k):PAR.tab==='week'?parWeek(k):parTasks(k))}
+    body=(!p?'<div class="pacard"><p>Anak belum mulai belajar. Data muncul setelah anak menyelesaikan pelajaran pertama.</p></div>':PAR.tab==='prog'?parProg(k):PAR.tab==='week'?parWeek(k):parTasks(k))}
   const nAsk=!PAR.back&&ids.length&&'Notification' in window&&Notification.permission==='default'&&!PAR.nDismiss?`<div class="pacard" style="flex-direction:row;align-items:center;gap:12px"><span style="font-size:30px">🔔</span><div style="flex:1"><b>Laporan tiap Minggu malam</b><p style="font-size:14px;color:var(--muted,#777)">Nyalakan notifikasi supaya ringkasan belajar anak dikirim ke HP ini.</p></div><button class="primary press" id="paNotif" style="padding:8px 14px">Nyalakan</button></div>`:'';
-  pa.innerHTML=`<div class="pa">${head}${kids}${nAsk}${body}</div>`;hydrate(pa);
+  pa.innerHTML=`${side}${head}<main class="pa" data-t="${PAR.tab}">${kids}${nAsk}${body}</main>${bot}`;hydrate(pa);
   const pn=$('#paNotif');if(pn)pn.onclick=async()=>{try{const r=await Notification.requestPermission();if(r==='granted'){await fbPushRegister();toast('check','Notifikasi laporan mingguan menyala.')}else PAR.nDismiss=1}catch(e){PAR.nDismiss=1}parRender()};
   pa.querySelectorAll('[data-kid]').forEach(b=>b.onclick=()=>{PAR.cur=b.dataset.kid;parRender()});
-  pa.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{PAR.tab=b.dataset.tab;parRender()});
+  pa.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{PAR.tab=b.dataset.tab;parRender();pa.scrollTop=0});{const m=$('#paMore');if(m)m.onclick=parMenu}
   const ad=$('#paAdd');if(ad)ad.onclick=()=>parLinkModal();
   const dr=$('#paDrop');if(dr)dr.onclick=()=>parUnlink(PAR.cur,true);
   $('#paMenu').onclick=parMenu;parBindLink(pa);const pb=$('#paBack');if(pb)pb.onclick=parCloseToTeacher;
@@ -13787,11 +13789,9 @@ async function parUnlink(kid,quiet){const uid=FBX.user.uid;try{await FB.db.doc('
   await FB.db.doc('users/'+uid).set({kids:firebase.firestore.FieldValue.arrayRemove(kid)},{merge:true}).catch(()=>{});
   FBX.me=Object.assign({},FBX.me,{kids:(FBX.me.kids||[]).filter(x=>x!==kid)});delete PAR.kids[kid];PAR.cur=(FBX.me.kids||[])[0]||null;if(!quiet)toast('check','Tautan diputus.');parRender()}
 function parMenu(){const k=PAR.kids[PAR.cur],nm=k&&k.p?k.p.name:'';
-  openModal(`<h3>Menu</h3><div style="display:flex;flex-direction:column;gap:10px;width:min(360px,100%)">
-    <button class="ghost press" id="pmAdd">Hubungkan anak lain</button>${nm?`<button class="ghost press" id="pmUn" style="color:var(--bad)">Putuskan tautan dengan ${esc(nm)}</button>`:''}
-    <button class="ghost press" id="pmTh">Mode ${THEME.eff()==='malam'?'siang':'malam'}</button>${PAR.back?'<button class="ghost press" id="pmBack">Kembali ke tampilan guru</button>':'<button class="ghost press" id="pmOut" style="color:var(--bad)">Keluar dari akun</button><button class="linkbtn" id="pmDel" style="color:var(--bad)">Hapus akun</button>'}<button class="ghost" id="mNo">Tutup</button></div>`);
+  openModal(jSheet('Lainnya',[['pmAdd','team','Tambah anak'],['pmTh','gear',THEME.eff()==='malam'?'Mode siang':'Mode malam'],...(PAR.back?[['pmBack','teach','Mode guru']]:[['pmOut','exit','Keluar']])],`${nm?`<button class="linkbtn jbad" id="pmUn">Putuskan tautan dengan ${esc(nm)}</button>`:''}${PAR.back?'':'<button class="linkbtn jbad" id="pmDel">Hapus akun</button>'}`));
   if(PAR.back){$('#pmBack').onclick=()=>{closeModal();parCloseToTeacher()}}else $('#pmDel').onclick=()=>{closeModal();parDeleteAsk()};
-  $('#mNo').onclick=closeModal;$('#pmAdd').onclick=()=>{closeModal();parLinkModal()};const po=$('#pmOut');if(po)po.onclick=()=>{closeModal();logout()};
+  $('#pmAdd').onclick=()=>{closeModal();parLinkModal()};const po=$('#pmOut');if(po)po.onclick=()=>{closeModal();logout()};
   $('#pmTh').onclick=()=>{closeModal();try{THEME.set(THEME.eff()==='malam'?'siang':'malam');applyUITheme()}catch(e){}parRender()};
   const un=$('#pmUn');if(un)un.onclick=()=>{closeModal();openModal(`<h3>Putuskan tautan?</h3><p>Bapak/Ibu tidak lagi bisa melihat kemajuan belajar ${esc(nm)}. Bisa dihubungkan lagi dengan kode baru.</p><div class="acts"><button class="ghost" id="mNo">Batal</button><button class="primary" id="mYes" style="--green:var(--bad)">Putuskan</button></div>`);$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{closeModal();parUnlink(PAR.cur)}}}
 function parDeleteAsk(){const g=googleOnly(FBX.user);
@@ -13835,7 +13835,7 @@ function parSummary(p,w){const nm=p.name.split(' ')[0];if(!w.lh.length&&!w.xp)re
   if(best)s+=` Paling banyak belajar ${best.s}.`;if(w.acc!=null)s+=w.acc>=85?` Ketepatan menjawab sangat baik (${w.acc}%).`:w.acc>=65?` Ketepatan menjawab cukup baik (${w.acc}%).`:` Ketepatan menjawab ${w.acc}%, perlu dibantu mengulang materi.`;
   if(w.active<3)s+=` Usahakan belajar lebih rutin, minimal 4 hari seminggu.`;return s}
 function parWeek(k){const p=k.p,w=parWeekData(p,PAR.week);
-  return `<div class="paweek"><button class="${PAR.week===0?'primary':'ghost'} press" data-wk="0">Minggu ini</button><button class="${PAR.week===1?'primary':'ghost'} press" data-wk="1">Minggu lalu</button></div>
+  return `<div class="paweek jseg"><button class="${PAR.week===0?'on':''}" data-wk="0">Minggu ini</button><button class="${PAR.week===1?'on':''}" data-wk="1">Minggu lalu</button></div>
   <div class="pacard"><h2>Laporan ${PAR.week?'minggu lalu':'minggu ini'}</h2><p style="color:var(--muted,#777);font-weight:700">${w.range}</p><p>${esc(parSummary(p,w))}</p>
    <div class="patiles"><div class="patile"><small>Hari aktif</small><b>${w.active}/7</b></div><div class="patile"><small>Lama belajar</small><b>${w.sec?parFmtMin(parMin(w.sec)):'–'}</b></div><div class="patile"><small>Pelajaran</small><b>${w.lh.length}</b></div><div class="patile"><small>XP</small><b>${w.xp}</b></div></div></div>
   ${w.subs.length?`<div class="pacard"><h2>Per mata pelajaran</h2><div class="palist">${w.subs.map(s=>`<div class="parow"><div class="grow"><b>${esc(s.s)}</b><small>${s.n} pelajaran${s.m?' · '+s.m+' mnt':''}</small></div><span class="pabadge ${s.a>=80?'ok':s.a>=60?'mid':'no'}">${s.a}%</span></div>`).join('')}</div></div>`:''}
@@ -14612,7 +14612,7 @@ function stackTables(root){(root||document).querySelectorAll('table.ttable:not(.
   menu.onclick=()=>{try{haptic(10)}catch(e){}set(!b.classList.contains('tnav-open'))};scrim.onclick=()=>set(false);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.classList.contains('tnav-open')){set(false);menu.focus()}});
   side.addEventListener('click',e=>{if(e.target.closest('.nav'))set(false)});
-  const title=()=>{const c=side.querySelector('.nav.tnav[aria-current="page"] span');const t=$('#tBarTitle');if(t)t.textContent=c?c.textContent:'Mode Guru'};
+  const title=()=>{const c=side.querySelector('.nav.tnav[aria-current="page"] span');const t=$('#tBarTitle');if(t)t.textContent=window.jTitle?jTitle():c?c.textContent:'Mode Guru'};
   new MutationObserver(()=>{title();set(false)}).observe(side,{attributes:true,subtree:true,attributeFilter:['aria-current']});title();
   /* navigasi bawah guru di HP */
   const bot=$('#tBot');const MAIN=['tdash','tatt','teval','tstud'];
@@ -14623,7 +14623,7 @@ function stackTables(root){(root||document).querySelectorAll('table.ttable:not(.
     if(bot.dataset.k!==key){bot.dataset.k=key;bot.innerHTML=tabs.map(t=>{const n=navOf(t),ic=n.querySelector('i');return `<button type="button" data-bt="${t}">${ic?ic.outerHTML:''}<span>${esc((n.querySelector('span')||n).textContent.trim())}</span></button>`}).join('')+`<button type="button" data-bt="more" aria-label="Menu lainnya"><i>${MORE_IC}</i><span>Lainnya</span></button>`}
     const cur=(side.querySelector('.nav.tnav[aria-current="page"]')||{}).dataset;const ct=cur&&cur.tab;let hit=false;
     bot.querySelectorAll('[data-bt]').forEach(x=>{const on=x.dataset.bt===ct;if(on)hit=true;x.toggleAttribute('aria-current',false);if(on)x.setAttribute('aria-current','page')});
-    if(!hit&&ct){const m=bot.querySelector('[data-bt=more]');m&&m.setAttribute('aria-current','page')}};
+    if(!hit){const m=bot.querySelector('[data-bt=more]');m&&m.setAttribute('aria-current','page')}};
   if(bot){bot.onclick=e=>{const x=e.target.closest('[data-bt]');if(!x)return;try{haptic(10)}catch(_){}const t=x.dataset.bt;if(t==='more'){set(true);return}const n=navOf(t);n&&n.click()};
     new MutationObserver(()=>botBuild()).observe(side,{attributes:true,subtree:true,attributeFilter:['aria-current','style','hidden','class']});
     new MutationObserver(()=>botBuild()).observe(b,{attributes:true,attributeFilter:['class']});botBuild()}
@@ -15880,3 +15880,33 @@ function advStudio(m){const sc=JVID.script(m.id);if(!sc)return;const items=[];sc
 /* Tautan langsung ke video: ?video=<id> (untuk meninjau & mengoreksi) */
 (function(){try{const v=(new URLSearchParams(location.search).get('video')||'').replace(/[^a-z0-9_]/gi,'');if(!v)return;
  const go=()=>{try{openVideo(v)}catch(e){console.warn(e)}};if(document.readyState==='complete')setTimeout(go,1200);else addEventListener('load',()=>setTimeout(go,1200))}catch(e){}})();
+/* ===== KERANGKA SATU TAMPILAN: murid, guru, orang tua, dan admin memakai header, menu, dan lembar "Lainnya" yang sama (31 Des 2026) =====
+   Gayanya di index.html, blok <style id="rangka">. */
+var J_MORE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>';
+var J_TTL={learn:'Belajar',smod:'Modul',team:'Bermain',league:'Peringkat',quest:'Misi',shop:'Toko',profile:'Profil',tdash:'Dasbor',tatt:'Absensi',teval:'Evaluasi',ttask:'Evaluasi',tbank:'Bahan Ajar',tper:'Bahan Ajar',tmod:'Bahan Ajar',trapor:'Rapor',tstud:'Murid',tadm:'Administrasi',tset:'Pengaturan'};
+function jTitle(){return (J_TTL||{})[document.body.dataset.tab]||(document.body.classList.contains('teacher')?'Mode Guru':'Belajar')}
+/* lembar "Lainnya": [id, ikon, label, titik] */
+function jSheet(judul,isi,bawah){return `<div class="jsheet"><div class="jsh"><b>${judul}</b><button class="jib" onclick="closeModal()" aria-label="Tutup">✕</button></div><div class="jsg">${isi.map(([id,ic,l,dot])=>`<button id="${id}" class="${dot?'jdot':''}"><i data-icon="${ic}"></i><span>${l}</span></button>`).join('')}</div>${bawah?`<div class="jsx">${bawah}</div>`:''}</div>`}
+(()=>{const b=document.body,side=$('#sideNav'),box=side&&side.querySelector('.snavs');if(!box)return;
+  /* murid di HP: empat menu utama + Lainnya */
+  const m=document.createElement('button');m.className='nav snav smore';m.setAttribute('aria-label','Menu lainnya');m.innerHTML=`<i>${J_MORE}</i><span>Lainnya</span>`;
+  const pr=box.querySelector('[data-tab=profile]');pr.after(m);
+  m.onclick=()=>{if(!P)return;try{haptic(10)}catch(e){}const dot=(box.querySelector('[data-tab=smod]')||m).classList.contains('ndot');
+    openModal(jSheet('Lainnya',[['jsMod','nav_modul','Modul',dot],...(b.classList.contains('f-noshop')?[]:[['jsShop','nav_shop','Toko']]),['jsPro','nav_user','Profil']]));
+    [['jsMod','smod'],['jsShop','shop'],['jsPro','profile']].forEach(([i,t])=>{const x=$('#'+i);if(x)x.onclick=()=>{closeModal();go(t);scrollTo(0,0)}})};
+  const sb=side.querySelector('.sbrand');if(sb){sb.insertAdjacentHTML('beforeend','<button class="jib jtutup" aria-label="Tutup menu">✕</button>');sb.lastChild.onclick=()=>$('#tScrim').click()}
+  const av=$('#sAv');if(av)av.onclick=()=>{if(P){go('profile');scrollTo(0,0)}};
+  /* judul halaman ada di header; judul kembar di isi halaman disembunyikan */
+  const KEMBAR=new Set(['Dasbor','Absensi','Evaluasi Harian','Bank Soal Guru','Perangkat Ajar','Modul Kelas','Tugas','Rapor Kelas','Murid','Administrasi Kelas','Pengaturan','Bermain','Modul','Peringkat','Misi']);
+  let q=0,ak='';const run=()=>{q=0;const t=jTitle(),guru=b.classList.contains('teacher');
+    ['#sTitle','#tTitle','#tBarTitle'].forEach(s=>{const e=$(s);if(e&&e.textContent!==t)e.textContent=t});
+    const br=side.querySelector('.sbname small'),bt=guru?'Guru':'Murid';if(br&&br.textContent!==bt)br.textContent=bt;
+    document.querySelectorAll('#main .thead,#main .dhead,#main .pagehead,#main .pltop').forEach(h=>{const x=h.querySelector('h1,h2');h.classList.toggle('jdup',!!x&&KEMBAR.has(x.textContent.trim()))});
+    if(av&&P&&!guru){const k=P.name+JSON.stringify(P.avatar||'')+(P.photo?1:0);if(k!==ak){ak=k;try{av.innerHTML=avSpan(P)+`<span class="pjnm"><b>${esc(P.name)}</b><small>${esc(CLS().full)}</small></span>`;hydrate(av)}catch(e){}}}};
+  const ant=()=>{if(!q)q=requestAnimationFrame(run)};
+  new MutationObserver(ant).observe($('#main'),{childList:true,subtree:true});new MutationObserver(ant).observe(b,{attributes:true,attributeFilter:['data-tab','class']});ant()})();
+/* admin di HP: empat menu utama + Lainnya */
+function jAdmin(el){const nav=el.querySelector('.adnav');if(!nav||nav.querySelector('.admore'))return;const UT=['ringkasan','pengguna','kelas','laporan'],L=[...nav.querySelectorAll('.adnb[data-adsec]')];
+  L.forEach(b=>{b.classList.toggle('adlain',!UT.includes(b.dataset.adsec));b.title=b.textContent.trim()});const lp=L.find(b=>b.dataset.adsec==='laporan');if(lp&&lp.querySelector('span'))lp.querySelector('span').textContent='Laporan';
+  nav.insertAdjacentHTML('beforeend',`<button class="adnb admore" aria-label="Menu lainnya"><i>${J_MORE}</i><span>Lainnya</span></button>`);const s=el.querySelector('.adbn small');if(s)s.textContent='Admin';
+  nav.querySelector('.admore').onclick=()=>{const X=L.filter(b=>b.classList.contains('adlain'));openModal(jSheet('Lainnya',X.map((b,i)=>['adx'+i,(b.querySelector('[data-icon]')||{dataset:{icon:'gear'}}).dataset.icon,esc(b.textContent.trim())])));X.forEach((b,i)=>{$('#adx'+i).onclick=()=>{closeModal();b.click()}})}}
