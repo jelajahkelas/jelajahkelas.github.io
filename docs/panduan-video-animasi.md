@@ -411,3 +411,26 @@ Contoh penerapan: `tambah1`.
 - `blender/induksi.py`: kamera ortografik miring 32 derajat; tiap alat dirender sebagai lapisan transparan seukuran kanvas + bayangannya, jadi meja cukup satu gambar. `kumparanD` = separuh depan lilitan, digambar di atas magnet supaya magnet tampak masuk ke dalam.
 - Garis medan ditelusuri dari dua kutub (`garisDipol`), fluks = `FLX(x)`, jarum = turunan fluks × kecepatan magnet (`gerakN`). Jangan menggerakkan jarum dengan tangan; gerakkan magnetnya selama kata "jarumnya bergerak" diucapkan.
 - AI Studio dari HP berhasil (Gero, satu blok teks).
+
+## Pelajaran dari insight Facebook dan Instagram (31 Des 2026) - WAJIB untuk versi Reels
+Data awal: 1 video ramai, sisanya sampel kecil (150-310 tayangan). Tinjau lagi setelah 5 video berikutnya.
+
+| Video | Lama tonton rata-rata | Titik terbanyak pergi | Kapan teka-tekinya diucapkan |
+|---|---|---|---|
+| induksi12 (paling ramai, sekitar 6-12x yang lain) | 18 dtk | 0:09 | detik 3 ("tidak ada kabel... tetapi terisi!") |
+| fluida11 | 12 dtk | 0:07 | detik 4,5 |
+| simpan2 | 12 dtk | 0:10 | detik 9,5 |
+| tambah1 | 12 dtk | 0:07 | detik 7,6 |
+| skala6 | 9 dtk | 0:04 | detik 8,8 |
+
+Temuan: hanya 32-44% tayangan bertahan 3 detik; rata-rata yang ditonton 6-10% dari video; di akhir video tersisa kurang dari 10%. Lebih dari 90% penonton bukan pengikut. Umur 25-44 tahun 65-82% (kemungkinan banyak orang tua dan guru, bukan murid).
+
+Aturan:
+1. **Kejanggalan di kalimat pertama, selesai sebelum detik 3**, dan sudah terlihat di gambar pertama. Jangan membuka dengan perkenalan tempat atau benda ("Ini Kota Bima...").
+2. **Buka tanpa jeda**: detik 4-10 harus ada kejadian baru tiap 2-3 detik. Jangan mengulang fakta yang sudah terlihat.
+3. **Jawaban inti sebelum detik 20**, baru bukti dan contohnya.
+4. **Versi Reels 45-60 detik**: satu pertanyaan, satu bukti, satu jawaban. Versi lengkap (rumus, latihan, ringkasan) tetap di aplikasi.
+5. **Topik benda sehari-hari yang juga membuat orang dewasa penasaran.** Materi SD disampaikan ke orang tua: "Anak sering keliru di sini".
+6. **Pertanyaan komentar harus mudah dan muncul di dalam video**, bukan hanya di keterangan. Tantangan rumit di keterangan: 0 komentar.
+7. **Ajakan JELAS jangan hanya di akhir**: tulisan kecil "aplikasi JELAS, gratis" di pertengahan (sekitar detik 20), kartu 5 detik tetap di akhir.
+8. **Coba unggah sore** (sekitar 16.00-18.00): tiga video 31 Des yang diunggah pagi baru naik lagi sekitar pukul 18. Ini dugaan, perlu diuji.
