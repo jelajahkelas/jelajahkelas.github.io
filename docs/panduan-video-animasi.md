@@ -434,3 +434,6 @@ Aturan:
 6. **Pertanyaan komentar harus mudah dan muncul di dalam video**, bukan hanya di keterangan. Tantangan rumit di keterangan: 0 komentar.
 7. **Ajakan JELAS jangan hanya di akhir**: tulisan kecil "aplikasi JELAS, gratis" di pertengahan (sekitar detik 20), kartu 5 detik tetap di akhir.
 8. **Coba unggah sore** (sekitar 16.00-18.00): tiga video 31 Des yang diunggah pagi baru naik lagi sekitar pukul 18. Ini dugaan, perlu diuji.
+
+## embun4 (kelas 4, IPAS, wujud zat): video pertama dengan aturan insight
+Naskah: `.github/scripts/naskah/embun4.txt`. Adegan 1-3 = versi Reels (sekitar 45 detik, berakhir di pertanyaan teh hangat untuk komentar, lalu kartu JELAS). Adegan 4-6 hanya di aplikasi. Teka-teki terlihat dan diucapkan di kalimat pertama; bukti sirop merah; jawaban sekitar detik 20.

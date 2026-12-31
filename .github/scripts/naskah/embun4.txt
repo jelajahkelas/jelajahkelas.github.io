@@ -1,0 +1,20 @@
+embun4_1_1	Gelas ini tidak bocor. Tapi, luarnya basah!
+embun4_1_2	Airnya dari mana? Coba tebak!
+embun4_2_1	Kita uji. Air di dalamnya kita beri sirop merah.
+embun4_2_2	Kalau gelasnya bocor, tetesnya pasti merah.
+embun4_2_3	Ternyata, tetesnya bening! Jadi, bukan dari dalam gelas.
+embun4_2_4	Airnya datang dari udara!
+embun4_3_1	Di udara ada uap air. Uap air tidak terlihat.
+embun4_3_2	Uap air itu menyentuh gelas yang dingin.
+embun4_3_3	Uapnya ikut mendingin, lalu berubah jadi titik air.
+embun4_3_4	Gas berubah menjadi cair. Ini namanya mengembun.
+embun4_3_5	Kalau gelasnya berisi teh hangat, apakah luarnya basah juga? Coba tebak!
+embun4_4_1	Ternyata tidak! Gelas yang hangat tidak mendinginkan uap air di luarnya.
+embun4_4_2	Embun pagi di daun juga begitu.
+embun4_4_3	Malam hari, daun menjadi dingin.
+embun4_4_4	Uap air menyentuh daun, lalu berubah jadi titik air.
+embun4_4_5	Kebalikannya, air yang dipanaskan berubah menjadi gas. Itu namanya menguap.
+embun4_5_1	Jadi, air di luar gelas berasal dari udara.
+embun4_5_2	Mengembun artinya gas berubah menjadi cair.
+embun4_6_1	Tantangan! Kamu mengembuskan napas ke cermin. Cerminnya jadi buram.
+embun4_6_2	Kenapa bisa begitu? Jawab di soal berikutnya!
