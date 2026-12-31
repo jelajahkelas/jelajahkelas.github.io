@@ -1,7 +1,7 @@
 # Rekam waktu efek suara (sfx) + sintesis musik & efek secara offline -> WAV
-import sys,asyncio,base64,json
+import os,sys,asyncio,base64,json
 from playwright.async_api import async_playwright
-vid=sys.argv[1];fps=30
+vid=sys.argv[1];SAMPAI=int(os.environ.get('SAMPAI','99'));fps=30
 SYN=r"""async ({ev,dur})=>{const X=JVID._au(),AU=X.AU,S=X.S,sr=44100,len=Math.ceil(sr*(dur+1.5));
 function setup(oc){const st={T:0};AU.ac=new Proxy(oc,{get(t,p){if(p==='currentTime')return st.T;const v=t[p];return typeof v==='function'?v.bind(t):v}});
  AU.m=oc.createGain();AU.m.connect(oc.destination);AU.fx=oc.createGain();AU.fx.gain.value=.6;AU.fx.connect(AU.m);AU.mus=oc.createGain();AU.mus.gain.value=.75;AU.mus.connect(AU.m);
@@ -23,7 +23,8 @@ async def main():
     await pg.evaluate("JVID._au().AU.log=[]")
     ev=[];n=0
     while True:
-      d=await pg.evaluate(f"(()=>{{const A=JVID._au().AU,l=A.log.splice(0);const s0=JVID._st();JVID._seek({1/fps});return [l,s0.ended]}})()")
+      d=await pg.evaluate(f"(()=>{{const A=JVID._au().AU,l=A.log.splice(0);const s0=JVID._st();JVID._seek({1/fps});return [l,s0.ended,s0.si]}})()")
+      if d[2]>=SAMPAI:break
       for e in d[0]:ev.append([e[0],e[1],n/fps])
       n+=1
       if d[1] or n>fps*400:break

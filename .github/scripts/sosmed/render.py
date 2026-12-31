@@ -1,7 +1,7 @@
 # Render video JELAS + narasi rekaman (vid/<id>/*.mp3) menjadi MP4 untuk YouTube.
 import sys,base64,asyncio,subprocess,json,os
 from playwright.async_api import async_playwright
-vid=sys.argv[1];fps=30;out=f'/home/claude/yt/{vid}.mp4';os.makedirs('/home/claude/yt',exist_ok=True)
+vid=sys.argv[1];SAMPAI=int(os.environ.get('SAMPAI','99'));fps=30;out=f'/home/claude/yt/{vid}.mp4';os.makedirs('/home/claude/yt',exist_ok=True)
 REPO='/home/claude/jelajahkelas.github.io'
 async def main():
   async with async_playwright() as p:
@@ -15,6 +15,7 @@ async def main():
     n=0;last=None;starts=[]
     while True:
       d=await pg.evaluate(f"(()=>{{const s0=JVID._st();const r=[document.querySelector('#jvid canvas').toDataURL('image/jpeg',.9),s0.si,s0.bi,s0.ended,s0.lt];JVID._seek({1/fps});return r}})()")
+      if d[1]>=SAMPAI:break
       key=(d[1],d[2])
       if key!=last and d[4]>=0:starts.append([key[0],key[1],n/fps-d[4]]);last=key
       ff.stdin.write(base64.b64decode(d[0].split(',')[1]));n+=1

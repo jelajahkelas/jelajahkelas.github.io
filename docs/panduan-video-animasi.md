@@ -437,3 +437,6 @@ Aturan:
 
 ## embun4 (kelas 4, IPAS, wujud zat): video pertama dengan aturan insight
 Naskah: `.github/scripts/naskah/embun4.txt`. Adegan 1-3 = versi Reels (sekitar 45 detik, berakhir di pertanyaan teh hangat untuk komentar, lalu kartu JELAS). Adegan 4-6 hanya di aplikasi. Teka-teki terlihat dan diucapkan di kalimat pertama; bukti sirop merah; jawaban sekitar detik 20.
+- Gambar: `blender/embun.py <nama> 70` (satu kamera untuk semua keadaan gelas, jadi bisa bersambung halus; kaca/air meneruskan sinar bayangan supaya tidak menghitam). Gambar 1620x2880, tengahnya = layar aplikasi, dipakai juga untuk tepi Reels lewat `emDunia`/`ikutTepi`.
+- Versi Reels pendek: `SAMPAI=3 bash reelsbg.sh embun4` (render berhenti sebelum adegan ke-4). Teks khusus Reels memakai `sosE()`.
+- Video kedua dalam satu unit: `window.VID_LAIN` di vid-unit.js.

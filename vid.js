@@ -4447,6 +4447,86 @@ VIDS.induksi12={cermin:true,gbr:['meja','kumparan','kumparanD','magnet','alas','
   {say:'Tantangan! Bagaimana kalau alasnya diberi arus [searah] yang [tetap]?',uli:'ide',min:4.5,fx:[['tada',0],['whoosh','@3'],['pop','@5']]},
   {say:'Apakah HP-nya [masih terisi]? Jawab di soal berikutnya!',uli:'hmm',min:3.8,fx:[['hmm','@3']]}],
   draw(k,t){mejaN();lapN('alas');softShadow(540,968,330,70,.5);bdN('hp',540,905);layarN(540,905,.45,1-k(1,'@2',.3),t);const q=k(1,'@2',.4);grafikN(540,360,t,k(0,'@5',.4),true,'arus searah tetap');if(q>0){g.save();g.translate(540,872);g.scale(1,.6);txt('?',0,62,190,'#ffe066',1,'center',900);g.restore();lblS('masih terisi?',540,640,NU,q,76)}}}]};
+/* ===== embun4: mengembun (kelas 4) — gelas, daun, panci, cermin hasil Blender (blender/embun.py, satu kamera). Versi Reels = adegan 1-3. Mengikuti waktu narasi. ===== */
+const EB='#1864ab',EM='#e03131',EH='#2b8a3e',EU='#7048e8',EJ='#d9480f';
+/* latar seukuran 1620x2880 (tengahnya layar aplikasi), otomatis diteruskan ke tepi Reels */
+function emG(n,p=1){const G=GBV['embun/'+n];if(!G||!G.ok||p<=0)return;g.save();g.globalAlpha*=clamp(p);g.drawImage(G.im,-270,-480,1620,2880);g.restore()}
+function emDunia(z,cx,cy,fn){tepiReels();ikutTepi(()=>{g.save();g.translate(540,740);g.scale(z,z);g.translate(-cx,-cy);fn();g.restore()})}
+const dindE=(y,s)=>{const q=(y-448)/712;return s>0?lerp(764,722,q):lerp(316,358,q)};
+/* tetes bening: tepi gelap tipis, kilau di kiri atas */
+function tetesE(x,y,r,p=1,mol=1.15,col){if(p<=0||r<=0)return;g.save();g.globalAlpha*=clamp(p);g.translate(x,y);g.scale(1,mol);const G=g.createRadialGradient(-r*.2,-r*.25,r*.1,0,0,r);if(col){G.addColorStop(0,'#ff8787');G.addColorStop(.7,col);G.addColorStop(1,'#a51111')}else{G.addColorStop(0,'rgba(255,255,255,.42)');G.addColorStop(.72,'rgba(214,236,250,.34)');G.addColorStop(.92,'rgba(60,100,135,.50)');G.addColorStop(1,'rgba(40,75,110,.12)')}
+  g.fillStyle=G;g.beginPath();g.arc(0,0,r,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.ellipse(-r*.36,-r*.40,r*.24,r*.16,-.6,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.ellipse(r*.28,r*.50,r*.34,r*.13,-.5,0,TAU);g.fill();g.restore()}
+/* tetes yang meluncur di dinding luar gelas, lalu jatuh ke piring */
+function luncurE(t,p=1){if(p<=0)return;[[398,.0,2.9,15],[478,.42,3.5,19],[566,.18,3.1,17],[640,.66,3.8,20],[700,.33,3.3,14]].forEach(([x,f,T,r],i)=>{const u=((t+.9)/T+f)%1,q=u<.35?u/.35*.22:u<.5?.22:.22+(u-.5)/.5*.78,y0=560+i*23,y=lerp(y0,1150,q),X=x+(540-x)*.06*q;g.save();g.globalAlpha*=p*Math.min(1,u*8,(1-u)*9);const L=Math.min(230,y-y0);if(L>10){g.fillStyle=LGa(0,y-L,0,y,[[0,'rgba(255,255,255,0)'],[1,'rgba(255,255,255,.34)']]);g.fillRect(X-r*.42,y-L,r*.84,L)}tetesE(X,y,r,1,1.35);g.restore()})}
+/* uap air: butir biru yang aslinya tak terlihat. tarik 0..1 = mendekat ke dinding gelas */
+const UE=[...Array(64)].map((_,i)=>{const s=i%2?1:-1,y=470+hash(i+3)*640;return{s,y,tx:i%5<2?null:lerp(395,690,hash(i*11+6)),hx:s>0?lerp(800,1290,hash(i*7+1)):lerp(280,-210,hash(i*7+1)),hy:y+(hash(i*5+2)-.5)*420,f:hash(i+40)*6,r:9+hash(i+70)*5}});
+function uapE(t,p,tarik=0,cair=0,al=1){if(p<=0)return;UE.forEach((u,i)=>{const q=easeIO(clamp(tarik*1.7-hash(i+9)*.7)),d=1-q*.94,x=lerp(u.hx,u.tx||dindE(u.y,u.s)+u.s*7,q)+Math.sin(t*1.5+u.f)*26*d,y=lerp(u.hy,u.y,q)+Math.cos(t*1.2+u.f*1.7)*22*d,c=clamp(cair*1.6-hash(i+21)*.6);if(c<1)butE(x,y,u.r,p*al*(1-c)*clamp(p*2-hash(i+5)));if(c>0)tetesE(x-u.s*4,y,u.r*lerp(.6,1.75,ease(c)),c)})}
+function butE(x,y,r,a){if(a<=0)return;g.save();g.globalAlpha*=a;g.fillStyle='rgba(51,154,240,.28)';g.beginPath();g.arc(x,y,r*1.9,0,TAU);g.fill();g.fillStyle='#339af0';g.beginPath();g.arc(x,y,r,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(x-r*.3,y-r*.35,r*.3,0,TAU);g.fill();g.restore()}
+/* kepulan hangat */
+function kepulE(cx,y0,lb,t,p,n=9,th=430){if(p<=0)return;for(let i=0;i<n;i++){const u=(t*.24+i/n)%1,x=cx+(hash(i+2)-.5)*lb+Math.sin(t*1.1+i*2+u*4)*36*u,y=y0-u*th,r=44+u*92,G=g.createRadialGradient(x,y,0,x,y,r);G.addColorStop(0,`rgba(255,255,255,${.30*p*Math.sin(u*Math.PI)})`);G.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=G;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}}
+/* kaca pembesar: bagian (sx,sy) diperbesar z kali di lingkaran (x,y) */
+function lupE(sx,sy,z,x,y,R,p,col,fn){if(p<=0)return;const s=pop(p);line(sx,sy,x,y,clamp(p*1.5),'rgba(255,255,255,.9)',7);fcirc(sx,sy,R/z,null,'#fff',6);g.save();g.translate(x,y);g.scale(s,s);fcirc(0,8,R+9,'rgba(20,30,60,.28)',null);g.beginPath();g.arc(0,0,R,0,TAU);g.save();g.clip();g.scale(z,z);g.translate(-sx,-sy);fn();g.restore();fcirc(0,0,R,null,col,13);g.restore()}
+/* dua kartu dengan panah: gas -> cair */
+function ubahE(a,b,ca,cb,pa,pp,pb,y=330){popAt(pa,270,y,()=>{frect(-165,-78,330,168,36,'rgba(20,30,60,.2)',null);frect(-165,-86,330,168,36,'#fff',ca,8);txt(a,0,26,86,ca,1,'center',900)});if(pp>0){line(455,y,455+150*clamp(pp),y,1,'#fff',30);arrow(455,y,618,y,pp,EJ,16)}popAt(pb,810,y,()=>{frect(-165,-78,330,168,36,'rgba(20,30,60,.2)',null);frect(-165,-86,330,168,36,'#fff',cb,8);txt(b,0,26,86,cb,1,'center',900)})}
+/* empat panah tebal dari udara ke gelas */
+function panahE(t,a){[[70,640,270,720],[60,960,280,960],[1010,640,810,720],[1020,960,800,960]].forEach(([x,y,X,Y],i)=>{const q=clamp(a*1.6-i*.12);if(q<=0)return;const m=Math.sin(t*4)*10,L=Math.hypot(X-x,Y-y)*ease(q);g.save();g.translate(x,y);g.rotate(Math.atan2(Y-y,X-x));g.translate(m,0);g.beginPath();g.moveTo(0,-15);g.lineTo(L-52,-15);g.lineTo(L-52,-42);g.lineTo(L,0);g.lineTo(L-52,42);g.lineTo(L-52,15);g.lineTo(0,15);g.closePath();g.lineJoin='round';g.strokeStyle='#fff';g.lineWidth=16;g.stroke();g.fillStyle='#339af0';g.fill();g.restore()})}
+const sosE=()=>{const V=videoS();return!!(V&&V.sos)};
+VIDS.embun4={cermin:true,gbr:['gelasA','gelasB','gelasM','gelasT','daunM','daunP','panci','cermin'].map(x=>'embun/'+x),title:'Kok Bisa Gelas Es Basah di Luar?',sub:'IPAS · Kelas 4',uli:'eksperimen',music:'sains',theme:'vector',cap:'chunk',audio:'vid/embun4/',unit:{c:'k4',s:'ipas',t:'Wujud zat dan perubahannya'},scenes:[
+ {label:'Basah dari mana?',beats:[
+  {say:'Gelas ini [tidak bocor]. Tapi, luarnya [basah]!',uli:'eksperimen',min:3.8,fx:[['drip',.35],['drip',1.5],['cut','@3'],['drip','@4'],['ding','@6']]},
+  {say:'Airnya [dari mana]? Coba tebak!',uli:'hmm',min:5.0,fx:[['pop','@1'],['pop','@2'],['hmm','@3']]}],
+  draw(k,t){const z=1+.05*easeIO(k(0,0,4));emDunia(z,540,740,()=>{emG('gelasB');luncurE(t)});
+   lupE(690,760,3.1,815,385,178,k(0,'@4',.4)*(1-k(1,0,.3)),EB,()=>{emG('gelasB');luncurE(t)});lblS('tidak bocor',300,330,EH,k(0,'@2',.4)*(1-k(1,0,.3)),62);lblS('basah!',815,632,EB,k(0,'@6',.4)*(1-k(1,0,.3)),66);
+   lblS('dari dalam?',270,330,EM,k(1,'@1',.4),66);lblS('dari luar?',815,330,EB,k(1,'@1+0.4',.4),66)}},
+ {label:'Kita uji',beats:[
+  {say:'Kita uji. Air di dalamnya kita beri [sirop merah].',uli:'eksperimen',min:3.9,fx:[['whoosh',0,.5],['bubble','@6',1.2],['pop','@8']]},
+  {say:'Kalau gelasnya bocor, tetesnya pasti [merah].',uli:'ide',min:2.9,fx:[['pop','@1'],['drip','@4']]},
+  {say:'Ternyata, tetesnya [bening]! Jadi, [bukan dari dalam] gelas.',uli:'teropong',min:4.7,fx:[['whoosh','@0'],['ding','@2'],['cut','@4']]},
+  {say:'Airnya datang dari [udara]!',uli:'sorak',min:2.6,fx:[['cool','@1',.9],['tada','@3']]}],
+  draw(k,t){const s=k(0,'@5',2.0),ar=k(0,'@5',.25)*(1-k(0,'@8',.4)),W=()=>{emG('gelasB');if(s>0){const y=lerp(500,1210,easeIO(s));g.save();if(s<1){g.beginPath();g.moveTo(326,500);g.lineTo(754,500);g.lineTo(lerp(754,712,(y-500)/650),y);for(let i=0;i<=24;i++){const x=lerp(lerp(754,712,(y-500)/650),lerp(326,368,(y-500)/650),i/24);g.lineTo(x,Math.min(1150,y+Math.sin(x*.021+t*5)*22+Math.sin(x*.05-t*4)*10))}g.closePath();g.clip()}emG('gelasM');g.restore();if(s<1)emG('gelasM',(s-.8)*5)}luncurE(t+20)};
+   emDunia(1.05,540,740,()=>{W();if(ar>0){g.save();g.globalAlpha*=ar;g.strokeStyle=LGa(526,0,554,0,[[0,'#a30d1c'],[.4,'#ff5c6c'],[1,'#c2182b']]);g.lineWidth=20;g.lineCap='round';g.beginPath();g.moveTo(540,-480);for(let y=-460;y<=545;y+=20)g.lineTo(540+Math.sin(y*.02+t*9)*3,y);g.stroke();g.restore()}});
+   lblS('sirop merah',830,360,EM,k(0,'@7',.4)*(1-k(1,0,.3)),62);
+   const b=k(1,'@1',.4)*(1-k(2,'@7',.4));if(b>0)popAt(b,275,345,()=>{frect(-215,-150,430,312,40,'rgba(20,30,60,.2)',null);frect(-215,-160,430,312,40,'#fff',EM,8);txt('kalau bocor',0,-86,58,'#495057',1,'center',900);const q=k(1,'@3',.4);if(q>0)tetesE(0,10,50*pop(q),1,1.15,EM);txt('merah',0,132,58,EM,k(1,'@5',.3),'center',900)});cross(275,345,120,k(2,'@4',.5)*(1-k(2,'@7',.4)),EM);
+   lupE(612,1216,2.7,800,400,205,k(2,'@0',.4)*(1-k(3,0,.3)),EB,()=>{W();const u=(t*.8)%1;tetesE(612,1224,34+5*Math.sin(clamp(u*6)*Math.PI),1,.62);tetesE(612,lerp(1130,1212,u*u),14,1-clamp(u*9-8),1.3)});lblS('bening!',800,664,EB,k(2,'@2',.4)*(1-k(3,0,.3)),70);
+   const a=k(3,'@1',.6);if(a>0){panahE(t,a);lblS('dari udara!',540,300,EB,k(3,'@3',.4),96)}}},
+ {label:'Uap air',beats:[
+  {say:'Di udara ada [uap air]. Uap air [tidak terlihat].',uli:'teropong',min:4.0,fx:[['cool','@2',1],['pop','@3'],['whoosh','@7']]},
+  {say:'Uap air itu menyentuh gelas yang [dingin].',uli:'ide',min:2.7,fx:[['slide','@2',1.2],['cool','@6',.7]]},
+  {say:'Uapnya ikut [mendingin], lalu berubah jadi [titik air].',uli:'eksperimen',min:3.5,fx:[['cool','@1',1],['drip','@5'],['drip','@6'],['ding','@7']]},
+  {say:'Gas berubah menjadi cair. Ini namanya [mengembun].',uli:'baca',min:4.0,fx:[['pop','@0'],['slide','@1',.5],['pop','@3'],['tada','@6']]},
+  {say:'Kalau gelasnya berisi [teh hangat], apakah luarnya basah juga? Coba tebak!',uli:'hmm',min:7.4,fx:[['whoosh',0],['pop','@3'],['hmm','@8']]}],
+  draw(k,t){const z=lerp(lerp(1.05,1.62,easeIO(k(1,0,1.5))),1.05,easeIO(k(3,'@4',.9))),m=(z-1.05)/.57,T=k(4,0,.6),cr=k(2,'@3',1.6);
+   emDunia(z,lerp(540,712,m),lerp(740,770,m),()=>{emG('gelasA');emG('gelasB',easeIO(k(2,'@4',1.7)));emG('gelasT',T);kepulE(540,560,240,t,T);
+    if(T<1)uapE(t,k(0,'@2',.9)*(1-k(3,'@4',.6)),k(1,'@0',1.9),cr,1-.72*k(0,'@6',.6)*(1-k(1,0,.4)))});
+   lblS('uap air',540,300,EB,k(0,'@3',.4)*(1-k(0,'@5',.2)),84);lblS('aslinya tidak terlihat',540,300,'#495057',k(0,'@6',.4)*(1-k(1,0,.3)),66);
+   lblS('gelas dingin',330,470,EB,k(1,'@4',.4)*(1-k(2,'@4',.3)),66);lblS('uap air',830,300,'#1c7ed6',k(1,'@0',.4)*(1-k(2,'@4',.3)),58);lblS('jadi titik air!',560,300,EB,k(2,'@6',.4)*(1-k(3,0,.3)),82);
+   const c=1-k(4,0,.3);ubahE('gas','cair','#1c7ed6',EB,k(3,'@0',.4)*c,k(3,'@1',.6)*c,k(3,'@3',.4)*c);if(c>0)stampV(540,820,'MENGEMBUN',EU,k(3,'@6',.4)*c,100,-.04);
+   if(sosE())lblS('Belajar gratis di aplikasi JELAS',540,1185,EH,k(3,'@2',.4)*(1-k(4,'@2',.3)),46);
+   lblS('teh hangat',540,250,EJ,k(4,'@3',.4),80);const j=sosE()&&S.bi===4&&S.lt>4.7;lblS(j?'Tulis di komentar!':'luarnya basah juga?',540,410,j?EH:EU,k(4,'@6',.4),j?70:62)}},
+ {label:'Gelas hangat',beats:[
+  {say:'Ternyata [tidak]! Gelas yang [hangat] tidak mendinginkan uap air di luarnya.',uli:'ide',min:5.0,fx:[['cut','@1'],['heat','@4',1],['slide','@6',1]]},
+  {say:'[Embun pagi] di daun juga begitu.',uli:'baca',min:2.3,fx:[['whoosh',0],['drip','@1'],['pop','@1']]},
+  {say:'Malam hari, daun menjadi [dingin].',uli:'teropong',min:2.7,fx:[['cool','@0',1],['ding','@4']]},
+  {say:'Uap air [menyentuh] daun, lalu berubah jadi [titik air].',uli:'eksperimen',min:3.8,fx:[['slide','@2',1],['drip','@6'],['ding','@7']]},
+  {say:'Kebalikannya, air yang [dipanaskan] berubah menjadi gas. Itu namanya [menguap].',uli:'ide',min:5.6,fx:[['whoosh',0],['bubble','@1',2.4],['heat','@3',1],['pop','@6'],['tada','@9']]}],
+  draw(k,t){const d=k(1,0,.5),n=k(2,0,.8),pg=k(3,'@4',1.4),pc=k(4,0,.5);
+   emDunia(1.05,540,740,()=>{if(d<1){emG('gelasT');kepulE(540,560,240,t,1-d);const q=k(0,'@6',1.1);uapE(t,k(0,'@4',.7)*(1-d),q*.80*(1-easeIO(k(0,'@8',1.2))))}
+    if(d>0&&pc<1){emG('daunP',d);emG('daunM',n);emG('daunP',pg);const v=k(3,'@0',.6)*(1-pg),q=easeIO(k(3,'@2',1.3));if(v>0)for(let i=0;i<46;i++){const x=70+hash(i)*860,yt=665+Math.sin(x*.004)*40+(hash(i+50)-.4)*130;butE(lerp(x+(hash(i+9)-.5)*300,x,q)+Math.sin(t*1.4+i)*18*(1-q),lerp(yt-260-hash(i+7)*420,yt,clamp(q*1.4-hash(i+30)*.4)),10+hash(i+3)*4,v)}}
+    if(pc>0){emG('panci',pc);const m=k(4,'@1',.8);kepulE(540,720,430,t,m,12,620);const v=k(4,'@4',.8);if(v>0)for(let i=0;i<34;i++){const u=(t*.22+hash(i+4))%1;butE(540+(hash(i)-.5)*440*(1+u)+Math.sin(t*1.5+i)*22,730-u*560,11,v*Math.min(1,u*6,(1-u)*4))}}});
+   const a=1-k(1,0,.3);lblS('tetap kering',540,290,EJ,k(0,'@1',.4)*a,88);lblS('hangat',540,830,EJ,k(0,'@4',.4)*a,64);
+   lblS('embun pagi',540,330,EH,k(1,'@1',.4)*(1-k(2,0,.3)),88);lblS('malam hari',540,300,EB,k(2,'@1',.4)*(1-k(3,0,.3)),74);lblS('daun dingin',540,1060,EB,k(2,'@4',.4)*(1-k(3,'@4',.3)),66);lblS('titik air',540,1060,EB,k(3,'@7',.4)*(1-pc),74);
+   ubahE('cair','gas',EB,'#1c7ed6',k(4,'@1',.4),k(4,'@4',.6),k(4,'@6',.4),300);stampV(540,560,'MENGUAP',EJ,k(4,'@9',.4),96,-.04)}},
+ {label:'Ingat ya',beats:[
+  {say:'Jadi, air di luar gelas berasal dari [udara].',uli:'baca',min:3.6,fx:[['whoosh',0],['slide','@5',.8],['ding','@7']]},
+  {say:'[Mengembun] artinya gas berubah menjadi cair.',uli:'sorak',min:3.6,fx:[['tada','@0'],['pop','@2'],['slide','@3',.5],['pop','@5']]}],
+  draw(k,t){emDunia(1.05,540,740,()=>{emG('gelasB');luncurE(t)});const c=1-k(1,0,.3),a=k(0,'@5',.6);panahE(t,a);lblS('dari udara',540,310,EB,k(0,'@7',.4)*c,92);
+   ubahE('gas','cair','#1c7ed6',EB,k(1,'@2',.4),k(1,'@3',.6),k(1,'@5',.4));stampV(540,820,'MENGEMBUN',EU,k(1,'@0',.4),100,-.04)}},
+ {label:'Tantangan',beats:[
+  {say:'Tantangan! Kamu mengembuskan [napas] ke cermin. Cerminnya jadi [buram].',uli:'eksperimen',min:5.2,fx:[['tada',0],['whoosh','@2',1.4],['cool','@6',1],['pop','@8']]},
+  {say:'Kenapa bisa begitu? [Jawab] di soal berikutnya!',uli:'hmm',min:3.6,fx:[['hmm','@0'],['pop','@1']]}],
+  draw(k,t){emDunia(1.05,540,740,()=>{emG('cermin');const n=k(0,'@2',.4)*(1-k(0,'@7',.8));for(let i=0;i<10&&n>0;i++){const u=(t*.75+i/10)%1,x=lerp(980,560,u)+Math.sin(i*3)*40,y=lerp(1130,690,u),r=40+u*80,G=g.createRadialGradient(x,y,0,x,y,r);G.addColorStop(0,`rgba(255,255,255,${.30*n*Math.sin(u*Math.PI)})`);G.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=G;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
+    const b=easeIO(k(0,'@4',2.2));if(b>0){g.save();g.beginPath();g.ellipse(539,684,270,268,0,0,TAU);g.clip();const G=g.createRadialGradient(539,700,20,539,700,120+190*b);G.addColorStop(0,`rgba(240,246,250,${.93*b})`);G.addColorStop(.7,`rgba(236,243,248,${.80*b})`);G.addColorStop(1,'rgba(236,243,248,0)');g.fillStyle=G;g.fillRect(240,380,600,620);for(let i=0;i<70;i++){const a=hash(i)*TAU,d=Math.sqrt(hash(i+80))*215;tetesE(539+Math.cos(a)*d,695+Math.sin(a)*d,3+hash(i+33)*6,k(0,'@7',1)*.8)}g.restore()}});
+   lblS('napas',880,1180,EJ,k(0,'@3',.4)*(1-k(0,'@6',.3)),60);lblS('buram!',540,300,EB,k(0,'@8',.4)*(1-k(1,0,.3)),88);lblS('kenapa?',540,300,EU,k(1,'@0',.4),92)}}]};
 /* ===== simpan2: penjumlahan dengan menyimpan (kelas 2) — meja, papan nilai tempat, dan lidi hasil Blender (dilihat dari atas). Mengikuti waktu narasi. ===== */
 const L2B='#1864ab',L2S='#c2255c',L2J='#e8590c',L2U='#7048e8',L2BY={};
 function mejaL2(p=0){const a=GBV['lidi/mejap'],b=GBV['lidi/meja'];g.fillStyle='#8a6242';g.fillRect(-540,-960,2160,3840);if(a&&a.ok&&p<1)g.drawImage(a.im,0,0,1080,1920);if(b&&b.ok&&p>0){g.save();g.globalAlpha*=clamp(p);g.drawImage(b.im,0,0,1080,1920);g.restore()}tepiReels();
