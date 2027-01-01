@@ -458,3 +458,9 @@ Semua video pelajaran sudah punya simulasi (17 terakhir: statis12 … bagipecaha
 - Tautan unduh dan tagar ditaruh di komentar pertama, bukan di keterangan.
 - Ajakan di dalam video: satu ajakan membagikan ("Kirim ke temanmu yang…") dan satu ajakan mengikuti ("Ikuti untuk Kok Bisa berikutnya"), singkat, di kartu akhir.
 - Setiap video dikirim ke pemilik bersama: keterangan pendek + teks komentar pertama.
+
+## Video dengan suara pemilik (1 Jan 2027)
+- Suara bawaan di aplikasi tetap suara AI/HP. Rekaman pemilik dipakai untuk video FB/IG.
+- Web admin → Video → bagian → **Buat video dengan suaraku** (`vrek/{id}.minta`) → workflow `video-suara.yml` job `mp4` → `sosmed/mp4-suaraku.sh` → Releases tag `video-suara` (`jelas-{id}.mp4`) → tombol **Unduh**.
+- Video yang Reels-nya hanya sebagian adegan didaftarkan di `sosmed/reels.json` (jumlah adegan).
+- `import()` berkas 3D harus memakai `new URL(..., document.baseURI)`, karena web admin beralamat lain. Uji: `uji/admin3d.py`, `uji/putarrekam.py`, `uji/mp4tombol.py`.

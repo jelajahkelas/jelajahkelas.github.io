@@ -8,16 +8,23 @@ on:
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch:
+    inputs:
+      uji:
+        description: Uji pembuat MP4 memakai suara yang sudah terbit (isi id video)
+        required: false
+        default: ''
 permissions:
   contents: write
   pages: write
-concurrency:
-  group: video-suara
-  cancel-in-progress: false
 jobs:
   terbitkan:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    concurrency:
+      group: video-suara
+      cancel-in-progress: false
+    outputs:
+      mp4: ${{ steps.antre.outputs.mp4 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,3 +37,45 @@ jobs:
         run: |
           node .github/scripts/video-suara.mjs tarik
           if [ -s /tmp/vr/jobs.json ] && [ "$(cat /tmp/vr/jobs.json)" != "[]" ]; then bash .github/scripts/video-proses.sh; fi
+      - name: Cek permintaan video MP4
+        id: antre
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node .github/scripts/video-suara.mjs antre-mp4
+  # Video siap unggah dengan suara admin (tombol "Buat video dengan suaraku"). Suara di aplikasi tidak berubah.
+  # Hasilnya disimpan di Releases, tag video-suara, supaya bisa diunduh dari HP dan tidak membebani situs.
+  mp4:
+    needs: terbitkan
+    if: needs.terbitkan.outputs.mp4 == '1' || inputs.uji
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    concurrency:
+      group: video-mp4
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Siapkan alat
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 -m pip install --quiet --break-system-packages numpy scipy playwright
+          python3 -m playwright install --with-deps chromium >/dev/null
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && ln -s "$GITHUB_WORKSPACE" /home/claude/jelajahkelas.github.io
+      - name: Buat video
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GH_TOKEN: ${{ github.token }}
+          UJI: ${{ inputs.uji }}
+        run: |
+          node .github/scripts/video-suara.mjs tarik-mp4
+          gh release view video-suara >/dev/null 2>&1 || gh release create video-suara --prerelease --title "Video bersuara" --notes "Video pembelajaran JELAS untuk media sosial. Dibuat otomatis."
+          if [[ "$UJI" =~ ^[a-z0-9]+$ ]]; then
+            mkdir -p /tmp/uji; cp "vid/$UJI"/*.mp3 /tmp/uji/; node .github/scripts/video-suara.mjs naskah "$UJI" > /tmp/uji/naskah.txt
+            bash .github/scripts/sosmed/mp4-suaraku.sh "$UJI" /tmp/uji /tmp/uji-mp4.mp4; ls -l /tmp/uji-mp4.mp4; gh release upload video-suara /tmp/uji-mp4.mp4 --clobber; git checkout -q -- vid
+          fi
+          for d in /tmp/vrm/*/; do [ -d "$d" ] || continue; id=$(basename "$d"); out="/tmp/jelas-$id.mp4"
+            if bash .github/scripts/sosmed/mp4-suaraku.sh "$id" "$d" "$out" && [ -s "$out" ] && gh release upload video-suara "$out" --clobber; then node .github/scripts/video-suara.mjs tandai-mp4 "$id" "$(stat -c %s "$out")"; else node .github/scripts/video-suara.mjs tandai-mp4 "$id" 0; fi
+            git checkout -q -- vid || true
+          done

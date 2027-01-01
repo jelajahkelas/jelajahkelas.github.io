@@ -15808,6 +15808,7 @@ function advMeta(){return ADV.meta||[]}
 function advFor(c,s,u){return advMeta().find(m=>m.unit&&m.unit.c===c&&m.unit.s===s&&m.unit.t===u.t)||null}
 function advState(m){if(!m)return{k:'kosong',l:'Belum ada naskah',ic:'＋'};const r=ADV.st[m.id]||{},n=Object.keys(r.n||{}).length;
   if(r.kirim&&(r.done||0)<r.kirim)return{k:'proses',l:'Sedang diproses',ic:'⏳'};
+  if(!ADV.pub[m.id]&&r.minta){const v=advMp4(m);if(v.k==='proses')return{k:'rekam',l:'Video dibuat…',ic:'⏳'};if(v.k==='siap')return{k:'rekam',l:'Siap diunduh',ic:'⬇'}}
   if(r.err&&(r.terbit||0)<(r.kirim||0))return{k:'rekam',l:'Gagal: '+r.err,ic:'!'};
   if(ADV.pub[m.id])return{k:'terbit',l:'Sudah terbit',ic:'✓'};
   if(n)return{k:'rekam',l:`Direkam ${n}/${m.n}`,ic:'🎙'};
@@ -15859,14 +15860,28 @@ function advDraw(){const box=$('#adVid');if(!box)return;const CV=COURSE_VIS(),cl
     openPop($('#avS'),`<h4>Mata pelajaran · ${esc(cls.name)}</h4>`+cls.subjects.map(x=>{const n=cntS(cls.id,x.id);return `<button class="row" data-s="${x.id}" aria-current="${x.id===sb.id}"><span class="sg" style="background:${x.color}">${x.glyph}</span><span class="grow">${esc(x.name)}<small>${x.units.length} unit · ${n?n+' video':'belum ada video'}</small></span></button>`}).join(''));$('#pop').dataset.k='as';$('#pop').style.zIndex='100000';
     $('#pop').querySelectorAll('.row[data-s]').forEach(b=>b.onclick=()=>{ADV.s=b.dataset.s;closePop();advDraw()})};
   box.querySelectorAll('[data-avu]').forEach(b=>b.onclick=()=>advPop(cls,sb,+b.dataset.avu))}
+/* Video MP4 dengan suara admin untuk FB/IG. Aplikasi tetap memakai suara bawaannya. Dibuat workflow video-suara.yml (job mp4). */
+function advMp4(m){const r=ADV.st[m.id]||{},n=Object.keys(r.n||{}).length,mt=+r.minta||0,jd=+r.jadi||0;if(n<m.n)return{k:'kurang',sisa:m.n-n};
+  if(mt>jd&&Date.now()-mt<90*6e4)return{k:'proses',mnt:Math.max(0,Math.round((Date.now()-mt)/6e4))};
+  if(jd&&jd>=mt&&!r.mp4err&&r.mp4b)return{k:'siap',url:`https://github.com/jelajahkelas/jelajahkelas.github.io/releases/download/video-suara/jelas-${m.id}.mp4?v=${jd}`,mb:Math.max(1,Math.round(r.mp4b/1e6)),basi:(+r.upd||0)>mt};
+  return{k:'belum',err:mt>jd?'Terlalu lama':r.mp4err||''}}
+async function advMinta(m){const now=Date.now();await FB.db.doc('vrek/'+m.id).set({minta:now,mp4err:''},{merge:true});ADV.st[m.id]=Object.assign({},ADV.st[m.id]||{},{minta:now,mp4err:''});advPing()}
+function advMp4HTML(m){const v=advMp4(m);if(v.k==='kurang')return'';const btn=t=>`<button class="primary press" data-ap="mp4">🎬 ${t}</button>`;
+  return v.k==='proses'?`<div class="advmp4"><b>⏳ Videomu sedang dibuat</b><small>Sudah ${v.mnt} menit. Biasanya 10–25 menit. Halaman ini boleh ditutup.</small></div>`
+   :v.k==='siap'?`<a class="primary press advdl" href="${v.url}" target="_blank" rel="noopener" download>⬇ Unduh video suaraku <small>${v.mb} MB</small></a>${v.basi?btn('Buat ulang (ada rekaman baru)').replace('primary','ghost'):''}`
+   :(v.err?`<p class="note" style="color:var(--bad);font-weight:700;margin:0">${esc(v.err)}. Coba buat lagi.</p>`:'')+btn('Buat video dengan suaraku')}
 function advPop(cls,sb,ui){const u=sb.units[ui],m=advFor(cls.id,sb.id,u),st=advState(m),r=(m&&ADV.st[m.id])||{},n=Object.keys(r.n||{}).length;
   const body=!m?`<p class="sub">Naskah dan animasi video untuk bagian ini belum dibuat. Minta Claude membuatkannya, lalu rekam narasinya di sini.</p>`
-   :`<p class="sub">${m.n} kalimat narasi. ${st.k==='terbit'?'Video sudah memakai suaramu.':st.k==='proses'?'Suaramu sedang dirapikan dan akan terbit otomatis (biasanya 2–5 menit).':n>=m.n?'Semua kalimat sudah direkam. Ketuk <b>Kirim</b> agar diterbitkan.':'Sebelum direkam, video memakai suara bawaan HP.'}</p>
-    <div class="advbtns"><button class="primary press" data-ap="rec">🎙 ${n?'Lanjut rekam':st.k==='terbit'?'Rekam ulang':'Rekam narasi'}</button><button class="ghost press" data-ap="play">▶ Tonton video</button>${n>=m.n&&st.k!=='proses'&&!(st.k==='terbit'&&(r.done||0)>=(r.upd||0))?'<button class="primary press advsend" data-ap="send">Kirim untuk diterbitkan</button>':''}</div>`;
+   :`<p class="sub">${m.n} kalimat narasi. ${st.k==='terbit'?'Video sudah memakai suaramu.':st.k==='proses'?'Suaramu sedang dirapikan dan akan terbit otomatis (biasanya 2–5 menit).':n>=m.n?'Semua kalimat sudah direkam. Buat videonya untuk diunggah ke FB dan IG. Di aplikasi tetap suara bawaan.':'Sebelum direkam, video memakai suara bawaan HP.'}</p>
+    <div class="advbtns">${advMp4HTML(m)}<button class="${n>=m.n?'ghost':'primary'} press" data-ap="rec">🎙 ${n>=m.n?'Dengar / rekam ulang':n?'Lanjut rekam':st.k==='terbit'?'Rekam ulang':'Rekam narasi'}</button><button class="ghost press" data-ap="play">▶ Tonton video</button>${n>=m.n&&st.k!=='proses'&&!(st.k==='terbit'&&(r.done||0)>=(r.upd||0))?'<button class="ghost press" data-ap="send">Pakai suaraku di aplikasi</button>':''}</div>`;
   openModal(`<div class="advpop"><button class="xbtn press" id="avX" aria-label="Tutup">✕</button><div class="advph"><span class="vnode st-${st.k}"><i data-icon="play"></i></span><div><small>${esc(cls.name)} · ${esc(sb.name)} · Bagian ${ui+1}</small><h3>${esc(u.t)}</h3><span class="vchip st-${st.k}">${st.l}</span></div></div>${body}</div>`);
-  $('#avX').onclick=closeModal;
+  /* pantau: begitu video jadi, tombol unduh muncul sendiri */
+  let lepas=null;const lp=()=>{if(lepas){lepas();lepas=null}},kotak=document.querySelector('#mbox .advpop'),hidup=()=>kotak&&kotak.isConnected&&!$('#modal').hidden;
+  if(m&&advMp4(m).k==='proses'){lepas=FB.db.doc('vrek/'+m.id).onSnapshot(s=>{if(!hidup()){lp();return}if(!s.exists)return;const d=s.data();ADV.st[m.id]=d;if(advMp4(m).k!=='proses'){lp();advPop(cls,sb,ui);advDraw()}},()=>{})}
+  $('#avX').onclick=()=>{lp();closeModal()};
   document.querySelectorAll('#mbox [data-ap]').forEach(b=>b.onclick=async()=>{const k=b.dataset.ap;
     if(k==='play'){closeModal();openVideo(m.id)}
+    if(k==='mp4'){b.disabled=true;try{await advMinta(m);toast('check','Videomu mulai dibuat. Cek lagi sekitar 15 menit.');advPop(cls,sb,ui);advDraw()}catch(e){b.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}return}
     if(k==='rec'){closeModal();advStudio(m)}
     if(k==='send'){b.disabled=true;try{await FB.db.doc('vrek/'+m.id).set({kirim:Date.now()},{merge:true});ADV.st[m.id]=Object.assign({},r,{kirim:Date.now()});FB.db.doc('vrek/_antre').set({at:Date.now()}).catch(()=>{});advPing();toast('check','Terkirim. Video segera diproses, biasanya terbit dalam 2–4 menit.');closeModal();advDraw()}catch(e){b.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}}})}
 function advStudio(m){const sc=JVID.script(m.id);if(!sc)return;const items=[];sc.scenes.forEach((s,si)=>s.beats.forEach((t,bi)=>items.push({id:`${m.id}_${si+1}_${bi+1}`,si,t})));
@@ -15874,7 +15889,7 @@ function advStudio(m){const sc=JVID.script(m.id);if(!sc)return;const items=[];sc
   const mime=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
   const ov=document.createElement('div');ov.className='sstudio advst';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Rekam narasi video');
   let last=-1,no=0;ov.innerHTML=`<div class="sshead"><div class="grow"><h2>Narasi video · ${esc(m.title)}</h2><p>${esc(m.sub)}. Tonton dulu videonya, lalu bacakan tiap kalimat dengan nada bercerita. Rekaman langsung tersimpan.</p></div><button class="ghost press advwatch" style="width:auto;flex:none;padding:8px 12px">▶ Tonton</button><button class="xbtn press" aria-label="Tutup">✕</button></div>
-   <div class="ssbody"><div class="advbar"><div class="prog"><i></i></div><b class="advn"></b><button class="primary press advsend" disabled>Kirim</button></div>${items.map(it=>{let x='';if(it.si!==last){last=it.si;x=`<h3>${it.si+1}. ${esc(sc.scenes[it.si].label)}</h3>`}
+   <div class="ssbody"><div class="advbar"><div class="prog"><i></i></div><b class="advn"></b><button class="primary press advsend" disabled>Buat video</button></div>${items.map(it=>{let x='';if(it.si!==last){last=it.si;x=`<h3>${it.si+1}. ${esc(sc.scenes[it.si].label)}</h3>`}
     return x+`<div class="vrcard" data-id="${it.id}"><span class="no">${++no}</span><div class="grow"><div class="tx">${esc(it.t)}</div><small class="st"></small></div><div class="bt"><button class="ssrec press">● Rekam</button><button class="ssplay press">▶</button></div></div>`}).join('')}</div>`;
   document.body.appendChild(ov);
   const close=()=>{pstop();try{if(mr&&mr.state==='recording')mr.stop()}catch(e){}try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}clearInterval(tick);ov.remove();advDraw()};
@@ -15883,7 +15898,7 @@ function advStudio(m){const sc=JVID.script(m.id);if(!sc)return;const items=[];sc
      c.querySelector('.ssrec').textContent=on?'■ Stop':h?'↺ Ulang':'● Rekam';c.querySelector('.ssplay').disabled=!h||on;
      const st=c.querySelector('.st');if(on)st.textContent='Merekam… '+((Date.now()-t0)/1000).toFixed(1)+' dtk';else if(st.dataset.busy)st.textContent=st.dataset.busy;else st.textContent=h?'Tersimpan':''});
     const k=items.filter(i=>have[i.id]).length;ov.querySelector('.advbar .prog i').style.width=Math.round(k/items.length*100)+'%';ov.querySelector('.advn').textContent=k+'/'+items.length;
-    const sb=ov.querySelector('.advbar .advsend');sb.disabled=k<items.length||!!cur;sb.textContent=k<items.length?`Kirim (${items.length-k} lagi)`:'Kirim untuk diterbitkan'};
+    const sb=ov.querySelector('.advbar .advsend');sb.disabled=k<items.length||!!cur;sb.textContent=k<items.length?`Buat video (${items.length-k} lagi)`:'🎬 Buat video'};
   /* putar rekaman: izin suara diminta saat tombol disentuh, lalu rekaman diunduh. Setiap kegagalan diberi tahu, tidak pernah diam. */
   let PA=null,pid=null,psn=0;const pbtn=id=>ov.querySelector(`[data-id="${id}"] .ssplay`);
   const pstop=()=>{psn++;if(PA){try{PA.pause()}catch(e){}}if(pid){const b=pbtn(pid);if(b)b.textContent='▶'}pid=null};
@@ -15909,7 +15924,7 @@ function advStudio(m){const sc=JVID.script(m.id);if(!sc)return;const items=[];sc
       catch(e){delete card.dataset.busy;draw();toast('lock','Gagal menyimpan. Periksa koneksi.')}};
     cur=id;t0=Date.now();mr.start();tick=setInterval(draw,200);tmo=setTimeout(stop,30000);draw()};
   ov.querySelectorAll('.vrcard').forEach(c=>{c.querySelector('.ssrec').onclick=()=>start(c.dataset.id);c.querySelector('.ssplay').onclick=()=>play(c.dataset.id)});
-  ov.querySelector('.advbar .advsend').onclick=async e=>{e.target.disabled=true;try{const now=Date.now();await FB.db.doc('vrek/'+m.id).set({kirim:now},{merge:true});ADV.st[m.id]=Object.assign({},ADV.st[m.id]||{},{kirim:now});FB.db.doc('vrek/_antre').set({at:Date.now()}).catch(()=>{});advPing();toast('check','Terkirim. Video segera diproses, biasanya terbit dalam 2–4 menit.');close()}catch(err){e.target.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}};
+  ov.querySelector('.advbar .advsend').onclick=async e=>{e.target.disabled=true;try{await advMinta(m);toast('check','Videomu mulai dibuat. Cek lagi sekitar 15 menit di daftar video.');close()}catch(err){e.target.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}};
   draw();const nx=items.find(i=>!have[i.id]);if(nx&&nx!==items[0])setTimeout(()=>ov.querySelector(`[data-id="${nx.id}"]`).scrollIntoView({block:'center'}),50)}
 
 /* ---------- Ajakan memberi ulasan di Google Play (18 Des 2026)
@@ -15964,43 +15979,3 @@ function jAdmin(el){const nav=el.querySelector('.adnav');if(!nav||nav.querySelec
   L.forEach(b=>{b.classList.toggle('adlain',!UT.includes(b.dataset.adsec));b.title=b.textContent.trim()});const lp=L.find(b=>b.dataset.adsec==='laporan');if(lp&&lp.querySelector('span'))lp.querySelector('span').textContent='Laporan';
   nav.insertAdjacentHTML('beforeend',`<button class="adnb admore" aria-label="Menu lainnya"><i>${J_MORE}</i><span>Lainnya</span></button>`);const s=el.querySelector('.adbn small');if(s)s.textContent='Admin';
   nav.querySelector('.admore').onclick=()=>{const X=L.filter(b=>b.classList.contains('adlain'));openModal(jSheet('Lainnya',X.map((b,i)=>['adx'+i,(b.querySelector('[data-icon]')||{dataset:{icon:'gear'}}).dataset.icon,esc(b.textContent.trim())])));X.forEach((b,i)=>{$('#adx'+i).onclick=()=>{closeModal();b.click()}})}}
-
-/* ===== PEMBARUAN OTOMATIS =====
-   versi.json (dinaikkan terbit.sh) diperiksa saat aplikasi dibuka, saat kembali ke aplikasi, saat internet nyala, dan tiap 3 menit.
-   Ada versi baru → diunduh dulu sampai lengkap (service worker) → aplikasi memuat ulang sendiri HANYA saat aman:
-   tidak sedang mengerjakan soal, main, menonton, simulasi, mengetik, atau membuka jendela. Tab dan posisi gulir dikembalikan. */
-(()=>{const sc=document.querySelector('script[src^="app.js?v="]'),KINI=sc?+sc.src.split('v=')[1]:0;if(!KINI||!/^https?:$/.test(location.protocol))return;
-  const KJ='jk_upd',KC='jk_updcoba';let baru=0,siap=false,sibuk=false,sentuh=Date.now(),cek0=0;
-  const ss={g:k=>{try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){return null}},s:(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},d:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
-  ['pointerdown','keydown','wheel','touchmove'].forEach(e=>addEventListener(e,()=>{sentuh=Date.now()},{passive:true,capture:true}));
-  /* true = jangan dimuat ulang sekarang */
-  function dipakai(){try{
-    if(instBusy()||document.fullscreenElement)return true;
-    if(typeof game!=='undefined'&&game)return true;
-    if(curTab==='play')return true;
-    const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a&&a.isContentEditable)return true;
-    for(const e of document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]),textarea'))if(e.value&&e.value!==e.defaultValue&&e.offsetParent)return true;
-    for(const m of document.querySelectorAll('audio,video'))if(!m.paused&&!m.ended&&m.currentTime>0&&!m.muted)return true;
-    if(window.speechSynthesis&&speechSynthesis.speaking)return true;
-    /* lapisan yang menutupi layar: video, simulasi, game, onboarding, masuk akun, admin, dll. */
-    for(let e=document.elementFromPoint(innerWidth/2,innerHeight/2);e&&e!==document.body;e=e.parentElement){const c=getComputedStyle(e);if(c.position==='fixed'){const r=e.getBoundingClientRect();if(r.width*r.height>innerWidth*innerHeight*.35)return true}}
-    return false}catch(e){return true}}
-  async function unduh(){ /* siap = halaman versi baru sudah tersimpan lengkap */
-    const cocok=t=>t.includes('app.js?v='+baru+'"');
-    try{if('serviceWorker' in navigator&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{});
-      for(let i=0;i<40;i++){const r=await caches.match(location.origin+'/');if(r&&cocok(await r.text())&&await caches.match(location.origin+'/app.js?v='+baru))return true;await new Promise(o=>setTimeout(o,1500))}return false}
-      const r=await fetch(location.pathname,{cache:'no-cache'});return r.ok&&cocok(await r.text())}catch(e){return false}}
-  async function cek(){if(sibuk||siap||document.hidden||navigator.onLine===false||Date.now()-cek0<15000)return;sibuk=true;cek0=Date.now();
-    try{const r=await fetch('versi.json?t='+Date.now(),{cache:'no-store'});const v=r.ok?+(await r.json()).v:0;if(v>KINI){const c=ss.g(KC);if(!(c&&c.v===v&&Date.now()-c.t<600000)){baru=v;siap=await unduh();if(siap)coba()}}}catch(e){}sibuk=false}
-  function muat(){siap=false;ss.s(KC,{v:baru,t:Date.now()});ss.s(KJ,{v:baru,tab:curTab,y:scrollY,t:document.body.classList.contains('teacher'),w:Date.now()});try{save()}catch(e){}
-    try{toast('check','Memperbarui JELAS…')}catch(e){}setTimeout(async()=>{if(document.hidden||dipakai()){siap=true;ss.d(KJ);ss.d(KC);return}
-      try{await Promise.race([(async()=>{await fbFlush();await FB.db.terminate()})(),new Promise(o=>setTimeout(o,1500))])}catch(e){}location.reload()},900)}
-  function coba(){if(!siap||dipakai())return;const diam=Date.now()-sentuh;/* di latar belakang Android membekukan halaman: tunggu sampai aplikasi dibuka lagi */if(document.hidden||navigator.onLine===false)return;if(diam>(document.body.classList.contains('teacher')?12000:2500))muat()}
-  setInterval(()=>{if(siap)coba()},1500);setInterval(cek,180000);setTimeout(cek,2500);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){setTimeout(cek,300);setTimeout(coba,600)}});addEventListener('online',()=>setTimeout(cek,1500));addEventListener('focus',()=>setTimeout(cek,300));
-  window.jUpd={cek:()=>{cek0=0;return cek()},dipakai,kini:KINI,status:()=>({baru,siap})};
-  /* sesudah dimuat ulang: kembali ke tab dan posisi tadi */
-  const b=ss.g(KJ);ss.d(KJ);if(b&&Date.now()-b.w<60000){const t0=Date.now(),iv=setInterval(()=>{if(Date.now()-t0>15000){clearInterval(iv);return}
-    const g=document.body.classList.contains('teacher');if(g!==b.t||!g&&(!P||document.querySelector('#vLearn').hidden)||g&&!/^t/.test(curTab))return;clearInterval(iv);
-    setTimeout(()=>{try{if(b.tab&&b.tab!==curTab&&b.tab!=='play')go(b.tab);setTimeout(()=>scrollTo(0,b.y||0),250);if(KINI>=b.v)toast('check','JELAS sudah versi terbaru')}catch(e){}},350)},250)}
-})();
