@@ -8,7 +8,9 @@ mkdir -p /home/claude/yt /tmp/w
 [ -f "$R/vidtest.html" ] || cp "$A/sosmed/perekam.html" "$R/vidtest.html"
 rm -rf "$R/vid/$id"; python3 "$A/video_suara.py" "$rek" "$R/vid/$id" "$id" >/dev/null
 [ -s "$R/vid/$id/waktu.json" ]
-( cd "$R" && exec python3 -m http.server 8770 >/dev/null 2>&1 ) & SRV=$!; trap 'kill $SRV 2>/dev/null || true' EXIT; sleep 2
+( cd "$R" && exec python3 -m http.server 8770 >/dev/null 2>&1 ) & SRV=$!; trap 'kill $SRV 2>/dev/null || true' EXIT
+for i in $(seq 20); do curl -fsS --noproxy localhost -o /dev/null http://localhost:8770/vidtest.html 2>/dev/null && break; sleep 1; done
+curl -sS --noproxy localhost -o /dev/null -w 'halaman %{http_code} ' http://localhost:8770/vidtest.html; curl -sS --noproxy localhost -o /dev/null -w 'vid.js %{http_code} %{size_download} %{content_type}\n' http://localhost:8770/vid.js
 export SAMPAI=$(python3 -c "import json;print(json.load(open('$A/sosmed/reels.json')).get('$id',99))")
 python3 "$A/sosmed/render.py" "$id"
 cd /home/claude/yt
