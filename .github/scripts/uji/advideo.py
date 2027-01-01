@@ -11,7 +11,7 @@ with P() as p:
         g.evaluate("()=>{const b=[...document.querySelectorAll('[data-adsec]')].find(b=>/Video/i.test(b.textContent));b.click()}");g.wait_for_timeout(5000)
         def pot(n):
             f=f'/tmp/w/av_{W}_{n}.png';g.screenshot(path=f);F.append((W,f))
-        pot(0);print(W,g.evaluate("()=>[...document.querySelectorAll('.advst button')].map(b=>b.innerText.replace(/\\n/g,' ')+(b.getAttribute('aria-pressed')==='true'?'*':''))"),'lebar lebih',g.evaluate("document.documentElement.scrollWidth-innerWidth"))
+        pot(0);print(W,g.evaluate("()=>[...document.querySelectorAll('.advsar button')].map(b=>b.innerText.replace(/\\n/g,' ')+(b.getAttribute('aria-pressed')==='true'?'*':''))"),'lebar lebih',g.evaluate("document.documentElement.scrollWidth-innerWidth"))
         g.evaluate("()=>document.querySelector('[data-avf=proses]').click()");g.wait_for_timeout(300);pot(1)
         g.evaluate("()=>document.querySelector('[data-avf=kosong]').click()");g.wait_for_timeout(300);print('baris',g.evaluate("document.querySelectorAll('.advfi').length"),g.evaluate("$('#avMore')&&$('#avMore').textContent"))
         g.evaluate("()=>$('#avC').click()");g.wait_for_timeout(400);pot(2);g.evaluate("()=>document.querySelector('#pop .gpb[data-c=k5]').click()");g.wait_for_timeout(300);g.evaluate("()=>document.querySelector('[data-avf=naskah]').click()");g.wait_for_timeout(300);pot(3)

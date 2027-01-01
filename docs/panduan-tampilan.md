@@ -30,3 +30,4 @@ Tiap unit dipasangkan satu per satu di `.github/scripts/uji/peta_unit.py` (disal
 - Gagal membaca data kelas guru TIDAK sama dengan kelas kosong.
 - Pembaruan otomatis tidak pernah memuat ulang saat aplikasi di latar belakang.
 - Uji: `uji/masuk.py`, `uji/tunda.py`, `uji/perbarui.py`.
+- Sebelum memakai nama kelas CSS baru, cari dulu di app.js DAN index.html (`grep -n "nama"`). Pernah bentrok: `.done`, `.advgo`, `.advst`.

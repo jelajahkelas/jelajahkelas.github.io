@@ -12,4 +12,4 @@ with P() as p:
         g.evaluate("k=>{const c=[...document.querySelectorAll('.vrcard')].find(c=>c.dataset.id.endsWith(k));c.scrollIntoView({block:'center'})}",k);g.locator(f".vrcard[data-id$='{k}'] .ssplay").click();g.wait_for_timeout(w)
         print(k,g.evaluate("k=>[document.querySelector(`.vrcard[data-id$='${k}'] .ssplay`).textContent,$('#toast').hidden?'':$('#toast').textContent]",k))
         if k=='_1_1':g.wait_for_timeout(1500);print('selesai →',g.evaluate("document.querySelector('.ssplay').textContent"))
-    print('galat',er)
+    g.evaluate("()=>document.querySelector('.sstudio .ssbody').scrollTo(0,0)");g.wait_for_timeout(300);g.screenshot(path='/tmp/w/st.png');print('kartu lebar',g.evaluate("document.querySelector('.vrcard').getBoundingClientRect().width"));print('galat',er)
