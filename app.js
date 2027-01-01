@@ -15808,58 +15808,36 @@ function advMeta(){return ADV.meta||[]}
 function advFor(c,s,u){return advMeta().find(m=>m.unit&&m.unit.c===c&&m.unit.s===s&&m.unit.t===u.t)||null}
 function advState(m){if(!m)return{k:'kosong',l:'Belum ada naskah',ic:'＋'};const r=ADV.st[m.id]||{},n=Object.keys(r.n||{}).length;
   if(r.kirim&&(r.done||0)<r.kirim)return{k:'proses',l:'Sedang diproses',ic:'⏳'};
-  if(!ADV.pub[m.id]&&r.minta){const v=advMp4(m);if(v.k==='proses')return{k:'rekam',l:'Video dibuat…',ic:'⏳'};if(v.k==='siap')return{k:'rekam',l:'Siap diunduh',ic:'⬇'}}
+  if(!ADV.pub[m.id]&&r.minta){const v=advMp4(m);if(v.k==='proses')return{k:'proses',l:'Video dibuat…',ic:'⏳',mp4:1};if(v.k==='siap')return{k:'rekam',l:'Siap diunduh',ic:'⬇'}}
   if(r.err&&(r.terbit||0)<(r.kirim||0))return{k:'rekam',l:'Gagal: '+r.err,ic:'!'};
   if(ADV.pub[m.id])return{k:'terbit',l:'Sudah terbit',ic:'✓'};
   if(n)return{k:'rekam',l:`Direkam ${n}/${m.n}`,ic:'🎙'};
   return{k:'naskah',l:'Siap direkam',ic:'🎙'}}
 async function advInit(){const box=$('#adVid');if(!box)return;if(!ADV.ld){box.innerHTML='<p class="note">Memuat…</p>';await vidLoad();ADV.meta=window.JVID&&JVID.meta?JVID.meta():[];ADV.ld=true}
-  if(!ADV.c){const f=advMeta()[0];ADV.c=f?f.unit.c:'sd1';ADV.s=f?f.unit.s:null}
   advDraw();advRefresh()}
-function advTok(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',r=new Uint32Array(22);crypto.getRandomValues(r);return [...r].map(x=>c[x%c.length]).join('')}
-const advLinkUrl=(vid,tok)=>`https://jelajahkelas.github.io/rekam-video.html?v=${vid}&t=${tok}`;
-async function advLinkNew(vid){const b=$('#avLB');b.disabled=true;try{const tok=advTok(),exp=Date.now()+7*864e5;await FB.db.doc('vlink/'+tok).set({vid,exp,at:Date.now()});toast('check','Link dibuat, berlaku 7 hari.');advLinksDraw()}catch(e){toast('lock','Gagal membuat link.')}b.disabled=false}
-async function advLinksDraw(){const box=$('#avLL');if(!box)return;let L=[];try{const q=await FB.db.collection('vlink').get();q.forEach(d=>L.push(Object.assign({tok:d.id},d.data())))}catch(e){}
-  L=L.filter(x=>x.exp>Date.now()).sort((x,y)=>y.at-x.at);const meta=id=>advMeta().find(m=>m.id===id)||{title:id};
-  box.innerHTML=L.length?L.map(x=>`<div class="advlr"><div class="grow"><b>${esc(meta(x.vid).title)}</b><small>berlaku sampai ${new Date(x.exp).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</small></div><button class="ghost press" data-lc="${x.tok}">Salin</button><button class="ghost press" data-lw="${x.tok}">WA</button><button class="ghost press" data-ld="${x.tok}" aria-label="Hapus link">✕</button></div>`).join(''):'<small class="advnone">Belum ada link aktif.</small>';
-  const get=t=>L.find(x=>x.tok===t);
-  box.querySelectorAll('[data-lc]').forEach(b=>b.onclick=async()=>{const x=get(b.dataset.lc);try{await navigator.clipboard.writeText(advLinkUrl(x.vid,x.tok));toast('check','Link disalin.')}catch(e){prompt('Salin link ini:',advLinkUrl(x.vid,x.tok))}});
-  box.querySelectorAll('[data-lw]').forEach(b=>b.onclick=()=>{const x=get(b.dataset.lw);window.open('https://wa.me/?text='+encodeURIComponent(`Halo, tolong isi suara untuk "${meta(x.vid).title}" di JELAS ya. Buka link ini, rekam tiap kalimat, lalu tekan Kirim:\n${advLinkUrl(x.vid,x.tok)}`),'_blank')});
-  box.querySelectorAll('[data-ld]').forEach(b=>b.onclick=async()=>{try{await FB.db.doc('vlink/'+b.dataset.ld).delete();advLinksDraw()}catch(e){toast('lock','Gagal menghapus.')}})}
 async function advRefresh(){const ms=advMeta();await Promise.all(ms.map(async m=>{
     try{const r=await fetch(m.audio+'waktu.json',{cache:'no-cache'});ADV.pub[m.id]=r.ok?1:0}catch(e){}
-    try{const d=await FB.db.doc('vrek/'+m.id).get();ADV.st[m.id]=d.exists?d.data()||{}:{}}catch(e){}}));advDraw()}
-function advDraw(){const box=$('#adVid');if(!box)return;const CV=COURSE_VIS(),cls=CV.find(c=>c.id===ADV.c)||CV[0];ADV.c=cls.id;
-  let sb=cls.subjects.find(x=>x.id===ADV.s)||cls.subjects[0];ADV.s=sb.id;
-  const cnt=c=>advMeta().filter(m=>m.unit&&m.unit.c===c).length,cntS=(c,s)=>advMeta().filter(m=>m.unit&&m.unit.c===c&&m.unit.s===s).length;
-  const allV=advMeta(),all=allV.filter(m=>!m.promo),pub=all.filter(m=>ADV.pub[m.id]).length;
-  const pct=all.length?Math.round(pub/all.length*100):0;
-  let h=`<div class="advtop"><div class="advprog"><div class="advpt"><b>${pub}</b> dari <b>${all.length}</b> video sudah terbit</div><div class="advbarx"><i style="width:${pct}%"></i></div></div>
-   <div class="advprog advlink"><div class="advlh"><div><b>Rekam lewat tim</b><small>Buat link untuk pengisi suara. Mereka cukup membuka link, merekam, lalu menekan Kirim.</small></div></div>
-    <div class="advlf"><select id="avLV" aria-label="Video yang direkam">${allV.slice().sort((x,y)=>(y.promo?1:0)-(x.promo?1:0)).map(m=>`<option value="${m.id}">${m.promo?'📣 ':''}${esc(m.title)} · ${esc(m.sub)}</option>`).join('')}</select><button class="primary press" id="avLB">Buat link</button></div><div id="avLL"></div></div></div>
-   <div class="advpicks"><button class="pick subjpick" id="avS" aria-haspopup="true"><span class="sg" style="background:${sb.color||'#1CB0F6'}">${sb.glyph||''}</span><span class="sn">${esc(sb.name)}</span><span class="caret">▾</span></button><button class="pick clspick" id="avC" aria-haspopup="true"><span>${esc(cls.name)}</span><span class="caret">▾</span></button></div>
-   <div class="vpth" style="--sc:${sb.color||'#1CB0F6'}"><div class="vpthd"><small>${esc(cls.full||cls.name)}</small><b>${esc(sb.name)}</b><span>${sb.units.length} bagian</span></div><div class="advleg">${[['terbit','✓','Terbit'],['proses','⏳','Diproses'],['rekam','🎙','Direkam'],['naskah','🎙','Siap'],['kosong','＋','Kosong']].map(([k,i,l])=>`<span><i class="vdot st-${k}">${i}</i>${l}</span>`).join('')}</div>`;
-  {const F=ADV.f||'all',unitV=all.filter(m=>m.unit),isS=m=>{const k=advState(m).k;return k==='terbit'||k==='proses'},nS=unitV.filter(isS).length;
-   const chips=`<div class="aduchips advf" role="group" aria-label="Saring video">${[['all','Semua',unitV.length],['belum','Belum ada suara',unitV.length-nS],['sudah','Sudah ada suara',nS]].map(([k,l,n])=>`<button class="aduchip" data-avf="${k}" aria-pressed="${F===k}">${l} <b>${n}</b></button>`).join('')}</div>`;
-   const bindF=()=>box.querySelectorAll('[data-avf]').forEach(b=>b.onclick=()=>{ADV.f=b.dataset.avf;advDraw()});
-   if(F!=='all'){const L=unitV.filter(m=>F==='sudah'?isS(m):!isS(m)).map(m=>{const c=CV.find(x=>x.id===m.unit.c),s=c&&c.subjects.find(x=>x.id===m.unit.s),ui=s?s.units.findIndex(u=>u.t===m.unit.t):-1;return c&&s&&ui>=0?{m,c,s,ui}:null}).filter(Boolean);
-     h=h.slice(0,h.indexOf('<div class="advpicks">'))+chips+`<div class="advflist">${L.length?L.map((x,i)=>{const st=advState(x.m);return `<button class="advfi press" data-avfi="${i}"><span class="sg" style="background:${x.s.color||'#1CB0F6'}">${x.s.glyph||''}</span><span class="advft"><b>${esc(x.s.units[x.ui].t)}</b><small>${esc(x.c.name)} · ${esc(x.s.name)}</small></span><span class="vchip st-${st.k}">${st.l}</span></button>`}).join(''):`<p class="note">${F==='sudah'?'Belum ada video yang sudah diberi suara.':'Semua video sudah diberi suara. Mantap!'}</p>`}</div>`;
-     box.innerHTML=h;hydrate(box);$('#avLB').onclick=()=>advLinkNew($('#avLV').value);advLinksDraw();bindF();
-     box.querySelectorAll('[data-avfi]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.avfi];advPop(x.c,x.s,x.ui)});return}
-   h=h.replace('<div class="advpicks">',chips+'<div class="advpicks">');setTimeout(bindF,0)}
-  const OF=[0,-46,-70,-46,0,46,70,46];
-  sb.units.forEach((u,ui)=>{const m=advFor(cls.id,sb.id,u),st=advState(m);
-    h+=`<div class="vprow" style="--x:${OF[ui%OF.length]}px"><button class="vnode st-${st.k} press" data-avu="${ui}" aria-label="Video ${esc(u.t)}: ${st.l}"><i data-icon="play"></i><span class="vbad">${st.ic}</span></button><div class="vlab"><small>Bagian ${ui+1}</small><b>${esc(u.t)}</b><span class="vchip st-${st.k}">${st.l}</span></div></div>`});
-  h+='</div>';box.innerHTML=h;hydrate(box);
-  $('#avLB').onclick=()=>advLinkNew($('#avLV').value);advLinksDraw();
+    try{const d=await FB.db.doc('vrek/'+m.id).get();ADV.st[m.id]=d.exists?d.data()||{}:{}}catch(e){}}));ADV.siap=1;advDraw()}
+/* Satu daftar untuk semua bagian pelajaran. Lima status di atas = keterangan sekaligus saringan. */
+const ADF=[['kosong','＋','Kosong','Semua bagian di sini sudah punya naskah video.'],['naskah','🎙','Siap','Tidak ada yang menunggu direkam.'],['rekam','✓','Direkam','Belum ada rekaman. Buka “Siap” untuk mulai merekam.'],['proses','⏳','Diproses','Tidak ada yang sedang diproses.'],['terbit','★','Terbit','Belum ada video yang terbit di sini.']];
+function advDraw(){const box=$('#adVid');if(!box)return;const CV=COURSE_VIS(),all=advMeta().filter(m=>!m.promo),pub=all.filter(m=>ADV.pub[m.id]).length;
+  const cls=CV.find(c=>c.id===ADV.c)||null,SB=[];(cls?[cls]:CV).forEach(c=>c.subjects.forEach(x=>{if(!SB.some(y=>y.id===x.id))SB.push(x)}));const sb=SB.find(x=>x.id===ADV.s)||null;if(!sb)ADV.s=null;
+  const L=[];(cls?[cls]:CV).forEach(c=>c.subjects.forEach(x=>{if(sb&&x.id!==sb.id)return;x.units.forEach((u,ui)=>{const m=advFor(c.id,x.id,u);L.push({c,x,u,ui,m,st:advState(m)})})}));
+  const N={};L.forEach(o=>N[o.st.k]=(N[o.st.k]||0)+1);if(!ADV.f&&ADV.siap)ADV.f=N.rekam?'rekam':N.naskah?'naskah':'terbit';
+  const F=ADV.f||'',D=L.filter(o=>o.st.k===F),mx=ADV.mx||40;
+  /* keterangan di kanan hanya bila menambah informasi di luar nama saringan */
+  const ket=o=>{if(!o.m)return'';const n=Object.keys((ADV.st[o.m.id]||{}).n||{}).length,v=advMp4(o.m);return v.k==='siap'?'⬇ Siap diunduh':o.st.k==='proses'?o.st.l:/^Gagal/.test(o.st.l)?'Gagal':n&&n<o.m.n?`${n}/${o.m.n}`:n&&F==='terbit'?'Ada rekamanmu':''};
+  box.innerHTML=`<div class="advprog"><div class="advpt"><b>${pub}</b> dari <b>${all.length}</b> video sudah terbit</div><div class="advbarx"><i style="width:${all.length?Math.round(pub/all.length*100):0}%"></i></div></div>
+   <div class="advpicks"><button class="pick subjpick" id="avS" aria-haspopup="true">${sb?`<span class="sg" style="background:${sb.color}">${sb.glyph}</span>`:''}<span class="sn">${sb?esc(sb.name):'Semua mapel'}</span><span class="caret">▾</span></button><button class="pick clspick" id="avC" aria-haspopup="true"><span>${cls?esc(cls.name):'Semua kelas'}</span><span class="caret">▾</span></button></div>
+   <div class="advst" role="group" aria-label="Saring status video">${ADF.map(([k,i,l])=>`<button class="press st-${k}" data-avf="${k}" aria-pressed="${F===k}"><i class="vdot st-${k}">${i}</i><b>${N[k]||0}</b><span>${l}</span></button>`).join('')}</div>
+   <div class="advflist">${!F?'<p class="note">Memuat…</p>':D.length?D.slice(0,mx).map((o,i)=>{const t=ket(o);return `<button class="advfi press" data-avfi="${i}"><span class="sg" style="background:${o.x.color||'#1CB0F6'}">${o.x.glyph||''}</span><span class="advft"><b>${esc(o.u.t)}</b><small>${esc(o.c.name)} · ${esc(o.x.name)}</small>${t?`<span class="vchip st-${o.st.k}">${t}</span>`:''}</span><span class="vgo" aria-hidden="true">›</span></button>`}).join('')+(D.length>mx?`<button class="ghost press" id="avMore">Tampilkan lagi (${D.length-mx})</button>`:''):`<p class="note">${ADF.find(x=>x[0]===F)[3]}</p>`}</div>`;
+  hydrate(box);box.querySelectorAll('[data-avf]').forEach(b=>b.onclick=()=>{ADV.f=b.dataset.avf;ADV.mx=40;advDraw()});
+  box.querySelectorAll('[data-avfi]').forEach(b=>b.onclick=()=>{const o=D[+b.dataset.avfi];advPop(o.c,o.x,o.ui)});if($('#avMore'))$('#avMore').onclick=()=>{ADV.mx=mx+60;advDraw()};
   {const pp=$('#pop');if(pp&&pp.parentElement!==document.body)document.body.appendChild(pp)}
-  $('#avC').onclick=e=>{e.stopPropagation();if(!$('#pop').hidden&&$('#pop').dataset.k==='ac'){closePop();return}
-    openPop($('#avC'),`<h4>Pilih kelas</h4>`+gradeGridHTML(cls.id));$('#pop').dataset.k='ac';$('#pop').style.zIndex='100000';
-    $('#pop').querySelectorAll('.gpb').forEach(b=>{const n=cnt(b.dataset.c);if(n)b.insertAdjacentHTML('beforeend',`<em class="advbadge">${n}</em>`);b.onclick=()=>{ADV.c=b.dataset.c;ADV.s=null;closePop();advDraw()}})};
-  $('#avS').onclick=e=>{e.stopPropagation();if(!$('#pop').hidden&&$('#pop').dataset.k==='as'){closePop();return}
-    openPop($('#avS'),`<h4>Mata pelajaran · ${esc(cls.name)}</h4>`+cls.subjects.map(x=>{const n=cntS(cls.id,x.id);return `<button class="row" data-s="${x.id}" aria-current="${x.id===sb.id}"><span class="sg" style="background:${x.color}">${x.glyph}</span><span class="grow">${esc(x.name)}<small>${x.units.length} unit · ${n?n+' video':'belum ada video'}</small></span></button>`}).join(''));$('#pop').dataset.k='as';$('#pop').style.zIndex='100000';
-    $('#pop').querySelectorAll('.row[data-s]').forEach(b=>b.onclick=()=>{ADV.s=b.dataset.s;closePop();advDraw()})};
-  box.querySelectorAll('[data-avu]').forEach(b=>b.onclick=()=>advPop(cls,sb,+b.dataset.avu))}
+  const buka=(b,k,h,f)=>b.onclick=e=>{e.stopPropagation();if(!$('#pop').hidden&&$('#pop').dataset.k===k){closePop();return}openPop(b,h);$('#pop').dataset.k=k;$('#pop').style.zIndex='100000';f($('#pop'))};
+  const ganti=o=>{Object.assign(ADV,o,{mx:40});closePop();advDraw()};
+  buka($('#avC'),'ac',`<h4>Pilih kelas</h4><button class="row" data-semua aria-current="${!cls}"><span class="grow">Semua kelas</span></button>`+gradeGridHTML(cls?cls.id:''),p=>{p.querySelector('[data-semua]').onclick=()=>ganti({c:null});p.querySelectorAll('.gpb').forEach(b=>b.onclick=()=>ganti({c:b.dataset.c}))});
+  buka($('#avS'),'as',`<h4>Mata pelajaran${cls?' · '+esc(cls.name):''}</h4><button class="row" data-s="" aria-current="${!sb}"><span class="grow">Semua mapel</span></button>`+SB.map(x=>`<button class="row" data-s="${x.id}" aria-current="${!!sb&&x.id===sb.id}"><span class="sg" style="background:${x.color}">${x.glyph}</span><span class="grow">${esc(x.name)}</span></button>`).join(''),p=>p.querySelectorAll('.row[data-s]').forEach(b=>b.onclick=()=>ganti({s:b.dataset.s||null})))}
 /* Video MP4 dengan suara admin untuk FB/IG. Aplikasi tetap memakai suara bawaannya. Dibuat workflow video-suara.yml (job mp4). */
 function advMp4(m){const r=ADV.st[m.id]||{},n=Object.keys(r.n||{}).length,mt=+r.minta||0,jd=+r.jadi||0;if(n<m.n)return{k:'kurang',sisa:m.n-n};
   if(mt>jd&&Date.now()-mt<90*6e4)return{k:'proses',mnt:Math.max(0,Math.round((Date.now()-mt)/6e4))};
@@ -15872,8 +15850,8 @@ function advMp4HTML(m){const v=advMp4(m);if(v.k==='kurang')return'';const btn=t=
    :(v.err?`<p class="note" style="color:var(--bad);font-weight:700;margin:0">${esc(v.err)}. Coba buat lagi.</p>`:'')+btn('Buat video dengan suaraku')}
 function advPop(cls,sb,ui){const u=sb.units[ui],m=advFor(cls.id,sb.id,u),st=advState(m),r=(m&&ADV.st[m.id])||{},n=Object.keys(r.n||{}).length;
   const body=!m?`<p class="sub">Naskah dan animasi video untuk bagian ini belum dibuat. Minta Claude membuatkannya, lalu rekam narasinya di sini.</p>`
-   :`<p class="sub">${m.n} kalimat narasi. ${st.k==='terbit'?'Video sudah memakai suaramu.':st.k==='proses'?'Suaramu sedang dirapikan dan akan terbit otomatis (biasanya 2–5 menit).':n>=m.n?'Semua kalimat sudah direkam. Buat videonya untuk diunggah ke FB dan IG. Di aplikasi tetap suara bawaan.':'Sebelum direkam, video memakai suara bawaan HP.'}</p>
-    <div class="advbtns">${advMp4HTML(m)}<button class="${n>=m.n?'ghost':'primary'} press" data-ap="rec">🎙 ${n>=m.n?'Dengar / rekam ulang':n?'Lanjut rekam':st.k==='terbit'?'Rekam ulang':'Rekam narasi'}</button><button class="ghost press" data-ap="play">▶ Tonton video</button>${n>=m.n&&st.k!=='proses'&&!(st.k==='terbit'&&(r.done||0)>=(r.upd||0))?'<button class="ghost press" data-ap="send">Pakai suaraku di aplikasi</button>':''}</div>`;
+   :`<p class="sub">${m.n} kalimat narasi. ${st.k==='terbit'&&n<m.n?'Video sudah memakai suara.':st.k==='proses'&&!st.mp4?'Suaramu sedang dirapikan dan akan terbit otomatis (biasanya 2–5 menit).':n>=m.n?'Semua kalimat sudah direkam. Buat videonya untuk diunggah ke FB dan IG. Di aplikasi tetap suara bawaan.':'Sebelum direkam, video memakai suara bawaan HP.'}</p>
+    <div class="advbtns">${advMp4HTML(m)}<button class="${n>=m.n?'ghost':'primary'} press" data-ap="rec">🎙 ${n>=m.n?'Dengar / rekam ulang':n?'Lanjut rekam':st.k==='terbit'?'Rekam ulang':'Rekam narasi'}</button><button class="ghost press" data-ap="play">▶ Tonton video</button>${n>=m.n&&(st.k!=='proses'||st.mp4)&&!(st.k==='terbit'&&(r.done||0)>=(r.upd||0))?'<button class="ghost press" data-ap="send">Pakai suaraku di aplikasi</button>':''}</div>`;
   openModal(`<div class="advpop"><button class="xbtn press" id="avX" aria-label="Tutup">✕</button><div class="advph"><span class="vnode st-${st.k}"><i data-icon="play"></i></span><div><small>${esc(cls.name)} · ${esc(sb.name)} · Bagian ${ui+1}</small><h3>${esc(u.t)}</h3><span class="vchip st-${st.k}">${st.l}</span></div></div>${body}</div>`);
   /* pantau: begitu video jadi, tombol unduh muncul sendiri */
   let lepas=null;const lp=()=>{if(lepas){lepas();lepas=null}},kotak=document.querySelector('#mbox .advpop'),hidup=()=>kotak&&kotak.isConnected&&!$('#modal').hidden;
