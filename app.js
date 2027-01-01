@@ -15807,6 +15807,7 @@ async function advPing(){try{if(!FB.cfg||!FB.cfg.pushUrl||!FBX.user)return;const
 function advMeta(){return ADV.meta||[]}
 function advFor(c,s,u){return advMeta().find(m=>m.unit&&m.unit.c===c&&m.unit.s===s&&m.unit.t===u.t)||null}
 function advState(m){if(!m)return{k:'kosong',l:'Belum ada naskah',ic:'＋'};const r=ADV.st[m.id]||{},n=Object.keys(r.n||{}).length;
+  if(r.balik&&(r.balikok||0)<r.balik)return{k:'proses',l:'Mengembalikan suara…',ic:'⏳',mp4:1,balik:1};
   if(r.kirim&&(r.done||0)<r.kirim)return{k:'proses',l:'Sedang diproses',ic:'⏳'};
   if(!ADV.pub[m.id]&&r.minta){const v=advMp4(m);if(v.k==='proses')return{k:'proses',l:'Video dibuat…',ic:'⏳',mp4:1};if(v.k==='siap')return{k:'rekam',l:'Siap diunduh',ic:'⬇'}}
   if(r.err&&(r.terbit||0)<(r.kirim||0))return{k:'rekam',l:'Gagal: '+r.err,ic:'!'};
@@ -15848,10 +15849,12 @@ function advMp4HTML(m){const v=advMp4(m);if(v.k==='kurang')return'';const btn=t=
   return v.k==='proses'?`<div class="advmp4"><b>⏳ Videomu sedang dibuat</b><small>Sudah ${v.mnt} menit. Biasanya 10–20 menit, video 3D bisa sampai 1 jam. Halaman ini boleh ditutup.</small></div>`
    :v.k==='siap'?`<a class="primary press advdl" href="${v.url}" target="_blank" rel="noopener" download>⬇ Unduh video suaraku <small>${v.mb} MB</small></a>${v.basi?btn('Buat ulang (ada rekaman baru)').replace('primary','ghost'):''}`
    :(v.err?`<p class="note" style="color:var(--bad);font-weight:700;margin:0">${esc(v.err)}. Coba buat lagi.</p>`:'')+btn('Buat video dengan suaraku')}
-function advPop(cls,sb,ui){const u=sb.units[ui],m=advFor(cls.id,sb.id,u),st=advState(m),r=(m&&ADV.st[m.id])||{},n=Object.keys(r.n||{}).length;
+/* suara yang sedang dipakai aplikasi: rekaman admin, AI, atau suara HP */
+const advSuara=m=>{const r=ADV.st[m.id]||{};return ADV.pub[m.id]?(r.terbit?'aku':'ai'):'hp'};
+function advPop(cls,sb,ui){const u=sb.units[ui],m=advFor(cls.id,sb.id,u),st=advState(m),r=(m&&ADV.st[m.id])||{},n=Object.keys(r.n||{}).length,sr=m?advSuara(m):'';
   const body=!m?`<p class="sub">Naskah dan animasi video untuk bagian ini belum dibuat. Minta Claude membuatkannya, lalu rekam narasinya di sini.</p>`
-   :`<p class="sub">${m.n} kalimat narasi. ${st.k==='terbit'&&n<m.n?'Video sudah memakai suara.':st.k==='proses'&&!st.mp4?'Suaramu sedang dirapikan dan akan terbit otomatis (biasanya 2–5 menit).':n>=m.n?'Semua kalimat sudah direkam. Buat videonya untuk diunggah ke FB dan IG. Di aplikasi tetap suara bawaan.':'Sebelum direkam, video memakai suara bawaan HP.'}</p>
-    <div class="advbtns">${advMp4HTML(m)}<button class="${n>=m.n?'ghost':'primary'} press" data-ap="rec">🎙 ${n>=m.n?'Dengar / rekam ulang':n?'Lanjut rekam':st.k==='terbit'?'Rekam ulang':'Rekam narasi'}</button><button class="ghost press" data-ap="play">▶ Tonton video</button>${n>=m.n&&(st.k!=='proses'||st.mp4)&&!(st.k==='terbit'&&(r.done||0)>=(r.upd||0))?'<button class="ghost press" data-ap="send">Pakai suaraku di aplikasi</button>':''}</div>`;
+   :`<p class="sub">${m.n} kalimat narasi. Suara di aplikasi: <b>${st.balik?'sedang dikembalikan ke bawaan':st.k==='proses'&&!st.mp4?'sedang diganti ke suaramu':sr==='aku'?'suaramu':sr==='ai'?'suara AI':'suara HP'}</b>.${n>=m.n?' Video yang diunduh selalu memakai suaramu.':''}</p>
+    <div class="advbtns">${advMp4HTML(m)}<button class="${n>=m.n?'ghost':'primary'} press" data-ap="rec">🎙 ${n>=m.n?'Dengar / rekam ulang':n?'Lanjut rekam':st.k==='terbit'?'Rekam ulang':'Rekam narasi'}</button><button class="ghost press" data-ap="play">▶ Tonton video</button>${st.balik||st.k==='proses'&&!st.mp4?'':(n>=m.n&&(sr!=='aku'||(r.upd||0)>(r.done||0))?`<button class="ghost press" data-ap="send">${sr==='aku'?'Pakai rekaman terbaruku di aplikasi':'Pakai suaraku di aplikasi'}</button>`:'')+(sr==='aku'?'<button class="ghost press" data-ap="balik">↩ Kembali ke suara bawaan</button>':'')}</div>`;
   openModal(`<div class="advpop"><button class="xbtn press" id="avX" aria-label="Tutup">✕</button><div class="advph"><span class="vnode st-${st.k}"><i data-icon="play"></i></span><div><small>${esc(cls.name)} · ${esc(sb.name)} · Bagian ${ui+1}</small><h3>${esc(u.t)}</h3><span class="vchip st-${st.k}">${st.l}</span></div></div>${body}</div>`);
   /* pantau: begitu video jadi, tombol unduh muncul sendiri */
   let lepas=null;const lp=()=>{if(lepas){lepas();lepas=null}},kotak=document.querySelector('#mbox .advpop'),hidup=()=>kotak&&kotak.isConnected&&!$('#modal').hidden;
@@ -15861,6 +15864,7 @@ function advPop(cls,sb,ui){const u=sb.units[ui],m=advFor(cls.id,sb.id,u),st=advS
     if(k==='play'){closeModal();openVideo(m.id)}
     if(k==='mp4'){b.disabled=true;try{await advMinta(m);toast('check','Videomu mulai dibuat. Cek lagi 10–20 menit lagi.');advPop(cls,sb,ui);advDraw()}catch(e){b.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}return}
     if(k==='rec'){closeModal();advStudio(m)}
+    if(k==='balik'){b.disabled=true;try{const now=Date.now();await FB.db.doc('vrek/'+m.id).set({balik:now},{merge:true});ADV.st[m.id]=Object.assign({},r,{balik:now});advPing();toast('check','Aplikasi kembali ke suara bawaan dalam beberapa menit. Rekamanmu tetap tersimpan.');closeModal();advDraw()}catch(e){b.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}return}
     if(k==='send'){b.disabled=true;try{await FB.db.doc('vrek/'+m.id).set({kirim:Date.now()},{merge:true});ADV.st[m.id]=Object.assign({},r,{kirim:Date.now()});FB.db.doc('vrek/_antre').set({at:Date.now()}).catch(()=>{});advPing();toast('check','Terkirim. Video segera diproses, biasanya terbit dalam 2–4 menit.');closeModal();advDraw()}catch(e){b.disabled=false;toast('lock','Gagal mengirim. Periksa koneksi.')}}})}
 function advStudio(m){const sc=JVID.script(m.id);if(!sc)return;const items=[];sc.scenes.forEach((s,si)=>s.beats.forEach((t,bi)=>items.push({id:`${m.id}_${si+1}_${bi+1}`,si,t})));
   const r=ADV.st[m.id]||{},have=Object.assign({},r.n||{}),cache={};let cur=null,mr=null,chunks=[],stream=null,t0=0,tick=null,tmo=null;

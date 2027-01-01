@@ -39,6 +39,17 @@ if (MODE === 'naskah') {
   const at = String((d && d.at) || 0), old = fs.existsSync(st) ? fs.readFileSync(st, 'utf8') : '';
   if (at !== old) { fs.writeFileSync(st, at); process.exit(old === '' ? 1 : 0); }
   process.exit(1);
+} else if (MODE === 'balik') {
+  // admin meminta aplikasi kembali memakai suara bawaan: salinan AI di vid-ai/{id}; kalau tidak ada, aplikasi memakai suara HP
+  const L = (await C.listDocs('vrek')).filter((d) => /^[a-z0-9-]+$/i.test(d.id) && d.balik && (d.balikok || 0) < d.balik);
+  for (const d of L) {
+    const a = 'vid-ai/' + d.id, v = 'vid/' + d.id;
+    if (d.terbit) { fs.rmSync(v, { recursive: true, force: true }); if (fs.existsSync(a)) fs.cpSync(a, v, { recursive: true }); }
+    console.log(d.id, fs.existsSync(v) ? ': suara AI' : ': suara HP');
+  }
+  fs.writeFileSync('/tmp/balik.json', JSON.stringify(L.map((d) => ({ id: d.id, balik: d.balik }))));
+} else if (MODE === 'balik-tandai') {
+  for (const d of JSON.parse(fs.readFileSync('/tmp/balik.json', 'utf8'))) await C.patchDoc('vrek/' + d.id, { balikok: d.balik, terbit: 0 });
 } else if (MODE === 'antre-mp4') {
   const n = (await C.listDocs('vrek')).filter(mintaMp4).length;
   console.log('Permintaan MP4:', n);
@@ -69,7 +80,7 @@ if (MODE === 'naskah') {
       fs.writeFileSync(`${dir}/${cid}.${extOf(m[1])}`, Buffer.from(m[2], 'base64'));
     }
     fs.writeFileSync(`${dir}/naskah.txt`, L.map(([a, b]) => a + '\t' + b).join('\n'));
-    jobs.push({ id: d.id, kirim: d.kirim || 0, minta: d.minta || 0 });
+    jobs.push({ id: d.id, milik: d.terbit ? 1 : 0, kirim: d.kirim || 0, minta: d.minta || 0 });
     console.log(d.id, ':', L.length, 'kalimat siap diproses');
   }
   fs.writeFileSync(`${OUT}/jobs.json`, JSON.stringify(jobs));

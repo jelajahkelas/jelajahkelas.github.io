@@ -35,6 +35,7 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          bash .github/scripts/video-balik.sh || echo "Mengembalikan suara gagal, dicoba lagi nanti."
           node .github/scripts/video-suara.mjs tarik
           if [ -s /tmp/vr/jobs.json ] && [ "$(cat /tmp/vr/jobs.json)" != "[]" ]; then bash .github/scripts/video-proses.sh; fi
       - name: Cek permintaan video MP4

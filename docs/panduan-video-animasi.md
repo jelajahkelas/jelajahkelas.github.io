@@ -463,4 +463,5 @@ Semua video pelajaran sudah punya simulasi (17 terakhir: statis12 … bagipecaha
 - Suara bawaan di aplikasi tetap suara AI/HP. Rekaman pemilik dipakai untuk video FB/IG.
 - Web admin → Video → bagian → **Buat video dengan suaraku** (`vrek/{id}.minta`) → workflow `video-suara.yml` job `mp4` → `sosmed/mp4-suaraku.sh` → Releases tag `video-suara` (`jelas-{id}.mp4`) → tombol **Unduh**.
 - Video yang Reels-nya hanya sebagian adegan didaftarkan di `sosmed/reels.json` (jumlah adegan).
+- **Pakai suaraku di aplikasi** mencadangkan suara AI ke `vid-ai/{id}`; **Kembali ke suara bawaan** (`vrek.balik`) memulihkannya. Tanpa cadangan, aplikasi memakai suara HP.
 - `import()` berkas 3D harus memakai `new URL(..., document.baseURI)`, karena web admin beralamat lain. Uji: `uji/admin3d.py`, `uji/putarrekam.py`, `uji/mp4tombol.py`.
