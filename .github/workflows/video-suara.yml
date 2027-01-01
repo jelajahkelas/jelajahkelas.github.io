@@ -47,7 +47,7 @@ jobs:
   mp4:
     needs: terbitkan
     if: needs.terbitkan.outputs.mp4 == '1' || inputs.uji
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     concurrency:
       group: video-mp4
@@ -60,7 +60,7 @@ jobs:
       - name: Siapkan alat
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          python3 -m pip install --quiet --break-system-packages numpy scipy playwright
+          python3 -m pip install --quiet --break-system-packages numpy scipy playwright==1.63.0
           python3 -m playwright install --with-deps chromium >/dev/null
           sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && ln -s "$GITHUB_WORKSPACE" /home/claude/jelajahkelas.github.io
       - name: Buat video

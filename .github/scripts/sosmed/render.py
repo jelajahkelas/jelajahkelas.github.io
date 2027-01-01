@@ -7,7 +7,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=await b.new_page(viewport={'width':540,'height':960},device_scale_factor=2)
     pg.on('pageerror',lambda e:print('galat halaman:',str(e)[:300],flush=True));pg.on('response',lambda r:r.status>=400 and print(r.status,r.url,flush=True));pg.on('requestfailed',lambda r:print('gagal muat:',r.url,r.failure,flush=True))
-    await pg.goto('http://localhost:8770/vidtest.html');await pg.wait_for_function('window.JVID&&JVID.open',timeout=60000);await pg.wait_for_timeout(800)
+    await pg.goto('http://localhost:8770/vidtest.html');await pg.wait_for_function('window.JVID&&JVID.open',timeout=60000,polling=200);await pg.wait_for_timeout(800)
     await pg.evaluate(f"JVID.open('{vid}',{{rec:true,sos:true}})");await pg.wait_for_selector('#jvid canvas',timeout=30000);await pg.wait_for_timeout(2500)
     await pg.evaluate("JVID.close()");await pg.wait_for_timeout(500)
     await pg.evaluate(f"JVID.open('{vid}',{{rec:true,sos:true}})");await pg.wait_for_selector('#jvid canvas',timeout=30000);await pg.wait_for_timeout(800)
