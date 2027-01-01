@@ -5,7 +5,7 @@
 set -eu
 id=$1; rek=$2; hasil=$3; R=/home/claude/jelajahkelas.github.io; A=$R/.github/scripts
 mkdir -p /home/claude/yt /tmp/w
-[ -f "$R/vidtest.html" ] || cp "$A/sosmed/vidtest.html" "$R/vidtest.html"
+[ -f "$R/vidtest.html" ] || cp "$A/sosmed/perekam.html" "$R/vidtest.html"
 rm -rf "$R/vid/$id"; python3 "$A/video_suara.py" "$rek" "$R/vid/$id" "$id" >/dev/null
 [ -s "$R/vid/$id/waktu.json" ]
 ( cd "$R" && exec python3 -m http.server 8770 >/dev/null 2>&1 ) & SRV=$!; trap 'kill $SRV 2>/dev/null || true' EXIT; sleep 2
