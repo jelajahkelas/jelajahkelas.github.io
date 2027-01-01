@@ -9097,8 +9097,8 @@ function spColors(){const a=(typeof avNorm==='function'&&P)?avNorm(P.avatar):{};
   if(a.shirt==='pramuka')shirt='#B98A56';const pants=pick('bc',a.bc)||'#2B3350';return {skin,skin2:shade(skin,.88),shirt,shirt2:shade(shirt,.82),pants,pants2:shade(pants,.8),legs:hijab?pants:skin,shoe:'#5A5A64',hair,hijab,tail,uarm:hijab?shirt:skin,arm:hijab?shirt:skin,arm2:hijab?shade(shirt,.82):shade(skin,.88)}}
 /* peraga 3D (gerak3d.js): model dari Blender, gerak dihitung langsung. Kalau HP tidak mendukung, kembali ke gambar lama */
 /* dunia game 3D: dimuat saat game pertama dibuka; HP tanpa WebGL2 tetap memakai gambar 2D */
-let GD3=null;function gd3Muat(){return GD3||(GD3=(async()=>{const c=document.createElement('canvas');if(!c.getContext('webgl2'))throw Error('webgl');await import('./game3d.js?v=4');await import('./pulang3d.js?v=3').catch(()=>{});return window.GAME3D})().catch(e=>{setTimeout(()=>{GD3=null},15e3);return null}))}
-let G3P=null;function g3Muat(){return G3P||(G3P=(async()=>{const c=document.createElement('canvas');if(!(c.getContext('webgl2')))throw Error('webgl');await import('./gerak3d.js?v=5');return window.GERAK3D})().catch(e=>{setTimeout(()=>{G3P=null},15e3);throw e}))}
+let GD3=null;function gd3Muat(){return GD3||(GD3=(async()=>{const c=document.createElement('canvas');if(!c.getContext('webgl2'))throw Error('webgl');await import(new URL('game3d.js?v=4',document.baseURI).href);await import(new URL('pulang3d.js?v=3',document.baseURI).href).catch(()=>{});return window.GAME3D})().catch(e=>{setTimeout(()=>{GD3=null},15e3);return null}))}
+let G3P=null;function g3Muat(){return G3P||(G3P=(async()=>{const c=document.createElement('canvas');if(!(c.getContext('webgl2')))throw Error('webgl');await import(new URL('gerak3d.js?v=5',document.baseURI).href);return window.GERAK3D})().catch(e=>{setTimeout(()=>{G3P=null},15e3);throw e}))}
 /* peraga memakai avatar murid sendiri; kalau modelnya gagal dimuat, kembali ke peraga biasa dengan warna yang sama */
 function g3Figur(){const c=av3Cfg(P&&P.avatar);return Promise.race([av3Muat().then(A=>A.olahraga(c)).then(()=>({figur:()=>window.AVATAR3D.olahraga(c)})),new Promise(r=>setTimeout(()=>r({}),12e3))]).catch(()=>({}))}
 function g3Warna(){const c=spColors(),P_=P&&P.gender==='P',gelap=h=>{const n=parseInt(String(h).slice(1),16);return '#'+[16,8,0].map(k=>Math.round(((n>>k)&255)*.68).toString(16).padStart(2,'0')).join('')};return {jk:P_?'P':'L',warna:{kulit:c.skin,baju:c.shirt,baju2:gelap(c.shirt),celana:c.pants,rambut:c.tail===false&&!P_&&/peci|sorban|topi|kupluk/.test(avNorm(P.avatar).hair)?'#241712':c.hair,hijab:P_&&c.hijab?c.hijab:'#F3ECFF'}}}
@@ -11213,7 +11213,7 @@ function fbFlush(){const u=FBX.user;if(!u||!SESSION)return Promise.resolve();let
 
 /* ---------- masuk otomatis (sekali login, perangkat mengingat) ---------- */
 /* Setiap permintaan saat masuk punya batas waktu. Server lambat → pakai data tersimpan di HP; simpanan HP macet → muat ulang sekali tanpa simpanan. */
-const ambil=(ref,src,ms)=>new Promise((ok,no)=>{const t=setTimeout(()=>no({code:'unavailable',lambat:true,message:'Server lambat menjawab'}),ms);(src?ref.get({source:src}):ref.get()).then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);no(e)})});
+const ambil=window.ambil=(ref,src,ms)=>new Promise((ok,no)=>{const t=setTimeout(()=>no({code:'unavailable',lambat:true,message:'Server lambat menjawab'}),ms);(src?ref.get({source:src}):ref.get()).then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);no(e)})});
 const luring=()=>navigator.onLine===false;
 function macetUlang(){try{if(sessionStorage.getItem('jk_macet'))return false;sessionStorage.setItem('jk_macet','1');sessionStorage.setItem('jk_nofs','1')}catch(e){return false}location.reload();return true}
 /* server dulu (data terbaru); kalau lambat, salinan di HP. Hasil: {snap,lama} */
@@ -15877,16 +15877,25 @@ function advStudio(m){const sc=JVID.script(m.id);if(!sc)return;const items=[];sc
    <div class="ssbody"><div class="advbar"><div class="prog"><i></i></div><b class="advn"></b><button class="primary press advsend" disabled>Kirim</button></div>${items.map(it=>{let x='';if(it.si!==last){last=it.si;x=`<h3>${it.si+1}. ${esc(sc.scenes[it.si].label)}</h3>`}
     return x+`<div class="vrcard" data-id="${it.id}"><span class="no">${++no}</span><div class="grow"><div class="tx">${esc(it.t)}</div><small class="st"></small></div><div class="bt"><button class="ssrec press">● Rekam</button><button class="ssplay press">▶</button></div></div>`}).join('')}</div>`;
   document.body.appendChild(ov);
-  const close=()=>{try{if(mr&&mr.state==='recording')mr.stop()}catch(e){}try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}clearInterval(tick);ov.remove();advDraw()};
+  const close=()=>{pstop();try{if(mr&&mr.state==='recording')mr.stop()}catch(e){}try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}clearInterval(tick);ov.remove();advDraw()};
   ov.querySelector('.xbtn').onclick=close;{const w=ov.querySelector('.advwatch');if(w)w.onclick=()=>openVideo(m.id)}
   const draw=()=>{ov.querySelectorAll('.vrcard').forEach(c=>{const id=c.dataset.id,on=cur===id,h=!!have[id];c.classList.toggle('ok',h&&!on);c.classList.toggle('rec',on);
      c.querySelector('.ssrec').textContent=on?'■ Stop':h?'↺ Ulang':'● Rekam';c.querySelector('.ssplay').disabled=!h||on;
      const st=c.querySelector('.st');if(on)st.textContent='Merekam… '+((Date.now()-t0)/1000).toFixed(1)+' dtk';else if(st.dataset.busy)st.textContent=st.dataset.busy;else st.textContent=h?'Tersimpan':''});
     const k=items.filter(i=>have[i.id]).length;ov.querySelector('.advbar .prog i').style.width=Math.round(k/items.length*100)+'%';ov.querySelector('.advn').textContent=k+'/'+items.length;
     const sb=ov.querySelector('.advbar .advsend');sb.disabled=k<items.length||!!cur;sb.textContent=k<items.length?`Kirim (${items.length-k} lagi)`:'Kirim untuk diterbitkan'};
-  const play=async id=>{try{let d=cache[id];if(!d){const x=await FB.db.doc(`vrek/${m.id}/c/${id}`).get();d=x.exists?x.data().d:null;cache[id]=d}if(d){AUD.pause();AUD.src=d;AUD.play()}}catch(e){toast('lock','Gagal memutar.')}};
+  /* putar rekaman: izin suara diminta saat tombol disentuh, lalu rekaman diunduh. Setiap kegagalan diberi tahu, tidak pernah diam. */
+  let PA=null,pid=null,psn=0;const pbtn=id=>ov.querySelector(`[data-id="${id}"] .ssplay`);
+  const pstop=()=>{psn++;if(PA){try{PA.pause()}catch(e){}}if(pid){const b=pbtn(pid);if(b)b.textContent='▶'}pid=null};
+  const play=async id=>{if(pid===id){pstop();return}pstop();AUD.pause();const me=psn,b=pbtn(id);pid=id;b.textContent='⏳';
+    if(!PA){PA=new Audio();PA.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';PA.play().catch(()=>{})}
+    const gagal=t=>{if(me===psn){pstop();toast('lock',t)}};
+    try{let d=cache[id];if(!d){const ref=FB.db.doc(`vrek/${m.id}/c/${id}`);let x=null;try{x=await ambil(ref,'server',12000)}catch(e){x=await ambil(ref,'cache',3000).catch(()=>{throw e})}d=x.exists?x.data().d:null;if(d)cache[id]=d}
+      if(me!==psn)return;if(!d){gagal('Rekaman kalimat ini tidak ada di server. Rekam ulang, ya.');return}
+      const bl=await (await fetch(d)).blob();if(me!==psn)return;const u=URL.createObjectURL(bl);PA.onerror=null;PA.pause();PA.muted=false;PA.volume=1;PA.onended=()=>{if(me===psn)pstop();URL.revokeObjectURL(u)};PA.src=u;PA.onerror=()=>gagal('HP ini tidak bisa membuka rekaman tersebut.');await PA.play();if(me===psn)b.textContent='⏸'}
+    catch(e){if(me!==psn)return;if(/NotAllowed/.test(e&&e.name||'')){gagal('Ketuk ▶ sekali lagi untuk memutar.');return}gagal(e&&e.lambat?'Internet lambat. Ketuk ▶ lagi.':'Gagal memutar: '+(e&&(e.code||e.name)||'tidak diketahui'))}};
   const stop=()=>{clearTimeout(tmo);if(mr&&mr.state==='recording')mr.stop()};
-  const start=async id=>{if(cur){stop();return}
+  const start=async id=>{if(cur){stop();return}pstop();
     try{stream=stream||await navigator.mediaDevices.getUserMedia({audio:{noiseSuppression:true,echoCancellation:false,autoGainControl:true}})}catch(e){toast('lock','Izinkan mikrofon untuk merekam.');return}
     chunks=[];try{mr=new MediaRecorder(stream,Object.assign({audioBitsPerSecond:48000},mime?{mimeType:mime}:{}))}catch(e){mr=new MediaRecorder(stream)}
     mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
