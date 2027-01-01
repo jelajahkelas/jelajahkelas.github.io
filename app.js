@@ -11125,7 +11125,7 @@ function bootApp(){migrateTeacher();ensureUsers();
    Aktif hanya jika config.js memuat window.FB_CONFIG dan SDK Firebase.
    Akun online, token kelas, paket Gratis/Pro untuk guru, panel admin.
    ========================================================= */
-const FB=(()=>{try{if(typeof window==='undefined'||!window.FB_CONFIG||!window.firebase)return null;firebase.initializeApp(window.FB_CONFIG);const db=firebase.firestore();let clr=null;try{clr=sessionStorage.getItem('jk_clearfs');if(clr)sessionStorage.removeItem('jk_clearfs')}catch(e){}if(clr){try{db.clearPersistence().catch(()=>{})}catch(e){}}else{try{const r=db.enablePersistence();r&&r.catch&&r.catch(()=>{})}catch(e){}}const auth=firebase.auth();auth.languageCode='id';return {auth,db,cfg:window.FB_CONFIG}}catch(e){console.error('Firebase',e);return null}})();
+const FB=(()=>{try{if(typeof window==='undefined'||!window.FB_CONFIG||!window.firebase)return null;firebase.initializeApp(window.FB_CONFIG);const db=firebase.firestore();let clr=null;try{clr=sessionStorage.getItem('jk_clearfs');if(clr)sessionStorage.removeItem('jk_clearfs')}catch(e){}let nofs=null;try{nofs=sessionStorage.getItem('jk_nofs');if(nofs)sessionStorage.removeItem('jk_nofs')}catch(e){}if(nofs){/* simpanan perangkat macet: sesi ini langsung ke server */}else if(clr){try{db.clearPersistence().catch(()=>{})}catch(e){}}else{try{const r=db.enablePersistence();r&&r.catch&&r.catch(()=>{})}catch(e){}}const auth=firebase.auth();auth.languageCode='id';return {auth,db,cfg:window.FB_CONFIG}}catch(e){console.error('Firebase',e);return null}})();
 if(!FB&&typeof window!=='undefined'&&window.FB_CONFIG){window.__fbFail=true}
 const FBX={user:null,me:null,admin:false,unsub:[],t:null,busy:false,cfg:{},classDoc:null,remote:[],members:{}};
 /* ===== Catatan error otomatis: error di HP pengguna masuk ke Panel Admin ===== */
@@ -11185,10 +11185,11 @@ const BUSY={p:0,t:null,h:null};
 const busy=(on,msg)=>{const l=$('#loading');if(!l)return;const h=l.querySelector('h2'),p=l.querySelector('p');
   if(!l.querySelector('.ldbar')){h.insertAdjacentHTML('afterend','<div class="ldbar"><i></i></div>')}
   const bar=l.querySelector('.ldbar i'),stage=v=>v<30?'Menyambungkan akunmu':v<60?'Mengambil data belajarmu':v<88?'Menyiapkan pelajaranmu':'Hampir selesai';
-  const draw=()=>{const v=Math.floor(BUSY.p);h.textContent='Memuat… '+v+'%';bar.style.width=v+'%';p.textContent=stage(v)};
+  const draw=()=>{const v=Math.floor(BUSY.p),lama=Date.now()-(BUSY.t0||Date.now());h.textContent='Memuat… '+v+'%';bar.style.width=v+'%';p.textContent=lama>9000?'Internet sedang lambat, masih dicoba…':stage(v);
+    let b=l.querySelector('#ldUlang');if(lama>20000&&!b){p.insertAdjacentHTML('afterend','<button class="primary press" id="ldUlang" style="margin-top:22px;max-width:280px">Muat ulang</button>');b=l.querySelector('#ldUlang');b.onclick=()=>{try{sessionStorage.setItem('jk_nofs','1')}catch(e){}location.reload()}}else if(b&&lama<=20000)b.remove()};
   clearTimeout(BUSY.h);
-  if(on){if(l.hidden){BUSY.p=Math.max(0,Math.min(90,window.__bootP||0))}l.hidden=false;draw();{const bt=document.getElementById('boot');if(bt){clearInterval(window.__bootT);bt.remove()}}clearInterval(BUSY.t);BUSY.t=setInterval(()=>{if(l.hidden){clearInterval(BUSY.t);return}BUSY.p+=Math.max(.15,(96-BUSY.p)*.05);if(BUSY.p>96)BUSY.p=96;draw()},80);return}
-  clearInterval(BUSY.t);BUSY.t=null;if(l.hidden)return;BUSY.p=100;draw();BUSY.h=setTimeout(()=>{l.hidden=true;BUSY.p=0},260)};window.busy=busy;
+  if(on){if(l.hidden){BUSY.t0=Date.now();BUSY.p=Math.max(0,Math.min(90,window.__bootP||0))}l.hidden=false;draw();{const bt=document.getElementById('boot');if(bt){clearInterval(window.__bootT);bt.remove()}}clearInterval(BUSY.t);BUSY.t=setInterval(()=>{if(l.hidden){clearInterval(BUSY.t);return}BUSY.p+=Math.max(.15,(96-BUSY.p)*.05);if(BUSY.p>96)BUSY.p=96;draw()},80);return}
+  clearInterval(BUSY.t);BUSY.t=null;if(l.hidden)return;BUSY.p=100;BUSY.t0=Date.now();draw();BUSY.h=setTimeout(()=>{l.hidden=true;BUSY.p=0},260)};window.busy=busy;
 const timeout=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(r,ms))]);
 
 /* lisensi lama tidak dipakai di versi online */
@@ -11202,24 +11203,45 @@ save=function(){_save();fbQueue()};
 function fbQueue(){if(!FBX.user||FBX.busy||!SESSION)return;clearTimeout(FBX.t);if(isT())syncPill('wait','Menyimpan…');FBX.t=setTimeout(fbFlush,1200)}
 function fbClassData(){return {teacher:APP.teacher,sessions:APP.sessions||[],bank:APP.bank||[],deleted:APP.deleted||[],roster:(APP.profiles||[]).filter(p=>!p._remote)}}
 function fbFlush(){const u=FBX.user;if(!u||!SESSION)return Promise.resolve();let pr;try{suaraInit()}catch(e){}
+  if(FBX.tunggu){if(SESSION.role==='student'&&P)try{localStorage.setItem(TD,JSON.stringify({uid:u.uid,upd:FBX.tunggu.upd,p:P}))}catch(e){}return Promise.resolve()}
   if(SESSION.role==='student'&&P){const p=Object.assign({},P);delete p._remote;delete p._uid;delete p._pin;
     pr=FB.db.doc('users/'+u.uid).set({name:P.name,cls:P.cls,xp:P.xp||0,lastDay:P.lastDay||null,p:JSON.stringify(p),upd:Date.now()},{merge:true});try{fbBoardPush()}catch(e){}try{lgSync()}catch(e){}try{fbHandleSync()}catch(e){}try{fbPubSync()}catch(e){}}
   else if(SESSION.role==='teacher'&&APP.teacher){const t=APP.teacher;
     pr=FB.db.doc('classes/'+tcid()).set({teacherUid:u.uid,name:t.name||'',school:t.school||'',cls:t.cls||'',label:t.label||'',data:JSON.stringify(fbClassData()),upd:Date.now()},{merge:true});try{tclsSyncMeta()}catch(e){}}
   else return Promise.resolve();
-  return pr.then(()=>{if(isT())syncPill('ok','Tersimpan online')}).catch(e=>{console.warn(e);if(isT())syncPill('off','Belum tersimpan, dicoba lagi');clearTimeout(FBX.t);FBX.t=setTimeout(fbFlush,15000)})}
+  return pr.then(()=>{tundaHapus();if(isT())syncPill('ok','Tersimpan online')}).catch(e=>{console.warn(e);if(isT())syncPill('off','Belum tersimpan, dicoba lagi');clearTimeout(FBX.t);FBX.t=setTimeout(fbFlush,15000)})}
 
 /* ---------- masuk otomatis (sekali login, perangkat mengingat) ---------- */
-bootApp=function(){busy(true);try{FB.auth.getRedirectResult().catch(e=>{const c=String(e&&e.code||'');if(c&&!/popup-closed|cancelled/.test(c))toast('lock',fbErr(e))})}catch(e){}FB.auth.onAuthStateChanged(u=>{if(FBX.busy)return;if(u&&FBX.routedUid===u.uid&&Date.now()-(FBX.routedAt||0)<4000)return;fbRoute(u).catch(e=>{console.error(e);fbOffline(e)})})};
-async function fbRoute(u){if(u){FBX.routedUid=u.uid;FBX.routedAt=Date.now()}fbStop();FBX.user=u;FBX.me=null;FBX.admin=false;
+/* Setiap permintaan saat masuk punya batas waktu. Server lambat → pakai data tersimpan di HP; simpanan HP macet → muat ulang sekali tanpa simpanan. */
+const ambil=(ref,src,ms)=>new Promise((ok,no)=>{const t=setTimeout(()=>no({code:'unavailable',lambat:true,message:'Server lambat menjawab'}),ms);(src?ref.get({source:src}):ref.get()).then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);no(e)})});
+const luring=()=>navigator.onLine===false;
+function macetUlang(){try{if(sessionStorage.getItem('jk_macet'))return false;sessionStorage.setItem('jk_macet','1');sessionStorage.setItem('jk_nofs','1')}catch(e){return false}location.reload();return true}
+/* server dulu (data terbaru); kalau lambat, salinan di HP. Hasil: {snap,lama} */
+async function ambilUtama(ref,ms){let er=null;if(!luring()){try{return{snap:await ambil(ref,'server',ms),lama:false}}catch(e){er=e;if(/permission/i.test(String(e&&e.code)))throw e}}
+  try{const s=await ambil(ref,'cache',4000);if(s.exists)return{snap:s,lama:true}}catch(e){if(e&&e.lambat&&!luring()&&macetUlang())return new Promise(()=>{})}
+  if(!luring())return{snap:await ambil(ref,'server',ms+4000),lama:false};
+  throw er||{code:'unavailable'}}
+/* data akun, peran admin, dan pengaturan aplikasi dibaca bersamaan */
+async function bacaAkun(u){const mur=(u.email||'').endsWith('@'+MAIL_DOM);let adLambat=false;const nol=e=>{if(e&&e.lambat)adLambat=true;return false};
+  const kedua=(p,ms)=>luring()?ambil(FB.db.doc(p),'cache',2000):ambil(FB.db.doc(p),'',ms);
+  const a=mur?Promise.resolve(false):kedua('config/admin',9000).then(()=>true,nol),c=kedua('config/app',9000).then(x=>x.exists?x.data():{},()=>({}));
+  const h=await ambilUtama(FB.db.doc('users/'+u.uid),8000);const [admin,cfg]=await Promise.all([a,c]);return{snap:h.snap,lama:h.lama,admin,cfg,adLambat}}
+/* Masuk memakai salinan HP padahal internet ada: jangan menimpa data server sebelum dipastikan tidak ada yang lebih baru. */
+const TD='jk_tunda',tunda=()=>{try{return JSON.parse(localStorage.getItem(TD)||'null')}catch(e){return null}},tundaHapus=()=>{try{localStorage.removeItem(TD)}catch(e){}};
+function pastikan(path,upd,pupd){const kunci=FBX.tunggu={path,upd:+upd||0,uid:FBX.user.uid};const jalan=async()=>{if(FBX.tunggu!==kunci)return;let d=null;
+    try{const s=await ambil(FB.db.doc(path),'server',9000);d=s.exists?s.data():{}}catch(e){setTimeout(jalan,6000);return}
+    if(FBX.tunggu!==kunci)return;
+    if(SESSION&&SESSION.role==='student'&&P){let q=null;try{q=JSON.parse(d.p||'null')}catch(e){}
+      if(q&&(+d.upd||0)>kunci.upd&&(q.upd||0)>(pupd||0)+1000){if(document.body.classList.contains('playing')||document.body.classList.contains('lessonmode')){setTimeout(jalan,4000);return}
+        q.user=d.username;q.pass=d.pin;FBX.me=d;APP.profiles=[q];APP.cur=q.id;normalizeApp();P=APP.profiles[0];store.set('app',APP);tundaHapus();FBX.tunggu=null;try{renderTop();if(curTab==='learn')renderPath();if(curTab==='profile')renderProfile()}catch(e){}return}}
+    setTimeout(()=>{if(FBX.tunggu!==kunci)return;FBX.tunggu=null;fbQueue()},700)};setTimeout(jalan,1500)}
+bootApp=function(){busy(true);try{FB.auth.getRedirectResult().catch(e=>{const c=String(e&&e.code||'');if(c&&!/popup-closed|cancelled/.test(c))toast('lock',fbErr(e))})}catch(e){}setTimeout(()=>{if(FBX.authSiap||$('#loading').hidden)return;if(!macetUlang())fbOffline({code:'unavailable'})},12000);FB.auth.onAuthStateChanged(u=>{FBX.authSiap=true;if(FBX.busy)return;if(u&&FBX.routedUid===u.uid&&Date.now()-(FBX.routedAt||0)<4000)return;fbRoute(u).catch(e=>{console.error(e);fbOffline(e)})})};
+async function fbRoute(u){if(u){FBX.routedUid=u.uid;FBX.routedAt=Date.now()}fbStop();FBX.user=u;FBX.me=null;FBX.admin=false;FBX.tunggu=null;
   if(!u){busy(false);setSession(null);P=null;document.body.classList.remove('teacher','fb-free');$('#adminPanel').hidden=true;showWelcome();return}
   busy(true);
-  if(u.email&&!u.emailVerified&&!(u.email||'').endsWith('@'+MAIL_DOM)){try{await u.reload();if(FB.auth.currentUser&&FB.auth.currentUser.emailVerified)await FB.auth.currentUser.getIdToken(true)}catch(e){}}
-  let snap=null;try{snap=await FB.db.doc('users/'+u.uid).get()}catch(e){fbOffline(e);return}
-  /* data dari cache perangkat bisa usang: pastikan langsung ke server sebelum menganggap akun belum punya data */
-  if(!snap||!snap.exists||snap.metadata&&snap.metadata.fromCache&&navigator.onLine!==false){for(let k=0;k<3;k++){try{const s2=await FB.db.doc('users/'+u.uid).get({source:'server'});snap=s2;break}catch(e){if(k===2&&(!snap||!snap.exists)){fbOffline(e);return}await new Promise(r=>setTimeout(r,1200))}}}
-  if(!(u.email||'').endsWith('@'+MAIL_DOM)){try{await FB.db.doc('config/admin').get();FBX.admin=true}catch(e){FBX.admin=false}}
-  try{const c=await FB.db.doc('config/app').get();FBX.cfg=c.exists?c.data():{}}catch(e){FBX.cfg={}}
+  if(u.email&&!u.emailVerified&&!(u.email||'').endsWith('@'+MAIL_DOM)){try{await timeout(u.reload(),5000);if(FB.auth.currentUser&&FB.auth.currentUser.emailVerified)await timeout(FB.auth.currentUser.getIdToken(true),5000)}catch(e){}}
+  let snap=null;let d=null;const sd=FBX.akun;FBX.akun=null;if(sd&&sd.uid===u.uid&&Date.now()-sd.t<15000)d=sd.d;else try{d=await bacaAkun(u)}catch(e){fbOffline(e);return}
+  if(FBX.user!==u)return;snap=d.snap;FBX.admin=d.admin;FBX.cfg=d.cfg;FBX.lama=d.lama&&!luring();
   LIC.announce=FBX.cfg.announce||'';LIC.contact=FBX.cfg.wa||'';
   const me=snap&&snap.exists?snap.data():null;FBX.me=me;if(!me)FBX.repWhy='read:'+(snap?('exists='+snap.exists+',cache='+!!(snap.metadata&&snap.metadata.fromCache)):'none')+' ';
   if(FBX.admin&&window.ADMIN_WEB){busy(false);setSession({role:'admin',uid:u.uid});openAdmin();return}
@@ -11234,6 +11256,7 @@ async function fbRoute(u){if(u){FBX.routedUid=u.uid;FBX.routedAt=Date.now()}fbSt
       if(/permission/i.test(FBX.repWhy||'')){busy(true);for(let k=0;k<4;k++){await new Promise(r=>setTimeout(r,1200+k*800));try{try{await u.getIdToken(true)}catch(_){}const s3=await FB.db.doc('users/'+u.uid).get({source:'server'});if(s3.exists){busy(false);FBX.me=s3.data();if(FBX.me.role==='teacher')return fbEnterTeacher(u,FBX.me);return fbEnterStudent(u,FBX.me)}}catch(e){FBX.repWhy+=' r'+k+':'+(e.code||e.message)}}busy(false)}try{window.jelasDiag&&await Promise.race([jelasDiag('akun tidak lengkap user='+String(u.email).split('@')[0]+' uid='+u.uid.slice(0,8)+' why='+(FBX.repWhy||'?')),new Promise(r=>setTimeout(r,3000))])}catch(e){}try{await FB.auth.signOut()}catch(e){}toast('lock','Data akun belum lengkap dan belum bisa dipulihkan. Coba lagi nanti atau hubungi guru.');return}
     if(hasGoogle(u)){fbGoogleRole(u);return}
     fbTeacherForm(u);return}
+  try{sessionStorage.removeItem('jk_macet')}catch(e){}
   if(me.role==='teacher')return fbEnterTeacher(u,me);
   return fbEnterStudent(u,me)}
 
@@ -11249,10 +11272,11 @@ async function fbRepairStudent(u){try{const user=String(u.email||'').split('@')[
   FBX.me=me;setTimeout(()=>toast('check','Data akunmu dipulihkan. Silakan lanjut belajar.'),800);return me}catch(e){console.warn('pulihkan akun',e);FBX.repWhy=(FBX.repWhy||'')+'err-'+(e&&(e.code||e.message)||e);return null}}
 function fbHideAuth(){$('#auth').hidden=true;$('#onb').hidden=true;$('#adminPanel').hidden=true;closeModal()}
 async function fbEnterStudent(u,me){if(me&&me.disabled){adBlocked();return}let p=null;try{p=JSON.parse(me.p||'null')}catch(e){}
+  const pu0=(p&&p.upd)||0,td=tunda();let adaTd=false;if(td&&td.uid===u.uid){if((+me.upd||0)<=td.upd&&td.p&&(td.p.upd||0)>pu0){p=td.p;adaTd=true}else tundaHapus()}
   if(!p)p=newProfile({name:me.name||'Murid',cls:me.cls||'sd2',goal:20});
   p.user=me.username;p.pass=me.pin;
   p.unlimited=false;APP={profiles:[p],cur:p.id,sessions:[],deleted:[],bank:[]};normalizeApp();P=APP.profiles[0];store.set('app',APP);
-  setSession({role:'student',id:P.id,uid:u.uid});fbApplyPlan();busy(false);document.body.classList.remove('teacher');document.body.classList.add('fb-student');fbHideAuth();afterLogin();fbListenStudent();setTimeout(fqNotice,3000);setTimeout(folNotice,4000);setTimeout(()=>window.fsNotice&&fsNotice(),6000);FBX.tasksAt=0;window.fbCheckRoomLink&&fbCheckRoomLink();fbListenInvites&&fbListenInvites();fbHandleSync&&fbHandleSync();setTimeout(()=>window.fbPushRegister&&fbPushRegister(),2500);fbLoadTasks().then(()=>{if(curTab==='learn')fbTaskBanner();setTimeout(()=>{taskNag();if(tourAsk())return;setTimeout(notifGate,400);setTimeout(()=>{if(!repairAsk())freezeAsk()},2500)},1200)})}
+  setSession({role:'student',id:P.id,uid:u.uid});fbApplyPlan();busy(false);document.body.classList.remove('teacher');document.body.classList.add('fb-student');fbHideAuth();if(FBX.lama)pastikan('users/'+u.uid,me.upd,pu0);else if(adaTd)fbQueue();afterLogin();fbListenStudent();setTimeout(fqNotice,3000);setTimeout(folNotice,4000);setTimeout(()=>window.fsNotice&&fsNotice(),6000);FBX.tasksAt=0;window.fbCheckRoomLink&&fbCheckRoomLink();fbListenInvites&&fbListenInvites();fbHandleSync&&fbHandleSync();setTimeout(()=>window.fbPushRegister&&fbPushRegister(),2500);fbLoadTasks().then(()=>{if(curTab==='learn')fbTaskBanner();setTimeout(()=>{taskNag();if(tourAsk())return;setTimeout(notifGate,400);setTimeout(()=>{if(!repairAsk())freezeAsk()},2500)},1200)})}
 function fbListenStudent(){const u=FBX.user;if(!u)return;try{jrListenStudent();setTimeout(jrUseLink,1500)}catch(e){console.warn(e)}
   FBX.unsub.push(FB.db.doc('users/'+u.uid).onSnapshot(s=>{if(!s.exists||s.metadata.hasPendingWrites)return;const d=s.data();FBX.me=d;if(d.disabled){adBlocked();return}setTimeout(nstSync,1200);setTimeout(()=>nreqCheck(d),2500);
     if(document.body.classList.contains('playing')||document.body.classList.contains('lessonmode')||!P)return;
@@ -11307,15 +11331,15 @@ function tclsNewForm(){const t=APP.teacher||{};
     $('#mYes').disabled=true;$('#mYes').textContent='Membuat…';try{await tclsAdd(label,$('#ncCls').value)}catch(e){$('#mYes').disabled=false;$('#mYes').textContent='Buat kelas';$('#ncErr').textContent=fbErr(e)}}}
 window.tclsPicker=tclsPicker;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tClsChip,.tclschip');if(b){e.preventDefault();tclsPicker()}});
-async function fbEnterTeacher(u,me){if(me&&me.disabled){adBlocked();return}const ids=tclsList().map(c=>c.id);FBX.cid=me.curCls&&ids.includes(me.curCls)?me.curCls:u.uid;const ref=FB.db.doc('classes/'+FBX.cid);let cs=null;try{cs=await ref.get()}catch(e){}
-  let data=null;FBX.classDoc=cs&&cs.exists?cs.data():null;FBX.members=(FBX.classDoc&&FBX.classDoc.members)||{};
+async function fbEnterTeacher(u,me){if(me&&me.disabled){adBlocked();return}const ids=tclsList().map(c=>c.id);FBX.cid=me.curCls&&ids.includes(me.curCls)?me.curCls:u.uid;const ref=FB.db.doc('classes/'+FBX.cid);let cs=null,csLama=false;try{const h=await ambilUtama(ref,9000);cs=h.snap;csLama=h.lama&&!luring()}catch(e){/* ditolak = kelas memang belum ada (guru baru); selain itu JANGAN dianggap kelas kosong */if(!/permission/i.test(String(e&&e.code))){fbOffline(e);return}}
+  if(FBX.user!==u)return;let data=null;FBX.classDoc=cs&&cs.exists?cs.data():null;FBX.members=(FBX.classDoc&&FBX.classDoc.members)||{};
   if(FBX.classDoc){try{data=JSON.parse(FBX.classDoc.data||'null')}catch(e){}}
   const fresh=!data||!data.teacher;
   if(fresh)data={teacher:{name:me.name||'Guru',school:me.school||'',cls:me.cls||'sd2',kkm:75,days:[1,2,3,4,5],unlimited:true,created:Date.now(),user:u.email},sessions:[],bank:[],deleted:[],roster:[]};
   if(FBX.cid!==u.uid&&data.teacher){if(me.name)data.teacher.name=me.name;if(me.school!=null)data.teacher.school=me.school}
   if(!FBX.classDoc||!FBX.classDoc.code)await fbNewCode(FBX.cid,data.teacher);
   APP={profiles:data.roster||[],cur:null,teacher:data.teacher,sessions:data.sessions||[],bank:data.bank||[],deleted:data.deleted||[]};normalizeApp();store.set('app',APP);
-  P=null;setSession({role:'teacher',uid:u.uid});fbApplyPlan();busy(false);fbHideAuth();document.body.classList.add('teacher');go('tdash');try{jrListen()}catch(e){console.warn(e)}try{sessionStorage.removeItem('jk_kelas')}catch(e){}
+  P=null;setSession({role:'teacher',uid:u.uid});if(csLama)pastikan('classes/'+FBX.cid,FBX.classDoc&&FBX.classDoc.upd,0);fbApplyPlan();busy(false);fbHideAuth();document.body.classList.add('teacher');go('tdash');try{jrListen()}catch(e){console.warn(e)}try{sessionStorage.removeItem('jk_kelas')}catch(e){}
   if(fresh)fbFlush();
   FBX.unsub.push(ref.onSnapshot(s=>{if(!s.exists)return;FBX.classDoc=s.data();FBX.members=FBX.classDoc.members||{};
     if(!s.metadata.hasPendingWrites){try{const d=JSON.parse(FBX.classDoc.data||'null');if(d&&d.teacher){const mine=Object.assign({},APP,{profiles:APP.profiles.filter(p=>!p._remote)});APP=mergeApp(mine,{profiles:d.roster||[],teacher:d.teacher,sessions:d.sessions||[],bank:d.bank||[],deleted:d.deleted||[]});normalizeApp()}}catch(e){}}
@@ -11761,7 +11785,7 @@ function fbOffline(e){busy(false);const el=$('#auth');el.hidden=false;$('#onb').
   const perm=/permission/.test(String(e&&e.code||''));
   el.innerHTML=`<div class="onbin welcome"><div class="wtop"><div class="mascot wm" data-mascot data-mood="sad"></div><h1 class="wtitle" style="font-size:34px">Belum tersambung</h1><p class="wsub">${perm?'Server menolak akses. Jika kamu pemilik aplikasi, pastikan aturan Firestore sudah dipasang.':'Periksa koneksi internet, lalu coba lagi.'}</p></div>
    <div class="wbtns"><button class="primary press" id="ofRetry">Coba lagi</button><button class="ghost press" id="ofOut">Keluar dari akun</button></div></div>`;
-  hydrate(el);$('#ofRetry').onclick=()=>{el.hidden=true;fbRoute(FB.auth.currentUser).catch(fbOffline)};$('#ofOut').onclick=()=>{el.hidden=true;logout()}}
+  hydrate(el);const lagi=()=>{removeEventListener('online',lagi);if(!document.body.contains($('#ofRetry'))||el.hidden)return;if(!FBX.authSiap){location.reload();return}el.hidden=true;busy(true);fbRoute(FB.auth.currentUser).catch(fbOffline)};addEventListener('online',lagi);$('#ofRetry').onclick=lagi;$('#ofOut').onclick=()=>{el.hidden=true;logout()}}
 
 /* ---------- kode pemulihan murid (tanpa email) ---------- */
 const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -13678,12 +13702,15 @@ function parentSetup(existing){const el=$('#onb');el.hidden=false;closeAuth();
     let adm=false;if(!(u.email||'').endsWith('@'+MAIL_DOM)){try{await FB.db.doc('config/admin').get();adm=true}catch(e){}}
     if(!adm){adminNotAdmin();return}FBX.admin=true;try{const c=await FB.db.doc('config/app').get();FBX.cfg=c.exists?c.data():{}}catch(e){FBX.cfg={}}
     LIC.announce=FBX.cfg.announce||'';LIC.contact=FBX.cfg.wa||'';busy(false);closeAuth();setSession({role:'admin',uid:u.uid});openAdmin();return}
-  if(u&&!(u.email||'').endsWith('@'+MAIL_DOM)){/* akun admin di aplikasi murid/guru/ortu: arahkan ke web admin (kecuali akun itu juga guru/ortu terdaftar) */
-    let adm=false;try{await FB.db.doc('config/admin').get();adm=true}catch(e){}
-    if(adm){let me=null;try{const s=await FB.db.doc('users/'+u.uid).get();me=s.exists?s.data():null}catch(e){}
-      if(!me||!['teacher','parent'].includes(me.role)){FBX.routedUid=u.uid;FBX.routedAt=Date.now();busy(false);adminElsewhere();return}}}
-  if(u){try{const s=await FB.db.doc('users/'+u.uid).get();const me=s.exists?s.data():null;if(me&&me.role==='parent'){FBX.routedUid=u.uid;FBX.routedAt=Date.now();FBX.user=u;FBX.me=me;FBX.admin=false;try{const c=await FB.db.doc('config/app').get();FBX.cfg=c.exists?c.data():{}}catch(e){FBX.cfg={}}return fbEnterParent(u,me)}
-    if(!me){let r='';try{r=localStorage.getItem('jk_role')||''}catch(e){}if(r==='ortu'&&hasGoogle(u)){FBX.routedUid=u.uid;FBX.routedAt=Date.now();busy(false);parentSetup(u);return}}}catch(e){}}
+  if(u){busy(true);/* satu kali baca data akun, dengan batas waktu; hasilnya dipakai lagi oleh rute di bawah */
+    let d;try{d=await bacaAkun(u)}catch(e){fbOffline(e);return}
+    const me=d.snap.exists?d.snap.data():null,tanda=()=>{FBX.routedUid=u.uid;FBX.routedAt=Date.now()};
+    if(!me&&d.adLambat){fbOffline({code:'unavailable'});return}
+    /* akun admin di aplikasi murid/guru/ortu: arahkan ke web admin (kecuali akun itu juga guru/ortu terdaftar) */
+    if(d.admin&&(!me||!['teacher','parent'].includes(me.role))){tanda();busy(false);adminElsewhere();return}
+    if(me&&me.role==='parent'){tanda();fbStop();FBX.user=u;FBX.me=me;FBX.admin=false;FBX.cfg=d.cfg;return fbEnterParent(u,me)}
+    if(!me){let r='';try{r=localStorage.getItem('jk_role')||''}catch(e){}if(r==='ortu'&&hasGoogle(u)){tanda();busy(false);parentSetup(u);return}}
+    FBX.akun={uid:u.uid,d,t:Date.now()}}
   const r=await _route(u);
   if(FBX.admin&&SESSION&&SESSION.role==='admin'){/* jaga-jaga: Mode Admin tidak dibuka di aplikasi utama */$('#adminPanel').hidden=true;setSession(null);adminElsewhere()}
   return r}}
@@ -15956,11 +15983,12 @@ function jAdmin(el){const nav=el.querySelector('.adnav');if(!nav||nav.querySelec
       const r=await fetch(location.pathname,{cache:'no-cache'});return r.ok&&cocok(await r.text())}catch(e){return false}}
   async function cek(){if(sibuk||siap||document.hidden||navigator.onLine===false||Date.now()-cek0<15000)return;sibuk=true;cek0=Date.now();
     try{const r=await fetch('versi.json?t='+Date.now(),{cache:'no-store'});const v=r.ok?+(await r.json()).v:0;if(v>KINI){const c=ss.g(KC);if(!(c&&c.v===v&&Date.now()-c.t<600000)){baru=v;siap=await unduh();if(siap)coba()}}}catch(e){}sibuk=false}
-  function muat(diam){siap=false;ss.s(KC,{v:baru,t:Date.now()});ss.s(KJ,{v:baru,tab:curTab,y:scrollY,t:document.body.classList.contains('teacher'),w:Date.now()});try{save()}catch(e){}
-    if(diam){location.reload();return}try{toast('check','Memperbarui JELAS…')}catch(e){}setTimeout(()=>{if(dipakai()){siap=true;ss.d(KJ);ss.d(KC);return}location.reload()},900)}
-  function coba(){if(!siap||dipakai())return;const diam=Date.now()-sentuh;if(document.hidden)muat(true);else if(diam>(document.body.classList.contains('teacher')?12000:2500))muat(false)}
+  function muat(){siap=false;ss.s(KC,{v:baru,t:Date.now()});ss.s(KJ,{v:baru,tab:curTab,y:scrollY,t:document.body.classList.contains('teacher'),w:Date.now()});try{save()}catch(e){}
+    try{toast('check','Memperbarui JELAS…')}catch(e){}setTimeout(async()=>{if(document.hidden||dipakai()){siap=true;ss.d(KJ);ss.d(KC);return}
+      try{await Promise.race([(async()=>{await fbFlush();await FB.db.terminate()})(),new Promise(o=>setTimeout(o,1500))])}catch(e){}location.reload()},900)}
+  function coba(){if(!siap||dipakai())return;const diam=Date.now()-sentuh;/* di latar belakang Android membekukan halaman: tunggu sampai aplikasi dibuka lagi */if(document.hidden||navigator.onLine===false)return;if(diam>(document.body.classList.contains('teacher')?12000:2500))muat()}
   setInterval(()=>{if(siap)coba()},1500);setInterval(cek,180000);setTimeout(cek,2500);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)coba();else setTimeout(cek,300)});addEventListener('online',()=>setTimeout(cek,1500));addEventListener('focus',()=>setTimeout(cek,300));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){setTimeout(cek,300);setTimeout(coba,600)}});addEventListener('online',()=>setTimeout(cek,1500));addEventListener('focus',()=>setTimeout(cek,300));
   window.jUpd={cek:()=>{cek0=0;return cek()},dipakai,kini:KINI,status:()=>({baru,siap})};
   /* sesudah dimuat ulang: kembali ke tab dan posisi tadi */
   const b=ss.g(KJ);ss.d(KJ);if(b&&Date.now()-b.w<60000){const t0=Date.now(),iv=setInterval(()=>{if(Date.now()-t0>15000){clearInterval(iv);return}

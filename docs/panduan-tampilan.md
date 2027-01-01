@@ -23,3 +23,10 @@ Tiap unit dipasangkan satu per satu di `.github/scripts/uji/peta_unit.py` (disal
 ## Pembaruan otomatis (1 Jan 2027)
 - `versi.json` wajib ikut naik bersama `app.js?v=` (sudah otomatis di `.github/scripts/terbit.sh`). Aplikasi memeriksa tiap 3 menit dan saat dibuka kembali, mengunduh sampai lengkap, lalu memuat ulang sendiri bila aman (`jUpd.dipakai()`).
 - Layar baru yang menutupi layar penuh harus `position:fixed` atau memakai kelas `playing`/`lessonmode` supaya tidak terputus oleh pembaruan. Uji: `uji/perbarui.py`.
+
+## Layar memuat tidak boleh buntu (1 Jan 2027)
+- Semua pembacaan server saat masuk memakai `ambil`/`ambilUtama` (ada batas waktu). Jangan memanggil `.get()` langsung di jalur `fbRoute`.
+- Server lambat: pakai salinan di HP, lalu `pastikan()` mengecek server sebelum data ditimpa. Kemajuan sementara ada di `jk_tunda`.
+- Gagal membaca data kelas guru TIDAK sama dengan kelas kosong.
+- Pembaruan otomatis tidak pernah memuat ulang saat aplikasi di latar belakang.
+- Uji: `uji/masuk.py`, `uji/tunda.py`, `uji/perbarui.py`.
