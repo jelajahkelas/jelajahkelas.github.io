@@ -6,7 +6,7 @@ REPO='/home/claude/jelajahkelas.github.io'
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=await b.new_page(viewport={'width':540,'height':960},device_scale_factor=2)
-    await pg.goto('http://localhost:8770/vidtest.html');await pg.wait_for_timeout(800)
+    await pg.goto('http://localhost:8770/vidtest.html');await pg.wait_for_function('window.JVID&&JVID.open',timeout=60000);await pg.wait_for_timeout(800)
     await pg.evaluate(f"JVID.open('{vid}',{{rec:true,sos:true}})");await pg.wait_for_selector('#jvid canvas',timeout=30000);await pg.wait_for_timeout(2500)
     await pg.evaluate("JVID.close()");await pg.wait_for_timeout(500)
     await pg.evaluate(f"JVID.open('{vid}',{{rec:true,sos:true}})");await pg.wait_for_selector('#jvid canvas',timeout=30000);await pg.wait_for_timeout(800)

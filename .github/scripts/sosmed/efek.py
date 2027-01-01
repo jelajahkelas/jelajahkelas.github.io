@@ -16,7 +16,7 @@ AU.ac=saved[0];S.muted=saved[1];S.play=saved[2];return {fx,mus}}"""
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']);pg=await b.new_page(viewport={'width':540,'height':960},device_scale_factor=2)
-    await pg.goto('http://localhost:8770/vidtest.html');await pg.wait_for_timeout(800)
+    await pg.goto('http://localhost:8770/vidtest.html');await pg.wait_for_function('window.JVID&&JVID.open',timeout=60000);await pg.wait_for_timeout(800)
     await pg.evaluate(f"JVID.open('{vid}',{{rec:true}})");await pg.wait_for_selector('#jvid canvas',timeout=30000);await pg.wait_for_timeout(2500)
     await pg.evaluate("JVID.close()");await pg.wait_for_timeout(500)
     await pg.evaluate(f"JVID.open('{vid}',{{rec:true}})");await pg.wait_for_selector('#jvid canvas',timeout=30000);await pg.wait_for_timeout(800)
